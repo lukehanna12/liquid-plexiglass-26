@@ -24,3 +24,12 @@ export {nativeResolvedBackdropStyleFace} from "./native-interaction.mjs";
 export {nativeOwnedAffineHitTest,nativeOwnedDirectEvent,nativeActiveButtonOperands,nativeOwnedHover,nativeActiveButtonFiniteMatrix,nativeOwnedPress} from "./native-interaction.mjs";
 
 export {nativeActiveControlFaceBlack,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,advanceNativeFocusedControlKey,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeAppKitMenuPlacement} from "./native-controls.mjs";
+
+export {planSampledControlAssemblyV1,resolveSampledControlBackgroundBindingV1} from "./sampled-control-assembly-v1.mjs";
+export {planHiddenControlMaterialV1,constructResolvedSampledBackgroundV1,constructHiddenSampledControlBindingV1} from "./hidden-control-material-v1.mjs";
+export {planSampledControlAssemblyV2} from "./sampled-control-allocation-v2.mjs";
+export {planSampledControlMeshV1} from "./sampled-control-mesh-v1.mjs";
+export {createSampledControlMeshEvaluatorV1} from "./sampled-control-mesh-gpu-v1.mjs";
+export {createExplicitSdfImageEvaluatorV1} from "./sampled-sdf-image-gpu-v1.mjs";
+export {explicitHalfStorageTruncationV1} from "./explicit-storage-truncation-v1.mjs";
+export {tryConstantHalfStorageBlockV1} from "./constant-half-storage-block-v1.mjs";

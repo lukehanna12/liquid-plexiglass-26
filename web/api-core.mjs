@@ -25,7 +25,7 @@ import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
 export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
-export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
+export {airCoverage,sampledSdfCoverageWordV1,explicitSdfFieldWordV1,explicitSdfGradientWordV1,continuousAirLOD} from "./air-optics.mjs";
 export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
@@ -1365,3 +1365,17 @@ export {nativeMaterialScalars,nativeAppKitInactiveMaterial,nativeMaterialBlurCha
 export {createNativeBindingEvaluatorV1} from "./native-compositor-gpu.mjs";
 
 export {normalizeOwnedEDRTarget,nativeReferenceWhiteToneMap,createReferenceWhiteToneMapEvaluator} from "./native-display-edr.mjs";
+
+export {evaluateSampledSdfBackgroundV1} from "./sampled-sdf-background-v1.mjs";
+
+export {evaluateSampledSdfForegroundV1} from "./sampled-sdf-foreground-v1.mjs";
+
+export {createExplicitSdfImageEvaluatorV1} from "./sampled-sdf-image-gpu-v1.mjs";
+
+export {planSampledControlAssemblyV1,resolveSampledControlBackgroundBindingV1} from "./sampled-control-assembly-v1.mjs";
+export {planHiddenControlMaterialV1,constructResolvedSampledBackgroundV1,constructHiddenSampledControlBindingV1} from "./hidden-control-material-v1.mjs";
+export {planSampledControlAssemblyV2} from "./sampled-control-allocation-v2.mjs";
+export {planSampledControlMeshV1} from "./sampled-control-mesh-v1.mjs";
+export {createSampledControlMeshEvaluatorV1} from "./sampled-control-mesh-gpu-v1.mjs";
+export {explicitHalfStorageTruncationV1} from "./explicit-storage-truncation-v1.mjs";
+export {tryConstantHalfStorageBlockV1} from "./constant-half-storage-block-v1.mjs";

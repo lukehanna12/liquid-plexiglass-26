@@ -1,0 +1,3735 @@
+{
+  "auxiliaryJoins": 35,
+  "cases": 10,
+  "commands": 360,
+  "details": [
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "clear",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 53
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 56
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 59
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 91
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 94
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 97
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 129
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 132
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 135
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 200
+            },
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 203
+            },
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 206
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 238
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 241
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 244
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 276
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 279
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 282
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 6,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 336
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 7,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 371
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 8,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 406
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 6,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 336
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 7,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 371
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 8,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 406
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 9,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 441
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 10,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 476
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 11,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 511
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 9,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 441
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 10,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 476
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 321,
+              "frame": 11,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 179,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 511
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+              "auxWriter": 579,
+              "frame": 12,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 594
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+              "auxWriter": 579,
+              "frame": 12,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 594
+            },
+            {
+              "frame": 13,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 627
+            },
+            {
+              "frame": 13,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 630
+            },
+            {
+              "frame": 13,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 633
+            },
+            {
+              "frame": 14,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 665
+            },
+            {
+              "frame": 14,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 668
+            },
+            {
+              "frame": 14,
+              "mip": 74,
+              "mipFrame": 12,
+              "mipWriter": 556,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 671
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_no_bleed_lph",
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 15,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 736
+            },
+            {
+              "frame": 15,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 739
+            },
+            {
+              "frame": 15,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 742
+            },
+            {
+              "frame": 16,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 774
+            },
+            {
+              "frame": 16,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 777
+            },
+            {
+              "frame": 16,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 780
+            },
+            {
+              "frame": 17,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 812
+            },
+            {
+              "frame": 17,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 815
+            },
+            {
+              "frame": 17,
+              "mip": 91,
+              "mipFrame": 15,
+              "mipWriter": 715,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 818
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 37,
+      "restored": true,
+      "settled": 6,
+      "words": 2685952
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "dropdown",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 18,
+      "restored": true,
+      "settled": 6,
+      "words": 1935360
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "glass-segment",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 51
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 54
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 57
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 150
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 153
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 156
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 226
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 229
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 232
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 3,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 333
+            },
+            {
+              "frame": 3,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 336
+            },
+            {
+              "frame": 3,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 339
+            },
+            {
+              "frame": 4,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 409
+            },
+            {
+              "frame": 4,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 412
+            },
+            {
+              "frame": 4,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 415
+            },
+            {
+              "frame": 5,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 485
+            },
+            {
+              "frame": 5,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 488
+            },
+            {
+              "frame": 5,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 491
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 6,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 583
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 7,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 662
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 8,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 741
+            }
+          ],
+          "glass": [
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 6,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 583
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 7,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 662
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 8,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 741
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 9,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 820
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 10,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 929
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 11,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 1008
+            }
+          ],
+          "glass": [
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 9,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 820
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 10,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 929
+            },
+            {
+              "aux": 54,
+              "auxHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+              "auxWriter": 568,
+              "frame": 11,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 314,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 1008
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 90,
+              "auxHash": "81647918b16f6d04495bc04e4dfe2c81a3f43a1f3bdbf040c3b135ef30bbea31",
+              "auxWriter": 1118,
+              "frame": 12,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 1133
+            }
+          ],
+          "glass": [
+            {
+              "aux": 90,
+              "auxHash": "81647918b16f6d04495bc04e4dfe2c81a3f43a1f3bdbf040c3b135ef30bbea31",
+              "auxWriter": 1118,
+              "frame": 12,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 1133
+            },
+            {
+              "frame": 13,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1210
+            },
+            {
+              "frame": 13,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1213
+            },
+            {
+              "frame": 13,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1216
+            },
+            {
+              "frame": 14,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1292
+            },
+            {
+              "frame": 14,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1295
+            },
+            {
+              "frame": 14,
+              "mip": 89,
+              "mipFrame": 12,
+              "mipWriter": 1097,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1298
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_no_bleed_lph",
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 15,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1405
+            },
+            {
+              "frame": 15,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1408
+            },
+            {
+              "frame": 15,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1411
+            },
+            {
+              "frame": 16,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1481
+            },
+            {
+              "frame": 16,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1484
+            },
+            {
+              "frame": 16,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1487
+            },
+            {
+              "frame": 17,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1557
+            },
+            {
+              "frame": 17,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1560
+            },
+            {
+              "frame": 17,
+              "mip": 110,
+              "mipFrame": 15,
+              "mipWriter": 1386,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1563
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 37,
+      "restored": true,
+      "settled": 6,
+      "words": 2735104
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "glass-toggle",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 51
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 54
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 57
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 145
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 148
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 151
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 208
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 211
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 214
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 3,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 302
+            },
+            {
+              "frame": 3,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 305
+            },
+            {
+              "frame": 3,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 308
+            },
+            {
+              "frame": 4,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 365
+            },
+            {
+              "frame": 4,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 368
+            },
+            {
+              "frame": 4,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 371
+            },
+            {
+              "frame": 5,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 428
+            },
+            {
+              "frame": 5,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 431
+            },
+            {
+              "frame": 5,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 434
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 6,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 513
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 7,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 566
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 8,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 619
+            }
+          ],
+          "glass": [
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 6,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 513
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 7,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 566
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 8,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 619
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 9,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 672
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 10,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 747
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 11,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 800
+            }
+          ],
+          "glass": [
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 9,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 672
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 10,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 747
+            },
+            {
+              "aux": 54,
+              "auxHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+              "auxWriter": 498,
+              "frame": 11,
+              "mip": 43,
+              "mipFrame": 3,
+              "mipWriter": 283,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 800
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 54,
+              "auxHash": "0c4d3a1bc030287bae64f7c4381f9ca00a780cc2632d4fb8981b72a6dc39a52e",
+              "auxWriter": 884,
+              "frame": 12,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 899
+            }
+          ],
+          "glass": [
+            {
+              "aux": 54,
+              "auxHash": "0c4d3a1bc030287bae64f7c4381f9ca00a780cc2632d4fb8981b72a6dc39a52e",
+              "auxWriter": 884,
+              "frame": 12,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 899
+            },
+            {
+              "frame": 13,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 950
+            },
+            {
+              "frame": 13,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 953
+            },
+            {
+              "frame": 13,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 956
+            },
+            {
+              "frame": 14,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1006
+            },
+            {
+              "frame": 14,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1009
+            },
+            {
+              "frame": 14,
+              "mip": 84,
+              "mipFrame": 12,
+              "mipWriter": 863,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1012
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_no_bleed_lph",
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 15,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1093
+            },
+            {
+              "frame": 15,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1096
+            },
+            {
+              "frame": 15,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1099
+            },
+            {
+              "frame": 16,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1156
+            },
+            {
+              "frame": 16,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1159
+            },
+            {
+              "frame": 16,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1162
+            },
+            {
+              "frame": 17,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1219
+            },
+            {
+              "frame": 17,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1222
+            },
+            {
+              "frame": 17,
+              "mip": 102,
+              "mipFrame": 15,
+              "mipWriter": 1074,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 1225
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 37,
+      "restored": true,
+      "settled": 6,
+      "words": 2685952
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "none",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 18,
+      "restored": true,
+      "settled": 6,
+      "words": 1935360
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "prominent",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 51
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 54
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 57
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 89
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 92
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 95
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 127
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 130
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 133
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 196
+            },
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 199
+            },
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 202
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 234
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 237
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 240
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 272
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 275
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 278
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 6,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 332
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 7,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 367
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 8,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 402
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 6,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 332
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 7,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 367
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 8,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 402
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 9,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 437
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 10,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 472
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 11,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 507
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 9,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 437
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 10,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 472
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 11,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 507
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+              "auxWriter": 573,
+              "frame": 12,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 588
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+              "auxWriter": 573,
+              "frame": 12,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 588
+            },
+            {
+              "frame": 13,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 621
+            },
+            {
+              "frame": 13,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 624
+            },
+            {
+              "frame": 13,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 627
+            },
+            {
+              "frame": 14,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 659
+            },
+            {
+              "frame": 14,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 662
+            },
+            {
+              "frame": 14,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 665
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_no_bleed_lph",
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 15,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 728
+            },
+            {
+              "frame": 15,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 731
+            },
+            {
+              "frame": 15,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 734
+            },
+            {
+              "frame": 16,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 766
+            },
+            {
+              "frame": 16,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 769
+            },
+            {
+              "frame": 16,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 772
+            },
+            {
+              "frame": 17,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 804
+            },
+            {
+              "frame": 17,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 807
+            },
+            {
+              "frame": 17,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 810
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 37,
+      "restored": true,
+      "settled": 6,
+      "words": 2685952
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "regular",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 51
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 54
+            },
+            {
+              "frame": 0,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 57
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 89
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 92
+            },
+            {
+              "frame": 1,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 95
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 127
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 130
+            },
+            {
+              "frame": 2,
+              "mip": 14,
+              "mipFrame": 0,
+              "mipWriter": 32,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 133
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 196
+            },
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 199
+            },
+            {
+              "frame": 3,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 202
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 234
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 237
+            },
+            {
+              "frame": 4,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 240
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 272
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 275
+            },
+            {
+              "frame": 5,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 278
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 6,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 332
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 7,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 367
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 8,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 402
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 6,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 332
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 7,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 367
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 8,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 402
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 9,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 437
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 10,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 472
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 11,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 507
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 9,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 437
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 10,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 472
+            },
+            {
+              "aux": 44,
+              "auxHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+              "auxWriter": 317,
+              "frame": 11,
+              "mip": 33,
+              "mipFrame": 3,
+              "mipWriter": 177,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 507
+            }
+          ],
+          "mipCopies": 0,
+          "programs": [
+            "glass_background_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [
+            {
+              "aux": 44,
+              "auxHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+              "auxWriter": 573,
+              "frame": 12,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 588
+            }
+          ],
+          "glass": [
+            {
+              "aux": 44,
+              "auxHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+              "auxWriter": 573,
+              "frame": 12,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_no_bleed_lph",
+              "seq": 588
+            },
+            {
+              "frame": 13,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 621
+            },
+            {
+              "frame": 13,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 624
+            },
+            {
+              "frame": 13,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 627
+            },
+            {
+              "frame": 14,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 659
+            },
+            {
+              "frame": 14,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 662
+            },
+            {
+              "frame": 14,
+              "mip": 72,
+              "mipFrame": 12,
+              "mipWriter": 552,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 665
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_no_bleed_lph",
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [
+            {
+              "frame": 15,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 728
+            },
+            {
+              "frame": 15,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 731
+            },
+            {
+              "frame": 15,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 734
+            },
+            {
+              "frame": 16,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 766
+            },
+            {
+              "frame": 16,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 769
+            },
+            {
+              "frame": 16,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 772
+            },
+            {
+              "frame": 17,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 804
+            },
+            {
+              "frame": 17,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 807
+            },
+            {
+              "frame": 17,
+              "mip": 87,
+              "mipFrame": 15,
+              "mipWriter": 709,
+              "program": "glass_background_sdf_no_bleed_lph",
+              "seq": 810
+            }
+          ],
+          "mipCopies": 1,
+          "programs": [
+            "glass_background_sdf_no_bleed_lph"
+          ],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 37,
+      "restored": true,
+      "settled": 6,
+      "words": 2685952
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "segment",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 18,
+      "restored": true,
+      "settled": 6,
+      "words": 1935360
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 17,
+      "kind": "slider",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [
+            "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+            "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+            "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+          ],
+          "sliderJoins": [
+            {
+              "frame": 0,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 95,
+              "source": 12,
+              "writer": 45
+            },
+            {
+              "frame": 0,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 98,
+              "source": 12,
+              "writer": 45
+            },
+            {
+              "frame": 0,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 102,
+              "source": 12,
+              "writer": 45
+            },
+            {
+              "frame": 0,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 113,
+              "source": 9,
+              "writer": 31
+            },
+            {
+              "frame": 0,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 116,
+              "source": 9,
+              "writer": 31
+            },
+            {
+              "frame": 0,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 120,
+              "source": 9,
+              "writer": 31
+            },
+            {
+              "frame": 0,
+              "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+              "seq": 131,
+              "source": 3,
+              "writer": 17
+            },
+            {
+              "frame": 1,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 238,
+              "source": 12,
+              "writer": 217
+            },
+            {
+              "frame": 1,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 241,
+              "source": 12,
+              "writer": 217
+            },
+            {
+              "frame": 1,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 245,
+              "source": 12,
+              "writer": 217
+            },
+            {
+              "frame": 1,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 251,
+              "source": 9,
+              "writer": 203
+            },
+            {
+              "frame": 1,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 254,
+              "source": 9,
+              "writer": 203
+            },
+            {
+              "frame": 1,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 258,
+              "source": 9,
+              "writer": 203
+            },
+            {
+              "frame": 1,
+              "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+              "seq": 264,
+              "source": 3,
+              "writer": 189
+            },
+            {
+              "frame": 2,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 354,
+              "source": 12,
+              "writer": 333
+            },
+            {
+              "frame": 2,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 357,
+              "source": 12,
+              "writer": 333
+            },
+            {
+              "frame": 2,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 361,
+              "source": 12,
+              "writer": 333
+            },
+            {
+              "frame": 2,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 367,
+              "source": 9,
+              "writer": 319
+            },
+            {
+              "frame": 2,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 370,
+              "source": 9,
+              "writer": 319
+            },
+            {
+              "frame": 2,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 374,
+              "source": 9,
+              "writer": 319
+            },
+            {
+              "frame": 2,
+              "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+              "seq": 380,
+              "source": 3,
+              "writer": 305
+            }
+          ]
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [
+            "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+            "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+            "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+          ],
+          "sliderJoins": [
+            {
+              "frame": 3,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 470,
+              "source": 12,
+              "writer": 449
+            },
+            {
+              "frame": 3,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 473,
+              "source": 12,
+              "writer": 449
+            },
+            {
+              "frame": 3,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 477,
+              "source": 12,
+              "writer": 449
+            },
+            {
+              "frame": 3,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 483,
+              "source": 9,
+              "writer": 435
+            },
+            {
+              "frame": 3,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 486,
+              "source": 9,
+              "writer": 435
+            },
+            {
+              "frame": 3,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 490,
+              "source": 9,
+              "writer": 435
+            },
+            {
+              "frame": 3,
+              "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+              "seq": 496,
+              "source": 3,
+              "writer": 421
+            },
+            {
+              "frame": 4,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 586,
+              "source": 12,
+              "writer": 565
+            },
+            {
+              "frame": 4,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 589,
+              "source": 12,
+              "writer": 565
+            },
+            {
+              "frame": 4,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 593,
+              "source": 12,
+              "writer": 565
+            },
+            {
+              "frame": 4,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 599,
+              "source": 9,
+              "writer": 551
+            },
+            {
+              "frame": 4,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 602,
+              "source": 9,
+              "writer": 551
+            },
+            {
+              "frame": 4,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 606,
+              "source": 9,
+              "writer": 551
+            },
+            {
+              "frame": 4,
+              "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+              "seq": 612,
+              "source": 3,
+              "writer": 537
+            },
+            {
+              "frame": 5,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 702,
+              "source": 12,
+              "writer": 681
+            },
+            {
+              "frame": 5,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 705,
+              "source": 12,
+              "writer": 681
+            },
+            {
+              "frame": 5,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 709,
+              "source": 12,
+              "writer": 681
+            },
+            {
+              "frame": 5,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 715,
+              "source": 9,
+              "writer": 667
+            },
+            {
+              "frame": 5,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 718,
+              "source": 9,
+              "writer": 667
+            },
+            {
+              "frame": 5,
+              "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+              "seq": 722,
+              "source": 9,
+              "writer": 667
+            },
+            {
+              "frame": 5,
+              "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+              "seq": 728,
+              "source": 3,
+              "writer": 653
+            }
+          ]
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [
+            "2b609a1e917bc33dda9a735745e93a3037e3c1d3140b01685a2a00542d45fc6d",
+            "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+            "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+          ],
+          "sliderJoins": [
+            {
+              "frame": 6,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 818,
+              "source": 70,
+              "writer": 797
+            },
+            {
+              "frame": 6,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 821,
+              "source": 70,
+              "writer": 797
+            },
+            {
+              "frame": 6,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 825,
+              "source": 70,
+              "writer": 797
+            },
+            {
+              "frame": 6,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 831,
+              "source": 67,
+              "writer": 783
+            },
+            {
+              "frame": 6,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 834,
+              "source": 67,
+              "writer": 783
+            },
+            {
+              "frame": 6,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 838,
+              "source": 67,
+              "writer": 783
+            },
+            {
+              "frame": 6,
+              "hash": "2b609a1e917bc33dda9a735745e93a3037e3c1d3140b01685a2a00542d45fc6d",
+              "seq": 844,
+              "source": 12,
+              "writer": 769
+            },
+            {
+              "frame": 7,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 934,
+              "source": 70,
+              "writer": 913
+            },
+            {
+              "frame": 7,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 937,
+              "source": 70,
+              "writer": 913
+            },
+            {
+              "frame": 7,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 941,
+              "source": 70,
+              "writer": 913
+            },
+            {
+              "frame": 7,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 947,
+              "source": 67,
+              "writer": 899
+            },
+            {
+              "frame": 7,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 950,
+              "source": 67,
+              "writer": 899
+            },
+            {
+              "frame": 7,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 954,
+              "source": 67,
+              "writer": 899
+            },
+            {
+              "frame": 7,
+              "hash": "2b609a1e917bc33dda9a735745e93a3037e3c1d3140b01685a2a00542d45fc6d",
+              "seq": 960,
+              "source": 12,
+              "writer": 885
+            },
+            {
+              "frame": 8,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1050,
+              "source": 70,
+              "writer": 1029
+            },
+            {
+              "frame": 8,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1053,
+              "source": 70,
+              "writer": 1029
+            },
+            {
+              "frame": 8,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1057,
+              "source": 70,
+              "writer": 1029
+            },
+            {
+              "frame": 8,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 1063,
+              "source": 67,
+              "writer": 1015
+            },
+            {
+              "frame": 8,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 1066,
+              "source": 67,
+              "writer": 1015
+            },
+            {
+              "frame": 8,
+              "hash": "89ccdb051242993260bb2898056a2cc48e1370194b42f79cf4fbabff95bc41f2",
+              "seq": 1070,
+              "source": 67,
+              "writer": 1015
+            },
+            {
+              "frame": 8,
+              "hash": "2b609a1e917bc33dda9a735745e93a3037e3c1d3140b01685a2a00542d45fc6d",
+              "seq": 1076,
+              "source": 12,
+              "writer": 1001
+            }
+          ]
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [
+            "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+            "db79b85ae243243b4eeb81438805642569ebac94ceb6717b63fdec1b77c8c362",
+            "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+          ],
+          "sliderJoins": [
+            {
+              "frame": 9,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1166,
+              "source": 70,
+              "writer": 1145
+            },
+            {
+              "frame": 9,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1169,
+              "source": 70,
+              "writer": 1145
+            },
+            {
+              "frame": 9,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1173,
+              "source": 70,
+              "writer": 1145
+            },
+            {
+              "frame": 9,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1179,
+              "source": 67,
+              "writer": 1131
+            },
+            {
+              "frame": 9,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1182,
+              "source": 67,
+              "writer": 1131
+            },
+            {
+              "frame": 9,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1186,
+              "source": 67,
+              "writer": 1131
+            },
+            {
+              "frame": 9,
+              "hash": "db79b85ae243243b4eeb81438805642569ebac94ceb6717b63fdec1b77c8c362",
+              "seq": 1192,
+              "source": 12,
+              "writer": 1117
+            },
+            {
+              "frame": 10,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1282,
+              "source": 70,
+              "writer": 1261
+            },
+            {
+              "frame": 10,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1285,
+              "source": 70,
+              "writer": 1261
+            },
+            {
+              "frame": 10,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1289,
+              "source": 70,
+              "writer": 1261
+            },
+            {
+              "frame": 10,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1295,
+              "source": 67,
+              "writer": 1247
+            },
+            {
+              "frame": 10,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1298,
+              "source": 67,
+              "writer": 1247
+            },
+            {
+              "frame": 10,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1302,
+              "source": 67,
+              "writer": 1247
+            },
+            {
+              "frame": 10,
+              "hash": "db79b85ae243243b4eeb81438805642569ebac94ceb6717b63fdec1b77c8c362",
+              "seq": 1308,
+              "source": 12,
+              "writer": 1233
+            },
+            {
+              "frame": 11,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1398,
+              "source": 70,
+              "writer": 1377
+            },
+            {
+              "frame": 11,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1401,
+              "source": 70,
+              "writer": 1377
+            },
+            {
+              "frame": 11,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1405,
+              "source": 70,
+              "writer": 1377
+            },
+            {
+              "frame": 11,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1411,
+              "source": 67,
+              "writer": 1363
+            },
+            {
+              "frame": 11,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1414,
+              "source": 67,
+              "writer": 1363
+            },
+            {
+              "frame": 11,
+              "hash": "8aa91ec725f74622e3abc9d1262bf1a8c0bff799d44e501de0393241794366d6",
+              "seq": 1418,
+              "source": 67,
+              "writer": 1363
+            },
+            {
+              "frame": 11,
+              "hash": "db79b85ae243243b4eeb81438805642569ebac94ceb6717b63fdec1b77c8c362",
+              "seq": 1424,
+              "source": 12,
+              "writer": 1349
+            }
+          ]
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [
+            "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+            "40486e05e877413c26ea410e671c9ca4134e7b4b65e0d8967057c7a269fa6cb9",
+            "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+          ],
+          "sliderJoins": [
+            {
+              "frame": 12,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1514,
+              "source": 70,
+              "writer": 1493
+            },
+            {
+              "frame": 12,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1517,
+              "source": 70,
+              "writer": 1493
+            },
+            {
+              "frame": 12,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1521,
+              "source": 70,
+              "writer": 1493
+            },
+            {
+              "frame": 12,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1527,
+              "source": 67,
+              "writer": 1479
+            },
+            {
+              "frame": 12,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1530,
+              "source": 67,
+              "writer": 1479
+            },
+            {
+              "frame": 12,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1534,
+              "source": 67,
+              "writer": 1479
+            },
+            {
+              "frame": 12,
+              "hash": "40486e05e877413c26ea410e671c9ca4134e7b4b65e0d8967057c7a269fa6cb9",
+              "seq": 1540,
+              "source": 12,
+              "writer": 1465
+            },
+            {
+              "frame": 13,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1630,
+              "source": 70,
+              "writer": 1609
+            },
+            {
+              "frame": 13,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1633,
+              "source": 70,
+              "writer": 1609
+            },
+            {
+              "frame": 13,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1637,
+              "source": 70,
+              "writer": 1609
+            },
+            {
+              "frame": 13,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1643,
+              "source": 67,
+              "writer": 1595
+            },
+            {
+              "frame": 13,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1646,
+              "source": 67,
+              "writer": 1595
+            },
+            {
+              "frame": 13,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1650,
+              "source": 67,
+              "writer": 1595
+            },
+            {
+              "frame": 13,
+              "hash": "40486e05e877413c26ea410e671c9ca4134e7b4b65e0d8967057c7a269fa6cb9",
+              "seq": 1656,
+              "source": 12,
+              "writer": 1581
+            },
+            {
+              "frame": 14,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1746,
+              "source": 70,
+              "writer": 1725
+            },
+            {
+              "frame": 14,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1749,
+              "source": 70,
+              "writer": 1725
+            },
+            {
+              "frame": 14,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1753,
+              "source": 70,
+              "writer": 1725
+            },
+            {
+              "frame": 14,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1759,
+              "source": 67,
+              "writer": 1711
+            },
+            {
+              "frame": 14,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1762,
+              "source": 67,
+              "writer": 1711
+            },
+            {
+              "frame": 14,
+              "hash": "33909f44c90f93e00a71115f5b8db0599e080ed4185656fe43cb7bd23e42f761",
+              "seq": 1766,
+              "source": 67,
+              "writer": 1711
+            },
+            {
+              "frame": 14,
+              "hash": "40486e05e877413c26ea410e671c9ca4134e7b4b65e0d8967057c7a269fa6cb9",
+              "seq": 1772,
+              "source": 12,
+              "writer": 1697
+            }
+          ]
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [
+            "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+            "a462fcefc2533d14ae6b1fdafaa1d00a53c2c9d03e989a1c9c7e146667477d8c",
+            "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+          ],
+          "sliderJoins": [
+            {
+              "frame": 15,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1862,
+              "source": 70,
+              "writer": 1841
+            },
+            {
+              "frame": 15,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1865,
+              "source": 70,
+              "writer": 1841
+            },
+            {
+              "frame": 15,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1869,
+              "source": 70,
+              "writer": 1841
+            },
+            {
+              "frame": 15,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 1875,
+              "source": 67,
+              "writer": 1827
+            },
+            {
+              "frame": 15,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 1878,
+              "source": 67,
+              "writer": 1827
+            },
+            {
+              "frame": 15,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 1882,
+              "source": 67,
+              "writer": 1827
+            },
+            {
+              "frame": 15,
+              "hash": "a462fcefc2533d14ae6b1fdafaa1d00a53c2c9d03e989a1c9c7e146667477d8c",
+              "seq": 1888,
+              "source": 12,
+              "writer": 1813
+            },
+            {
+              "frame": 16,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1978,
+              "source": 70,
+              "writer": 1957
+            },
+            {
+              "frame": 16,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1981,
+              "source": 70,
+              "writer": 1957
+            },
+            {
+              "frame": 16,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 1985,
+              "source": 70,
+              "writer": 1957
+            },
+            {
+              "frame": 16,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 1991,
+              "source": 67,
+              "writer": 1943
+            },
+            {
+              "frame": 16,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 1994,
+              "source": 67,
+              "writer": 1943
+            },
+            {
+              "frame": 16,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 1998,
+              "source": 67,
+              "writer": 1943
+            },
+            {
+              "frame": 16,
+              "hash": "a462fcefc2533d14ae6b1fdafaa1d00a53c2c9d03e989a1c9c7e146667477d8c",
+              "seq": 2004,
+              "source": 12,
+              "writer": 1929
+            },
+            {
+              "frame": 17,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 2094,
+              "source": 70,
+              "writer": 2073
+            },
+            {
+              "frame": 17,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 2097,
+              "source": 70,
+              "writer": 2073
+            },
+            {
+              "frame": 17,
+              "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+              "seq": 2101,
+              "source": 70,
+              "writer": 2073
+            },
+            {
+              "frame": 17,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 2107,
+              "source": 67,
+              "writer": 2059
+            },
+            {
+              "frame": 17,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 2110,
+              "source": 67,
+              "writer": 2059
+            },
+            {
+              "frame": 17,
+              "hash": "9bbea11a56a98521fddd8fc93cf431b5ebea94c8791fdcf89ecfd7392e632df1",
+              "seq": 2114,
+              "source": 67,
+              "writer": 2059
+            },
+            {
+              "frame": 17,
+              "hash": "a462fcefc2533d14ae6b1fdafaa1d00a53c2c9d03e989a1c9c7e146667477d8c",
+              "seq": 2120,
+              "source": 12,
+              "writer": 2045
+            }
+          ]
+        }
+      ],
+      "readbacks": 72,
+      "restored": true,
+      "settled": 5,
+      "words": 4392960
+    },
+    {
+      "commands": 36,
+      "endpointMatches": 6,
+      "frameMatches": 18,
+      "kind": "toggle",
+      "phases": [
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        },
+        {
+          "auxiliary": [],
+          "glass": [],
+          "mipCopies": 0,
+          "programs": [],
+          "sliderHashes": [],
+          "sliderJoins": []
+        }
+      ],
+      "readbacks": 18,
+      "restored": true,
+      "settled": 6,
+      "words": 1935360
+    }
+  ],
+  "endpointMatches": 60,
+  "frameMatches": 179,
+  "glassDraws": 200,
+  "mipCopies": 20,
+  "phases": 60,
+  "readbacks": 329,
+  "restores": 10,
+  "settled": 59,
+  "sliderJoins": 126,
+  "sourceHashes": {
+    "evidence/qualification/control-offscreen-state-lineage-v1/Transition.swift": "30e722f869545ea174b55e8962564bbeb88b569a97c90157f23912c4ad497f25",
+    "evidence/qualification/control-offscreen-state-lineage-v1/observations.json.gz": "c2a088884eaa7e6259aa46a67d6061f62cf2694451f5aac2ab080a302799c579",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f"
+  },
+  "words": 25613312
+}

@@ -459,3 +459,41 @@ export function nativeSdfMeshV1(grid,{transformedPositions,reciprocal,negativeOr
  });
  return Object.freeze({vertexStride:32,vertices,draws:Object.freeze(draws)});
 }
+
+// Explicit geometry image branches from fixed_frag_lph_cph AIR; continuous
+// field evaluation followed by the documented half distance/normal boundaries.
+// This candidate does not select a native control provider or texture extent.
+export function explicitSdfImageCandidateV1(op,point,halfExtents,shapeLanes,normalBlend=0,normalMatrix=[1,0,0,1]){
+ if(![20,21,22].includes(op)||![point,halfExtents].every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))||
+ !halfExtents.every(v=>v>0)||!Array.isArray(shapeLanes)||shapeLanes.length!==4||!shapeLanes.every(Number.isFinite)||
+ !Number.isFinite(normalBlend)||normalBlend<0||normalBlend>1||!Array.isArray(normalMatrix)||normalMatrix.length!==4||!normalMatrix.every(Number.isFinite))throw RangeError("Invalid explicit geometry image operands");
+ const [x,y]=point,[hw,hh]=halfExtents;
+ let distance,normal;
+ if(op===20){
+  const a=half(Math.abs(x)-hw),b=half(Math.abs(y)-hh);distance=Math.max(a,b);
+  normal=a>b?[x>=0?1:-1,0]:[0,y>=0?1:-1];
+ }else{
+  const evalCorner=(sx,sy,r,bx,by)=>{
+   const q=quadrant(sx*x,sy*y,hw,hh,Math.abs(r),bx,by);
+   return {distance:distanceCastDiagnostic(q).airCastOrder,normal:[sx*half(q.opticalNormal[0]),sy*half(q.opticalNormal[1])]};
+  };
+  let q;
+  if(op===21){
+   const [bx,by,r]=shapeLanes;q=evalCorner(x>=0?1:-1,y>=0?1:-1,r,bx,by);
+  }else{
+   const [r0,r1,r2,r3]=shapeLanes;
+   const a=factor((r0+r1)/2,hw),b=factor((r0+r3)/2,hh),c=factor((r3+r2)/2,hw),d=factor((r1+r2)/2,hh);
+   const corners=[evalCorner(1,1,r1,a,d),evalCorner(-1,1,r0,a,b),evalCorner(1,-1,r2,c,d),evalCorner(-1,-1,r3,c,b)];
+   q=corners[0];for(const v of corners.slice(1))if(v.distance>q.distance)q=v;
+  }
+  distance=q.distance;normal=q.normal;
+ }
+ if(normalBlend!==0){
+  const r=[x,y*hw/hh],len=Math.hypot(...r);if(!(len>0))throw RangeError("Degenerate radial normal");
+  const t=half(normalBlend);normal=normal.map((v,i)=>half(v+(half(r[i]/len)-v)*t));
+ }
+ const len2=half(normal[0]*normal[0]+normal[1]*normal[1]);
+ if(!(len2>0))throw RangeError("Degenerate optical normal");
+ const inv=half(1/Math.sqrt(len2));normal=normal.map(v=>half(v*inv));
+ const [a,b,c,d]=normalMatrix;return [distance,half(a*normal[0]+b*normal[1]),half(c*normal[0]+d*normal[1]),1];
+}

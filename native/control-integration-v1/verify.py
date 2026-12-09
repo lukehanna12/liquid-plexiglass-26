@@ -241,6 +241,8 @@ def main():
     assert physical['frames']==physical['totalFrames']==203 and physical['channels']==9744 and physical['frameIds']==list(range(203)) and physical['shard'] is None
     assert len(physical['routes'])==12 and physical['distinctFrames']>=50 and physical['maxAbsoluteError']<=2e-4
     def historical_source(path):
+        if path=='web/native-controls.mjs':
+            return ROOT/'benchmarks/baselines/control-successor/web-native-controls.mjs.prior'
         if path=='web/control-gpu.mjs':
             return ROOT/'benchmarks/baselines/package-performance/web-control-gpu.mjs.prior'
         if path=='web/backdrop-feedback.mjs':

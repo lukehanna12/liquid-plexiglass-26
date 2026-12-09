@@ -1,7 +1,7 @@
 // Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.
 // Private operands are supplied. Native half/fast-math execution is separate.
 import {half,nativeFma32} from "./native-field.mjs";
-import {decodeBinary16} from "./binary16.mjs";
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {refractionEnvelope} from "./reference.mjs";
 import {airLPHComposite,AIR_LPH_EPSILON} from "./air-material.mjs";
 const sat=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -20,6 +20,42 @@ export function continuousAirLOD(x){
 export function airCoverage(distance,fwidth,opacity=1){
  if(![distance,fwidth].every(Number.isFinite)||fwidth<0||!unit(opacity))throw RangeError("Invalid AIR coverage");
  return opacity*sat(.5-distance/Math.max(fwidth,AIR_LPH_EPSILON));
+}
+// Explicit sampled-SDF coverage candidate; verified on the retained
+// native auxiliary texture/owned face-only corpus. Inputs are resolved
+// half words, not inferred sampler or hardware derivative execution.
+export function sampledSdfCoverageWordV1(distanceWord,derivativeWidthWord,opacityWord){
+ const words=[distanceWord,derivativeWidthWord,opacityWord];
+ if(!words.every(x=>Number.isInteger(x)&&x>=0&&x<=65535))throw RangeError("Explicit binary16 words required");
+ const [d,w,a]=words.map(decodeBinary16);
+ if(![d,w,a].every(Number.isFinite)||w<0||a<0||a>1.0625)throw RangeError("Outside observed sampled SDF input domain");
+ const q=decodeBinary16(binary16Bits(-d/Math.max(w,decodeBinary16(0x068e))));
+ const c=decodeBinary16(binary16Bits(sat(.5+q)));
+ const out=binary16Bits(a*c);
+ if(decodeBinary16(out)>1)throw RangeError("Outside observed sampled SDF coverage domain");
+ return out===0x8000?0:out;
+}
+// Exported native field/gradient routes with independently resolved seed and
+// neighbor operands. These are not the specialized control-image producers.
+const finiteHalfWordV1=w=>{if(!Number.isInteger(w)||w<0||w>65535||!Number.isFinite(decodeBinary16(w)))throw RangeError("Finite half word required");return decodeBinary16(w);};
+const fieldHalfV1=x=>{const w=binary16Bits(x);if(!Number.isFinite(decodeBinary16(w)))throw RangeError("Half result exhausted");return w;};
+export function explicitSdfFieldWordV1(point,seed,pointAlpha,seedAlpha,threshold,scale,bias){
+ if(![point,seed].every(v=>Array.isArray(v)&&v.length===2&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=65535))||![threshold,scale,bias].every(x=>Number.isFinite(Math.fround(x))))throw RangeError("Explicit finite field operands required");
+ const a=finiteHalfWordV1(pointAlpha),b=finiteHalfWordV1(seedAlpha),f=Math.fround;
+ if(a<0||a>1||b<0||b>1)throw RangeError("Outside explicit alpha domain");
+ const dx=f(point[0]-seed[0]),dy=f(point[1]-seed[1]);
+ const d=f(Math.sqrt(f(f(dx*dx)+f(dy*dy))))*(a>f(threshold)?-1:1);
+ const z=f(f(f(f(d+.5)-b)*f(scale))+f(bias));
+ return [fieldHalfV1(z),0,0,0x3c00];
+}
+export function explicitSdfGradientWordV1(center,left,right,up,down,scale,bias,normalScale,normalBias){
+ const [c,l,r,u,d]=[center,left,right,up,down].map(finiteHalfWordV1),f=Math.fround;
+ if(![scale,bias,normalScale,normalBias].every(x=>Number.isFinite(f(x))))throw RangeError("Explicit finite gradient operands required");
+ const x=f(r-l),y=f(u-d),n=Math.sqrt(x*x+y*y);
+ if(!(n>0))throw RangeError("Degenerate gradient is unresolved");
+ const hs=finiteHalfWordV1(fieldHalfV1(f(normalScale))),hb=finiteHalfWordV1(fieldHalfV1(f(normalBias)));
+ const v=[x,y].map(z=>fieldHalfV1(hs*finiteHalfWordV1(fieldHalfV1(z/n))+hb));
+ return [fieldHalfV1(f(f(f(scale)*c)+f(bias))),...v,0x3c00];
 }
 // Two observed 25F80 terminal zero-width ramps: active window and clock text.
 // The positive-side limiting step is analytic; exact equality is portable.

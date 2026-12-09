@@ -223,10 +223,14 @@ export interface AirForegroundPoint {uv:Vec2;normal:Vec2;distance:number;fwidth:
 export function validateAirBleed<T extends AirBleed>(bleed:T):T;
 export type FiniteRefractionState = {readonly inverse:Vec2;readonly wide:boolean;readonly background?:false} | {readonly inverse:Vec4;readonly wide:boolean;readonly background:true};
 export function evaluateAirBackground(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed?:AirBleed|null,finiteRefraction?:FiniteRefractionState|null):AirResult;
+/** Explicit sampled geometry and shifted shadow operands; no automatic source/derivative inference. */
+export function evaluateSampledSdfBackgroundV1(p:{uv:Vec2;fieldWords:[number,number,number,number];shadowWords:[number,number];derivativeWidthWord:number},u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed:AirBleed|null,state:Extract<FiniteRefractionState,{background:true}>):AirResult;
 export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number;nativeFiniteRefraction?:boolean;nativeFiniteBackground?:boolean}):Readonly<{uniforms:AirUniforms;bleed:AirBleed;finiteRefraction?:FiniteRefractionState}>;
 export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
+/** Sampled geometry, explicit promoted f32 derivative width and source coordinate. */
+export function evaluateSampledSdfForegroundV1(p:{uv:Vec2;fieldWords:[number,number,number,number];derivativeWidth:number},u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
 export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null,finiteBackground?:Extract<FiniteRefractionState,{background:true}>|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;evaluateBinding(points:readonly (AirPoint|AirForegroundPoint)[],bytes:Uint8Array,route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):Promise<AirResult[]>;dispose():void}>;
 export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 /** Explicit owned native finite straight-strip route; no automatic mounted binding/geometry selection. */
@@ -242,6 +246,10 @@ export function renderAirUnionFrame(group:readonly Surface[],spacing:number,sour
 export const AIR_LPH_EPSILON:number;
 export function continuousAirLOD(x:number):number;
 export function airCoverage(distance:number,fwidth:number,opacity?:number):number;
+/** Explicit finite sampled-SDF coverage from resolved half words; not a native geometry or derivative producer. */
+export function sampledSdfCoverageWordV1(distanceWord:number,derivativeWidthWord:number,opacityWord:number):number;
+export function explicitSdfFieldWordV1(point:[number,number],seed:[number,number],pointAlpha:number,seedAlpha:number,threshold:number,scale:number,bias:number):[number,number,number,number];
+export function explicitSdfGradientWordV1(center:number,left:number,right:number,up:number,down:number,scale:number,bias:number,normalScale:number,normalBias:number):[number,number,number,number];
 export function airLPHFace(sample:Vec4,rows:readonly number[],opacity?:number):RGBA;
 export function airLPHBackground(sample:Vec4,rows:readonly number[]):RGBA;
 export function airLPHComposite(shadow:Vec4,face:Vec4,coverage:number,options?:Partial<Pick<AirUniforms,"holdingOpacity"|"holdingStart"|"holdingEnd"|"holdingWhite"|"clampLimit"|"preserveHue"|"edr">>&{distance?:number}):RGBA;
@@ -761,3 +769,41 @@ export function normalizeOwnedEDRTarget(request:number):number;
 export function nativeReferenceWhiteToneMap(rgb:ReferenceWhiteToneMapRGB,state:ReferenceWhiteToneMapState):ReferenceWhiteToneMapRGB;
 /** Independent finite integer/dyadic WGSL route; exponent must be in [0.5,1]. No universal native libm identity. */
 export function createReferenceWhiteToneMapEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly {rgb:ReferenceWhiteToneMapRGB;state:ReferenceWhiteToneMapState}[]):Promise<ReferenceWhiteToneMapRGB[]>;dispose():void}>;
+
+/** Explicit sampled geometry image candidate; no automatic native control producer. */
+export function createExplicitSdfImageEvaluatorV1():Promise<{
+ readonly adapter:AdapterInfo;
+ evaluate(rows:readonly {op:20|21|22;point:Vec2;halfExtents:Vec2;shapeLanes:[number,number,number,number];normalMatrix:[number,number,number,number];normalBlend:number}[]):Promise<Uint16Array>;
+ dispose():void;
+}>;
+
+export interface SampledControlAssemblyInputsV1 {rect:Rect;radius:number;style:"regular"|"clear";scheme:Scheme}
+export function planSampledControlAssemblyV1(q:SampledControlAssemblyInputsV1):Readonly<{rect:Readonly<Rect>;integerExtent:Readonly<Vec2>;textureSize:Readonly<Vec2>;radius:number;cornerExtent:number;route:"whole"|"split";draws:readonly Readonly<{program:"Iscd"|"Irsd";indexCount:number}>[];material:NativeMaterialScalars}>;
+export function resolveSampledControlBackgroundBindingV1(binding:Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[0],inputs:Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[1],geometry:SampledControlAssemblyInputsV1):ReturnType<typeof resolveNativeMaterialBackgroundBindingV1>;
+
+export interface HiddenControlMaterialInputsV1 {style:"regular"|"clear";scheme:Scheme;localSize:Vec2;displayScale:number;profile:"settled-hidden-swiftui"}
+export function planHiddenControlMaterialV1(q:HiddenControlMaterialInputsV1):Readonly<{material:NativeMaterialScalars;face:ResolvedFilterMatrix;bleed:ResolvedFilterMatrix;shadow:ResolvedFilterMatrix;bleedDarken:boolean;modelShadowOffset:Readonly<Vec2>;modelClamp:number}>;
+export function constructResolvedSampledBackgroundV1(inputs:ResolvedFilterInputs,scalars:Parameters<typeof resolveNativeBackgroundBindingV1>[2],shadowFaceOpacity:number):ReturnType<typeof resolveNativeFilter>;
+export function constructHiddenSampledControlBindingV1(context:Omit<Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[1],"layout"|"face"|"bleed"|"shadow"|"bleedDarken"|"clamp"|"resolvedAuxiliaryBlurWords">&{shadowFaceOpacity:number},geometry:HiddenControlMaterialInputsV1):ReturnType<typeof resolveNativeFilter>;
+
+export interface SampledControlAssemblyInputsV2 extends HiddenControlMaterialInputsV1 {rect:Rect;axisScale:Vec2;radius:number}
+export function planSampledControlAssemblyV2(q:SampledControlAssemblyInputsV2):Readonly<{textureSize:Readonly<Vec2>;expandedIntegerExtent:Readonly<Vec2>;route:"whole"|"split";radius:number;cornerExtent:number;draws:readonly Readonly<{program:"Iscd"|"Irsd";indexCount:number}>[];appearance:ReturnType<typeof planHiddenControlMaterialV1>}>;
+
+/** Explicit bounded geometry mesh candidate. Native lossy storage is required for stored-word equivalence. */
+export function planSampledControlMeshV1(q:SampledControlAssemblyInputsV2 & {cornerCurve:"circular"|"continuous"}):Readonly<{
+ textureSize:Readonly<Vec2>;faceRect:Readonly<Rect>;halfExtents:Readonly<Vec2>;shapeLanes:readonly number[];cornerExtent:number;normalMatrix:readonly number[];normalBlend:0;vertexStride:32;vertices:Float32Array;draws:readonly Readonly<{op:20|21;indices:Uint16Array}>[];clearColor:readonly number[];storage:"lossy-rgba16float-required";appearance:ReturnType<typeof planHiddenControlMaterialV1>;
+}>;
+
+/** Owned portable raster geometry; does not emulate native lossy texture storage. */
+export function createSampledControlMeshEvaluatorV1():Promise<{
+ readonly adapter:AdapterInfo;
+ readonly storage:"lossless-rgba16float";
+ evaluate(q:Parameters<typeof planSampledControlMeshV1>[0]):Promise<Readonly<{width:number;height:number;words:Uint16Array;storage:"lossless-rgba16float"}>>;
+ dispose():void;
+}>;
+
+/** Explicit high-entropy storage suboperator; does not select compression mode. */
+export function explicitHalfStorageTruncationV1(word:number):number;
+
+/** Constant 8x4 RGBA16Float identity candidate; null leaves adaptive storage unresolved. */
+export function tryConstantHalfStorageBlockV1(words:Uint16Array):Uint16Array|null;

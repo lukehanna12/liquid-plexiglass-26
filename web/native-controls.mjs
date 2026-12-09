@@ -330,7 +330,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
  if(!rect(r)||!vec(accent,4)||!accent.every(unit)||!Number.isFinite(menuWidth)||menuWidth<24||!Number.isFinite(rowHeight)||rowHeight<12||!Number.isFinite(menuGap)||menuGap<0)throw RangeError("Invalid control geometry");
  const nativeGeometry=appKitControlGeometry(s,p,r,appKitGeometry);
  const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
- const segR=s.kind==="glass-segmented"?segmentedRadius(h):6*k,segInset=s.kind==="glass-segmented"?1:k,segAlpha=s.kind==="glass-segmented"?.08:overlayAlpha;
+ const segR=s.kind==="glass-segmented"?segmentedRadius(h):h===28?14:6*k,segInset=s.kind==="glass-segmented"?1:k,segAlpha=s.kind==="glass-segmented"?.08:overlayAlpha;
  const background=()=>{q("base",r,segR,neutral(scheme,s.kind==="glass-segmented"?(scheme==="dark"?.08:.04):baseAlpha),s.enabled?1:s.kind==="dropdown"?.5:1);q("base-2",r,segR,neutral(scheme,.03),s.enabled?1:s.kind==="dropdown"?.5:1);};
  if(s.kind==="toolbar-segmented"){
   // Witness: 184.5 x 36, three equal nominal segments, 4pt exterior and 1/2pt interior insets.
@@ -348,11 +348,15 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   const selection=insetRect(s.selected),z=s.enabled?1:.25;
   for(const [i,c] of [a(1),neutral(scheme,segAlpha),a(.5),a(.5)].entries())q("selected-"+i,selection,segR,c,z);
   if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const r=insetRect(s.highlight);q("press",r,segR,neutral(scheme,segAlpha));q("press-2",r,segR,neutral(scheme,segAlpha));}
-  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=nativeGeometry?.items?[regions.items[left][0]+regions.items[left][2],y+5*k,1,14*k]:f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
+  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const measured=s.kind==="segmented"&&(h===20||h===28),dy=measured?(h===20?4:5):5*k,dh=measured?(h===20?12:18):14*k,dw=measured?1:k;const b=nativeGeometry?.items?[regions.items[left][0]+regions.items[left][2],y+dy,1,dh]:f([j*sw,dy,Math.min(dw,sw*.1),dh]);q("divider-"+j,b,dw/2,neutral(scheme,overlayAlpha));}
  }else if(isToggle(s.kind)){
   // Native normal switch: 54x24 track, 32x20 rest, 50x31 lift; fixed 18-point center travel.
-  const tw=Math.min(w,32*k)+18*k*p.thumbProgress[0],th=(20+11*p.thumbProgress[1])*k,ty=y+(h-th)/2;
-  const edge=Math.min(w/2,18*k),v=s.rtl?1-p.value:p.value,cx=x+edge+(w-2*edge)*v;
+  // Native AppKit resting model frames at the four intrinsic track sizes.
+  // Unmeasured lift dimensions retain their prior projected increment.
+  const measured=[[36,16,21,13,12],[44,20,26,16,14],[54,24,32,20,18],[64,28,38,24,22]].find(v=>v[0]===w&&v[1]===h&&(s.kind==="toggle"||h===20||h===28));
+  const restW=measured?.[2]??Math.min(w,32*k),restH=measured?.[3]??20*k,travel=measured?.[4]??Math.max(0,w-36*k);
+  const tw=restW+18*k*p.thumbProgress[0],th=measured&&h!==24?restH+11*k*p.thumbProgress[1]:(20+11*p.thumbProgress[1])*k,ty=y+(h-th)/2;
+  const edge=measured?(w-travel)/2:Math.min(w/2,18*k),v=s.rtl?1-p.value:p.value,cx=x+edge+(w-2*edge)*v;
   regions.track=r.slice();regions.thumb=[cx-tw/2,ty,tw,th];
   const z=s.enabled?1:.5;q("toggle-off",r,h/2,neutral(scheme,overlayAlpha),z*(1-clamp(p.value)));
   for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("toggle-on-"+i,r,h/2,c,z*clamp(p.value));
@@ -363,7 +367,8 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   if(p.thumbMaterial>0)glass.push({id:"toggle-thumb",rect:regions.thumb,radius:Math.min(tw,th)/2,profile:"slider-thumb",pressed:s.pressed,opacity:p.thumbMaterial});
  }else if(s.kind==="slider"){
   // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
-  const k=h/16,tw=nativeGeometry?.thumb[2]??Math.min(w,(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=nativeGeometry?nativeGeometry.thumb[0]+tw/2:x+tw/2+(w-tw)*v,track=nativeGeometry?.bar??[x,y+5*k,w,6*k],fill=s.rtl?[cx,track[1],x+w-cx,track[3]]:[x,track[1],cx-x,track[3]],radius=nativeGeometry?track[3]/2:3*k;
+  const k=h/16,measured={12:[16,4],14:[18,4],16:[20,6],20:[24,6]}[h],restW=measured?.[0]??20*k,barH=measured?.[1]??6*k;
+  const tw=nativeGeometry?.thumb[2]??Math.min(w,measured&&h!==16?restW+5*k*p.thumbProgress[0]:(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=nativeGeometry?nativeGeometry.thumb[0]+tw/2:x+tw/2+(w-tw)*v,track=nativeGeometry?.bar??(measured&&h!==16?[x,y+(h-barH)/2,w,barH]:[x,y+5*k,w,6*k]),fill=s.rtl?[cx,track[1],x+w-cx,track[3]]:[x,track[1],cx-x,track[3]],radius=track[3]/2;
   regions.track=track;regions.thumb=nativeGeometry?.thumb??[cx-tw/2,ty,tw,th];
   q("track",track,radius,neutral(scheme,overlayAlpha));
   if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,radius,c);else q("fill-disabled",fill,radius,neutral(scheme,overlayAlpha),.25);}

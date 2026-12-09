@@ -1583,7 +1583,14 @@ pub mod native_tint;
 
 pub mod air_foreground;
 pub mod air_optics;
+pub mod constant_half_storage_block;
+pub mod explicit_storage_truncation;
 pub mod half_sampler;
+pub mod hidden_control_material;
+pub mod sampled_control_allocation;
+pub mod sampled_control_assembly;
+pub mod sampled_control_mesh;
+pub mod sampled_optics;
 
 #[cfg(test)]
 mod rebased_frame_tests {

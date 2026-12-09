@@ -1,0 +1,3765 @@
+{
+  "auxiliaryResources": 34,
+  "cases": 18,
+  "consumerJoins": 204,
+  "details": [
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 169,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 173,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 175,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 190,
+            "writer": 175
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 225,
+            "writer": 175
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 260,
+            "writer": 175
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 295,
+            "writer": 175
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 330,
+            "writer": 175
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 365,
+            "writer": 175
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 169,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 173,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 175,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 190,
+            "writer": 175
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 225,
+            "writer": 175
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 260,
+            "writer": 175
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 295,
+            "writer": 175
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 330,
+            "writer": 175
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 365,
+            "writer": 175
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "case": "00-button",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "b05ce38b0dd4f2668a4dd1c081d0cfa8441d499b506284789094d3ffd9c1e5be",
+        "b05ce38b0dd4f2668a4dd1c081d0cfa8441d499b506284789094d3ffd9c1e5be",
+        "b05ce38b0dd4f2668a4dd1c081d0cfa8441d499b506284789094d3ffd9c1e5be",
+        "1193c558d7d5a185b61ed21afa4158d9ab38425c9a1543bf20aaffbf2bfd28e1",
+        "1193c558d7d5a185b61ed21afa4158d9ab38425c9a1543bf20aaffbf2bfd28e1",
+        "1193c558d7d5a185b61ed21afa4158d9ab38425c9a1543bf20aaffbf2bfd28e1",
+        "1193c558d7d5a185b61ed21afa4158d9ab38425c9a1543bf20aaffbf2bfd28e1",
+        "1193c558d7d5a185b61ed21afa4158d9ab38425c9a1543bf20aaffbf2bfd28e1",
+        "1193c558d7d5a185b61ed21afa4158d9ab38425c9a1543bf20aaffbf2bfd28e1"
+      ],
+      "radius": 0,
+      "requested": [
+        74.5,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 169,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 173,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 175,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 190,
+            "writer": 175
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 225,
+            "writer": 175
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 260,
+            "writer": 175
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 295,
+            "writer": 175
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 330,
+            "writer": 175
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 365,
+            "writer": 175
+          }
+        ],
+        "layerBounds": [
+          78.5,
+          28
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 169,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 173,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 175,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 190,
+            "writer": 175
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 225,
+            "writer": 175
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 260,
+            "writer": 175
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 295,
+            "writer": 175
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 330,
+            "writer": 175
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 365,
+            "writer": 175
+          }
+        ],
+        "layerBounds": [
+          78.5,
+          28
+        ]
+      },
+      "case": "01-button",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "52cb8a3c7fffbf33f62f0ea1a2fc49a3d6e1e35e3eea10799cc974f5fa21c73a",
+        "52cb8a3c7fffbf33f62f0ea1a2fc49a3d6e1e35e3eea10799cc974f5fa21c73a",
+        "52cb8a3c7fffbf33f62f0ea1a2fc49a3d6e1e35e3eea10799cc974f5fa21c73a",
+        "792479336f7f5805f847330a95e2d2048dbf3d0be2d527ef30650168451c06fd",
+        "792479336f7f5805f847330a95e2d2048dbf3d0be2d527ef30650168451c06fd",
+        "792479336f7f5805f847330a95e2d2048dbf3d0be2d527ef30650168451c06fd",
+        "792479336f7f5805f847330a95e2d2048dbf3d0be2d527ef30650168451c06fd",
+        "792479336f7f5805f847330a95e2d2048dbf3d0be2d527ef30650168451c06fd",
+        "792479336f7f5805f847330a95e2d2048dbf3d0be2d527ef30650168451c06fd"
+      ],
+      "radius": 0,
+      "requested": [
+        78.5,
+        28
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 172,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 176,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "seq": 178,
+            "viewport": [
+              0,
+              0,
+              64,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 193,
+            "writer": 178
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 228,
+            "writer": 178
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 263,
+            "writer": 178
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 298,
+            "writer": 178
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 333,
+            "writer": 178
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 368,
+            "writer": 178
+          }
+        ],
+        "layerBounds": [
+          33,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 172,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 176,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "seq": 178,
+            "viewport": [
+              0,
+              0,
+              64,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 193,
+            "writer": 178
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 228,
+            "writer": 178
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 263,
+            "writer": 178
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 298,
+            "writer": 178
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 333,
+            "writer": 178
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 368,
+            "writer": 178
+          }
+        ],
+        "layerBounds": [
+          33,
+          24
+        ]
+      },
+      "case": "02-button-short",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "6b75d6a7416612ea44538e5f0102b9c65c16484dc59deb05de7b4eff86f00ae9",
+        "6b75d6a7416612ea44538e5f0102b9c65c16484dc59deb05de7b4eff86f00ae9",
+        "6b75d6a7416612ea44538e5f0102b9c65c16484dc59deb05de7b4eff86f00ae9",
+        "5e945fd2deec6a92964a2b15bb695fc1110422e57c6ea3a7841dd0dbb67f8da8",
+        "5e945fd2deec6a92964a2b15bb695fc1110422e57c6ea3a7841dd0dbb67f8da8",
+        "5e945fd2deec6a92964a2b15bb695fc1110422e57c6ea3a7841dd0dbb67f8da8",
+        "5e945fd2deec6a92964a2b15bb695fc1110422e57c6ea3a7841dd0dbb67f8da8",
+        "5e945fd2deec6a92964a2b15bb695fc1110422e57c6ea3a7841dd0dbb67f8da8",
+        "5e945fd2deec6a92964a2b15bb695fc1110422e57c6ea3a7841dd0dbb67f8da8"
+      ],
+      "radius": 0,
+      "requested": [
+        0,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              192,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 169,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 173,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "5f706a4e69c43faebb97230bc4fd3dde3751a35072a6f263827027ad9d52dfbb",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              185,
+              64
+            ],
+            "seq": 175,
+            "viewport": [
+              0,
+              0,
+              192,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 190,
+            "writer": 175
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 225,
+            "writer": 175
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 260,
+            "writer": 175
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 295,
+            "writer": 175
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 330,
+            "writer": 175
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 365,
+            "writer": 175
+          }
+        ],
+        "layerBounds": [
+          122,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              192,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  25,
+                  528
+                ],
+                "seq": 169,
+                "vertexBinding": [
+                  25,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  25,
+                  1680
+                ],
+                "seq": 173,
+                "vertexBinding": [
+                  25,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "5f706a4e69c43faebb97230bc4fd3dde3751a35072a6f263827027ad9d52dfbb",
+            "id": 32,
+            "scissor": [
+              0,
+              0,
+              185,
+              64
+            ],
+            "seq": 175,
+            "viewport": [
+              0,
+              0,
+              192,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 32,
+            "seq": 190,
+            "writer": 175
+          },
+          {
+            "frame": 5,
+            "resource": 32,
+            "seq": 225,
+            "writer": 175
+          },
+          {
+            "frame": 6,
+            "resource": 32,
+            "seq": 260,
+            "writer": 175
+          },
+          {
+            "frame": 7,
+            "resource": 32,
+            "seq": 295,
+            "writer": 175
+          },
+          {
+            "frame": 8,
+            "resource": 32,
+            "seq": 330,
+            "writer": 175
+          },
+          {
+            "frame": 9,
+            "resource": 32,
+            "seq": 365,
+            "writer": 175
+          }
+        ],
+        "layerBounds": [
+          122,
+          24
+        ]
+      },
+      "case": "03-button-long",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "a52df5d4cdca83f128cd0b41dd745114e566cadb66cd8d8475e690d28bc50554",
+        "a52df5d4cdca83f128cd0b41dd745114e566cadb66cd8d8475e690d28bc50554",
+        "a52df5d4cdca83f128cd0b41dd745114e566cadb66cd8d8475e690d28bc50554",
+        "acf4f683c841d0a81cf64d2c65a0fc888b138e7e97a93d9f561558cff334984d",
+        "acf4f683c841d0a81cf64d2c65a0fc888b138e7e97a93d9f561558cff334984d",
+        "acf4f683c841d0a81cf64d2c65a0fc888b138e7e97a93d9f561558cff334984d",
+        "acf4f683c841d0a81cf64d2c65a0fc888b138e7e97a93d9f561558cff334984d",
+        "acf4f683c841d0a81cf64d2c65a0fc888b138e7e97a93d9f561558cff334984d",
+        "acf4f683c841d0a81cf64d2c65a0fc888b138e7e97a93d9f561558cff334984d"
+      ],
+      "radius": 0,
+      "requested": [
+        0,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  34,
+                  528
+                ],
+                "seq": 275,
+                "vertexBinding": [
+                  34,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  34,
+                  1680
+                ],
+                "seq": 279,
+                "vertexBinding": [
+                  34,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+            "id": 42,
+            "scissor": [
+              0,
+              0,
+              117,
+              64
+            ],
+            "seq": 281,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 42,
+            "seq": 296,
+            "writer": 281
+          },
+          {
+            "frame": 5,
+            "resource": 42,
+            "seq": 356,
+            "writer": 281
+          },
+          {
+            "frame": 6,
+            "resource": 42,
+            "seq": 416,
+            "writer": 281
+          },
+          {
+            "frame": 7,
+            "resource": 42,
+            "seq": 476,
+            "writer": 281
+          },
+          {
+            "frame": 8,
+            "resource": 42,
+            "seq": 536,
+            "writer": 281
+          },
+          {
+            "frame": 9,
+            "resource": 42,
+            "seq": 596,
+            "writer": 281
+          }
+        ],
+        "layerBounds": [
+          54,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  33,
+                  528
+                ],
+                "seq": 279,
+                "vertexBinding": [
+                  33,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  33,
+                  1680
+                ],
+                "seq": 283,
+                "vertexBinding": [
+                  33,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+            "id": 42,
+            "scissor": [
+              0,
+              0,
+              117,
+              64
+            ],
+            "seq": 285,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 42,
+            "seq": 300,
+            "writer": 285
+          },
+          {
+            "frame": 5,
+            "resource": 42,
+            "seq": 360,
+            "writer": 285
+          },
+          {
+            "frame": 6,
+            "resource": 42,
+            "seq": 420,
+            "writer": 285
+          },
+          {
+            "frame": 7,
+            "resource": 42,
+            "seq": 480,
+            "writer": 285
+          },
+          {
+            "frame": 8,
+            "resource": 42,
+            "seq": 540,
+            "writer": 285
+          },
+          {
+            "frame": 9,
+            "resource": 42,
+            "seq": 600,
+            "writer": 285
+          }
+        ],
+        "layerBounds": [
+          54,
+          24
+        ]
+      },
+      "case": "04-toggle",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "4eecef032c4e46bb695fb9af14a9d1fc8e183b97345cf5916e44aa9c0141e366",
+        "4eecef032c4e46bb695fb9af14a9d1fc8e183b97345cf5916e44aa9c0141e366",
+        "4eecef032c4e46bb695fb9af14a9d1fc8e183b97345cf5916e44aa9c0141e366",
+        "02dfef629385335d9f2208e1747cdbcaf273306dff8b9f1005d8b1b30eead423",
+        "02dfef629385335d9f2208e1747cdbcaf273306dff8b9f1005d8b1b30eead423",
+        "02dfef629385335d9f2208e1747cdbcaf273306dff8b9f1005d8b1b30eead423",
+        "02dfef629385335d9f2208e1747cdbcaf273306dff8b9f1005d8b1b30eead423",
+        "02dfef629385335d9f2208e1747cdbcaf273306dff8b9f1005d8b1b30eead423",
+        "02dfef629385335d9f2208e1747cdbcaf273306dff8b9f1005d8b1b30eead423"
+      ],
+      "radius": 0,
+      "requested": [
+        54,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "36c0076359fc85afc5bd9518a219389660fa0587fd6d87fcd53ac67f8121240e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              64,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          40,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "36c0076359fc85afc5bd9518a219389660fa0587fd6d87fcd53ac67f8121240e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              64,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          40,
+          24
+        ]
+      },
+      "case": "05-capsule",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "b2fdf865c05b4ef6479c89c68a62e0b66171e8e6cf38aee44ba3fc137684d172",
+        "b2fdf865c05b4ef6479c89c68a62e0b66171e8e6cf38aee44ba3fc137684d172",
+        "b2fdf865c05b4ef6479c89c68a62e0b66171e8e6cf38aee44ba3fc137684d172",
+        "cc95041a130e64f9ff0b4d0a2e09315e1ac3c1bc6f4c1268c4c9920008b3114e",
+        "cc95041a130e64f9ff0b4d0a2e09315e1ac3c1bc6f4c1268c4c9920008b3114e",
+        "cc95041a130e64f9ff0b4d0a2e09315e1ac3c1bc6f4c1268c4c9920008b3114e",
+        "cc95041a130e64f9ff0b4d0a2e09315e1ac3c1bc6f4c1268c4c9920008b3114e",
+        "cc95041a130e64f9ff0b4d0a2e09315e1ac3c1bc6f4c1268c4c9920008b3114e",
+        "cc95041a130e64f9ff0b4d0a2e09315e1ac3c1bc6f4c1268c4c9920008b3114e"
+      ],
+      "radius": 0,
+      "requested": [
+        40,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              117,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          54,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              117,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          54,
+          24
+        ]
+      },
+      "case": "06-capsule",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "78deea49ebedc5dba5fb58b44050f9225df721078bb1b4e2d409fa391a48762b",
+        "78deea49ebedc5dba5fb58b44050f9225df721078bb1b4e2d409fa391a48762b",
+        "78deea49ebedc5dba5fb58b44050f9225df721078bb1b4e2d409fa391a48762b",
+        "95df635d61bc7e6721da8ea6a3967d6ed3db304b91ce3d99300c7b870401fa11",
+        "95df635d61bc7e6721da8ea6a3967d6ed3db304b91ce3d99300c7b870401fa11",
+        "95df635d61bc7e6721da8ea6a3967d6ed3db304b91ce3d99300c7b870401fa11",
+        "95df635d61bc7e6721da8ea6a3967d6ed3db304b91ce3d99300c7b870401fa11",
+        "95df635d61bc7e6721da8ea6a3967d6ed3db304b91ce3d99300c7b870401fa11",
+        "95df635d61bc7e6721da8ea6a3967d6ed3db304b91ce3d99300c7b870401fa11"
+      ],
+      "radius": 0,
+      "requested": [
+        54,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "1c0cb3c1657c848e6887682607f416d76fbb1be67f99e0aed2bcfb61120e9b30",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "1c0cb3c1657c848e6887682607f416d76fbb1be67f99e0aed2bcfb61120e9b30",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "case": "07-capsule",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "a0029ea3329fd7918102d2a0b3e5f2d56e9130e9778e34e6b4075443bf5f5bde",
+        "a0029ea3329fd7918102d2a0b3e5f2d56e9130e9778e34e6b4075443bf5f5bde",
+        "a0029ea3329fd7918102d2a0b3e5f2d56e9130e9778e34e6b4075443bf5f5bde",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d"
+      ],
+      "radius": 0,
+      "requested": [
+        74.5,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "91c65459d821e4eb3815ed610f040b728af863f5f9892db0196d25ed7f776fec",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          100.00000000000001,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "91c65459d821e4eb3815ed610f040b728af863f5f9892db0196d25ed7f776fec",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          100.00000000000001,
+          24
+        ]
+      },
+      "case": "08-capsule",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "651a298d7b9216097bd0408d5da1da930d5330beb55d6eb9bfcb3b0208d4cb52",
+        "651a298d7b9216097bd0408d5da1da930d5330beb55d6eb9bfcb3b0208d4cb52",
+        "651a298d7b9216097bd0408d5da1da930d5330beb55d6eb9bfcb3b0208d4cb52",
+        "76676e047192a1b0e881e42561c73ff5847f616284de8d1181cad457ca03b695",
+        "76676e047192a1b0e881e42561c73ff5847f616284de8d1181cad457ca03b695",
+        "76676e047192a1b0e881e42561c73ff5847f616284de8d1181cad457ca03b695",
+        "76676e047192a1b0e881e42561c73ff5847f616284de8d1181cad457ca03b695",
+        "76676e047192a1b0e881e42561c73ff5847f616284de8d1181cad457ca03b695",
+        "76676e047192a1b0e881e42561c73ff5847f616284de8d1181cad457ca03b695"
+      ],
+      "radius": 0,
+      "requested": [
+        100,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          78.5,
+          28
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          78.5,
+          28
+        ]
+      },
+      "case": "09-capsule",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "3a073b2114d54060063783d1452c913b18646a36cd82a2d41afe9e0a359ea8a6",
+        "3a073b2114d54060063783d1452c913b18646a36cd82a2d41afe9e0a359ea8a6",
+        "3a073b2114d54060063783d1452c913b18646a36cd82a2d41afe9e0a359ea8a6",
+        "c11e178557610ed162bfaa73248308d3b9d5bff6753b312f4cb62f3168bbb452",
+        "c11e178557610ed162bfaa73248308d3b9d5bff6753b312f4cb62f3168bbb452",
+        "c11e178557610ed162bfaa73248308d3b9d5bff6753b312f4cb62f3168bbb452",
+        "c11e178557610ed162bfaa73248308d3b9d5bff6753b312f4cb62f3168bbb452",
+        "c11e178557610ed162bfaa73248308d3b9d5bff6753b312f4cb62f3168bbb452",
+        "c11e178557610ed162bfaa73248308d3b9d5bff6753b312f4cb62f3168bbb452"
+      ],
+      "radius": 0,
+      "requested": [
+        78.5,
+        28
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "a49cf831c95cafa1416f94ffe579eb120447fe103681de7fe5c49e738977c8c3",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "a49cf831c95cafa1416f94ffe579eb120447fe103681de7fe5c49e738977c8c3",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "case": "10-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "f0bf81722484e82ff11c9920f64127592da8fae709f21aac23b410c413e81dc1",
+        "f0bf81722484e82ff11c9920f64127592da8fae709f21aac23b410c413e81dc1",
+        "f0bf81722484e82ff11c9920f64127592da8fae709f21aac23b410c413e81dc1",
+        "4d73d8b0f4a85e45511817506ac83a6fdec79f0242000f37f3098cf8af4c56c3",
+        "4d73d8b0f4a85e45511817506ac83a6fdec79f0242000f37f3098cf8af4c56c3",
+        "4d73d8b0f4a85e45511817506ac83a6fdec79f0242000f37f3098cf8af4c56c3",
+        "4d73d8b0f4a85e45511817506ac83a6fdec79f0242000f37f3098cf8af4c56c3",
+        "4d73d8b0f4a85e45511817506ac83a6fdec79f0242000f37f3098cf8af4c56c3",
+        "4d73d8b0f4a85e45511817506ac83a6fdec79f0242000f37f3098cf8af4c56c3"
+      ],
+      "radius": 0,
+      "requested": [
+        74.5,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "cbd6e1e24a2d5f899438c9db0bbf760d8d5e58f644aa5a73125d806e9145a6b3",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "cbd6e1e24a2d5f899438c9db0bbf760d8d5e58f644aa5a73125d806e9145a6b3",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "case": "11-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "82584aa1e8c6b6a8438b5a0fc8d7fbdd2852d237070bd724d66cbefbc86b5aef",
+        "82584aa1e8c6b6a8438b5a0fc8d7fbdd2852d237070bd724d66cbefbc86b5aef",
+        "82584aa1e8c6b6a8438b5a0fc8d7fbdd2852d237070bd724d66cbefbc86b5aef",
+        "c8c1d67b5b804aeb678ca154913ea9cc03d1ff0d9eae3b24c6528e307b3d53f0",
+        "c8c1d67b5b804aeb678ca154913ea9cc03d1ff0d9eae3b24c6528e307b3d53f0",
+        "c8c1d67b5b804aeb678ca154913ea9cc03d1ff0d9eae3b24c6528e307b3d53f0",
+        "c8c1d67b5b804aeb678ca154913ea9cc03d1ff0d9eae3b24c6528e307b3d53f0",
+        "c8c1d67b5b804aeb678ca154913ea9cc03d1ff0d9eae3b24c6528e307b3d53f0",
+        "c8c1d67b5b804aeb678ca154913ea9cc03d1ff0d9eae3b24c6528e307b3d53f0"
+      ],
+      "radius": 3,
+      "requested": [
+        74.5,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "case": "12-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "c92fdcc260abd6e719052ffd067582beb544b74a1a15e46770b578a52f8a6ea5",
+        "c92fdcc260abd6e719052ffd067582beb544b74a1a15e46770b578a52f8a6ea5",
+        "c92fdcc260abd6e719052ffd067582beb544b74a1a15e46770b578a52f8a6ea5",
+        "6478bdf3391b3c65b44a0699a7f750707f8b58fab47804742bcd53c5c5d6496d",
+        "6478bdf3391b3c65b44a0699a7f750707f8b58fab47804742bcd53c5c5d6496d",
+        "6478bdf3391b3c65b44a0699a7f750707f8b58fab47804742bcd53c5c5d6496d",
+        "6478bdf3391b3c65b44a0699a7f750707f8b58fab47804742bcd53c5c5d6496d",
+        "6478bdf3391b3c65b44a0699a7f750707f8b58fab47804742bcd53c5c5d6496d",
+        "6478bdf3391b3c65b44a0699a7f750707f8b58fab47804742bcd53c5c5d6496d"
+      ],
+      "radius": 6,
+      "requested": [
+        74.5,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "1c0cb3c1657c848e6887682607f416d76fbb1be67f99e0aed2bcfb61120e9b30",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              128,
+              64
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "1c0cb3c1657c848e6887682607f416d76fbb1be67f99e0aed2bcfb61120e9b30",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              128,
+              64
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              128,
+              64,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          74.5,
+          24
+        ]
+      },
+      "case": "13-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "a0029ea3329fd7918102d2a0b3e5f2d56e9130e9778e34e6b4075443bf5f5bde",
+        "a0029ea3329fd7918102d2a0b3e5f2d56e9130e9778e34e6b4075443bf5f5bde",
+        "a0029ea3329fd7918102d2a0b3e5f2d56e9130e9778e34e6b4075443bf5f5bde",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d",
+        "4c0d30c4c213b378adfb20d778b5c0a2ba5a4079140e36e37d75a2c4eca2bc8d"
+      ],
+      "radius": 12,
+      "requested": [
+        74.5,
+        24
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              128
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "2757f79eddc3106b5e12e242af2aa607e23d884b807de12bceadc957e8139b8e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              127
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              64,
+              128,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          40,
+          40
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              128
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "2757f79eddc3106b5e12e242af2aa607e23d884b807de12bceadc957e8139b8e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              127
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              64,
+              128,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          40,
+          40
+        ]
+      },
+      "case": "14-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "c178a2af80516c1ec04c41ee6cd1a316aa900924a3dd526117e0ee63690977a4",
+        "c178a2af80516c1ec04c41ee6cd1a316aa900924a3dd526117e0ee63690977a4",
+        "c178a2af80516c1ec04c41ee6cd1a316aa900924a3dd526117e0ee63690977a4",
+        "c03992d399d988fb699a383c5530a19ae48188e48755973f2d0b1036d6f79f6b",
+        "c03992d399d988fb699a383c5530a19ae48188e48755973f2d0b1036d6f79f6b",
+        "c03992d399d988fb699a383c5530a19ae48188e48755973f2d0b1036d6f79f6b",
+        "c03992d399d988fb699a383c5530a19ae48188e48755973f2d0b1036d6f79f6b",
+        "c03992d399d988fb699a383c5530a19ae48188e48755973f2d0b1036d6f79f6b",
+        "c03992d399d988fb699a383c5530a19ae48188e48755973f2d0b1036d6f79f6b"
+      ],
+      "radius": 0,
+      "requested": [
+        40,
+        40
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              128
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "332819b1d730ff8331046cda06672ba4770b3d2dd54c6152572bd34c3970b77e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              127
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              64,
+              128,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          40,
+          40
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              128
+            ],
+            "draws": [
+              {
+                "count": 24,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 148,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              },
+              {
+                "count": 30,
+                "fragment": "TimgA2Xhfcu_Irsd",
+                "fragmentBinding": [
+                  23,
+                  1680
+                ],
+                "seq": 152,
+                "vertexBinding": [
+                  23,
+                  1936
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "332819b1d730ff8331046cda06672ba4770b3d2dd54c6152572bd34c3970b77e",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              127
+            ],
+            "seq": 154,
+            "viewport": [
+              0,
+              0,
+              64,
+              128,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 169,
+            "writer": 154
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 195,
+            "writer": 154
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 221,
+            "writer": 154
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 247,
+            "writer": 154
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 273,
+            "writer": 154
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 299,
+            "writer": 154
+          }
+        ],
+        "layerBounds": [
+          40,
+          40
+        ]
+      },
+      "case": "15-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "aa1d21dbd0e56a4ccb8f3308691e4617fb89aeda58b41f77c2b5d1e368cfab8c",
+        "aa1d21dbd0e56a4ccb8f3308691e4617fb89aeda58b41f77c2b5d1e368cfab8c",
+        "aa1d21dbd0e56a4ccb8f3308691e4617fb89aeda58b41f77c2b5d1e368cfab8c",
+        "e9ca1e13743475806680412315bf5a79e4ee11364df5576938d8044bd8a04a32",
+        "e9ca1e13743475806680412315bf5a79e4ee11364df5576938d8044bd8a04a32",
+        "e9ca1e13743475806680412315bf5a79e4ee11364df5576938d8044bd8a04a32",
+        "e9ca1e13743475806680412315bf5a79e4ee11364df5576938d8044bd8a04a32",
+        "e9ca1e13743475806680412315bf5a79e4ee11364df5576938d8044bd8a04a32",
+        "e9ca1e13743475806680412315bf5a79e4ee11364df5576938d8044bd8a04a32"
+      ],
+      "radius": 4,
+      "requested": [
+        40,
+        40
+      ]
+    },
+    {
+      "a": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              128
+            ],
+            "draws": [
+              {
+                "count": 6,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 139,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "356aaf89fb2b4ddd32829f5fdd0d38b55b180ad180b0ca4fa8b51c97b4a80a0d",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              128
+            ],
+            "seq": 141,
+            "viewport": [
+              0,
+              0,
+              64,
+              128,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 156,
+            "writer": 141
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 182,
+            "writer": 141
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 208,
+            "writer": 141
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 234,
+            "writer": 141
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 260,
+            "writer": 141
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 286,
+            "writer": 141
+          }
+        ],
+        "layerBounds": [
+          40,
+          40
+        ]
+      },
+      "b": {
+        "aux": [
+          {
+            "dimensions": [
+              64,
+              128
+            ],
+            "draws": [
+              {
+                "count": 6,
+                "fragment": "TimgA2Xhfcu_Iscd",
+                "fragmentBinding": [
+                  23,
+                  528
+                ],
+                "seq": 139,
+                "vertexBinding": [
+                  23,
+                  864
+                ]
+              }
+            ],
+            "frame": 4,
+            "hash": "356aaf89fb2b4ddd32829f5fdd0d38b55b180ad180b0ca4fa8b51c97b4a80a0d",
+            "id": 30,
+            "scissor": [
+              0,
+              0,
+              64,
+              128
+            ],
+            "seq": 141,
+            "viewport": [
+              0,
+              0,
+              64,
+              128,
+              0,
+              1
+            ]
+          }
+        ],
+        "commands": 19,
+        "cornerRadius": 0,
+        "joins": [
+          {
+            "frame": 4,
+            "resource": 30,
+            "seq": 156,
+            "writer": 141
+          },
+          {
+            "frame": 5,
+            "resource": 30,
+            "seq": 182,
+            "writer": 141
+          },
+          {
+            "frame": 6,
+            "resource": 30,
+            "seq": 208,
+            "writer": 141
+          },
+          {
+            "frame": 7,
+            "resource": 30,
+            "seq": 234,
+            "writer": 141
+          },
+          {
+            "frame": 8,
+            "resource": 30,
+            "seq": 260,
+            "writer": 141
+          },
+          {
+            "frame": 9,
+            "resource": 30,
+            "seq": 286,
+            "writer": 141
+          }
+        ],
+        "layerBounds": [
+          40,
+          40
+        ]
+      },
+      "case": "16-rect",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "4c74023c9936d6074bc36ff32ae351fc4e09e59754c5cd1070bfe3eec6a2db84",
+        "4c74023c9936d6074bc36ff32ae351fc4e09e59754c5cd1070bfe3eec6a2db84",
+        "4c74023c9936d6074bc36ff32ae351fc4e09e59754c5cd1070bfe3eec6a2db84",
+        "e44321a66adebad9b578ee8f4e388e4a08e0c8799d25bd9aebd33d1353a03c83",
+        "e44321a66adebad9b578ee8f4e388e4a08e0c8799d25bd9aebd33d1353a03c83",
+        "e44321a66adebad9b578ee8f4e388e4a08e0c8799d25bd9aebd33d1353a03c83",
+        "e44321a66adebad9b578ee8f4e388e4a08e0c8799d25bd9aebd33d1353a03c83",
+        "e44321a66adebad9b578ee8f4e388e4a08e0c8799d25bd9aebd33d1353a03c83",
+        "e44321a66adebad9b578ee8f4e388e4a08e0c8799d25bd9aebd33d1353a03c83"
+      ],
+      "radius": 20,
+      "requested": [
+        40,
+        40
+      ]
+    },
+    {
+      "a": {
+        "aux": [],
+        "commands": 19,
+        "cornerRadius": null,
+        "joins": [],
+        "layerBounds": null
+      },
+      "b": {
+        "aux": [],
+        "commands": 19,
+        "cornerRadius": null,
+        "joins": [],
+        "layerBounds": null
+      },
+      "case": "17-none",
+      "frameHashes": [
+        "25b967c18f4ea7e65756a27a9dce8a33e7f6d57e305fb751504cdaee69b8c1b9",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+        "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8"
+      ],
+      "radius": 0,
+      "requested": [
+        74.5,
+        24
+      ]
+    }
+  ],
+  "independentFrameHashMatches": 180,
+  "oneDrawCases": 1,
+  "shapeMatches": 3,
+  "sourceHashes": {
+    "evidence/qualification/control-writer-shape-lineage-v1/WriterSweep.swift": "2e3e4d7cb124a9a86290cd684b73401426b9869164da84f0241e3bcd3dbe3404",
+    "evidence/qualification/control-writer-shape-lineage-v1/observations.json.gz": "fda49f2b3387e57a0e867970e636617641afad7d64af09ff2406b748293c892a",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f"
+  },
+  "twoDrawCases": 16
+}

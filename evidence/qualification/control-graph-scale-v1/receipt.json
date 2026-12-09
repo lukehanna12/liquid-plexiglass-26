@@ -1,0 +1,3530 @@
+{
+  "cases": 120,
+  "scalar": 4680,
+  "appearance": 3000,
+  "topology": 120,
+  "rawAllocation": 112,
+  "canonicalAllocation": 116,
+  "frameMatches": 336,
+  "textureRepeats": 48,
+  "joins": 504,
+  "bindings": 10,
+  "semanticBytes": 2100,
+  "uv": 1857432,
+  "deriv": 1857432,
+  "opticalUv": 245760,
+  "misses": [
+    {
+      "group": "ch-a",
+      "case": "08-rect",
+      "pred": [
+        64,
+        128
+      ],
+      "actual": [
+        64,
+        192
+      ],
+      "local": [
+        40,
+        40
+      ],
+      "root": [
+        150.5,
+        64,
+        20,
+        80
+      ],
+      "scale": [
+        0.5,
+        2
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "09-clear-rect",
+      "pred": [
+        64,
+        128
+      ],
+      "actual": [
+        64,
+        192
+      ],
+      "local": [
+        40,
+        40
+      ],
+      "root": [
+        150.5,
+        64,
+        20,
+        80
+      ],
+      "scale": [
+        0.5,
+        2
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "18-rect",
+      "pred": [
+        64,
+        64
+      ],
+      "actual": [
+        64,
+        128
+      ],
+      "local": [
+        44,
+        24
+      ],
+      "root": [
+        149.5,
+        86,
+        22,
+        36
+      ],
+      "scale": [
+        0.5,
+        1.5
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "19-clear-rect",
+      "pred": [
+        64,
+        64
+      ],
+      "actual": [
+        64,
+        128
+      ],
+      "local": [
+        44,
+        24
+      ],
+      "root": [
+        149.5,
+        86,
+        22,
+        36
+      ],
+      "scale": [
+        0.5,
+        1.5
+      ]
+    }
+  ],
+  "rawMisses": [
+    {
+      "group": "a",
+      "case": "68-rect",
+      "pred": [
+        192,
+        192
+      ],
+      "actual": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "69-rect",
+      "pred": [
+        192,
+        192
+      ],
+      "actual": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "70-clear-rect",
+      "pred": [
+        192,
+        192
+      ],
+      "actual": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "71-clear-rect",
+      "pred": [
+        192,
+        192
+      ],
+      "actual": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "08-rect",
+      "pred": [
+        64,
+        128
+      ],
+      "actual": [
+        64,
+        192
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "09-clear-rect",
+      "pred": [
+        64,
+        128
+      ],
+      "actual": [
+        64,
+        192
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "18-rect",
+      "pred": [
+        64,
+        64
+      ],
+      "actual": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "19-clear-rect",
+      "pred": [
+        64,
+        64
+      ],
+      "actual": [
+        64,
+        128
+      ]
+    }
+  ],
+  "repeatMisses": [],
+  "bindingDetails": [
+    {
+      "case": "drawstate-corrected:0:11",
+      "shadowFaceOpacity": 0,
+      "semanticHash": "f5ecbd2cb2fdcbb8d6e7e8c7714d89c7114ca5f01bc88f6809d3b6c0a7ddf757",
+      "nativePadding": "0000000000000000000000000000"
+    },
+    {
+      "case": "drawstate-corrected:1:554",
+      "shadowFaceOpacity": 0.10000000149011612,
+      "semanticHash": "c1c1c8fa491555cb68903f12add9ac89785ede0bffec076057a2bb921f622a13",
+      "nativePadding": "000000000000003c003c003c003c"
+    },
+    {
+      "case": "drawstate-corrected:2:1036",
+      "shadowFaceOpacity": 0.11999999731779099,
+      "semanticHash": "0cdd24f21ed10be70f080b5249a10913e34036512ed7794c294ba0f5f2fad083",
+      "nativePadding": "000000000000003c003c003c003c"
+    },
+    {
+      "case": "drawstate-corrected:4:1710",
+      "shadowFaceOpacity": 0.05000000074505806,
+      "semanticHash": "042e630fd4072ff9bf7e9e904cce829661456558ce06f98a8e50e537a6aab159",
+      "nativePadding": "000000000000003c003c003c003c"
+    },
+    {
+      "case": "drawstate-corrected:5:1972",
+      "shadowFaceOpacity": 0.10000000149011612,
+      "semanticHash": "b868ec3674a34c44445268132b746bc2a6cadc04564e01be3f88d88ba7f3c61c",
+      "nativePadding": "0000000000000000000000000000"
+    },
+    {
+      "case": "drawstate-heldout:0:11",
+      "shadowFaceOpacity": 0,
+      "semanticHash": "7da76a53e24315982330ac50a301a59a381ae7c4025c1e110fd923fe134efec7",
+      "nativePadding": "0000000000000000000000000000"
+    },
+    {
+      "case": "drawstate-heldout:1:525",
+      "shadowFaceOpacity": 0.10000000149011612,
+      "semanticHash": "234d98766116db59ba285b5897a1f4aa4743b30b042544e5e95c98c341616522",
+      "nativePadding": "000000000000003c003c003c003c"
+    },
+    {
+      "case": "drawstate-heldout:2:1095",
+      "shadowFaceOpacity": 0.11999999731779099,
+      "semanticHash": "7da789ed4e7e4273cd55f316d55ba1755aec83fa61f7df59ea0389a5df646d04",
+      "nativePadding": "000000000000003c003c003c003c"
+    },
+    {
+      "case": "drawstate-heldout:4:1730",
+      "shadowFaceOpacity": 0.05000000074505806,
+      "semanticHash": "263ac6fdbf1796f1cdb6c3f74f749da66674be5b23ded7051566bde884e93971",
+      "nativePadding": "000000000000003c003c003c003c"
+    },
+    {
+      "case": "drawstate-heldout:5:2037",
+      "shadowFaceOpacity": 0.10000000149011612,
+      "semanticHash": "508055f26ec06b3e0793b971e14ae4cc6b5e04b710c0027ed9a61b02f74d6102",
+      "nativePadding": "0000000000000000000000000000"
+    }
+  ],
+  "details": [
+    {
+      "group": "a",
+      "case": "00-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          22.5,
+          13
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "aeeb4f5173113b1e15be3fa22d539d08c85440f39de2d0b5518e82fd173023b1",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "01-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          22.5,
+          13
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "aeeb4f5173113b1e15be3fa22d539d08c85440f39de2d0b5518e82fd173023b1",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "02-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          50.5,
+          13
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "e86b6e97f550cde2e59a69e2b0c5eca41509d6842fc2c92697f172a464477b9e",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "03-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          50.5,
+          13
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "e86b6e97f550cde2e59a69e2b0c5eca41509d6842fc2c92697f172a464477b9e",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "04-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          89,
+          13
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "481a60daeedc70fdb464a4c47a78f9fb6b87376b5bf934d430115dc843c9f285",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "05-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          89,
+          13
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "481a60daeedc70fdb464a4c47a78f9fb6b87376b5bf934d430115dc843c9f285",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "06-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          61.5,
+          20
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "fa2e62df524ded2274aaf333750159ffb5e02d6e9f7c5e2891f16bdcd2ec5543",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "07-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          61.5,
+          20
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "fa2e62df524ded2274aaf333750159ffb5e02d6e9f7c5e2891f16bdcd2ec5543",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "08-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          107,
+          20
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "2a0b9af976f3a6bd37289410df7de02726f6916880caeab15ce9e0c4df2584ff",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "09-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          107,
+          20
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "2a0b9af976f3a6bd37289410df7de02726f6916880caeab15ce9e0c4df2584ff",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "10-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          28,
+          20
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "11bbfb61d3baafcc23d6ea2801bf312258a547cde95df10fd6f5e80c3901acb8",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "11-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          28,
+          20
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "11bbfb61d3baafcc23d6ea2801bf312258a547cde95df10fd6f5e80c3901acb8",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "12-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          124.5,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "2bd52c54a6d52c8d1fa19b9f8942b23ace83bf0727d34b617e1438d08ad026fe",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "13-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          124.5,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "2bd52c54a6d52c8d1fa19b9f8942b23ace83bf0727d34b617e1438d08ad026fe",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "14-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          33,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "15-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          33,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "16-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3339f0148c9257d535c01594c26557018ef05a417947d73f13bf182d48d0b2cd",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "17-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3339f0148c9257d535c01594c26557018ef05a417947d73f13bf182d48d0b2cd",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "18-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          37,
+          28
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "1569ad6117ba5968286d2284483ed70a97ab281e39f83c37d1522fd6a0f94905",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "19-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          37,
+          28
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "1569ad6117ba5968286d2284483ed70a97ab281e39f83c37d1522fd6a0f94905",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "20-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          76,
+          28
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "48c2864fc1d00ae9430c78b401b26c6b46630ca76391f2b95187082a79de08d4",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "21-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          76,
+          28
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "48c2864fc1d00ae9430c78b401b26c6b46630ca76391f2b95187082a79de08d4",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "22-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          128.5,
+          28
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "bb7f9f0d733d0999ccc99724914dc1e961d6a8a834dc4154601954abeda16cf1",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "23-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          128.5,
+          28
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "bb7f9f0d733d0999ccc99724914dc1e961d6a8a834dc4154601954abeda16cf1",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "24-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          84,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "93aa24daef0b2122ac14262c57822746f914ba264b83658516438456b869485f",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "25-button",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          84,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "93aa24daef0b2122ac14262c57822746f914ba264b83658516438456b869485f",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "26-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          136.5,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "0ab5065c4f3ecbb75bed17a36b0f38447026a665b96675fdd6f5a5caf009c621",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "27-clear",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          136.5,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "0ab5065c4f3ecbb75bed17a36b0f38447026a665b96675fdd6f5a5caf009c621",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "28-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          45,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "78639e690ce7ce16f539461a69c7b23bbdebf6e449c6b98486e781ca154da2bf",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "29-prominent",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          45,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "78639e690ce7ce16f539461a69c7b23bbdebf6e449c6b98486e781ca154da2bf",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "30-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 0.75,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "d13779d051bc82993cc1910be991defa6ec2e6e0ad9523a21b9fb2b6b7dae5cd",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "31-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 0.75,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "d13779d051bc82993cc1910be991defa6ec2e6e0ad9523a21b9fb2b6b7dae5cd",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "32-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 1,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "7e07a0771539fcce492da5cc24f23e6486178cf330df34570efa46ce273038d1",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "33-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 1,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "7e07a0771539fcce492da5cc24f23e6486178cf330df34570efa46ce273038d1",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "34-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 1.25,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "0fa14221efde31cf9112a449b7d52d6d942a58df49510f1a52aa2682bf7cd264",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "35-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 1.25,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "0fa14221efde31cf9112a449b7d52d6d942a58df49510f1a52aa2682bf7cd264",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "36-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44.66666666666666,
+          24.666666666666657
+        ],
+        "displayScale": 1.5,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "7de6c4c654a7b4e96765e74ab186fabff2874088cccd62d3bce1d115b9f78030",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "37-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44.66666666666666,
+          24.666666666666657
+        ],
+        "displayScale": 1.5,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "7de6c4c654a7b4e96765e74ab186fabff2874088cccd62d3bce1d115b9f78030",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "38-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44.5,
+          24.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "822330a6389074127ebf426cc216901506d32bc05944fad7583d875f809b26eb",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "39-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44.5,
+          24.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "822330a6389074127ebf426cc216901506d32bc05944fad7583d875f809b26eb",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "40-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44.400000000000006,
+          24.400000000000006
+        ],
+        "displayScale": 2.5,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "142d5082269c0a07c5f7905813383e9378e9db2f6315190c2bde0aeb142d4eb7",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "41-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44.400000000000006,
+          24.400000000000006
+        ],
+        "displayScale": 2.5,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "142d5082269c0a07c5f7905813383e9378e9db2f6315190c2bde0aeb142d4eb7",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "42-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44.333333333333314,
+          24.33333333333333
+        ],
+        "displayScale": 3,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3bcb59157ffc7893c017e6b772b0f9cb6c1bd55c58fc89916aa1b336d00e2fa5",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "43-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44.333333333333314,
+          24.33333333333333
+        ],
+        "displayScale": 3,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3bcb59157ffc7893c017e6b772b0f9cb6c1bd55c58fc89916aa1b336d00e2fa5",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "44-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "5a85a7c1125f70dfebe460a23ed7244806ebf22801b63c6fbdfa700464447b39",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "45-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "5a85a7c1125f70dfebe460a23ed7244806ebf22801b63c6fbdfa700464447b39",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "46-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          43.99999999999999,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "8f7cfa45cf66899e3baf4c05b0bcaeb11cf5e8492c2b3b3c47d2c2ba06dae712",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "47-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          43.99999999999999,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "8f7cfa45cf66899e3baf4c05b0bcaeb11cf5e8492c2b3b3c47d2c2ba06dae712",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "48-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "74848864f426f554385a700095364ab61eaf1d5a21d5c96823b4aaf3312813f6",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "49-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "74848864f426f554385a700095364ab61eaf1d5a21d5c96823b4aaf3312813f6",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "50-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3a6a5d89ac7e77be9c5dbcd46d2d54ca6f74bd9aa9e7f326540e9d628b1f0ce9",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "51-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3a6a5d89ac7e77be9c5dbcd46d2d54ca6f74bd9aa9e7f326540e9d628b1f0ce9",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "52-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "32907cb90add19f2e73cf758026cfbff798180c15341feb794629f8c43f49e85",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "53-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "32907cb90add19f2e73cf758026cfbff798180c15341feb794629f8c43f49e85",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "54-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "e7371193f9d8bbdf32dbcff4981ea833e40b371848f30e1f6b4d1c468d3a400d",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "55-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        64
+      ],
+      "hash": "e7371193f9d8bbdf32dbcff4981ea833e40b371848f30e1f6b4d1c468d3a400d",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "a",
+      "case": "56-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          70,
+          64
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "3f04ff15b0b4372682f1545e6614282c377aa7f02af4bafbca7a9171fbd5260b",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "57-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          70,
+          64
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "3f04ff15b0b4372682f1545e6614282c377aa7f02af4bafbca7a9171fbd5260b",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "58-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          70,
+          64
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "3f04ff15b0b4372682f1545e6614282c377aa7f02af4bafbca7a9171fbd5260b",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "59-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          70,
+          64
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "3f04ff15b0b4372682f1545e6614282c377aa7f02af4bafbca7a9171fbd5260b",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "60-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          70,
+          64.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "0aa6ff3ffa3ecfb2fe46def27a81f168df72fcdc27e28d2ef2644a5f56bcdd4d",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "61-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          70,
+          64.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "0aa6ff3ffa3ecfb2fe46def27a81f168df72fcdc27e28d2ef2644a5f56bcdd4d",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "62-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          70,
+          64.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "0aa6ff3ffa3ecfb2fe46def27a81f168df72fcdc27e28d2ef2644a5f56bcdd4d",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "63-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          70,
+          64.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "0aa6ff3ffa3ecfb2fe46def27a81f168df72fcdc27e28d2ef2644a5f56bcdd4d",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "64-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          110,
+          80
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "74c572ef67ad5e4e2884dda28a116b848461f1cf40a9eb05bc14d12567ff0441",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "65-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          110,
+          80
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "74c572ef67ad5e4e2884dda28a116b848461f1cf40a9eb05bc14d12567ff0441",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "66-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          110,
+          80
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "74c572ef67ad5e4e2884dda28a116b848461f1cf40a9eb05bc14d12567ff0441",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "67-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          110,
+          80
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "74c572ef67ad5e4e2884dda28a116b848461f1cf40a9eb05bc14d12567ff0441",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "68-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          159.99999999999997,
+          100
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "4ade4de927de8e6a548fa556eca517eacf70c2fd524ea59c43f33cef125359e3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "69-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          159.99999999999997,
+          100
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "4ade4de927de8e6a548fa556eca517eacf70c2fd524ea59c43f33cef125359e3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "70-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          159.99999999999997,
+          100
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "4ade4de927de8e6a548fa556eca517eacf70c2fd524ea59c43f33cef125359e3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "a",
+      "case": "71-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          159.99999999999997,
+          100
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        128
+      ],
+      "hash": "4ade4de927de8e6a548fa556eca517eacf70c2fd524ea59c43f33cef125359e3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "00-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          24,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "92f0ec2731818c40d4472b26438d1d8285db37b6ddd633db70a48c52d6d14e69",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "01-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          24,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "92f0ec2731818c40d4472b26438d1d8285db37b6ddd633db70a48c52d6d14e69",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "02-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          24,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "38b29d43aa06e58929c7aec7a84d663b2de3e0a6abd1acb7bea0c7b2547e0803",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "03-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          24,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "38b29d43aa06e58929c7aec7a84d663b2de3e0a6abd1acb7bea0c7b2547e0803",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "04-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          24,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "e42ea22cf236d6013d3136ae8dae46b6bbd1e8a7d16804bdb1eb4ebd9179d4a8",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "05-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          24,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "e42ea22cf236d6013d3136ae8dae46b6bbd1e8a7d16804bdb1eb4ebd9179d4a8",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "06-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          40,
+          40
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "1bd0d0fd7d79172028d71dfe96b3f7ebadb6f0dfebed678b0f36dbc791f1f0fd",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "07-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          40,
+          40
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "1bd0d0fd7d79172028d71dfe96b3f7ebadb6f0dfebed678b0f36dbc791f1f0fd",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "08-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          40,
+          40
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        192
+      ],
+      "hash": "e29a30a35f0ca339cc766365ebcad0359a949b3da87419c5dbd1a680729e7b8c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "09-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          40,
+          40
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        192
+      ],
+      "hash": "e29a30a35f0ca339cc766365ebcad0359a949b3da87419c5dbd1a680729e7b8c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "10-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          36,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "a806b8db53b50d50afc56cee0449873b7423523a37e99d1bce98a07aa9500ab3",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "11-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          36,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "a806b8db53b50d50afc56cee0449873b7423523a37e99d1bce98a07aa9500ab3",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "12-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          36,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "6a50a93b8ab776694bdb3ce9c26fad419b3a78b58c3e9bbab4d7ef27f2f816ad",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "13-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          36,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "6a50a93b8ab776694bdb3ce9c26fad419b3a78b58c3e9bbab4d7ef27f2f816ad",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "14-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          24,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3a7c48fe4d808bc24311805e3e662fe2429fc5524a9e0a3a22e806ef76cc46ce",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "15-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          24,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "3a7c48fe4d808bc24311805e3e662fe2429fc5524a9e0a3a22e806ef76cc46ce",
+      "draws": [
+        6
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "16-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "74253244d36268d789310fcc14ed23a1258154229d77c04f50e2b9b0595dd9a0",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "17-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "74253244d36268d789310fcc14ed23a1258154229d77c04f50e2b9b0595dd9a0",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "18-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "222bade1f34c018e34f64d6d727eeac501401ba8d3ab56b24b7185ea2d3d885c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "19-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          44,
+          24
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "222bade1f34c018e34f64d6d727eeac501401ba8d3ab56b24b7185ea2d3d885c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "20-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          60,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "0ccc2398027b71fabc14c4bf16b7056bd69fe8996a6b5e74d9d28d381e118053",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "21-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          60,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        64,
+        128
+      ],
+      "hash": "0ccc2398027b71fabc14c4bf16b7056bd69fe8996a6b5e74d9d28d381e118053",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        64,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "22-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          60,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "75802baf2c42226e0bd8e9a296f27c367a3a0fafb4c3d1725c0326de376ab6ad",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "23-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          60,
+          36
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        64
+      ],
+      "hash": "75802baf2c42226e0bd8e9a296f27c367a3a0fafb4c3d1725c0326de376ab6ad",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "24-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          63.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "4cff4ae725d7c5dcd097e8df6df8fb1aaa6a033d9926eefc15dc00e3422460fa",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "25-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          72,
+          63.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "4cff4ae725d7c5dcd097e8df6df8fb1aaa6a033d9926eefc15dc00e3422460fa",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "26-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          64
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "93b311406f5bd1f4bbaf43f6950732586b86975346685a877764a353920ecb4c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "27-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          64
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "93b311406f5bd1f4bbaf43f6950732586b86975346685a877764a353920ecb4c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "28-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          64.25
+        ],
+        "displayScale": 4,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "f106248cea17efbec69a0608b7e14908b3f2cb60d442113d712c58341c49e8b3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "29-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          72,
+          64.25
+        ],
+        "displayScale": 4,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "f106248cea17efbec69a0608b7e14908b3f2cb60d442113d712c58341c49e8b3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "30-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          64.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "d7d27fd2921840640d316e00b4eca53e97dda246c3f1657d2b275b92d41fe3c8",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "31-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          64.5
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "d7d27fd2921840640d316e00b4eca53e97dda246c3f1657d2b275b92d41fe3c8",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "32-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          64
+        ],
+        "displayScale": 1.25,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "93b311406f5bd1f4bbaf43f6950732586b86975346685a877764a353920ecb4c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "33-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          72,
+          64
+        ],
+        "displayScale": 1.25,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "93b311406f5bd1f4bbaf43f6950732586b86975346685a877764a353920ecb4c",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "34-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          65
+        ],
+        "displayScale": 1,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "72f03b67c217aa60bb7e3442bb19d4592df59e26979a9e7c89b1da3bcf887a20",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "35-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          65
+        ],
+        "displayScale": 1,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "72f03b67c217aa60bb7e3442bb19d4592df59e26979a9e7c89b1da3bcf887a20",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "36-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          64.33333333333334
+        ],
+        "displayScale": 3,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "60914c70bc5ce80001dbefa3f61b6049ac93ec5a132ec8ff1b672afab2157007",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "37-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          72,
+          64.33333333333334
+        ],
+        "displayScale": 3,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "60914c70bc5ce80001dbefa3f61b6049ac93ec5a132ec8ff1b672afab2157007",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "38-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          65.33333333333334
+        ],
+        "displayScale": 0.75,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "d040d2faafe370489279788a883e7c5fcff4995158d94dcf1951306abf96da0b",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "39-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          65.33333333333334
+        ],
+        "displayScale": 0.75,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "d040d2faafe370489279788a883e7c5fcff4995158d94dcf1951306abf96da0b",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "40-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          72
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "b0f1b787e9565b2aa11b85163d4794e5f30b33c5c1a2fd0ad3757e7b41b2e4a3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "41-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          72,
+          72
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        128
+      ],
+      "hash": "b0f1b787e9565b2aa11b85163d4794e5f30b33c5c1a2fd0ad3757e7b41b2e4a3",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "42-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          140,
+          140
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        192
+      ],
+      "hash": "1de0e78ce76f6d9d0162c3028334239fc0bb4f5d3ff59a546b12a39eb631b628",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        192
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "43-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          140,
+          140
+        ],
+        "displayScale": 2,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        192,
+        192
+      ],
+      "hash": "1de0e78ce76f6d9d0162c3028334239fc0bb4f5d3ff59a546b12a39eb631b628",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        192,
+        192
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "44-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "light",
+        "localSize": [
+          72,
+          8
+        ],
+        "displayScale": 1,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "acede1b7bddc03af3b50347413a27448814b734c04238fe0a6d05bbdf91e2e99",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "45-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "light",
+        "localSize": [
+          72,
+          8
+        ],
+        "displayScale": 1,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "acede1b7bddc03af3b50347413a27448814b734c04238fe0a6d05bbdf91e2e99",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "46-rect",
+      "geometry": {
+        "style": "regular",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          35.75
+        ],
+        "displayScale": 4,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "cbd2386c4de2a9121114c0307beef4012593797ba7c76df2360308d7cbdc6de6",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    },
+    {
+      "group": "ch-a",
+      "case": "47-clear-rect",
+      "geometry": {
+        "style": "clear",
+        "scheme": "dark",
+        "localSize": [
+          72,
+          35.75
+        ],
+        "displayScale": 4,
+        "profile": "settled-hidden-swiftui"
+      },
+      "texture": [
+        128,
+        64
+      ],
+      "hash": "cbd2386c4de2a9121114c0307beef4012593797ba7c76df2360308d7cbdc6de6",
+      "draws": [
+        24,
+        30
+      ],
+      "allocation": [
+        128,
+        64
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "web/hidden-control-material-v1.mjs": "5b1409ad7ac36f9b374e95a778498f1558762bef0bc5268fb0dbb5c5884427ee",
+    "web/public-scalars.mjs": "a43f7a4cacf7d7aba0091be768d573db72ac8754fbc016fc04ac2c1ed867f5e9",
+    "web/native-filter.mjs": "6baafc26e1fa14383c30664a445e33aa9aaae840ce2fc08070f53e004acc251c",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "evidence/qualification/native-binding-v1/draw-joins.json": "8134811efe372d66b2b441a706af3cb52e738770f075a43034d3147fec8ae6ef",
+    "evidence/qualification/native-binding-v1/replay.json": "9258908c21b6b825ae77abc397fd2283c23a9eaea80f81d5f4568256af6b03fc",
+    "evidence/qualification/control-uv-topology-v1/observations.json.gz": "9a186c8209bf4a6a7911fda7bf37dadb8ebabc067e3d75fe6c74d6b3df24fa1a",
+    "evidence/qualification/control-sampled-mip-foreground-v1/observations.json.gz": "efa3fd7f30a51a1ccd8aa1ae388c9e3a35eadfa8c640d425ca0514f9ef684c85",
+    "evidence/qualification/control-graph-scale-v1/GraphChallenge.swift": "662fa97187228cf11db5723a271e6a4cca526badb355f2f9186678d7e31eb238",
+    "evidence/qualification/control-graph-scale-v1/GraphScale.swift": "060fa995c8606548b47386f3a3a53b250fc6036999c312e3c2ae28ad789ac6d6",
+    "evidence/qualification/control-graph-scale-v1/observations.json.gz": "7fc09625fe311ce86a676db919b638283fa5c8a392f34285a4eaa8f6c073898b",
+    "evidence/qualification/control-uv-webgpu-v1/UVTransport.wgsl": "9441b77a0b38e4feb380cc616d453f8d25ee4b6467f9c46e282322dc15ee9d37",
+    "evidence/qualification/control-uv-webgpu-v1/observations.json.gz": "ad3195294b0b20cb523a5660d331a0f1c932c6ee55ab3f783f7160e9de864cc2",
+    "evidence/qualification/control-uv-webgpu-v1/uv-live.mjs": "521f8a45001f859b35ca957ba08b917484bc2c6aea251a8ed0cfd944c878eef1",
+    "evidence/qualification/control-uv-webgpu-v1/uv-meta.json": "d95d71108f372258a08f4aca28f9fe8666180c222cb400de0d54cc09dd1b386d",
+    "evidence/qualification/control-uv-webgpu-v1/uv-webgpu.log": "55565cf20ca490ddc97622fb1af96fbeb0e45449889c37d5f97d0c26c5e776d4"
+  }
+}

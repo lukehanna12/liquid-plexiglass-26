@@ -57,7 +57,18 @@ got = Counter(c for k in LANES for c in runs(new[k]) if c != setup)
 for extra in ["python3 scripts/fixtures.py prepare", "python3 scripts/check-ci-coverage.py"]:
     assert got[extra] >= 1
     got[extra] -= 1
-assert all(got[c] >= n for c,n in want.items()), want-got
+# The exact historical cross-stage verifier hashes its own source and the
+# predecessor API aggregator. Execute it on the pinned historical tree.
+historical_cross_stage = "PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py"
+pinned_cross_stage = "PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py --cross-stage"
+assert got[pinned_cross_stage] == 1 and got[historical_cross_stage] == 0
+logical_got = got.copy()
+logical_got[historical_cross_stage] += logical_got.pop(pinned_cross_stage)
+historical_structural = "PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"
+pinned_structural = "PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py --structural"
+assert got[pinned_structural] == 1 and got[historical_structural] == 0
+logical_got[historical_structural] += logical_got.pop(pinned_structural)
+assert all(logical_got[c] >= n for c,n in want.items()), want-logical_got
 assert uploads(old["portable"]) == sum((uploads(new[k]) for k in LANES), Counter())
 # Restore the one-to-one logical group assignment of each original WebGPU
 # command. The only permitted condition changes are the four declared splits.
@@ -101,11 +112,12 @@ assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py"]=
 assert steps(after).count("- run: node scripts/native-display-present-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py"]==1
 assert steps(after).count("- run: node scripts/native-cross-stage-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
-assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py"]==1
+assert logical_got[historical_cross_stage]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1-supplement/verify.py"]==1
-assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"]==1
-assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/final_audit.py"]==1
+assert logical_got[historical_structural]==1
+assert got["PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py"]==1
+assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/final_audit.py"]==0
 
 for s in steps(after):
     if "lossless-dispatch-check.mjs" in s or "npm run check:extensions:gpu" in s:
@@ -124,6 +136,13 @@ for k in old.keys() - {"portable", "webgpu", "qualify-private-release"}:
     assert old[k].rstrip() == candidate.rstrip(), k
 assert got["python3 native/control-integration-v1/verify.py"]==1
 assert got["node scripts/native-control-integration-v1-parity.mjs"]==1
+
+CONTROL_REPLAYS = ['control-offscreen-provider-v1/verify.py', 'control-offscreen-resource-words-v1/verify.py', 'control-offscreen-state-lineage-v1/verify.py', 'control-offscreen-clock-provider-v1/verify.py', 'control-writer-shape-lineage-v1/verify.py', 'control-button-shape-lineage-v1/verify.py', 'control-assembly-v1/verify.mjs', 'control-graph-scale-v1/verify.mjs', 'control-transformed-allocation-v2/verify.mjs', 'control-sampled-sdf-consumer-v1/verify.py', 'control-sampled-sdf-resource-replay-v1/verify.py', 'control-explicit-field-producer-v1/verify.py', 'control-specialized-geometry-v1/replay.mjs', 'control-geometry-arithmetic-v2/verify.mjs', 'control-geometry-gpu-v1/verify.py', 'control-uv-topology-v1/verify.py', 'control-compressed-mesh-v1/verify.mjs', 'control-sampled-optical-v1/verify.mjs', 'control-sampled-mip-foreground-v1/verify.mjs', 'control-sampled-composition-v1/verify.mjs', 'control-compressed-mesh-v1/optical.mjs', 'control-compressed-mesh-v1/lossless-optical.mjs', 'control-portable-mesh-v1/verify.mjs', 'control-storage-truncation-v1/verify.mjs', 'control-constant-storage-v1/verify.mjs']
+CONTROL_LANES = ['portable-control-lineage', 'portable-control-geometry', 'portable-control-optics', 'portable-control-storage']
+assert set(CONTROL_LANES) <= set(new)
+control_runs = Counter(c for k in CONTROL_LANES for c in runs(new[k]))
+assert control_runs == Counter(("PYTHONDONTWRITEBYTECODE=1 python3" if p.endswith(".py") else "node")+" native/"+p for p in CONTROL_REPLAYS)
+
 # Preserve the final independent receipt verification and all existing gates.
 old_final, new_final = old["qualify-private-release"], new["qualify-private-release"]
 assert steps(old_final) == steps(new_final)

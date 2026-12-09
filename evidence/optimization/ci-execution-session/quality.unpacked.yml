@@ -95,11 +95,11 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/spatial-repeat-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py
-      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py --cross-stage
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1-supplement/verify.py
-      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py
-      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/observation/final_audit.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py --structural
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
       - run: python3 native/interactive-v1/verify.py
@@ -733,8 +733,69 @@ jobs:
           path: temporal-qualification/attachment.json
           retention-days: 7
 
+  portable-control-lineage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-provider-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-resource-words-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-state-lineage-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-clock-provider-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-writer-shape-lineage-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-button-shape-lineage-v1/verify.py
+      - run: node native/control-assembly-v1/verify.mjs
+      - run: node native/control-graph-scale-v1/verify.mjs
+      - run: node native/control-transformed-allocation-v2/verify.mjs
+
+  portable-control-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-sampled-sdf-consumer-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-sampled-sdf-resource-replay-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-explicit-field-producer-v1/verify.py
+      - run: node native/control-specialized-geometry-v1/replay.mjs
+      - run: node native/control-geometry-arithmetic-v2/verify.mjs
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-geometry-gpu-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-uv-topology-v1/verify.py
+      - run: node native/control-compressed-mesh-v1/verify.mjs
+
+  portable-control-optics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node native/control-sampled-optical-v1/verify.mjs
+      - run: node native/control-sampled-mip-foreground-v1/verify.mjs
+      - run: node native/control-sampled-composition-v1/verify.mjs
+      - run: node native/control-compressed-mesh-v1/optical.mjs
+      - run: node native/control-compressed-mesh-v1/lossless-optical.mjs
+
+  portable-control-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node native/control-portable-mesh-v1/verify.mjs
+      - run: node native/control-storage-truncation-v1/verify.mjs
+      - run: node native/control-constant-storage-v1/verify.mjs
+
   qualify-private-release:
-    needs: [portable, portable-evidence-geometry, portable-evidence-numeric, portable-rust, portable-all-features, portable-release-build, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu, material-vector-evidence]
+    needs: [portable-control-lineage, portable-control-geometry, portable-control-optics, portable-control-storage, portable, portable-evidence-geometry, portable-evidence-numeric, portable-rust, portable-all-features, portable-release-build, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu, material-vector-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

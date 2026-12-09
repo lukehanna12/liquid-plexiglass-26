@@ -1,0 +1,26 @@
+{
+  "words": 8388608,
+  "blocks": 65536,
+  "coverage": [
+    63488,
+    63488,
+    63488,
+    63488
+  ],
+  "control": {
+    "blocks": 15232,
+    "identity": 11184,
+    "truncate": 144,
+    "other": 3904,
+    "constant": 7867,
+    "constantResiduals": 0
+  },
+  "sourceHashes": {
+    "web/constant-half-storage-block-v1.mjs": "d13d08673c24ee894efe1098b5188395e4a28b3786a562bf3188941715946fde",
+    "rust/constant_half_storage_block.rs": "0c38a802e9582713dec23efdae42cae0e22fa31fdb340fcd210fab7644dcb296",
+    "tests/control_constant_storage_v1.rs": "50b880f8c4d928cbdc09719bc405f8ad4a82a2041b9077e90af4ecc2a8c3c08a",
+    "evidence/qualification/control-compressed-mesh-v1/CompressionProbe.swift": "1c2380b736b3518deb6c1d640229cf37b00761a8c9ef3ef2fcfdd14423f0dca1",
+    "evidence/qualification/control-compressed-mesh-v1/assembly.json.gz": "ab94b995e90ba490373924f74568a03f901afe3b83123a66ef5098c967bb74b5",
+    "evidence/qualification/control-constant-storage-v1/constant.json.gz": "2840f5570b96daebad24893e775e31919e24c45d6df6cabea9fb80fa5abf5cd6"
+  }
+}

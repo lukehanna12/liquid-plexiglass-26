@@ -41,3 +41,12 @@ export type {OwnedAffineHitView,OwnedDirectEventState,OwnedDirectEventInput} fro
 
 export {nativeActiveControlFaceBlack,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,advanceNativeFocusedControlKey,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeAppKitMenuPlacement} from "./index.mjs";
 export type {IntrinsicControlSize,NativeCommandMenuState} from "./index.mjs";
+
+export {planSampledControlAssemblyV1,resolveSampledControlBackgroundBindingV1} from "./index.mjs";
+export {planHiddenControlMaterialV1,constructResolvedSampledBackgroundV1,constructHiddenSampledControlBindingV1} from "./index.mjs";
+export {planSampledControlAssemblyV2} from "./index.mjs";
+export {planSampledControlMeshV1} from "./index.mjs";
+export {createSampledControlMeshEvaluatorV1} from "./index.mjs";
+export {createExplicitSdfImageEvaluatorV1} from "./index.mjs";
+export {explicitHalfStorageTruncationV1} from "./index.mjs";
+export {tryConstantHalfStorageBlockV1} from "./index.mjs";
