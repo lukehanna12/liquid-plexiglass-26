@@ -1,0 +1,328 @@
+{
+  "stats": {
+    "fallback": {
+      "cases": 16,
+      "words": 262144,
+      "truncResiduals": 0,
+      "nearestEvenResiduals": 129746,
+      "halfUpResiduals": 130304,
+      "midpointResiduals": 262144,
+      "zeroPreservingMidpointResiduals": 260096,
+      "details": [
+        {
+          "name": "fallback-0-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8152,
+          "halfUpResiduals": 8181,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-0-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8152,
+          "halfUpResiduals": 8181,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-1-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8119,
+          "halfUpResiduals": 8159,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-1-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8119,
+          "halfUpResiduals": 8159,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-2-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8089,
+          "halfUpResiduals": 8130,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-2-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8089,
+          "halfUpResiduals": 8130,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-3-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8060,
+          "halfUpResiduals": 8092,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-3-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8060,
+          "halfUpResiduals": 8092,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-4-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8207,
+          "halfUpResiduals": 8248,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-4-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8207,
+          "halfUpResiduals": 8248,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-5-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8117,
+          "halfUpResiduals": 8148,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-5-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8117,
+          "halfUpResiduals": 8148,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-6-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8121,
+          "halfUpResiduals": 8161,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-6-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8121,
+          "halfUpResiduals": 8161,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-7-positive",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8008,
+          "halfUpResiduals": 8033,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        },
+        {
+          "name": "fallback-7-negative",
+          "words": 16384,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 8008,
+          "halfUpResiduals": 8033,
+          "midpointResiduals": 16384,
+          "zeroPreservingMidpointResiduals": 16256
+        }
+      ]
+    },
+    "fallback-held": {
+      "cases": 16,
+      "words": 1048576,
+      "truncResiduals": 0,
+      "nearestEvenResiduals": 522345,
+      "halfUpResiduals": 524431,
+      "midpointResiduals": 1048576,
+      "zeroPreservingMidpointResiduals": 1048545,
+      "details": [
+        {
+          "name": "finite-0-0",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32582,
+          "halfUpResiduals": 32689,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65533
+        },
+        {
+          "name": "finite-0-1",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32528,
+          "halfUpResiduals": 32657,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65535
+        },
+        {
+          "name": "finite-0-2",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32626,
+          "halfUpResiduals": 32766,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65534
+        },
+        {
+          "name": "finite-0-3",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32624,
+          "halfUpResiduals": 32758,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65534
+        },
+        {
+          "name": "finite-1-0",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32615,
+          "halfUpResiduals": 32738,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65533
+        },
+        {
+          "name": "finite-1-1",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32624,
+          "halfUpResiduals": 32752,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65533
+        },
+        {
+          "name": "finite-1-2",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32604,
+          "halfUpResiduals": 32737,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65534
+        },
+        {
+          "name": "finite-1-3",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32793,
+          "halfUpResiduals": 32938,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65535
+        },
+        {
+          "name": "finite-2-0",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32606,
+          "halfUpResiduals": 32729,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65533
+        },
+        {
+          "name": "finite-2-1",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32761,
+          "halfUpResiduals": 32869,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65535
+        },
+        {
+          "name": "finite-2-2",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32535,
+          "halfUpResiduals": 32676,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65533
+        },
+        {
+          "name": "finite-2-3",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32852,
+          "halfUpResiduals": 32991,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65536
+        },
+        {
+          "name": "finite-3-0",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32627,
+          "halfUpResiduals": 32763,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65533
+        },
+        {
+          "name": "finite-3-1",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32710,
+          "halfUpResiduals": 32856,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65535
+        },
+        {
+          "name": "finite-3-2",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32724,
+          "halfUpResiduals": 32848,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65535
+        },
+        {
+          "name": "finite-3-3",
+          "words": 65536,
+          "truncResiduals": 0,
+          "nearestEvenResiduals": 32534,
+          "halfUpResiduals": 32664,
+          "midpointResiduals": 65536,
+          "zeroPreservingMidpointResiduals": 65534
+        }
+      ]
+    }
+  },
+  "coverage": [
+    63488,
+    63488,
+    63488,
+    63488
+  ],
+  "sourceHashes": {
+    "web/explicit-storage-truncation-v1.mjs": "1effdbe2c1b3013a36c3bec40790e0f4a48ba5bed7067b353619d3e30abc59c7",
+    "rust/explicit_storage_truncation.rs": "b83c20fec73b5917c4849fa4bb38d5aedcbecae1b9a851f839dd1dc967e33903",
+    "tests/control_storage_truncation_v1.rs": "33ee93c50a514af9ed76ea2fcac566a2032048aaab3717d524c9d171d800e3db",
+    "evidence/qualification/control-compressed-mesh-v1/CompressionProbe.swift": "1c2380b736b3518deb6c1d640229cf37b00761a8c9ef3ef2fcfdd14423f0dca1",
+    "evidence/qualification/control-storage-truncation-v1/fallback-held.json.gz": "390160d563010b9cc58bb056c8aa5192ff675c2418d78b1cd6528d0bbae4ff5e",
+    "evidence/qualification/control-storage-truncation-v1/fallback.json.gz": "038feb6a1406b3feb955c27525cb0da5ee9d7906641b8380777a6d99af992e81"
+  }
+}

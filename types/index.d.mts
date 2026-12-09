@@ -793,3 +793,17 @@ export function planSampledControlAssemblyV2(q:SampledControlAssemblyInputsV2):R
 export function planSampledControlMeshV1(q:SampledControlAssemblyInputsV2 & {cornerCurve:"circular"|"continuous"}):Readonly<{
  textureSize:Readonly<Vec2>;faceRect:Readonly<Rect>;halfExtents:Readonly<Vec2>;shapeLanes:readonly number[];cornerExtent:number;normalMatrix:readonly number[];normalBlend:0;vertexStride:32;vertices:Float32Array;draws:readonly Readonly<{op:20|21;indices:Uint16Array}>[];clearColor:readonly number[];storage:"lossy-rgba16float-required";appearance:ReturnType<typeof planHiddenControlMaterialV1>;
 }>;
+
+/** Owned portable raster geometry; does not emulate native lossy texture storage. */
+export function createSampledControlMeshEvaluatorV1():Promise<{
+ readonly adapter:AdapterInfo;
+ readonly storage:"lossless-rgba16float";
+ evaluate(q:Parameters<typeof planSampledControlMeshV1>[0]):Promise<Readonly<{width:number;height:number;words:Uint16Array;storage:"lossless-rgba16float"}>>;
+ dispose():void;
+}>;
+
+/** Explicit high-entropy storage suboperator; does not select compression mode. */
+export function explicitHalfStorageTruncationV1(word:number):number;
+
+/** Constant 8x4 RGBA16Float identity candidate; null leaves adaptive storage unresolved. */
+export function tryConstantHalfStorageBlockV1(words:Uint16Array):Uint16Array|null;

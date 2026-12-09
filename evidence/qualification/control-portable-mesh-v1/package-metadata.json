@@ -1,0 +1,30 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "cases": 101,
+  "failures": [
+    {
+      "name": "held-09-rect",
+      "error": "Undefined/nonfinite sampled control geometry"
+    },
+    {
+      "name": "held-23-rect",
+      "error": "Undefined/nonfinite sampled control geometry"
+    },
+    {
+      "name": "fresh-4-1",
+      "error": "Undefined/nonfinite sampled control geometry"
+    },
+    {
+      "name": "fresh-6-1",
+      "error": "Undefined/nonfinite sampled control geometry"
+    },
+    {
+      "name": "fresh-15-1",
+      "error": "Undefined/nonfinite sampled control geometry"
+    }
+  ]
+}
