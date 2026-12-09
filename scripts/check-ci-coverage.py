@@ -102,6 +102,7 @@ assert steps(after).count("- run: node scripts/native-display-present-v1-gpu-che
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py"]==1
 assert steps(after).count("- run: node scripts/native-cross-stage-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py"]==1
+assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"]==1
 
 for s in steps(after):

@@ -1,0 +1,156 @@
+{
+  "density": {
+    "captureResiduals": 0,
+    "counts": {
+      "blendResiduals": 0,
+      "blendWords": 157056,
+      "conditionalResiduals": 11,
+      "fragmentResiduals": 20,
+      "fragmentWords": 157056
+    },
+    "fragmentPixels": 7,
+    "unconditionalResiduals": 29,
+    "unconditionalWords": 376832
+  },
+  "inputs": {
+    "candidate-analysis.json": "c4ee6d1a0140def981ea08f3f1f87e0a9341ddcc75350ff5b711f83586421d0a",
+    "coverage-analysis.json": "361c1f16a449e276b5d19aad0496ae765766d21a89625b80753f3fa1986c024f",
+    "density-discriminator.json.gz": "6d9a67e3d43b5a2dd5ebde57383304603b3e4213e37ec12c3e62c1f2d2c37bb6",
+    "foreground-validation.json": "ffe5f95d237241eb4912c56faae8c11b04d6f4364aaaf89abe7fbbee0359e03c",
+    "interval-analysis.json": "c580e5467873de81c23b3add413c6f753d2e84a85ac10ca6f62dcee177d3670b",
+    "p3-alpha-analysis.json": "715f81d6d485dfdb6c6e9bbf50b8f65f8f4a5fc55a476992be3e0e91dc3a36dd",
+    "p3-routing.json.gz": "3d62a8411939927479f14db975498a92e20d15c37e59453f904437d66c2ef400"
+  },
+  "negativeControls": {
+    "bestResiduals": 77,
+    "constantCoverageCases": 112,
+    "constantCoverageUniqueWords": 3136,
+    "distanceCandidates": 96,
+    "foregroundWords": 58880
+  },
+  "p3": {
+    "alpha": {
+      "0": {
+        "alphaSweepChannels": 24,
+        "emptyStraightIntervals": 2,
+        "frameAccumulationResiduals": 0,
+        "frameAccumulationWords": 256
+      },
+      "1": {
+        "alphaSweepChannels": 24,
+        "emptyStraightIntervals": 2,
+        "frameAccumulationResiduals": 0,
+        "frameAccumulationWords": 256
+      },
+      "2": {
+        "alphaSweepChannels": 24,
+        "emptyStraightIntervals": 0,
+        "frameAccumulationResiduals": 0,
+        "frameAccumulationWords": 256
+      },
+      "3": {
+        "alphaSweepChannels": 24,
+        "emptyStraightIntervals": 0,
+        "frameAccumulationResiduals": 0,
+        "frameAccumulationWords": 256
+      },
+      "4": {
+        "alphaSweepChannels": 24,
+        "emptyStraightIntervals": 0,
+        "frameAccumulationResiduals": 0,
+        "frameAccumulationWords": 256
+      },
+      "5": {
+        "alphaSweepChannels": 24,
+        "emptyStraightIntervals": 0,
+        "frameAccumulationResiduals": 0,
+        "frameAccumulationWords": 256
+      }
+    },
+    "cases": 48,
+    "counts": {
+      "mode0": {
+        "frame1To2Residuals": 144,
+        "heldoutToOriginalP3": 0,
+        "heldoutToOwnBitmap": 24,
+        "heldoutWords": 128,
+        "historicalToOriginalP3": 0,
+        "historicalToOwnBitmap": 15,
+        "historicalWords": 128,
+        "oldFrame1Residuals": 0
+      },
+      "mode1": {
+        "frame1To2Residuals": 144,
+        "heldoutToOriginalP3": 0,
+        "heldoutToOwnBitmap": 24,
+        "heldoutWords": 128,
+        "historicalToOriginalP3": 0,
+        "historicalToOwnBitmap": 15,
+        "historicalWords": 128
+      },
+      "mode2": {
+        "frame1To2Residuals": 144,
+        "heldoutToOriginalP3": 24,
+        "heldoutToOwnBitmap": 0,
+        "heldoutWords": 128,
+        "historicalToOriginalP3": 15,
+        "historicalToOwnBitmap": 0,
+        "historicalWords": 128
+      },
+      "mode3": {
+        "frame1To2Residuals": 144,
+        "heldoutToOriginalP3": 24,
+        "heldoutToOwnBitmap": 0,
+        "heldoutWords": 128,
+        "historicalToOriginalP3": 15,
+        "historicalToOwnBitmap": 0,
+        "historicalWords": 128
+      },
+      "mode4": {
+        "frame1To2Residuals": 144,
+        "heldoutToOwnBitmap": 0,
+        "heldoutWords": 128,
+        "historicalToOwnBitmap": 0,
+        "historicalWords": 128,
+        "oldFrame1Residuals": 0
+      },
+      "mode5": {
+        "frame1To2Residuals": 144,
+        "heldoutToOwnBitmap": 0,
+        "heldoutWords": 128,
+        "historicalToOwnBitmap": 0,
+        "historicalWords": 128
+      }
+    },
+    "intervalCounts": {
+      "combinedEmpty": 7,
+      "nonzeroAlpha": 28,
+      "p3Empty": 7,
+      "sRGBEmpty": 0
+    },
+    "runs": 2
+  },
+  "scope": "Diagnostic conditional joins, not a fitted correction or automatic native producer. Historical residuals retained. New constant-alpha sweep and rejected candidates are separately retained negative evidence.",
+  "sources": {
+    "evidence/qualification/native-display-edr-v1/receipt.json": "b40bb4bbbf502174122fb3430f6fd4dfcd4bf696ee03c131292607964e555076",
+    "evidence/qualification/native-spatial-density-v1/readbacks.json.gz": "c2f8aaff026284a488c84d1865685cc29cd7fe0fde2b69512aad393878de8a5c",
+    "evidence/qualification/native-spatial-density-v1/receipt.json": "ff3fbabfd823228cd6b3becdb7a2b6bcf7b0c8d03670a1d015adac725ef973d9",
+    "native/background-v1/spatial.py": "a496787c505b71638f048fb08b80fcc977431cec1b79ad6553d0dfb413b288ed",
+    "native/compositor-lineage-v1/blend.py": "48dfd3edcd4d3475ba3fb57c8465df7ffa4aa71dfd1c7e0808db61b6f19f0665",
+    "native/foreground-v1/edge.py": "36650004d007e9d5e6aafaa05485330ddf1f2ca2403a88fa17c63be9a4daa41f",
+    "native/residual-discriminator-v1/Discriminator.swift": "850a73aa45530107095cb930fd1ae615d53a3a9d9712b3c38902241a73d97658",
+    "native/residual-discriminator-v1/P3Routes.m": "9d36bfad322ecf1d3ce969ed173b7fad097b470c01b324919f6941f2eb5915f4",
+    "native/residual-discriminator-v1/candidate_analysis.py": "532b99663bf508913face04cf56dd9069ab19aca14d5181ae94bf70457f17a81",
+    "native/residual-discriminator-v1/capture_density.py": "52a5a6f5d27bce9f291d5336b30ee9bf449cd38cf1ad2ba41239bd4cb35e0585",
+    "native/residual-discriminator-v1/capture_p3.py": "c7f0f863bfc6a6ec2c185c833247d1ac76d14bbcce24949f3992b81dadf42973",
+    "native/residual-discriminator-v1/coverage.py": "a6d14ee592f70150ee2ed1556744d7e812c9470dbbf602000ebdda9e716e2994",
+    "native/residual-discriminator-v1/foreground_validation.py": "1ce2a114971460e8eb316dc7454a73c27d57247d6da05ef36b4dd0ebe185a3c1",
+    "native/residual-discriminator-v1/interval_analysis.py": "99b6629ffc2e2cf6ba123c00fd1778688bd2cf48196f4e5435e28fbeb66a56d2",
+    "native/residual-discriminator-v1/p3_alpha_analysis.py": "842e640257b71d4a908246eea13cdaa3cc94cf4fb2c5142f11909e69df6b16ec",
+    "native/residual-discriminator-v1/verify.py": "ed1d3b6fe87bff042ca08f5f07d722b53588d3d641ea50f8380a936bfc12a267",
+    "native/spatial-frame-v1/Feedback.swift": "fc8e6dc1be1be46f957f49eb97166e671fcb21ec0a9b67a3fcf79593b2bd4837",
+    "native/spatial-frame-v1/density.py": "1d14e92e5e714c657dd576d62fd0131bbf89f5faa18df9a846b66ec7ca658f90",
+    "native/spatial-frame-v1/feedback.py": "d77d78de2da67b6f876cbbc71207cfedb6e511a9730fa807996f060eaf5c6d1c"
+  },
+  "target": "25F80 / Apple M2 / G14G"
+}

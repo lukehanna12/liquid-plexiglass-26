@@ -95,6 +95,7 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/spatial-repeat-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
