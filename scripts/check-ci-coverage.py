@@ -64,6 +64,10 @@ pinned_cross_stage = "PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historica
 assert got[pinned_cross_stage] == 1 and got[historical_cross_stage] == 0
 logical_got = got.copy()
 logical_got[historical_cross_stage] += logical_got.pop(pinned_cross_stage)
+historical_structural = "PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"
+pinned_structural = "PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py --structural"
+assert got[pinned_structural] == 1 and got[historical_structural] == 0
+logical_got[historical_structural] += logical_got.pop(pinned_structural)
 assert all(logical_got[c] >= n for c,n in want.items()), want-logical_got
 assert uploads(old["portable"]) == sum((uploads(new[k]) for k in LANES), Counter())
 # Restore the one-to-one logical group assignment of each original WebGPU
@@ -111,7 +115,7 @@ assert steps(after).count("- run: node scripts/native-cross-stage-v1-gpu-check.m
 assert logical_got[historical_cross_stage]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1-supplement/verify.py"]==1
-assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"]==1
+assert logical_got[historical_structural]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/final_audit.py"]==0
 
