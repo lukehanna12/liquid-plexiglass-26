@@ -1,0 +1,165 @@
+{
+  "cases": 24,
+  "degenerateGradientSamples": 4,
+  "details": [
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "vertical-0",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "vertical-1",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "vertical-2",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "vertical-3",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "horizontal-0",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "horizontal-1",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "horizontal-2",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "horizontal-3",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "diagonal-0",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "diagonal-1",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "diagonal-2",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "diagonal-3",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1228,
+      "name": "point-0",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1228,
+      "name": "point-1",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1228,
+      "name": "point-2",
+      "separateNormalResiduals": 47
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1228,
+      "name": "point-3",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "split-0",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "split-1",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "split-2",
+      "separateNormalResiduals": 99
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "split-3",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "offset-0",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "offset-1",
+      "separateNormalResiduals": 0
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "offset-2",
+      "separateNormalResiduals": 7
+    },
+    {
+      "fieldWords": 1536,
+      "gradientWords": 1232,
+      "name": "offset-3",
+      "separateNormalResiduals": 0
+    }
+  ],
+  "excludedEdgeSamples": 1824,
+  "fieldSignedZeroDifferences": 0,
+  "fieldWords": 36864,
+  "fixtureSHA256": "7d12a84911086bd01bacd1df15ca8a443f63209294caa98609a27661851c9c44",
+  "gradientSignedZeroDifferences": 0,
+  "gradientWords": 29552,
+  "separateNormalResiduals": 153,
+  "sourceHashes": {
+    "evidence/qualification/control-explicit-field-producer-v1/FieldProducer.swift": "e9961dc5104891c91388fa7773acc2cea505ddcb91615c02fab2406d1da57dd8",
+    "evidence/qualification/control-explicit-field-producer-v1/geometry-dispatch.ll": "9998c27e10e94795632740a83a1e5992941b6327f98f87e6a7bfab04003b2489",
+    "evidence/qualification/control-explicit-field-producer-v1/geometry-helpers.ll": "628c415ad1427becc5057b5ebe07f06512ecc62a9e7c7c7cddc714549c6a4911",
+    "evidence/qualification/control-explicit-field-producer-v1/observations.json.gz": "2b88c755a0e58d3ea7d744533fff5285ba74217ea4d4eaa3186e43cbeb2d7867",
+    "evidence/qualification/control-explicit-field-producer-v1/sdf_gen_field_lph.ll": "16938dd272123d74af5854e356e8cfe5d497f86c3beec358102168cb832ac5d8",
+    "evidence/qualification/control-explicit-field-producer-v1/sdf_gen_gradients_lph.ll": "a88b200865b02a932da3b89dfc31e5eafd8da9582775d3e96d1b32d22f398462"
+  }
+}

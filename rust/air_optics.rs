@@ -104,6 +104,71 @@ pub fn sampled_sdf_coverage_word_v1(distance: u16, width: u16, opacity: u16) -> 
     }
     Ok(if out == 0x8000 { 0 } else { out })
 }
+// Explicit exported field/gradient shader operands. Not automatic control geometry.
+fn finite_field_half(w: u16) -> Result<f64> {
+    if w & 0x7c00 == 0x7c00 {
+        return Err(Error("finite half word required"));
+    }
+    let x = decode_bgra_half(w & 0x7fff);
+    Ok(if w & 0x8000 != 0 { -x } else { x })
+}
+fn field_half_word(x: f64) -> Result<u16> {
+    let w = crate::output_color::half_bits(x);
+    finite_field_half(w)?;
+    Ok(w)
+}
+pub fn explicit_sdf_field_word_v1(
+    point: [u16; 2],
+    seed: [u16; 2],
+    point_alpha: u16,
+    seed_alpha: u16,
+    threshold: f32,
+    scale: f32,
+    bias: f32,
+) -> Result<[u16; 4]> {
+    let a = finite_field_half(point_alpha)? as f32;
+    let b = finite_field_half(seed_alpha)? as f32;
+    if ![threshold, scale, bias].iter().all(|v| v.is_finite())
+        || !(0. ..=1.).contains(&a)
+        || !(0. ..=1.).contains(&b)
+    {
+        return Err(Error("invalid explicit field operands"));
+    }
+    let x = f32::from(point[0]) - f32::from(seed[0]);
+    let y = f32::from(point[1]) - f32::from(seed[1]);
+    let d = (x * x + y * y).sqrt() * if a > threshold { -1. } else { 1. };
+    let z = ((d + 0.5) - b) * scale + bias;
+    Ok([field_half_word(f64::from(z))?, 0, 0, 0x3c00])
+}
+pub fn explicit_sdf_gradient_word_v1(
+    distance: [u16; 5],
+    scale: f32,
+    bias: f32,
+    normal_scale: f32,
+    normal_bias: f32,
+) -> Result<[u16; 4]> {
+    if ![scale, bias, normal_scale, normal_bias]
+        .iter()
+        .all(|v| v.is_finite())
+    {
+        return Err(Error("invalid explicit gradient operands"));
+    }
+    let [c, l, r, u, d] = distance.map(finite_field_half);
+    let (c, l, r, u, d) = (c?, l?, r?, u?, d?);
+    let x = r - l;
+    let y = u - d;
+    let n = (x * x + y * y).sqrt();
+    if n <= 0. {
+        return Err(Error("degenerate gradient unresolved"));
+    }
+    let ns = finite_field_half(field_half_word(f64::from(normal_scale))?)?;
+    let nb = finite_field_half(field_half_word(f64::from(normal_bias))?)?;
+    let lane = |z: f64| -> Result<u16> {
+        field_half_word(ns * finite_field_half(field_half_word(z / n)?)? + nb)
+    };
+    let z = (c as f32) * scale + bias;
+    Ok([field_half_word(f64::from(z))?, lane(x)?, lane(y)?, 0x3c00])
+}
 fn matrix(rows: [[f64; 4]; 3], rgb: [f64; 3], scale: f64) -> [f64; 3] {
     rows.map(|r| scale * (r[0] * rgb[0] + r[1] * rgb[1] + r[2] * rgb[2]) + r[3])
 }

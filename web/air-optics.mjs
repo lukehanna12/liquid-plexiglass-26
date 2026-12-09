@@ -35,6 +35,28 @@ export function sampledSdfCoverageWordV1(distanceWord,derivativeWidthWord,opacit
  if(decodeBinary16(out)>1)throw RangeError("Outside observed sampled SDF coverage domain");
  return out===0x8000?0:out;
 }
+// Exported native field/gradient routes with independently resolved seed and
+// neighbor operands. These are not the specialized control-image producers.
+const finiteHalfWordV1=w=>{if(!Number.isInteger(w)||w<0||w>65535||!Number.isFinite(decodeBinary16(w)))throw RangeError("Finite half word required");return decodeBinary16(w);};
+const fieldHalfV1=x=>{const w=binary16Bits(x);if(!Number.isFinite(decodeBinary16(w)))throw RangeError("Half result exhausted");return w;};
+export function explicitSdfFieldWordV1(point,seed,pointAlpha,seedAlpha,threshold,scale,bias){
+ if(![point,seed].every(v=>Array.isArray(v)&&v.length===2&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=65535))||![threshold,scale,bias].every(x=>Number.isFinite(Math.fround(x))))throw RangeError("Explicit finite field operands required");
+ const a=finiteHalfWordV1(pointAlpha),b=finiteHalfWordV1(seedAlpha),f=Math.fround;
+ if(a<0||a>1||b<0||b>1)throw RangeError("Outside explicit alpha domain");
+ const dx=f(point[0]-seed[0]),dy=f(point[1]-seed[1]);
+ const d=f(Math.sqrt(f(f(dx*dx)+f(dy*dy))))*(a>f(threshold)?-1:1);
+ const z=f(f(f(f(d+.5)-b)*f(scale))+f(bias));
+ return [fieldHalfV1(z),0,0,0x3c00];
+}
+export function explicitSdfGradientWordV1(center,left,right,up,down,scale,bias,normalScale,normalBias){
+ const [c,l,r,u,d]=[center,left,right,up,down].map(finiteHalfWordV1),f=Math.fround;
+ if(![scale,bias,normalScale,normalBias].every(x=>Number.isFinite(f(x))))throw RangeError("Explicit finite gradient operands required");
+ const x=f(r-l),y=f(u-d),n=Math.sqrt(x*x+y*y);
+ if(!(n>0))throw RangeError("Degenerate gradient is unresolved");
+ const hs=finiteHalfWordV1(fieldHalfV1(f(normalScale))),hb=finiteHalfWordV1(fieldHalfV1(f(normalBias)));
+ const v=[x,y].map(z=>fieldHalfV1(hs*finiteHalfWordV1(fieldHalfV1(z/n))+hb));
+ return [fieldHalfV1(f(f(f(scale)*c)+f(bias))),...v,0x3c00];
+}
 // Two observed 25F80 terminal zero-width ramps: active window and clock text.
 // The positive-side limiting step is analytic; exact equality is portable.
 const materializationBlurStep=u=>{const p=u.faceOpacity,[a,b,c,d]=u.blurWeights,[x,y,z,w]=u.blurDistances,k=p*(.2+.3*p);return p>0&&a===p&&x<y&&y===-p&&z===0&&w===0&&c===0&&b>0&&d<0&&Math.abs(b-(p-k))<=.002*p&&Math.abs(d+k)<=.002*p;};
