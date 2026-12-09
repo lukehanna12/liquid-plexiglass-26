@@ -401,7 +401,7 @@ pub(crate) fn render_finite_spatial_frame(
     let finite = |v: &[f64]| v.iter().all(|v| v.is_finite());
     let valid_source = |v: &[u16]| {
         v.chunks_exact(4)
-            .all(|p| p[3] <= 0x3c00 && p[..3].iter().all(|&w| w <= p[3]))
+            .all(|p| p[3] <= 0x3c00 && p[..3].iter().all(|&w| w <= bits(2. * value(p[3]))))
     };
     let rate = view.density * view.magnification;
     if view.samples != 1

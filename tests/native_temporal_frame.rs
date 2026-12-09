@@ -248,7 +248,11 @@ fn visit(a: &[&str]) -> Option<ResolvedTemporalVisit> {
         ],
     })
 }
-fn replay_spatial_frames(data: &str, strengthening: bool) -> (usize, usize, usize, usize) {
+fn replay_spatial_frames(
+    data: &str,
+    strengthening: bool,
+    cross_stage: bool,
+) -> (usize, usize, usize, usize) {
     let e = Effect::new(
         "temporal",
         [0., 0., 64., 4.],
@@ -267,6 +271,9 @@ fn replay_spatial_frames(data: &str, strengthening: bool) -> (usize, usize, usiz
     let source_rect = [-96., -14., 256., 32.];
     let mut state = resolved_temporal_zero(0.).unwrap();
     let (mut stages, mut tracks, mut sources, mut initials) = (vec![], vec![], vec![], vec![]);
+    let mut palette: Vec<[u16; 4]> = vec![];
+    let mut color_words = 0;
+    let mut output_words = 0;
     let lines: Vec<_> = data.lines().collect();
     let (mut i, mut frames, mut total, mut changes, mut captures) = (0, 0, 0, 0, 0);
     while i < lines.len() {
@@ -279,10 +286,61 @@ fn replay_spatial_frames(data: &str, strengthening: bool) -> (usize, usize, usiz
                 tracks.clear();
                 sources.clear();
                 initials.clear();
+                assert!(palette.is_empty());
+            }
+            "P" => {
+                use liquid_plexiglass_26::optics::bindings::{
+                    resolved_material_color, ResolvedMaterialColorSpace,
+                };
+                assert!(cross_stage);
+                let input: [f32; 4] = a[2]
+                    .split(',')
+                    .map(|w| f32::from_bits(u32::from_str_radix(w, 16).unwrap()))
+                    .collect::<Vec<_>>()
+                    .try_into()
+                    .unwrap();
+                let expected: Vec<u32> = a[3]
+                    .split(',')
+                    .map(|w| u32::from_str_radix(w, 16).unwrap())
+                    .collect();
+                let space = match a[1] {
+                    "0" => ResolvedMaterialColorSpace::Srgb,
+                    "1" => ResolvedMaterialColorSpace::Linear,
+                    "2" => ResolvedMaterialColorSpace::P3,
+                    _ => panic!("unknown space"),
+                };
+                let v = resolved_material_color(space, input, &[], None)
+                    .unwrap()
+                    .linear_rgba;
+                assert_eq!(v.map(f32::to_bits).as_slice(), expected);
+                color_words += 4;
+                palette.push([v[0] * v[3], v[1] * v[3], v[2] * v[3], v[3]].map(half32));
             }
             "I" => {
-                initials.push(words(a[2]));
-                sources.push(words(a[3]));
+                let initial = words(a[2]);
+                let source = words(a[3]);
+                if cross_stage {
+                    assert_eq!(palette.len(), 24);
+                    let layout = |w: usize, h: usize, salt: usize| {
+                        (0..w * h)
+                            .flat_map(|i| {
+                                let x = i % w;
+                                let y = i / w;
+                                palette[(x * 3 + y * 5 + salt + (x * y) % 7) % palette.len()]
+                            })
+                            .collect::<Vec<_>>()
+                    };
+                    let i = layout(64, 4, 11);
+                    let s = layout(32, 32, 0);
+                    assert_eq!(i, initial);
+                    assert_eq!(s, source);
+                    initials.push(i);
+                    sources.push(s);
+                    palette.clear();
+                } else {
+                    initials.push(initial);
+                    sources.push(source);
+                }
             }
             "S" => stages.push(stage(&a)),
             "T" => tracks.push(ResolvedTemporalTrack {
@@ -394,10 +452,43 @@ fn replay_spatial_frames(data: &str, strengthening: bool) -> (usize, usize, usiz
                     assert_eq!(got, expected, "{} stage {}", a[1], j);
                     total += got.len();
                 }
+                if cross_stage {
+                    use liquid_plexiglass_26::output_color::{
+                        encode_fixed_attachment, AttachmentSourceFormat, Format,
+                    };
+                    let d: Vec<_> = lines[i].split('\t').collect();
+                    i += 1;
+                    assert_eq!(d[0], "D");
+                    let fmt = [
+                        Format::Rgba16Float,
+                        Format::Bgra8Unorm,
+                        Format::Bgra8UnormSrgb,
+                        Format::Bgra10Xr,
+                        Format::Bgra10XrSrgb,
+                    ][d[1].parse::<usize>().unwrap()];
+                    let src: Vec<u8> = frame
+                        .rgba
+                        .iter()
+                        .flat_map(|c| c.map(half))
+                        .flat_map(u16::to_le_bytes)
+                        .collect();
+                    assert_eq!(
+                        encode_fixed_attachment(&src, AttachmentSourceFormat::Rgba16Float, fmt)
+                            .unwrap(),
+                        bytes(d[2]),
+                        "{} drawable",
+                        a[1]
+                    );
+                    output_words += src.len() / 2;
+                }
                 frames += 1;
             }
             _ => panic!("unknown record"),
         }
+    }
+    if cross_stage {
+        assert_eq!(color_words, 1536);
+        assert_eq!(output_words, 57344);
     }
     (frames, total, changes, captures)
 }
@@ -406,6 +497,7 @@ fn resolved_time_to_spatial_attachments() {
     assert_eq!(
         replay_spatial_frames(
             include_str!("../evidence/qualification/native-temporal-frame-v1/fixture.tsv"),
+            false,
             false
         ),
         (56, 229376, 24, 56)
@@ -416,6 +508,7 @@ fn observed_animation_strengthening_spatial_attachments() {
     let (frames, total, changes, captures) = replay_spatial_frames(
         include_str!("../evidence/qualification/native-animation-strengthening-v1/frames.tsv"),
         true,
+        false,
     );
     assert!(frames >= 56 && changes > 8);
     assert_eq!(total, frames * 4096);
@@ -549,4 +642,35 @@ fn new_mounted_transaction_checkpoint_corpus() {
         count += 1;
     }
     assert_eq!(count, 1374);
+}
+
+fn half32(x: f32) -> u16 {
+    let w = x.to_bits();
+    let sign = ((w >> 16) & 0x8000) as u16;
+    let e = ((w >> 23) & 255) as i32 - 127;
+    assert!(e <= 15);
+    if e < -25 {
+        return sign;
+    }
+    let m = (w & 0x7fffff) | 0x800000;
+    let shift = if e >= -14 { 13 } else { -e - 1 };
+    let q = m >> shift;
+    let r = m & ((1 << shift) - 1);
+    let mid = 1 << (shift - 1);
+    let q = q + u32::from(r > mid || (r == mid && q & 1 != 0));
+    sign | if e >= -14 {
+        (((e + 15) << 10) as u32 + q - 1024) as u16
+    } else {
+        q as u16
+    }
+}
+#[test]
+fn public_color_time_optics_drawable_chain() {
+    let (frames, words, changes, captures) = replay_spatial_frames(
+        include_str!("../evidence/qualification/native-cross-stage-v1/fixture.tsv"),
+        false,
+        true,
+    );
+    assert_eq!((frames, words, captures), (56, 229376, 56));
+    assert!(changes > 0);
 }

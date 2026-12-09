@@ -1151,7 +1151,8 @@ async function renderFiniteSpatialFrame(surface,source,viewport,options){
  if(view.samples!==1||view.width%2||view.height%2||view.width>4096||view.height>4096||view.width*view.height>65536)throw RangeError("Finite spatial route requires explicit even final-pixel quads");
  if(!finiteSpatial||!Array.isArray(finiteSpatial.sources??[]))throw RangeError("Invalid finite spatial sources");
  const resources=[source,...(finiteSpatial.sources??[])];
- const validOriginal=words=>words.every((v,i)=>v<=words[i-i%4+3]&&words[i-i%4+3]<=0x3c00);
+ // Pass 34: explicitly premultiplied nonnegative extended-linear source (up to 2x alpha).
+ const validOriginal=words=>words.every((v,i)=>{const a=words[i-i%4+3];return a<=0x3c00&&v<=(i%4===3?a:binary16Bits(2*decodeBinary16(a)));});
  if(resources.length>16||!resources.every(s=>s instanceof AirMipSource&&s.sampling==="native-half"&&s.count===1&&s.width===32&&s.height===32&&validOriginal(s[gpuTransport]().words)))throw RangeError("Finite spatial original premultiplied source required");
  const initial=finiteSpatial.initial;
  if(!(initial instanceof Uint16Array)||initial.length!==view.width*view.height*4||!validOriginal(initial))throw RangeError("Invalid initial half attachment");

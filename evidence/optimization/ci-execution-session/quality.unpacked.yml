@@ -93,6 +93,8 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/spatial-repeat-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
       - run: python3 native/interactive-v1/verify.py
@@ -303,6 +305,8 @@ jobs:
       - run: node scripts/native-display-edr-v1-gpu-check.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/native-display-present-v1-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/native-cross-stage-v1-gpu-check.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/shell-gpu-check.mjs
         if: matrix.group == 'shell'
