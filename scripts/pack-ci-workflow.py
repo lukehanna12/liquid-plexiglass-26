@@ -196,7 +196,7 @@ def build():
             for n, task in enumerate(lane):
                 out.extend(task_steps(task,n))
             out.append("")
-    assert len(names) == 39
+    assert len(names) == 43
     final = jobs["qualify-private-release"]
     final = re.sub(r"(?m)^    needs: \[.*\]$", "    needs: [" + ", ".join(names) + "]", final, count=1)
     out.extend(["  qualify-private-release:", final.rstrip(),""])
