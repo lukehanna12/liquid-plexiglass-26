@@ -1,0 +1,24 @@
+glass_background_sdf_lpf
+glass_background_sdf_lph
+glass_background_sdf_no_bleed_lpf
+glass_background_sdf_no_bleed_lph
+glass_foreground_sdf_lpf
+glass_foreground_sdf_lph
+sdf_filter_vert_lpf
+sdf_filter_vert_lph
+sdf_gen_field_lpf
+sdf_gen_field_lph
+sdf_gen_gradients_lpf
+sdf_gen_gradients_lph
+variable_blur_vert_lpf
+variable_blur_vert_lph
+missing TimgA2Xhfcu_Iscd
+missing TimgA2Xhfcu_Irsd
+ATTR glass_background_no_bleed_lph position 0 6 true
+ATTR glass_background_no_bleed_lph texcoord0 1 4 true
+ATTR glass_background_no_bleed_lph texcoord1 2 4 true
+{"fragment":"glass_background_no_bleed_lph","fragmentArguments":[{"access":0,"active":true,"dataType":16,"index":3,"name":"source_texture","textureType":2,"type":2},{"access":0,"active":true,"dataType":16,"index":4,"name":"sdf_texture","textureType":2,"type":2},{"access":0,"active":true,"alignment":16,"dataType":1,"index":1,"members":[{"name":"displacement_mat","offset":0,"type":6},{"name":"inner_refraction_amount","offset":16,"type":3},{"name":"inner_refraction_inv_height","offset":20,"type":3},{"name":"outer_refraction_amount","offset":24,"type":3},{"name":"outer_refraction_inv_height","offset":28,"type":3},{"name":"refraction_threshold0","offset":32,"type":3},{"name":"refraction_threshold1","offset":36,"type":3},{"name":"blur_radius","offset":40,"type":3},{"name":"edge_bleed_blur_radius","offset":44,"type":3},{"name":"edge_bleed_amount","offset":48,"type":3},{"name":"edge_bleed_inv_height","offset":52,"type":3},{"name":"shadow_amount","offset":56,"type":3},{"name":"shadow_inv_height","offset":60,"type":3},{"name":"shadow_offset","offset":64,"type":4},{"name":"shadow_blur_radius","offset":72,"type":3},{"name":"shadow_inv_radius","offset":76,"type":3},{"name":"face_cm0","offset":80,"type":19},{"name":"face_cm1","offset":88,"type":19},{"name":"face_cm2","offset":96,"type":19},{"name":"bleed_cm0","offset":104,"type":19},{"name":"bleed_cm1","offset":112,"type":19},{"name":"bleed_cm2","offset":120,"type":19},{"name":"shadow_cm0","offset":128,"type":19},{"name":"shadow_cm1","offset":136,"type":19},{"name":"shadow_cm2","offset":144,"type":19},{"name":"shadow_contribution","offset":152,"type":3},{"name":"shadow_face_opacity","offset":156,"type":3},{"name":"blur_alpha0","offset":160,"type":16},{"name":"blur_alpha1","offset":162,"type":16},{"name":"blur_alpha2","offset":164,"type":16},{"name":"blur_alpha3","offset":166,"type":16},{"name":"blur_dist0","offset":168,"type":16},{"name":"blur_dist1","offset":170,"type":16},{"name":"blur_dist2","offset":172,"type":16},{"name":"blur_dist3","offset":174,"type":16},{"name":"edge_bleed_dist0","offset":176,"type":16},{"name":"edge_bleed_dist1","offset":178,"type":16},{"name":"edge_bleed_opacity","offset":180,"type":16},{"name":"face_opacity","offset":182,"type":16},{"name":"bleed_darken","offset":184,"type":17},{"name":"shadow_dist_offset","offset":188,"type":16},{"name":"shadow_opacity","offset":190,"type":16},{"name":"refraction_opacity","offset":192,"type":16},{"name":"holding_tone_opacity","offset":194,"type":16},{"name":"sdr_shadow_dist0","offset":196,"type":16},{"name":"sdr_shadow_dist1","offset":198,"type":16},{"name":"clamp_limit","offset":200,"type":16},{"name":"preserve_hue","offset":202,"type":16},{"name":"sdr_white_value","offset":204,"type":16},{"name":"x86_workaround","offset":206,"type":16},{"name":"complex_refraction","offset":208,"type":16}],"name":"u","size":224,"type":0},{"access":0,"active":true,"alignment":4,"dataType":16,"index":6,"name":"edr_scale","size":2,"type":0}],"vertex":"variable_blur_vert_lph","vertexArguments":[{"access":0,"active":true,"alignment":4,"dataType":1,"index":30,"name":"vertexBuffer.0","size":48,"type":0},{"access":0,"active":true,"alignment":16,"dataType":15,"index":2,"name":"mvp_matrix","size":64,"type":0},{"access":0,"active":true,"alignment":16,"dataType":6,"index":3,"name":"texmat","size":16,"type":0}]}
+ATTR glass_background_sdf_no_bleed_lph position 0 6 true
+ATTR glass_background_sdf_no_bleed_lph sdf_uv 1 4 true
+ATTR glass_background_sdf_no_bleed_lph src_uv 2 4 true
+{"fragment":"glass_background_sdf_no_bleed_lph","fragmentArguments":[{"access":0,"active":true,"dataType":16,"index":3,"name":"source_texture","textureType":2,"type":2},{"access":0,"active":true,"alignment":16,"dataType":1,"index":1,"members":[{"name":"sdf","offset":0,"type":1},{"name":"glass","offset":48,"type":1}],"name":"u","size":272,"type":0},{"access":0,"active":true,"alignment":4,"dataType":16,"index":6,"name":"edr_scale","size":2,"type":0}],"vertex":"sdf_filter_vert_lph","vertexArguments":[{"access":0,"active":true,"alignment":4,"dataType":1,"index":30,"name":"vertexBuffer.0","size":48,"type":0},{"access":0,"active":true,"alignment":16,"dataType":15,"index":2,"name":"mvp_matrix","size":64,"type":0},{"access":0,"active":false,"alignment":16,"dataType":6,"index":3,"name":"texmat","size":16,"type":0}]}
