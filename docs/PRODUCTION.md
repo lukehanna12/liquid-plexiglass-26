@@ -23,7 +23,7 @@ no runtime dependencies and contains ESM modules, TypeScript declarations,
 the WGSL assets and the local studio. A private npm tarball can be installed
 offline using `npm install /path/to/package.tgz`. The Rust crate is
 dependency-free; extract the private crate archive and use a Cargo path
-dependency on that directory. Both publication flags remain disabled.
+dependency on that directory. The source npm and Cargo publication flags remain disabled. A separate quality-triggered GitHub workflow stages and publishes the qualified public npm consumer package as @lukehanna12/liquid-plexiglass-26; it does not publish the Rust crate or private source repository.
 
 For direct browser integration, use `npm run build:browser` from the source
 checkout and serve the entire output directory over HTTPS or localhost.
@@ -79,8 +79,7 @@ be validated by their host. No support claim for arbitrary GPU drivers.
 After passing the checks, run `npm run build:private-release` on a clean
 committed source tree. The output contains the npm tarball, Rust crate,
 browser bundle and manifest.json with source commit and SHA-256 of each
-file. No registry publish, public site promotion or package signing is
-performed. The quality workflow builds and retains the same artifacts
+file. The private artifact builder itself performs no registry publish, public site promotion or package signing. The separate GitHub npm workflow consumes the successful exact-commit distribution and release receipt, verifies the installed public package, and advances latest-qualified monotonically by the qualified run number. The quality workflow builds and retains the same artifacts
 with private repository access controls. Verify manifest hashes before
 using or archiving a distribution. The artifact set is source-bound;
 bit-for-bit identical archives across unrelated toolchains are not

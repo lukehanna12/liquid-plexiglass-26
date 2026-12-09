@@ -2,7 +2,7 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: 0.1.0-rc.6 private standalone release.** Qualification is governed solely by the six-gate contract and the source-bound verification workflow. Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: 0.1.0-rc.6 private standalone release.** Qualification is governed solely by the six-gate contract and the source-bound verification workflow. Target: macOS 26.5.1, build 25F80, Apple M2/G14G. Private source and distribution artifacts remain scoped to the source repository; a separate quality-triggered workflow publishes the qualified public GitHub npm package. No site deployment is performed.
 
 ## Start from the private source checkout
 - Node 22+; Rust stable; Python 3.11+. Install pinned development dependencies with `npm ci --ignore-scripts`.
@@ -54,11 +54,11 @@ The low-level library includes signed extended-sRGB transfer, standalone ColorSy
 
 ## Private package distribution
 
-Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. No registry publication is enabled. TypeScript declarations cover all four package entrypoints. See [private production integration](docs/PRODUCTION.md) for backend policies, installation checks and source-bound artifact assembly.
+Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. The source tarball remains private. The separate qualified GitHub npm workflow publishes the public consumer package as @lukehanna12/liquid-plexiglass-26 on https://npm.pkg.github.com, advancing latest-qualified only after trusted exact-commit qualification and independent installed-package verification. TypeScript declarations cover all four package entrypoints. See [private production integration](docs/PRODUCTION.md) for backend policies, installation checks and source-bound artifact assembly.
 
 ## Evidence and limits
 
-The overarching research objective is complete native render-state equivalence across space, time and interaction for the pinned native target, excluding authored extensions. Track the immutable baseline and remaining operation-level uncertainty in the [native recovery ledger](docs/NATIVE_RENDER_STATE.md). A passing release is not proof of research closure.
+The overarching research objective is complete native render-state equivalence across space, time and interaction for the pinned native target, excluding authored extensions. Track the immutable baseline and remaining operation-level uncertainty in the [native recovery ledger](docs/NATIVE_RENDER_STATE.md). A passing release is not proof of research closure. See the [Pass 35 non-certification report](docs/PASS35_NON_CERTIFICATION.md) for the final independent audit of the pinned research revision.
 - [Scoped release gate](docs/RELEASE-GATE.md)
 - [Pinned no-regression baseline and non-native register](evidence/release-baseline.json)
 - [RC6 qualification](docs/QUALIFICATION-RC6.md)

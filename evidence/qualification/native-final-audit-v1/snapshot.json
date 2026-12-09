@@ -1,0 +1,1142 @@
+{
+  "addedPaths": [
+    "docs/PASS35_NON_CERTIFICATION.md",
+    "native/observation/final_audit.py",
+    "evidence/qualification/native-final-audit-v1/snapshot.json",
+    "evidence/qualification/native-final-audit-v1/report.json",
+    "evidence/qualification/native-final-audit-v1/cross-stage-physical.json",
+    "evidence/qualification/native-final-audit-v1/drawable-physical.json",
+    "evidence/qualification/native-final-audit-v1/general-physical.json",
+    "evidence/qualification/native-final-audit-v1/local-replay.json"
+  ],
+  "allFilesSHA256": "1802912f0e83a06c02a1cc72fefe443be107a3ac6df4e9f3eafb92a727d51136",
+  "base": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+  "baseTree": "21ae92c60c7efde1c52cb9a24db00487a0ba0766",
+  "directories": {
+    ".github": {
+      "bytes": 182394,
+      "files": 2,
+      "sha256": "289e3dac1f73fc42d397c80cf7e230e9bf372161e0d2757959d76670ffbceea6"
+    },
+    ".gitignore": {
+      "bytes": 88,
+      "files": 1,
+      "sha256": "bfe3f400530f3237a6812b3bb6519e304e4faeb0b6e54537d4bbed5d6062c197"
+    },
+    "AGENTS.md": {
+      "bytes": 1824,
+      "files": 1,
+      "sha256": "1c4c9a7ca2d325abf96a130c0ec8632e7f6548958f9ed47e8a0bff7085f966c3"
+    },
+    "CHANGELOG.md": {
+      "bytes": 4760,
+      "files": 1,
+      "sha256": "dff26bad57ad6337d67828ee101823b01b78ac4f38416de4c730a74266845c40"
+    },
+    "Cargo.lock": {
+      "bytes": 169,
+      "files": 1,
+      "sha256": "c1d57d15850f1f4cd0698d9a8b2aec246a3f8b8c2425947a7587f53e3ddc8fa4"
+    },
+    "Cargo.toml": {
+      "bytes": 534,
+      "files": 1,
+      "sha256": "a2b72b9f0506a8bab1a2394354e225b06dc363aed7eddc6e74f0f6564697a8a3"
+    },
+    "README.md": {
+      "bytes": 11514,
+      "files": 1,
+      "sha256": "701fdcad3701f02c9a939053233aa14425a8719ad45f0c866ce7e4b6418ada27"
+    },
+    "benchmarks": {
+      "bytes": 41376281,
+      "files": 1302,
+      "sha256": "e1585895d51f2498878726d6ba3ad1ae48d5238d1deb76277f0eda415d60a69a"
+    },
+    "demo": {
+      "bytes": 8998,
+      "files": 5,
+      "sha256": "c5dcd714bdfbf83b5896f5ed61622fd158c762a5bb517e49057d976f7a447b63"
+    },
+    "docs": {
+      "bytes": 830682,
+      "files": 97,
+      "sha256": "4055e606fa487d38897212df6ec3a060aaaa89ab0d504eed5519d74788ef3abe"
+    },
+    "evidence": {
+      "bytes": 539303805,
+      "files": 4234,
+      "sha256": "45638b3a31867bb300bde660358181539c26666e338d659f3ff479c7e0c75b62"
+    },
+    "extensions.json": {
+      "bytes": 539,
+      "files": 1,
+      "sha256": "a35476008c8d67b4a8bb11f3ffe8976c47cce22a672dd3ffcd4aa112da0cc831"
+    },
+    "native": {
+      "bytes": 2056001,
+      "files": 397,
+      "sha256": "9a2a6411165c428d958d3e44735b282fe561df63faceb9535b88b727eb2d5947"
+    },
+    "package-lock.json": {
+      "bytes": 16647,
+      "files": 1,
+      "sha256": "1f5bc1cc145d7770137927035e6428b478f8829945260d9f69af3f30b0134818"
+    },
+    "package.json": {
+      "bytes": 10763,
+      "files": 1,
+      "sha256": "20a4c2d8bd1b26814c3ba7d2d10a98250da931fe630d424cfd9c0fa7278605a5"
+    },
+    "rust": {
+      "bytes": 1020385,
+      "files": 26,
+      "sha256": "ecc7e50495671c60bc391fa511393b44cb9f7c1dcacb3426fe3a470d0ef1dc84"
+    },
+    "scripts": {
+      "bytes": 546630,
+      "files": 156,
+      "sha256": "71e6ab4d6f6dc20490e0326dee3b19c6fdf6443a2525cc7fe28f113102457f73"
+    },
+    "tests": {
+      "bytes": 1303039,
+      "files": 267,
+      "sha256": "aef9c15fac727f1673b1cba8263bffd1372f5d6c64c5dd37b26f8a5d89cb7981"
+    },
+    "types": {
+      "bytes": 145007,
+      "files": 51,
+      "sha256": "34085c611d94647dc6a8c9ccad4f08c17a9413ee7241d61d60dd11973ecef7e1"
+    },
+    "web": {
+      "bytes": 973080,
+      "files": 119,
+      "sha256": "33f41cce58fafaf8403277467f1493d5b6420e7e444698c116e2b8ab5e6e8c81"
+    }
+  },
+  "handoffs": [
+    {
+      "firstCommit": "f8f3089fd5fa365e32a6196d0b7e9e263a325520",
+      "lastCommit": "605ad3ac8228e78f2f4135101bbb6ee461c2d4d5",
+      "path": "docs/PASS19_HANDOFF.md",
+      "revisions": 6,
+      "sha256": "c9dc777c6f6a27fe49ad89ff762e7bfe843ade3e43742a8762e9489217a3fd58"
+    },
+    {
+      "firstCommit": "2d8a0c9404b39ca21df7cd212e90e995fc8fa3d0",
+      "lastCommit": "2d8a0c9404b39ca21df7cd212e90e995fc8fa3d0",
+      "path": "docs/PASS20C_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "65241d4d897c18f392e1714d06fb3b77a8bf458e1c157381a1ab0138bba71782"
+    },
+    {
+      "firstCommit": "66f346cb836122e0e69c5b54cd710ef2339ca835",
+      "lastCommit": "ac7efbc87f4d91a0620102d13c64e58c5a2b1790",
+      "path": "docs/PASS20_HANDOFF.md",
+      "revisions": 2,
+      "sha256": "a51eda7fd883a0ad4ea0ce1e2d06aa2fba37c764111ed12f05366ade3a78f97a"
+    },
+    {
+      "firstCommit": "eed97f3a4f877d594f60d476ec23b603b9fabfbe",
+      "lastCommit": "2b5acb5fc5f45e5f9e069428e568598931c352b9",
+      "path": "docs/PASS21_HANDOFF.md",
+      "revisions": 3,
+      "sha256": "3dfdbb4fc60d00cbabcb6e5e3ddbb67848dc1fc4fe17df7fe5230f244d804bae"
+    },
+    {
+      "firstCommit": "2b5acb5fc5f45e5f9e069428e568598931c352b9",
+      "lastCommit": "2b5acb5fc5f45e5f9e069428e568598931c352b9",
+      "path": "docs/PASS21_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "1197939c59a09ed0636010476761e6f1f3fbe2d8adf24b64b3185c51c6c8b12a"
+    },
+    {
+      "firstCommit": "c03cb065d6e88e80ba439c1cad5e8e1d72e3f72a",
+      "lastCommit": "3085b946cd512aac6e55ea602ec99fc02dd8f9ee",
+      "path": "docs/PASS22_HANDOFF.md",
+      "revisions": 3,
+      "sha256": "2cc66d245ca32d9477c76fb4052be1a4fe3b9773e6601f36b190b15a6573b388"
+    },
+    {
+      "firstCommit": "3085b946cd512aac6e55ea602ec99fc02dd8f9ee",
+      "lastCommit": "3085b946cd512aac6e55ea602ec99fc02dd8f9ee",
+      "path": "docs/PASS22_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "91765c8b639e41014a5bc391e6cb07fd08c94a50cd960ba6df49fcc29b08386c"
+    },
+    {
+      "firstCommit": "1b5071d9e4b07e057e725fe4951d833ab38652a8",
+      "lastCommit": "1b5071d9e4b07e057e725fe4951d833ab38652a8",
+      "path": "docs/PASS23_24_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "139c4e47cb82f23770ac041d5447edf68934570e73a586e8c0c7d52382588f79"
+    },
+    {
+      "firstCommit": "637a3b2e72a1e9a4ec9ccb6778f4ee283ca80c66",
+      "lastCommit": "1b5071d9e4b07e057e725fe4951d833ab38652a8",
+      "path": "docs/PASS23_HANDOFF.md",
+      "revisions": 4,
+      "sha256": "6f2427eea4450fbb537192b56d274e7d70a6b56f7a202e4d2e5271e9946773ab"
+    },
+    {
+      "firstCommit": "e1bdcb52bcd6b4d099935e4001362e37bf77c5ae",
+      "lastCommit": "1b5071d9e4b07e057e725fe4951d833ab38652a8",
+      "path": "docs/PASS24_HANDOFF.md",
+      "revisions": 2,
+      "sha256": "bb80e77e2acd64d30e60ed9d99c74588fe7893f19a943eda43ca24cda399ce0d"
+    },
+    {
+      "firstCommit": "5dcdfe56625d775982baa20a90f5ed3c3e73ff10",
+      "lastCommit": "aa16b4f25dca62c617e12b4d291f2ca89aa8b1b8",
+      "path": "docs/PASS25_HANDOFF.md",
+      "revisions": 2,
+      "sha256": "88987e88013a44f04214c0c77b8f84f01cdb51fc83cc58bcdb30e02229424520"
+    },
+    {
+      "firstCommit": "aa16b4f25dca62c617e12b4d291f2ca89aa8b1b8",
+      "lastCommit": "aa16b4f25dca62c617e12b4d291f2ca89aa8b1b8",
+      "path": "docs/PASS25_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "bce72e3cf41ca67493d797245328c609578e158dce867cc866414538ebbad441"
+    },
+    {
+      "firstCommit": "aad849e276284d8397cf92fc82b5100b17e1834b",
+      "lastCommit": "aad849e276284d8397cf92fc82b5100b17e1834b",
+      "path": "docs/PASS26_27_HOVER_OPTICS_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "cf4a711a37e10d0134905b2325163a08d0b119ca5a61383d51a735291f38f244"
+    },
+    {
+      "firstCommit": "72e2f8e4233a6dd906fc0cf0988b81ccda81e9c3",
+      "lastCommit": "72e2f8e4233a6dd906fc0cf0988b81ccda81e9c3",
+      "path": "docs/PASS26_27_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "be793abc38ec9883e15883e8b515147e917d04f7a187efcd15e8106777422ab2"
+    },
+    {
+      "firstCommit": "255310c1a41e93bc7f09d955088901f1327ad394",
+      "lastCommit": "255310c1a41e93bc7f09d955088901f1327ad394",
+      "path": "docs/PASS26_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "0c35e67050c50b5dc6b99807e03b2146e28bfbf3a9ee4cddaab80686e2823a93"
+    },
+    {
+      "firstCommit": "2526bb1d06d9974c453793f62a65e320e7ecf975",
+      "lastCommit": "d37806dd3f0f3dbc51b031e6e60e8563fe755358",
+      "path": "docs/PASS27_HANDOFF.md",
+      "revisions": 4,
+      "sha256": "e4341f762a0aebe50d8da6adf07a9850b240b0553a5b35253bffec5c0c2ef3bd"
+    },
+    {
+      "firstCommit": "432c61c4ca752967bbe78d957fd526d3101258c9",
+      "lastCommit": "432c61c4ca752967bbe78d957fd526d3101258c9",
+      "path": "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "582a9c7a04591bf70d4b721db616b0a030be6ede2e0947a35a74eeadc20d2fc9"
+    },
+    {
+      "firstCommit": "a64a3167b2fec2b2091deea2dc3a7bc4933abc02",
+      "lastCommit": "a64a3167b2fec2b2091deea2dc3a7bc4933abc02",
+      "path": "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "ec6abc30c545c922e14e0bab7cf0dcefc69e93aecda941387cd803aa4b278c9c"
+    },
+    {
+      "firstCommit": "45739ee2bb1f398fe9b8bacce6703765a062ab00",
+      "lastCommit": "45739ee2bb1f398fe9b8bacce6703765a062ab00",
+      "path": "docs/PASS28_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "a14455c15046ad27414c0df5f4dae5a0027c04330e0e88452d59450494bb4d76"
+    },
+    {
+      "firstCommit": "e36d817d4ceb4b3bbe893c891c2a88a616564d71",
+      "lastCommit": "781ac3b9b832c7c288f2af42c1a67285aa2306aa",
+      "path": "docs/PASS29_HANDOFF.md",
+      "revisions": 2,
+      "sha256": "ccf5e28b9a1dd45e988bbc43320aa0255d0ca470b34c0f1acc9d2f0995598b42"
+    },
+    {
+      "firstCommit": "781ac3b9b832c7c288f2af42c1a67285aa2306aa",
+      "lastCommit": "781ac3b9b832c7c288f2af42c1a67285aa2306aa",
+      "path": "docs/PASS29_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "22ba59931ed06c94d1b3b16c02d2776a924162dcd94fb8272a495b51d03d4b4b"
+    },
+    {
+      "firstCommit": "a4499c4cd7db7fa27524500fe34627d919e2f516",
+      "lastCommit": "a4499c4cd7db7fa27524500fe34627d919e2f516",
+      "path": "docs/PASS30_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "b50cfccc875703c464833925edfd76c8fe50af1dc7f420c515bcea721fa45577"
+    },
+    {
+      "firstCommit": "be6d1b75b659622b410ff54d98ad7659f040dfdc",
+      "lastCommit": "be6d1b75b659622b410ff54d98ad7659f040dfdc",
+      "path": "docs/PASS30_STRENGTHENING.md",
+      "revisions": 1,
+      "sha256": "22a44b05667db118dfc77a395a21503d7875783472f3283be35489ca13c3c06a"
+    },
+    {
+      "firstCommit": "0b178a7dc8ddfe8f3b5761af8c995d60455e655d",
+      "lastCommit": "a2e2f58e1e949d2eaf80139439a865e4e2a892f8",
+      "path": "docs/PASS31B_HANDOFF.md",
+      "revisions": 2,
+      "sha256": "b52dfea55ce18973f1c90f3f9d3577a36804000811d998a43ae13248cc5bb9b9"
+    },
+    {
+      "firstCommit": "15ec1f2c6e9d05dec672861f0b17e9fa28a80cbc",
+      "lastCommit": "15ec1f2c6e9d05dec672861f0b17e9fa28a80cbc",
+      "path": "docs/PASS31_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "2e88a6fe6c394b86771d038ca2408a2a3fb8b9e1fbc9760ebd94da988a205083"
+    },
+    {
+      "firstCommit": "d5ef29d5258e52c2ab8dc491dad67912a0388995",
+      "lastCommit": "d5ef29d5258e52c2ab8dc491dad67912a0388995",
+      "path": "docs/PASS32_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "c349939f9674f469e0d91cb409912eb3faabc421e06d1afde119bc9717d54572"
+    },
+    {
+      "firstCommit": "330882b4e4169b4c12435d1ec0d16184599ffd23",
+      "lastCommit": "330882b4e4169b4c12435d1ec0d16184599ffd23",
+      "path": "docs/PASS33_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "d54eceb889894bfb8c29a3be6f6951c912a8abfe1eeaa103573fa32b3fe5ef93"
+    },
+    {
+      "firstCommit": "7075fe48ed831d9a17d804b1ca411cec2581f2cc",
+      "lastCommit": "7075fe48ed831d9a17d804b1ca411cec2581f2cc",
+      "path": "docs/PASS34B_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "557a31241291e028eb00086709ac581ee93bd399d66e3bfa72dbde22b24a4912"
+    },
+    {
+      "firstCommit": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+      "lastCommit": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+      "path": "docs/PASS34B_SUPPLEMENT.md",
+      "revisions": 1,
+      "sha256": "e5ff771e9456f4f443fff0abf30987105c1ecb0451cb0a03174995a69587b1f4"
+    },
+    {
+      "firstCommit": "6521daf647e0770dbad7ed1778ba9f3cdc56db9e",
+      "lastCommit": "6521daf647e0770dbad7ed1778ba9f3cdc56db9e",
+      "path": "docs/PASS34_HANDOFF.md",
+      "revisions": 1,
+      "sha256": "fb4f1bff4421cb41296a71eab76f9da2e2cf196995e2dda6a9e6621b87efa417"
+    }
+  ],
+  "history": [
+    {
+      "commitObject": "dHJlZSAyMWFlOTJjNjBjN2VmZGUxYzUyY2I5YTI0ZGIwMDQ4N2EwYmEwNzY2CnBhcmVudCA3MDc1ZmU0OGVkODMxZDlhMTdkODA0YjFjYTQxMWNlYzI1ODFmMmNjCmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2ODAwMzczIC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2ODAwMzczIC0wNjAwCgpQYXNzIDM0QjogcHJlc2VydmUgY29tcGxlbWVudGFyeSBuYXRpdmUgdGFwIGFuZCBQMyBjb250cm9scw==",
+      "sha": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+      "subject": "Pass 34B: preserve complementary native tap and P3 controls"
+    },
+    {
+      "commitObject": "dHJlZSAyZTk3ODIwN2MzMzdmOWZkN2NiNGZmMTU5Yjg4Y2MwNGJmM2Y4ODBiCnBhcmVudCBiNjBhZjZkY2VlYjE3MjFiZjA0ZTdmMDJiNWQzZTMxMDkyOGU4NmE1CmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2ODAwMTA0IC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2ODAwMTA0IC0wNjAwCgpQYXNzIDM0QjogaXNvbGF0ZSBkZW5zaXR5IGFuZCB0YWdnZWQgUDMgcmVzaWR1YWxz",
+      "sha": "7075fe48ed831d9a17d804b1ca411cec2581f2cc",
+      "subject": "Pass 34B: isolate density and tagged P3 residuals"
+    },
+    {
+      "commitObject": "dHJlZSA5ZjI1MTE3ZjhlODhjMjkxYTRiMWIwMDgxYzgyMmU3OGUyOGFlMDg4CnBhcmVudCA2NTIxZGFmNjQ3ZTA3NzBkYmFkN2VkMTc3OGJhOWYzY2RjNTZkYjllCmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2Nzk3NzA1IC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2Nzk3NzA1IC0wNjAwCgpQYXNzIDM0OiBwcmVzZXJ2ZSBleGFjdCBydW50aW1lIHByb3ZlbmFuY2UgYW5kIGltbXV0YWJsZSBiYXNlbGluZSByZXZpZXcgY2hhaW4=",
+      "sha": "b60af6dceeb1721bf04e7f02b5d3e310928e86a5",
+      "subject": "Pass 34: preserve exact runtime provenance and immutable baseline review chain"
+    },
+    {
+      "commitObject": "dHJlZSAzYmFiNzVkM2JlMTczYzc0YzQ0NjNlOWI1Nzk3NWExYzQ2YjZhYjliCnBhcmVudCAzMzA4ODJiNGU0MTY5YjRjMTI0MzVkMWVjMGQxNjE4NDU5OWZmZDIzCmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2Nzk3MzgxIC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2Nzk3MzgxIC0wNjAwCgpQYXNzIDM0OiBxdWFsaWZ5IGJvdW5kZWQgcHVibGljLWNvbG9yIHRvIG9wdGljYWwgZHJhd2FibGUgY29tcG9zaXRpb24gYW5kIGF1ZGl0IGRlcGVuZGVuY3kgZnJvbnRpZXI=",
+      "sha": "6521daf647e0770dbad7ed1778ba9f3cdc56db9e",
+      "subject": "Pass 34: qualify bounded public-color to optical drawable composition and audit dependency frontier"
+    },
+    {
+      "commitObject": "dHJlZSBkNTU3OWFjNmFhNjUxZjMyYzVmZTFlMzZkMjIzMmZjNzc0NDA4OWQ2CnBhcmVudCA4M2ZlZWYzMzExNDc5OTQ2NWE4ZmRhMjY5MWEyZjhkYmVjYjgyZWZkCmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2Nzk1MDcyIC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2Nzk1MDcyIC0wNjAwCgpQYXNzIDMzOiBxdWFsaWZ5IG93bmVkIGRyYXdhYmxlIGVuY29kaW5nIGFuZCBwcmVzZW50YXRpb24gdGltaW5n",
+      "sha": "330882b4e4169b4c12435d1ec0d16184599ffd23",
+      "subject": "Pass 33: qualify owned drawable encoding and presentation timing"
+    },
+    {
+      "commitObject": "dHJlZSA1NmZkMjM2NDA4YmUxNTAyZWJjNDY2OWJhYWIzNjZiZjhiNmQ1NWVlCnBhcmVudCAyZDhhMGM5NDA0YjM5Y2EyMWRmN2NkMjEyZTkwZTk5NWZjOGZhM2QwCmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NzkyOTMwIC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NzkyOTMwIC0wNjAwCgpQYXNzIDIwQzogcmVnZW5lcmF0ZSBwcmVjaXNpb24gY29udHJhY3QgZm9yIGNvbXBvc2l0aW9uIGV2aWRlbmNl",
+      "sha": "83feef33114799465a8fda2691a2f8dbecb82efd",
+      "subject": "Pass 20C: regenerate precision contract for composition evidence"
+    },
+    {
+      "commitObject": "dHJlZSBmZGZmODQ2OTRlOThkNzE5YTQ3MGU1ZTNkZGE4ODg5MDdjNWRjMmY5CnBhcmVudCBkNWVmMjlkNTI1OGU1MmMyYWI4ZGM0OTFkYWQ2NzkxMmEwMzg4OTk1CmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NzkyNzM5IC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NzkyNzM5IC0wNjAwCgpQYXNzIDIwQzogaXNvbGF0ZSBtb3VudGVkIG9wdGljYWwgcmVwZWF0IGRpc2NyZXBhbmNpZXMgd2l0aCBjZW50ZXJlZCBvd25lZCBjb250cm9scw==",
+      "sha": "2d8a0c9404b39ca21df7cd212e90e995fc8fa3d0",
+      "subject": "Pass 20C: isolate mounted optical repeat discrepancies with centered owned controls"
+    },
+    {
+      "commitObject": "dHJlZSA4MGMyZDc3ZTlhMmRlZjJjODU3YjJkMjFlNmMxNzdjZDNmOGQzNWU0CnBhcmVudCBhMmUyZjU4ZTFlOTQ5ZDJlYWY4MDEzOTQzOWE4NjVlNGUyYTg5MmY4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3OTEwNDcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5Njc5MTA0NyAtMDYwMAoKUGFzcyAzMjogUmVjb3ZlciBuYXRpdmUgRURSIGFuZCByZWZlcmVuY2Utd2hpdGUgdG9uZSBtYXBwaW5nCg==",
+      "sha": "d5ef29d5258e52c2ab8dc491dad67912a0388995",
+      "subject": "Pass 32: Recover native EDR and reference-white tone mapping"
+    },
+    {
+      "commitObject": "dHJlZSAwYWM2ZjgyZWNjMGY3NTU5NzFhMzVjOTIzODU2OGZjN2VjYTNlMzgyCnBhcmVudCA5NzViNTMzZjhlNjkxMzkwNjJjOTZlMGUwNjg4YWYwNzJhYzQxODZiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3ODY0NzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5Njc4NjQ3NSAtMDYwMAoKUmVnZW5lcmF0ZSBldmlkZW5jZSBjcm9zc3dhbGtzIGFuZCB2ZXJpZnkgZGVjbGFyZWQgY29sb3IgcHJvZHVjZXIK",
+      "sha": "a2e2f58e1e949d2eaf80139439a865e4e2a892f8",
+      "subject": "Regenerate evidence crosswalks and verify declared color producer"
+    },
+    {
+      "commitObject": "dHJlZSA2MDcwY2IxZDA3NDBiMTY3Njk3YjU0MTI0NWUxOTZmZjU0M2ZhYmFlCnBhcmVudCAwYjE3OGE3ZGM4ZGRmZThmM2I1NzYxYWY4Yzk5NWQ2MDQ1NWU2NTVkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3ODYwMjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5Njc4NjAyMyAtMDYwMAoKUHJlc2VydmUgaGlzdG9yaWNhbCBwaHlzaWNhbC1jb250cm9sIHNvdXJjZSBiaW5kaW5nIGFmdGVyIGNvbG9yIHJlZHVjZXIgcmVjb3ZlcnkK",
+      "sha": "975b533f8e69139062c96e0e0688af072ac4186b",
+      "subject": "Preserve historical physical-control source binding after color reducer recovery"
+    },
+    {
+      "commitObject": "dHJlZSAxYTU1N2E5OTM0ODgzMzM3YTAyOGVmYmQyOGQyNThhN2QwNDNiYjUzCnBhcmVudCAxMDY0MDM0ODE1ZmYyMDMxNjRjYWIxYmJjYmQyYzFhNDY5ZjNlMzdmCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3ODU3OTkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5Njc4NTc5OSAtMDYwMAoKUmVjb3ZlciB0YXJnZXQgcHVibGljIGNvbG9yIHBvd2VyIGFyaXRobWV0aWMgYW5kIG93bmVkIG91dHB1dCBwcm9kdWNlciBsaW5lYWdlCg==",
+      "sha": "0b178a7dc8ddfe8f3b5761af8c995d60455e655d",
+      "subject": "Recover target public color power arithmetic and owned output producer lineage"
+    },
+    {
+      "commitObject": "dHJlZSBlOGRhN2IwMDgzZjdhMTcxYWZjMWM3N2YyOWYwMzU3MWQ1ODdiM2YxCnBhcmVudCA2YzYxZDg4NDY3NDdlZjQwODAzNjBiZmE4MGZkM2U3ZWQyYmIyYTQ2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3NjM5MTMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5Njc2MzkxMyAtMDYwMAoKU3RyZW5ndGhlbiBjb250aW51b3VzIHZlY3RvciByZXNvbHV0aW9uIGFuZCBzaGFyZWQgYW5hbHl0aWMgbm9ybWFscwo=",
+      "sha": "1064034815ff203164cab1bbcbd2c1a469f3e37f",
+      "subject": "Strengthen continuous vector resolution and shared analytic normals"
+    },
+    {
+      "commitObject": "dHJlZSAxM2ZiNjkzOGFlMzhlNzYzN2IxMDI2MWQxMGJkYTY4NGYwNWZmYTZmCnBhcmVudCBmOTE3M2I3Mzc0OWMyMTRiZjZiOTM4YmYyZWNkMzIzNTRmODFiMDhhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mzk0NjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczOTQ2MyAtMDYwMAoKUmVhZCByZWdpc3RyeSB0YWdzIGluZGVwZW5kZW50bHkgb2YgbnBtIGRlZmF1bHQgbGF0ZXN0IHNlbGVjdGlvbgo=",
+      "sha": "6c61d8846747ef4080360bfa80fd3e7ed2bb2a46",
+      "subject": "Read registry tags independently of npm default latest selection"
+    },
+    {
+      "commitObject": "dHJlZSBlODk2MmYzODA3OWYzMDlkOTA0NmM5OTU1ZTU5NTc0MDFjZjRmNTNiCnBhcmVudCAzMzNlMWQ5YWVmMjE4M2I3OTgxOTUzZDA2NDFjMWUzYTk5NWE4NGI2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzkzNzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczOTM3NSAtMDYwMAoKUmVwYWlyIHF1YWxpZmllZCByZWdpc3RyeSB0YWcgcHJvbW90aW9uIGFuZCBmYWlsIGNsb3NlZCBvbiBsb29rdXAgZXJyb3JzCg==",
+      "sha": "f9173b73749c214bf6b938bf2ecd32354f81b08a",
+      "subject": "Repair qualified registry tag promotion and fail closed on lookup errors"
+    },
+    {
+      "commitObject": "dHJlZSA2MzMwODQ3NzNjODZhMDNjMDc1ZmNiMzc1ODc2N2VhYzk5ZmJkZGZmCnBhcmVudCA1OTUxZGFiYWJiOWIwNmVkOTQ4N2Q3ODRlMjk3OWRlMDg5MjIwNzZhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mzg3OTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczODc5NCAtMDYwMAoKUmVwYWlyIGR1cGxpY2F0ZSBuYXRpdmUgc2FtcGxpbmcgdGVzdCByZWdpc3RyYXRpb24gYW5kIHJlZnJlc2ggZXhhY3QgZXZpZGVuY2UK",
+      "sha": "333e1d9aef2183b7981953d0641c1e3a995a84b6",
+      "subject": "Repair duplicate native sampling test registration and refresh exact evidence"
+    },
+    {
+      "commitObject": "dHJlZSAxNGZlNmQzNjBhNzU4YTc2YzcwNWE5ZmEwZjYxZDQyYTJkMGE5MzViCnBhcmVudCA4YTc3Yzg5YzY3OWUwMGM1NjhiZjBmMjYyNWU5NDI1Zjk5ODhmYTcxCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mzg2MjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczODYyMyAtMDYwMAoKU2hhcmUgbG9zc2xlc3MgbmF0aXZlIENQVSBzYW1wbGluZyBvcGVyYW5kcyBhY3Jvc3MgUnVzdCBjb2xvciBjaGFubmVscwo=",
+      "sha": "5951dababb9b06ed9487d784e2979de08922076a",
+      "subject": "Share lossless native CPU sampling operands across Rust color channels"
+    },
+    {
+      "commitObject": "dHJlZSBjMTQxZTg2Y2Y3NTJkMmM1ZWM2ZGE5M2YzNmJiNGJmMzAyYTllMzM2CnBhcmVudCAwNmFiZTY3MGI2MTliNmMwYzM1ZWFmNjIwOTEzNDFlMDVjNDNhZjU0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzgyMjEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczODIyMSAtMDYwMAoKQXBwbHkgc2hhcmVkIGludGVnZXIgR1BVIG9wdGltaXphdGlvbiB0byBuYXRpdmUgc2FtcGxpbmcgYW5kIGZ1dHVyZSBzaGFkZXIgYnVpbGRzCg==",
+      "sha": "8a77c89c679e00c568bf0f2625e9425f9988fa71",
+      "subject": "Apply shared integer GPU optimization to native sampling and future shader builds"
+    },
+    {
+      "commitObject": "dHJlZSA4NGY4N2E2OWY4ZTU4YWFhMzhhMWQ5NTYzNzUzYTFmODY4ZmY2MjcyCnBhcmVudCBiM2Q4MzZmNmQxMTBjMWMzNDY0YjA0NDlkOGU5YTg3MmE2NTBiOGViCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mzc0NDQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczNzQ0NCAtMDYwMAoKUXVhbGlmeSBib3VuZGVkIG9wYXF1ZSBSR0IgYW5kIHBhY2tlZCBhcHBlYXJhbmNlIGZyYWdtZW50IHZhcmlhbnRzCg==",
+      "sha": "06abe670b619b6c0c35eaf62091341e05c43af54",
+      "subject": "Qualify bounded opaque RGB and packed appearance fragment variants"
+    },
+    {
+      "commitObject": "dHJlZSAyMjQxOWVlZWRhYjBiNDcwOGFlMjRlZWY5NWEzMjBiOTEzOTBjYzk4CnBhcmVudCAxMTc5OTJkNzY4NTlmZjcxMTEyNDM4MTNmNGM2YmZmYjI3MGUxMWRkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzQzODUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczNDM4NSAtMDYwMAoKTG93ZXIgcG9ydGFibGUgZnJhZ21lbnQgb3BlcmFuZHMgd2l0aG91dCBjaGFuZ2luZyBvcHRpY2FsIGFyaXRobWV0aWMK",
+      "sha": "b3d836f6d110c1c3464b0449d8e9a872a650b8eb",
+      "subject": "Lower portable fragment operands without changing optical arithmetic"
+    },
+    {
+      "commitObject": "dHJlZSBjMTcxYmRiODA3N2ZiZjg3ZTBkMTc5OGEzODA5MWQ5YjMwYTcxNzA0CnBhcmVudCBkZWUzYjYxZDQwMzE3MTQ1NGFkMjFmM2FmNmNiMDVkNTU2OTkxOGFhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzA4MTggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczMDgxOCAtMDYwMAoKUHJlc2VydmUgaGlzdG9yaWNhbCBzb3VyY2UgYmluZGluZ3MgaW4gcmVsZWFzZSBhZ2dyZWdhdG9ycwo=",
+      "sha": "117992d76859ff7111243813f4c6bffb270e11dd",
+      "subject": "Preserve historical source bindings in release aggregators"
+    },
+    {
+      "commitObject": "dHJlZSAzNDNiZjIwNzMwYTQxYWNjYjhkMmU2YjM2ODQ0ZDU0NzM5YzNiOGY1CnBhcmVudCA4YjRjNzhlMmE2YTk3Mjc0MWZmYTEzYWExMWM4NzcwMjQ1NTBlYmRiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzA0MTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczMDQxNCAtMDYwMAoKUmVzb2x2ZSBvcmlnaW5hbCBzYW1wbGVyIHJlY2VpcHQgYWdhaW5zdCBleGFjdCBwcmUtb3B0aW1pemF0aW9uIHNvdXJjZXMK",
+      "sha": "dee3b61d403171454ad21f3af6cb05d5569918aa",
+      "subject": "Resolve original sampler receipt against exact pre-optimization sources"
+    },
+    {
+      "commitObject": "dHJlZSAzMjk2ZDJlNDZiZGY5NDQ5YjFiZWZiY2M2ZDlmYzhkOTljYjI5MDNkCnBhcmVudCAwMDcxNWFjNTY1Mjk3NjYwZDAwZjI2YmYyYjNhODU2MmE3NTlkZTI1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzAyNDcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczMDI0NyAtMDYwMAoKUmV0YWluIHNvdXJjZS1ib3VuZCBoaXN0b3JpY2FsIGNvbnRyb2wgaW50ZWdyYXRpb24gdmVyaWZpY2F0aW9uCg==",
+      "sha": "8b4c78e2a6a972741ffa13aa11c877024550ebdb",
+      "subject": "Retain source-bound historical control integration verification"
+    },
+    {
+      "commitObject": "dHJlZSBlYmE3YTg4ZDE5NThkNTAwMzg2YzI0OTc2YjM2M2IyYjlmY2RjNTk5CnBhcmVudCA1YjEzZGI1MGI1ZjA4ZDE4ZmNjOWM2Y2EzMjE2YjVhMjQyMjNiOTExCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MzAxMDggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjczMDEwOCAtMDYwMAoKUHJlc2VydmUgaGlzdG9yaWNhbCBjb250cm9sIEdQVSBzb3VyY2Ugam9pbnMgYWZ0ZXIgc3RhcnR1cCBvcHRpbWl6YXRpb24K",
+      "sha": "00715ac565297660d00f26bf2b3a8562a759de25",
+      "subject": "Preserve historical control GPU source joins after startup optimization"
+    },
+    {
+      "commitObject": "dHJlZSAwN2Q4ZjQyZmRmODdkNjBhYWViMmViNTYxMGQzODQwZjI1OWY0ZjdjCnBhcmVudCA5YzFkNTRiM2I3NTg2ZTQ0N2IxZjk0NmE2ZWE2M2RkODYyMDExNTk2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mjk5MjggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyOTkyOCAtMDYwMAoKT3B0aW1pemUgcGFja2FnZS13aWRlIENQVSBzYW1wbGluZyBhbmQgR1BVIGluaXRpYWxpemF0aW9uIGxvc3NsZXNzbHkK",
+      "sha": "5b13db50b5f08d18fcc9c6ca3216b5a24223b911",
+      "subject": "Optimize package-wide CPU sampling and GPU initialization losslessly"
+    },
+    {
+      "commitObject": "dHJlZSBkZWYwYTI2ZGQ2ZDk0ODA1NmMzZDVhNjI1ZTBhNzIwNDA0NWY4ZmEzCnBhcmVudCAxNDkyMGY1ZjRjMzYzNGUxNTc3ZTg3Y2U2ZjNhNzJmM2NkNjQ2ZTYyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mjc2NjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyNzY2MyAtMDYwMAoKUmVnaXN0ZXIgcG9ydGFibGUgZnJhZ21lbnQgc291cmNlIGluIGV4aXN0aW5nIG51bWVyaWNhbCBjb250cmFjdHMK",
+      "sha": "9c1d54b3b7586e447b1f946a6ea63dd862011596",
+      "subject": "Register portable fragment source in existing numerical contracts"
+    },
+    {
+      "commitObject": "dHJlZSAxOTE5MzU4NmE2NjIxZDVlNmUyNzU0YmVmMzliYWFmNDg0YWEyMDhmCnBhcmVudCA1ZDE4MTU5MDA1ZGM5MDc0YTgyMmQzNWE4NTU3NTY5NGU4N2VmNzM2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3Mjc1MzAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyNzUzMCAtMDYwMAoKUHJlc2VydmUgZXhhY3QgcG9ydGFibGUgZnJhZ21lbnQgYXJpdGhtZXRpYyBhY3Jvc3MgQXBwbGUgYW5kIHNvZnR3YXJlIEdQVSBiYWNrZW5kcwo=",
+      "sha": "14920f5f4c3634e1577e87ce6f3a72f3cd646e62",
+      "subject": "Preserve exact portable fragment arithmetic across Apple and software GPU backends"
+    },
+    {
+      "commitObject": "dHJlZSAzMTU4N2QzZjZkYWZjMDliYzlhNGI2YmRmOWU5YzI2NTYzZTc2NTNhCnBhcmVudCBkZjJkYjcxZmYzZTQ2OWVkZGU3N2FiZTFlOGY2MzExZDdiZDNiMDg5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjcyMzcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyNzIzNyAtMDYwMAoKQmluZCBwb3J0YWJsZSBmcmFnbWVudCBvcHRpbWl6YXRpb24gdG8gaW1tdXRhYmxlIHJlbGVhc2UgcHJvdmVuYW5jZQo=",
+      "sha": "5d18159005dc9074a822d35a85575694e87ef736",
+      "subject": "Bind portable fragment optimization to immutable release provenance"
+    },
+    {
+      "commitObject": "dHJlZSBkNzcyZmJiM2NmOTY1NmZlOWVmYTY5MmU1MmQxNjVjNjRlYTBlNzNjCnBhcmVudCBjYzA3NzlkMDk2YTBkODg1YjBiZjQyYTdjOWNhYmVmZmI1YTJjMmJkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjcwNDggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyNzA0OCAtMDYwMAoKT3B0aW1pemUgcG9ydGFibGUgZnJhZ21lbnQgbGlua2FnZSB3aXRoIGV4YWN0IG9wYXF1ZS1kb21haW4gc3BlY2lhbGl6YXRpb24K",
+      "sha": "df2db71ff3e469edde77abe1e8f6311d7bd3b089",
+      "subject": "Optimize portable fragment linkage with exact opaque-domain specialization"
+    },
+    {
+      "commitObject": "dHJlZSA4NzNmY2I4ODdjZWUyMDA5YWU4MWRmNTBiODA4ZDRkNWZhYWQxYzhjCnBhcmVudCAyZTFlMWZjNDUwNTJhZjQzYTIzNmQxYThhNmI4ZmU5NDViMDg2NDE0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjM5OTUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMzk5NSAtMDYwMAoKUHVibGlzaCBxdWFsaWZpZWQgTFAyNiB0byBHaXRIdWIgbnBtIHJlZ2lzdHJ5IHdpdGggY29uc3VtZXIgdmVyaWZpY2F0aW9uCg==",
+      "sha": "cc0779d096a0d885b0bf42a7c9cabeffb5a2c2bd",
+      "subject": "Publish qualified LP26 to GitHub npm registry with consumer verification"
+    },
+    {
+      "commitObject": "dHJlZSBkODcwODAxNWJjMzE2ZjQ2MzFhZmJhZTAxNGZmMWIxNjNlODAwYTY5CnBhcmVudCBmOTg0NWQxODJhM2E3MWU2MjQ3NDhiOThjN2FlMGIxMWNhZWVhMjhkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjM0NzEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMzQ3MSAtMDYwMAoKS2VlcCBwdWJsaWMgTFAyNiBzb3VyY2UgZnJlZSBvZiBwYWNrYWdlIHB1YmxpY2F0aW9uIGNyZWRlbnRpYWxzIGFuZCB3b3JrZmxvd3MK",
+      "sha": "2e1e1fc45052af43a236d1a8a6b8fe945b086414",
+      "subject": "Keep public LP26 source free of package publication credentials and workflows"
+    },
+    {
+      "commitObject": "dHJlZSAxNDJhMDhmZTRiNTdhMzM0ZDFhNjc2OTMxZWIyZWE1YmFkZGY1NjNlCnBhcmVudCBkYWQ1N2M0M2YzMDAwN2FkNjViMmQyZDhlOTRiZWI1Y2Y4MjkyZGMyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjI4ODggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMjg4OCAtMDYwMAoKR3VhcmQgaW5pdGlhbCBwcml2YXRlIG5wbSBwdWJsaWNhdGlvbiB2aXNpYmlsaXR5Cg==",
+      "sha": "f9845d182a3a71e624748b98c7ae0b11caeea28d",
+      "subject": "Guard initial private npm publication visibility"
+    },
+    {
+      "commitObject": "dHJlZSA4YThiMjMzZjMwY2Q0ZGZkMDRhOTc2MzU4ODBhZjViNTk5YzM5ZTNkCnBhcmVudCA5MjVkYzliNjM0NjQ1MjdlYmExNTAzYTIxMTAzYmM5M2ZiN2U4MjNkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjI2MTAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMjYxMCAtMDYwMAoKUHVibGlzaCB2ZXJpZmllZCBMUDI2IHByaXZhdGUgbnBtIGRpc3RyaWJ1dGlvbnMgYWZ0ZXIgcXVhbGlmaWNhdGlvbgo=",
+      "sha": "dad57c43f30007ad65b2d2d8e94beb5cf8292dc2",
+      "subject": "Publish verified LP26 private npm distributions after qualification"
+    },
+    {
+      "commitObject": "dHJlZSBkODcwODAxNWJjMzE2ZjQ2MzFhZmJhZTAxNGZmMWIxNjNlODAwYTY5CnBhcmVudCA5OTJiZDI5NzIwYjg0ZjcxNTFmOGU4OTRkM2FkZWQzNDRmN2E3M2ZjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjE2OTEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMTY5MSAtMDYwMAoKQmluZCBoaXN0b3JpY2FsIHNwYXRpYWwgYW5kIHRlbXBvcmFsIHJlY2VpcHRzIHRvIGV4YWN0IHByZS1vdXRwdXQgc291cmNlCg==",
+      "sha": "925dc9b63464527eba1503a21103bc93fb7e823d",
+      "subject": "Bind historical spatial and temporal receipts to exact pre-output source"
+    },
+    {
+      "commitObject": "dHJlZSA3MzQ4YmNiNzcwMDE5MjRmZDIxNDFhZjRmYWQwOGNmMTMzYzA5ODVhCnBhcmVudCAxNWVjMWYyYzZlOWQwNWRlYzY3Mjg2MWYwYjE3ZTlmYTI4YTgwY2JjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjEzMzQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMTMzNCAtMDYwMAoKVmVyaWZ5IGhpc3RvcmljYWwgc291cmNlIEdQVSByZWNlaXB0IGFnYWluc3QgcmV0YWluZWQgcHJlLVBhc3MtMzEgc291cmNlCg==",
+      "sha": "992bd29720b84f7151f8e894d3aded344f7a73fc",
+      "subject": "Verify historical source GPU receipt against retained pre-Pass-31 source"
+    },
+    {
+      "commitObject": "dHJlZSA2OTQ2YWEzZTJlZWY4NzE5ODJiZDI1MTIwYjM3ODJjN2RhOGZjOWM1CnBhcmVudCBiZTZkMWI3NWI2NTk2MjJiNDEwZmY1NGQ5OGFkNzY1OWYwNDBkZmRjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MjA4NDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcyMDg0OSAtMDYwMAoKQ29tcGxldGUgUGFzcyAzMSBib3VuZGVkIG5hdGl2ZSBhdHRhY2htZW50IG91dHB1dCBxdWFsaWZpY2F0aW9uCg==",
+      "sha": "15ec1f2c6e9d05dec672861f0b17e9fa28a80cbc",
+      "subject": "Complete Pass 31 bounded native attachment output qualification"
+    },
+    {
+      "commitObject": "dHJlZSAyYzViMWY0MzhmMTk4NTg4NDQ0MDIyOWI4MTJjOGRjYmJlZmVmNDY2CnBhcmVudCA1OTJlYTE2YWJkYjNlOTc3MGNkMmRmMDEwOWNlMjA5ZTVlM2I5NWQyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MTYwMzIgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcxNjAzMiAtMDYwMAoKU3RyZW5ndGhlbiBQYXNzIDMwIHdpdGggYm91bmRlZCBhdXRvbWF0aWMgc2hlbGwgcHJvZHVjZXJzIGFuZCBwdWJsaWMgbGlmZWN5Y2xlIGV2aWRlbmNlCg==",
+      "sha": "be6d1b75b659622b410ff54d98ad7659f040dfdc",
+      "subject": "Strengthen Pass 30 with bounded automatic shell producers and public lifecycle evidence"
+    },
+    {
+      "commitObject": "dHJlZSA2YmFhOTBlN2FiZDU4NmNlYzdkNWMwMzczODYzZjg2Y2Q2ZmU2OTQ4CnBhcmVudCA3OTE0ZDQ5MjI5OGRlZDZjZGQ1ZjRlZmFmNDQyYWQ2Mjc3OGZkYzE0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MTI5MTMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcxMjkxMyAtMDYwMAoKUmVnZW5lcmF0ZSBkZXJpdmVkIGNsb3N1cmUgYW5kIG51bWVyaWNhbCBjb250cmFjdHMgZnJvbSBQYXNzIDMwIGxlZGdlcgo=",
+      "sha": "592ea16abdb3e9770cd2df0109ce209e5e3b95d2",
+      "subject": "Regenerate derived closure and numerical contracts from Pass 30 ledger"
+    },
+    {
+      "commitObject": "dHJlZSAxNDk2NDcwMTY0YTllNjYxMWY4NjBhNzBhMmRhNDk5YzhkNmZjZTFlCnBhcmVudCBhNDQ5OWM0Y2Q3ZGI3ZmEyNzUyNDUwMGZlMzQ2MjdkOTE5ZTJmNTE2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MTI2OTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcxMjY5NCAtMDYwMAoKUHJlc2VydmUgaGlzdG9yaWNhbCBzaGVsbCByZWNlaXB0IGFuZCBzdGFibGUtaW50ZXJmYWNlIHJlZ3Jlc3Npb24gY2hlY2tzCg==",
+      "sha": "7914d492298ded6cdd5f4efaf442ad62778fdc14",
+      "subject": "Preserve historical shell receipt and stable-interface regression checks"
+    },
+    {
+      "commitObject": "dHJlZSAyODVlYzY0Y2RlM2MxYTBkNDI5MjdiOWNlZGY4NjBkYjY1MjNjOTUwCnBhcmVudCA3ODFhYzNiOWI4MzJjN2MyODhmMmFmNDJjMWE2NzI4NWFhMjMwNmFhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MTI1NTYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcxMjU1NiAtMDYwMAoKUGFzcyAzMDogcXVhbGlmeSBib3VuZGVkIG5hdGl2ZSBzaGVsbCBsYXlvdXQgYW5kIHN0YXRlIGhhbmRvZmYK",
+      "sha": "a4499c4cd7db7fa27524500fe34627d919e2f516",
+      "subject": "Pass 30: qualify bounded native shell layout and state handoff"
+    },
+    {
+      "commitObject": "dHJlZSAzNWEyODAyZDU1ZGNhZTNhMzA4YzQyMzc2OGNkZjRjMDU2ZDQwOWIxCnBhcmVudCA2YTExN2NmMmZhODU5ZTQxNmJmZDI5YzRhMzA1MDY4YzllYTk4MDhjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MDkwNzcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcwOTA3NyAtMDYwMAoKU3RyZW5ndGhlbiBQYXNzIDI5IGFjdGl2ZSBuYXRpdmUgY29udHJvbCBpbnRlZ3JhdGlvbgo=",
+      "sha": "781ac3b9b832c7c288f2af42c1a67285aa2306aa",
+      "subject": "Strengthen Pass 29 active native control integration"
+    },
+    {
+      "commitObject": "dHJlZSA1OWU3NTYyMTJjZjkzNGIzNzQwMDVkZjg2NzkyN2FhMTgzOTI2YzE1CnBhcmVudCA4ZDQ1ZjQwMThhMDBjMWRiOWViMTE4MGI1Y2MyYWQ1YmJjNzZiMzk2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MDYzOTIgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcwNjM5MiAtMDYwMAoKUGFjayBxdWFsaWZpY2F0aW9uIHRhc2tzIGludG8gaXNvbGF0ZWQgbWVhc3VyZWQgcnVubmVyIGxhbmVzCg==",
+      "sha": "6a117cf2fa859e416bfd29c4a305068c9ea9808c",
+      "subject": "Pack qualification tasks into isolated measured runner lanes"
+    },
+    {
+      "commitObject": "dHJlZSAwMGVmNDBlMTIzZDAzZGM4OTM4MzA2MThmODQ1MDYxNTgwODlmMzcxCnBhcmVudCBlMzZkODE3ZDRjZWI0YjNiYmU4OTNjODkxYzJhODhhNjE2NTY0ZDcxCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MDU1OTMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcwNTU5MyAtMDYwMAoKT3B0aW1pemUgZnVsbCBDSSB3aXRoIGlzb2xhdGVkIEdQVSBleGVjdXRpb24gbGVhc2VzIGFuZCBiYWxhbmNlZCBxdWFsaWZpY2F0aW9uIGxhbmVzCg==",
+      "sha": "8d45f4018a00c1db9eb1180b5cc2ad5bbc76b396",
+      "subject": "Optimize full CI with isolated GPU execution leases and balanced qualification lanes"
+    },
+    {
+      "commitObject": "dHJlZSA4MjQwZWY0OTI4ODg3Yjk3NGE0NDAyMDFmMzExMDI5NmRkYzhkNDUwCnBhcmVudCA0MzJjNjFjNGNhNzUyOTY3YmJlNzhkOTU3ZmQ1MjZkMzEwMTI1OGM5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY3MDI5NjkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjcwMjk2OSAtMDYwMAoKUGFzcyAyOTogcXVhbGlmeSBuYXRpdmUgY29udHJvbCBkZWNsYXJhdGlvbnMgYW5kIGV4cGxpY2l0IEFwcEtpdCBnZW9tZXRyeQo=",
+      "sha": "e36d817d4ceb4b3bbe893c891c2a88a616564d71",
+      "subject": "Pass 29: qualify native control declarations and explicit AppKit geometry"
+    },
+    {
+      "commitObject": "dHJlZSA4ZjcxYzcyZjQ5YzU1NTM1ZTlmMDA5MTE0NmFlNmRkZmM2NjIwNDg4CnBhcmVudCBiY2I1Nzc1NTlmZDBkN2VmOWFjNTZjZDExMmNlNGQyMzg0NTc3YjhiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2OTk5NDggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY5OTk0OCAtMDYwMAoKU3RyZW5ndGhlbiBQYXNzIDI4IHNldHRsZWQgd2luZG93IGFjdGl2YXRpb24gYW5kIG9ic2VydmVkIGZlZWRiYWNrIGhhbmRvZmYK",
+      "sha": "432c61c4ca752967bbe78d957fd526d3101258c9",
+      "subject": "Strengthen Pass 28 settled window activation and observed feedback handoff"
+    },
+    {
+      "commitObject": "dHJlZSAxZDNhNzc0YTgwYjRmY2VlMjM0YWVkN2NkOTBiZGUzNjVmOTIxNzI4CnBhcmVudCBhNjRhMzE2N2IyZmVjMmIyMDkxZGVlYTJkYzNhN2JjNDkzM2FiYzAyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2OTMxMDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY5MzEwOSAtMDYwMAoKQ29tcGxldGUgZXh0ZW5kZWQtd2luZG93IGFmZmluZSBwdWJsaWMgZXhwb3J0IGFsaWFzZXMK",
+      "sha": "bcb577559fd0d7ef9ac56cd112ce4d2384577b8b",
+      "subject": "Complete extended-window affine public export aliases"
+    },
+    {
+      "commitObject": "dHJlZSBmMDhiMTk3M2Y2ZTVlOTJhYTc3YzM1ZTRlMjU3OGQyNjc3ZWRiMDQ4CnBhcmVudCBiN2FhM2I1NzJhMjZjY2ZjOGVlMmYxZTZlMWQ3MWM5NTExNWU2N2NkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2OTI4MjUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY5MjgyNSAtMDYwMAoKU3RyZW5ndGhlbiByZXNvbHZlZCBhY3RpdmUgd2luZG93IGFwcGVhcmFuY2UgYW5kIGJpbmRpbmcgcHJvZHVjdGlvbgo=",
+      "sha": "a64a3167b2fec2b2091deea2dc3a7bc4933abc02",
+      "subject": "Strengthen resolved active window appearance and binding production"
+    },
+    {
+      "commitObject": "dHJlZSBhOGYyMDA0OWQzZWU5YzQ2YTQ0ZDFiNTExMTM0MzMzODVhYzExNDM5CnBhcmVudCA0NTczOWVlMmJiMWYzOThmZTliOGJhY2NlNjcwMzc2NWEwNjJhYjAwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2ODg5NjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY4ODk2MyAtMDYwMAoKS2VlcCBib3RoIHdpbmRvdyBHUFUgY2hlY2tzIGluIHRoZSB3aW5kb3cgbnVtZXJpY2FsIHNoYXJkCg==",
+      "sha": "b7aa3b572a26ccfc8ee2f1e6e1d71c95115e67cd",
+      "subject": "Keep both window GPU checks in the window numerical shard"
+    },
+    {
+      "commitObject": "dHJlZSA5OGQyY2NmZGY1ZTI2MzQ0YjMzMTk0MTVmNmE3ODU5YzQ4MDI5NWRmCnBhcmVudCBhYWQ4NDllMjc2Mjg0ZDgzOTdjZjkyZmM4MmI1MTAwYjE3ZTE4MzRiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2ODg4MjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY4ODgyMyAtMDYwMAoKUXVhbGlmeSBvd25lZCB3aW5kb3cgc3RhdGUgYW5kIG1hdGVyaWFsIGhhbmRvZmYK",
+      "sha": "45739ee2bb1f398fe9b8bacce6703765a062ab00",
+      "subject": "Qualify owned window state and material handoff"
+    },
+    {
+      "commitObject": "dHJlZSAxNDFiMDgwYzk0OTE5ZWJlM2FiMWQ4OTZkODc3OTU2OGI1MTdlMDA1CnBhcmVudCA3MmUyZjhlNDIzM2E2ZGQ5MDZmYzBjZjA5ODhiODFjY2RhODFlOWMzCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2ODY3MjYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY4NjcyNiAtMDYwMAoKUXVhbGlmeSBvd25lZCBob3ZlciBhbmQgbmF0aXZlIGV2ZW50LWRlcml2ZWQgb3B0aWNhbCBkcmF3cwo=",
+      "sha": "aad849e276284d8397cf92fc82b5100b17e1834b",
+      "subject": "Qualify owned hover and native event-derived optical draws"
+    },
+    {
+      "commitObject": "dHJlZSAzMGY5MzU4ZmNjMDMzN2FjYzA0NGYwYjc2ZmZjNGI0NjllYmRkNzhmCnBhcmVudCBkMzc4MDZkZDNmMGYzZGJjNTFiMDMxZTZlNjBlODU2M2ZlNzU1MzU4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2ODQwMDQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY4NDAwNCAtMDYwMAoKUXVhbGlmeSBib3VuZGVkIGFjdGl2ZSBvd25lZC13aW5kb3cgZXZlbnQgcm91dGluZyBhbmQgaW50ZXJhY3Rpb24gcmVwbGF5Cg==",
+      "sha": "72e2f8e4233a6dd906fc0cf0988b81ccda81e9c3",
+      "subject": "Qualify bounded active owned-window event routing and interaction replay"
+    },
+    {
+      "commitObject": "dHJlZSBjZTRlNjAxNmMwMzM2MTA2NWY2ZTQ3OTg0MjllMDM4MzFmMTNmZjMwCnBhcmVudCBjYjdjZGQ3NmY1OTVjZmEzODQ2ZTIwODZlMzgyMDM1YWU3NzdlYWI4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDgwMzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0ODAzNSAtMDYwMAoKUXVhbGlmeSBtaXhlZC1zdHlsZSBiYWNrZHJvcCB3aGl0ZSBwcm9kdWNlciBvbiBpbmRlcGVuZGVudCBoZWxkLW91dCB0cmFjZXMK",
+      "sha": "d37806dd3f0f3dbc51b031e6e60e8563fe755358",
+      "subject": "Qualify mixed-style backdrop white producer on independent held-out traces"
+    },
+    {
+      "commitObject": "dHJlZSBhNWI1ZjhhNjUzMzJhMGYwOWRmNzEzYmZjMGI1NzY4MjcxZDVjZmNkCnBhcmVudCA4ZTY1YTgzMmU3MDA3MTVhNmE3NjRmODhkODYyMDgzMzc4YmI0ZWQ5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDY0NzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0NjQ3NSAtMDYwMAoKVmVyaWZ5IGNvbnRpbnVvdXMgcHJpdmF0ZSBtaXhlZCBzcHJpbmcgcmVwbGF5IGFjcm9zcyBiYWNrZHJvcCB0YXJnZXRzCg==",
+      "sha": "cb7cdd76f595cfa3846e2086e382035ae777eab8",
+      "subject": "Verify continuous private mixed spring replay across backdrop targets"
+    },
+    {
+      "commitObject": "dHJlZSA4ZDYwNTMwOTY5ODg3MzQ3ZjUyYmYxYTY4NmE5NDMyNDYwYjQ3YmFhCnBhcmVudCAyNTI2YmIxZDA2ZDk5NzRjNDUzNzkzZjYyYTY1ZTMyMGU3ZWNmOTc1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDYyMjkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0NjIyOSAtMDYwMAoKUXVhbGlmeSBtYXRjaGVkIGludGVyYWN0aXZlIGJhY2tncm91bmQgdmVjdG9yIGFuZCBkZXNjcmlwdG9yIHdpdG5lc3Nlcwo=",
+      "sha": "8e65a832e700715a6a764f88d862083378bb4ed9",
+      "subject": "Qualify matched interactive background vector and descriptor witnesses"
+    },
+    {
+      "commitObject": "dHJlZSA2ODk0ZTVhNGIyMzkzZDYxNGEwODljOTk5OWUwYzhkMjQ1YjYyMWVmCnBhcmVudCBhZWM1ZGY1YzYyMTQ1YTdlODYwN2MzNjY3MTczM2QzZGE1YTNmMmE0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDU0ODUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0NTQ4NSAtMDYwMAoKUXVhbGlmeSBib3VuZGVkIG93bmVkIGludGVyYWN0aXZlIGJ1dHRvbiBzdGF0ZSBhbmQgcmVzb2x2ZWQgYXBwZWFyYW5jZQo=",
+      "sha": "2526bb1d06d9974c453793f62a65e320e7ecf975",
+      "subject": "Qualify bounded owned interactive button state and resolved appearance"
+    },
+    {
+      "commitObject": "dHJlZSA1YTk0NDNhNTIwZTFiNjBkY2UyMjNmMjJkOGI4NDY0MGZmZTg3YWQ3CnBhcmVudCAzYjdmZDY5M2Q0ZGQxZjI2MzI3MzdiYjdkODhjNzViYzU1ZGQ4ODg3CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDMyNDcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0MzI0NyAtMDYwMAoKUHJlc2VydmUgcHJlLVBhc3MtMjYgdGltZS1zY2hlZHVsaW5nIHNvdXJjZSBiaW5kaW5nCg==",
+      "sha": "aec5df5c62145a7e8607c36671733d3da5a3f2a4",
+      "subject": "Preserve pre-Pass-26 time-scheduling source binding"
+    },
+    {
+      "commitObject": "dHJlZSA5OGU0ODcyYTc3YzYxZmRjOWNlMmJhZWNkNjFjMzRiNDRjZTI5OWQ2CnBhcmVudCA0NWE3ZDI2OTk3NTk5NWQwMTVkMTBiMmM4MWI2ZmZmNTQ0ZTZjZWU0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDIxNjYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0MjE2NiAtMDYwMAoKQmluZCBQYXNzIDI2IGhpdCBhbmQgYWN0aW9uIGZyb250aWVyIHRvIG51bWVyaWMgY3Jvc3N3YWxrCg==",
+      "sha": "3b7fd693d4dd1f2632737bb7d88c75bc55dd8887",
+      "subject": "Bind Pass 26 hit and action frontier to numeric crosswalk"
+    },
+    {
+      "commitObject": "dHJlZSBhM2E1MTQ3MDhiZmZhOTQ5NGM5MmRhMWRiYmE3MzQwNWU4NTQzNjkxCnBhcmVudCAyNTUzMTBjMWE0MWU5M2JjN2YwOWQ5NTUwODg5MDFmMTMyN2FkMzk0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDE3MDcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0MTcwNyAtMDYwMAoKUmVnaXN0ZXIgUGFzcyAyNiBhZGRpdGlvbnMgaW4gc3RhYmxlIGludGVyZmFjZSBleHBvcnQgZ2F0ZQo=",
+      "sha": "45a7d269975995d015d10b2c81b6fff544e6cee4",
+      "subject": "Register Pass 26 additions in stable interface export gate"
+    },
+    {
+      "commitObject": "dHJlZSA1NWQyZTZlZGUwMWI4N2VhNjVlZmJkYWEwZjdmNmYzOTBiZDYyMzQ5CnBhcmVudCA5OTFmYzViZTBiODZiNGQzZjFiNWRhYThjMmRjYjExMmMxNDE1ZTM1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2NDE2MTMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjY0MTYxMyAtMDYwMAoKUGFzcyAyNjogcXVhbGlmeSBvd25lZCBwdWJsaWMgaGl0IHRyYXZlcnNhbCBhbmQgY29udHJvbC1hY3Rpb24gam9pbnMK",
+      "sha": "255310c1a41e93bc7f09d955088901f1327ad394",
+      "subject": "Pass 26: qualify owned public hit traversal and control-action joins"
+    },
+    {
+      "commitObject": "dHJlZSBhMGI5NjNlY2IxMmViNTc3NDhhYmI0NTk1Nzk3OTU4MjdlMmE2YmVmCnBhcmVudCBhYTE2YjRmMjVkY2E2MmM2MTdlMTJiNGQyOTFmMmNhODlhYThiMWI4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MzgyNDEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYzODI0MSAtMDYwMAoKRGVkdXBsaWNhdGUgdHJhbnNpdGlvbiBxdWFsaWZpY2F0aW9uIHN0ZXBzIGFuZCByZWNlaXB0IGRlY2xhcmF0aW9uCg==",
+      "sha": "991fc5be0b86b4d3f1b5daa8c2dcb112c1415e35",
+      "subject": "Deduplicate transition qualification steps and receipt declaration"
+    },
+    {
+      "commitObject": "dHJlZSBjZTU5MGNmNTdiYzk0OTZkYjAxYTgxOTk5YWMxYWM4NmFlMGU1ZDBhCnBhcmVudCA1ZGNkZmU1NjYyNWQ3NzU5ODJiYWEyMGE5MGY1ZWQzYzNlNzNmZjEwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MzgxNzggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYzODE3OCAtMDYwMAoKU3RyZW5ndGhlbiBuYXRpdmUgdHJhbnNpdGlvbiByZWdpc3RyYXRpb24sIGludGVycnVwdGVkIG1vcnBoIGFuZCBhdXRvbWF0aWMgbWF0ZXJpYWwgcHJvZHVjZXJzCg==",
+      "sha": "aa16b4f25dca62c617e12b4d291f2ca89aa8b1b8",
+      "subject": "Strengthen native transition registration, interrupted morph and automatic material producers"
+    },
+    {
+      "commitObject": "dHJlZSA2ZGM2MzU1ZTFlNjMxZWNmMzQ2N2ZhMDMxZTY4MDE3YTUyN2NiZTU4CnBhcmVudCAxYjUwNzFkOWU0YjA3ZTA1N2U3MjVmZTQ5NTFkODMzYWIzODY1MmE4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MzU4MzQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYzNTgzNCAtMDYwMAoKUXVhbGlmeSByZXNvbHZlZCBpbmFjdGl2ZSBjb250YWluZXIgdHJhbnNmZXJzIGFuZCBvd25lZCBjb2xsYXBzZWQtcmFtcCBvcHRpY2FsIHJlcGxheQo=",
+      "sha": "5dcdfe56625d775982baa20a90f5ed3c3e73ff10",
+      "subject": "Qualify resolved inactive container transfers and owned collapsed-ramp optical replay"
+    },
+    {
+      "commitObject": "dHJlZSBkYzE5ODJhNmIxOTM5ZjJlNjgyNWM3OWNjZWY0ZTVhYjU5MGI0M2Y2CnBhcmVudCBlMWJkY2I1MmJjZDZiNGQwOTk5MzVlNDAwMTM2MmUzN2JmNzdjNWFlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MzM1MjQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYzMzUyNCAtMDYwMAoKU3RyZW5ndGhlbiBQYXNzIDIzIGFuZCAyNCBmb3VyLXRpbnQgbmF0aXZlIHNwcmluZyBxdWFsaWZpY2F0aW9uCg==",
+      "sha": "1b5071d9e4b07e057e725fe4951d833ab38652a8",
+      "subject": "Strengthen Pass 23 and 24 four-tint native spring qualification"
+    },
+    {
+      "commitObject": "dHJlZSA3OTc5MGYxNDU2OWIzOTFkOWEzNDBjMTQwMGZjY2EwMjcwYjEyMTU3CnBhcmVudCBiOTBmNWJmYmIwNTRkYjI1YmExY2I1NDNhZmNhYWIxN2NiZmM5Njg3CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MzEyMjUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYzMTIyNSAtMDYwMAoKUXVhbGlmeSBtaXhlZCBtYXRlcmlhbCBzcHJpbmcgc3RhdGUgYW5kIHJlZmluZSBmYWNlIGRlc2NyaXB0b3IgcmVwbGF5Cg==",
+      "sha": "e1bdcb52bcd6b4d099935e4001362e37bf77c5ae",
+      "subject": "Qualify mixed material spring state and refine face descriptor replay"
+    },
+    {
+      "commitObject": "dHJlZSA3OGYzODQzZTI1YTNhMDExZjI5MThhNDMzMjk4MjkxNDU3ODdhYzgxCnBhcmVudCA0NmQ4ODBiZTQyNzcyMDAxNjUyZjBhNThlZTlhOGI1NTFjNmJjMDE2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MjY0MzkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYyNjQzOSAtMDYwMAoKUmVxdWFsaWZ5IHRpbWUgc2NoZWR1bGluZyBhbmQgcHJlc2VydmUgaGlzdG9yaWNhbCB0ZW1wb3JhbCBzb3VyY2UgYmluZGluZ3MK",
+      "sha": "b90f5bfbb054db25ba1cb543afcaab17cbfc9687",
+      "subject": "Requalify time scheduling and preserve historical temporal source bindings"
+    },
+    {
+      "commitObject": "dHJlZSA5M2E1ZTIzN2MwN2I4YzI2N2EzNTcyNDdmOWJlOGJjOGQ1N2RkZWY0CnBhcmVudCAxM2ZmMDBiNTkzYmUzN2U3MGFiYjJiNmEyYmY3MDc0NGRlYTNlMTVjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MjU2NjAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYyNTY2MCAtMDYwMAoKUHJlc2VydmUgaGlzdG9yaWNhbCBmZWVkYmFjayByZWNlaXB0cyBhbmQgcmVxdWFsaWZ5IHBoeXNpY2FsIGZlZWRiYWNrIHBhdGhzCg==",
+      "sha": "46d880be42772001652f0a58ee9a8b551c6bc016",
+      "subject": "Preserve historical feedback receipts and requalify physical feedback paths"
+    },
+    {
+      "commitObject": "dHJlZSAyNTEzNGIxYThjZjdmYzI2ZTNmZDdiYmQwZTlhZTVhOTZkMGVhOTgxCnBhcmVudCA2MzdhM2IyZTcyYTFlOWE0ZWM5Y2NiNjc3OGY0ZWUyODNjYTgwYzY2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MjUyMDAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYyNTIwMCAtMDYwMAoKRW51bWVyYXRlIHNpeCBuZXcgc3RhYmxlIG1hdGVyaWFsIHZlY3RvciBleHBvcnRzCg==",
+      "sha": "13ff00b593be37e70abb2b6a2bf70744dea3e15c",
+      "subject": "Enumerate six new stable material vector exports"
+    },
+    {
+      "commitObject": "dHJlZSAwMTE0N2ZiNzkwOWNhMzI5MmVlNDZlYTdmZmQ3ZjNhOTMwOTg1OTFmCnBhcmVudCA3MzMyOWU5NTJkZTViYjljNzk2OWI0NDllOTMyM2U1ZjcyN2ZiNjJiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MjUxMzAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYyNTEzMCAtMDYwMAoKUXVhbGlmeSBjb25jcmV0ZSBtaXhlZCBtYXRlcmlhbCB2ZWN0b3IgYW5kIHRhcmdldCBjb2xvciBjYW5jZWxsYXRpb24K",
+      "sha": "637a3b2e72a1e9a4ec9ccb6778f4ee283ca80c66",
+      "subject": "Qualify concrete mixed material vector and target color cancellation"
+    },
+    {
+      "commitObject": "dHJlZSBhODhjY2M3MWU3MmUwZjg0ODU4ZWYxMmRhNGFhZWUwNDY4ZTUyZjJmCnBhcmVudCAzMDg1Yjk0NmNkNTEyYWFjNmU1NWVhNjAyZWM5OWZjMDJkZDhmOWVlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MjEzNzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYyMTM3NSAtMDYwMAoKUXVhbGlmeSBiYXNlbGluZSBhbmQgc3RyZW5ndGhlbmVkIHRlbXBvcmFsIHN1aXRlcyBpbmRlcGVuZGVudGx5Cg==",
+      "sha": "73329e952de5bb9c7969b449e9323e5f727fb62b",
+      "subject": "Qualify baseline and strengthened temporal suites independently"
+    },
+    {
+      "commitObject": "dHJlZSAwZGJlMWQ2NzRkYWZhNGNjYWJhYzE3ZmE5ZTU1NTJjYjA1OTk5NDNkCnBhcmVudCBkMTQzMDEwMzgzMjBiZmMzYjA1ZGQ1Njg1YzZlNDI1ZGRkNGViYjVhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MjA5ODMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYyMDk4MyAtMDYwMAoKU3RyZW5ndGhlbiBvYnNlcnZlZCBuYXRpdmUgYW5pbWF0aW9uIHNlbGVjdGlvbiBhbmQgdGVtcG9yYWwgaGFuZG9mZgo=",
+      "sha": "3085b946cd512aac6e55ea602ec99fc02dd8f9ee",
+      "subject": "Strengthen observed native animation selection and temporal handoff"
+    },
+    {
+      "commitObject": "dHJlZSAyMWZjM2U4NjUzNjI3YjE4OWFjYjBmYWJmOWQzYTRlYmM1MDU1YzFkCnBhcmVudCBjMmI2OTExYTkxMTQyOGViY2M0MmJhNGYwYTU3OWYxZDNkZmJiYmJjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTU4NjEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxNTg2MSAtMDYwMAoKUXVhbGlmeSBmaW5pdGUgZGlyZWN0ZWQgYW5hbHl0aWMgcmVmZXJlbmNlIGFuZCByZWplY3QgcHVibGljIFNwcmluZyBzdWJzdGl0dXRpb24K",
+      "sha": "d14301038320bfc3b05dd5685c6e425ddd4ebb5a",
+      "subject": "Qualify finite directed analytic reference and reject public Spring substitution"
+    },
+    {
+      "commitObject": "dHJlZSA0OWM0NDk2NDM3YWQ4ZjdhZTFmNTU0MTg3ZTY3MjhjZmU3N2I3Njk5CnBhcmVudCBiYjAxZDNmMGQyNzMzNGFiNjc2YTIwYjQ3MzdmMTEwZGRlZTAzY2Q3CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTUxOTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxNTE5NCAtMDYwMAoKUmVnZW5lcmF0ZSBwcmVjaXNpb24gY3Jvc3N3YWxrIGZvciBxdWFsaWZpZWQgYW5pbWF0aW9uIGV2aWRlbmNlCg==",
+      "sha": "c2b6911a911428ebcc42ba4f0a579f1d3dfbbbbc",
+      "subject": "Regenerate precision crosswalk for qualified animation evidence"
+    },
+    {
+      "commitObject": "dHJlZSBjNzBiYWQwNThhZGE4Y2Q2ODk5YzhjNGNmNDA1ZDI0MTVkMWRkYjRhCnBhcmVudCBjMDNjYjA2NWQ2ZTg4ZTgwYmE0MzljMWNhZDVlOGUxZDcyZTNmNzJhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTQ5NzcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxNDk3NyAtMDYwMAoKUmVnaXN0ZXIgYWRkaXRpdmUgcHJlc2V0IGV4cG9ydCBpbiBzdGFibGUgaW50ZXJmYWNlIGF1ZGl0Cg==",
+      "sha": "bb01d3f0d27334ab676a20b4737f110ddee03cd7",
+      "subject": "Register additive preset export in stable interface audit"
+    },
+    {
+      "commitObject": "dHJlZSA0MGNkMmE0YTY2NjNjM2Y4MWM5ODc1YjhjYjE5NDY5ZGM4ZWIyZDlkCnBhcmVudCBiNmVlMzE3NDdkZTRiNWZlMjk1ZDRjZjMyYTdiMGJiMDVjYWQxN2JjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTQ4NTcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxNDg1NyAtMDYwMAoKUXVhbGlmeSBwdWJsaWMgYW5pbWF0aW9uIHNlbGVjdGlvbiBhbmQgYW5hbHl0aWMgc29sdmVyIGJvdW5kYXJpZXMgKFBhc3MgMjIgYm91bmRlZCkK",
+      "sha": "c03cb065d6e88e80ba439c1cad5e8e1d72e3f72a",
+      "subject": "Qualify public animation selection and analytic solver boundaries (Pass 22 bounded)"
+    },
+    {
+      "commitObject": "dHJlZSBmODRiZjUwNmY2ODZlY2NlZTI4N2QyOWM0OGZiMTM5NmFiYzQ2N2FlCnBhcmVudCBjNDdjNTM0NGY0OWRjODExOTQ5MTE5MjExOTc5NGU2MTM5ZjBiNGEwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTA4ODcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxMDg4NyAtMDYwMAoKUXVhbGlmeSBjb21wbGV0ZSB0ZW1wb3JhbCBzZXF1ZW5jZXMgaW4gaW5kZXBlbmRlbnQgaG9zdGVkIHNoYXJkcwo=",
+      "sha": "b6ee31747de4b5fe295d4cf32a7b0bb05cad17bc",
+      "subject": "Qualify complete temporal sequences in independent hosted shards"
+    },
+    {
+      "commitObject": "dHJlZSBhNjNkOWZiZDE3ODk0N2EwYzFkMTNiYWM4ZDFmMjI2NmYzZmUyZmNhCnBhcmVudCAyYjVhY2I1ZmM1ZjQ1ZTVmOWUwNjk0MjhlNTY4NTk4OTMxYzM1MmI5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTAxODUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxMDE4NSAtMDYwMAoKUmVnZW5lcmF0ZSBwcmVjaXNpb24gY3Jvc3N3YWxrIGZvciB0ZW1wb3JhbCBpbnRlZ3JhdGlvbiBldmlkZW5jZQo=",
+      "sha": "c47c5344f49dc8119491192119794e6139f0b4a0",
+      "subject": "Regenerate precision crosswalk for temporal integration evidence"
+    },
+    {
+      "commitObject": "dHJlZSAxYmQ1ZTdmMzUzYzBhYzNkNzRiNjc1Y2NkZTcyMzhjMjFkOTQ4ODI2CnBhcmVudCA0OGNkNjUzMTliNTkxYzJhN2MzOTE0YmUxMmI2NTFiMDY0OTcxODNhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MTAwMTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYxMDAxNCAtMDYwMAoKQ29ubmVjdCByZXNvbHZlZCB0ZW1wb3JhbCBzdGF0ZSB0byBpbmRlcGVuZGVudGx5IHF1YWxpZmllZCBzcGF0aWFsIGZyYW1lcwo=",
+      "sha": "2b5acb5fc5f45e5f9e069428e568598931c352b9",
+      "subject": "Connect resolved temporal state to independently qualified spatial frames"
+    },
+    {
+      "commitObject": "dHJlZSA3ZjEzMmRkZThhYWRkYjNiOTA4YTQzNjk0MzAyYjA1NGU3NWZhOTAwCnBhcmVudCBlZWQ5N2YzYTRmODc3ZDU5NGY2MGQ0NzZlYzIzYjYwM2I5ZmFiZmJlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MDc1OTkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYwNzU5OSAtMDYwMAoKUmVxdWFsaWZ5IGZlZWRiYWNrIEdQVSBzb3VyY2UgYmluZGluZyB3aXRob3V0IGFsdGVyaW5nIGhpc3RvcmljYWwgcmVwb3J0cwo=",
+      "sha": "48cd65319b591c2a7c3914be12b651b06497183a",
+      "subject": "Requalify feedback GPU source binding without altering historical reports"
+    },
+    {
+      "commitObject": "dHJlZSBmYTlkMjM1NWZmZTUzZWFiMWU1MTFmNWQzMTAxZmMwNTE5YWZkZjFiCnBhcmVudCBhYzdlZmJjODdmNGQ5MWEwNjIwMTAyZDEzYzY0ZTU4YzVhMmIxNzkwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MDcyMzggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYwNzIzOCAtMDYwMAoKUXVhbGlmeSBzaGFyZWQgYW5pbWF0aW9uIHdyYXBwZXIgc3RhdGUgYW5kIG1hcmtlZCB0cmFuc2FjdGlvbiBzY2hlZHVsaW5nIChQYXNzIDIxKQo=",
+      "sha": "eed97f3a4f877d594f60d476ec23b603b9fabfbe",
+      "subject": "Qualify shared animation wrapper state and marked transaction scheduling (Pass 21)"
+    },
+    {
+      "commitObject": "dHJlZSA1MzYzZmZkNmYwMjAyY2FmMjJhZTM2ZjcyYTk2MTRiNjUzNDVkYmJiCnBhcmVudCBmNDEwNzk3MWFkM2Y2ZDMxZTJjMjc0YTM5OWQ4MzJkN2JkNDFlNTI1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MDQ1NTYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYwNDU1NiAtMDYwMAoKUXVhbGlmeSBvcmlnaW5hbC1zb3VyY2UgbmF0aXZlIHNwYXRpYWwgZnJhbWUgcGlwZWxpbmUgYW5kIGhpZ2hsaWdodCByZWZpbmVtZW50Cg==",
+      "sha": "ac7efbc87f4d91a0620102d13c64e58c5a2b1790",
+      "subject": "Qualify original-source native spatial frame pipeline and highlight refinement"
+    },
+    {
+      "commitObject": "dHJlZSA0NzQ3MWJhZDEwMDNlM2QzMmQ0MzViNzZlMTdjY2QyNDViOWJjYzk2CnBhcmVudCA2NmYzNDZjYjgzNjEyMmUwZTY5YzViNTRjZDcxMGVmMjMzOWNhODM1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MDEyOTYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYwMTI5NiAtMDYwMAoKUmVnaXN0ZXIgZXhwbGljaXQgZmluaXRlIGJsZW5kIGluIHN0YWJsZSBpbnRlcmZhY2UgZXhwb3J0IGludmVudG9yeQo=",
+      "sha": "f4107971ad3f6d31e2c274a399d832d7bd41e525",
+      "subject": "Register explicit finite blend in stable interface export inventory"
+    },
+    {
+      "commitObject": "dHJlZSBhZWMwMDk0YmRlMzA1OGFlZDFjMzJmODlkZTg3NjM5NzIwMmE1OTJhCnBhcmVudCA2MDVhZDNhYzgyMjhlNzhmMmY0MTM1MTAxYmJiNmVlNDYxYzJkNGQ1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY2MDEyMjcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjYwMTIyNyAtMDYwMAoKUGFzcyAyMDogcXVhbGlmeSBib3VuZGVkIGV4ZWN1dGVkIGNvbXBvc2l0b3IgbGluZWFnZSBhbmQgb3JkZXJlZCBoYWxmIHN0YWdlcwo=",
+      "sha": "66f346cb836122e0e69c5b54cd710ef2339ca835",
+      "subject": "Pass 20: qualify bounded executed compositor lineage and ordered half stages"
+    },
+    {
+      "commitObject": "dHJlZSAxNjEyMjYyMDNjMDBiNmE4MWIwMzM4NTU0YmUxMjdkZjE3ZTMxNTkxCnBhcmVudCA5MmJmNDlhYzIzNmNjOTQyODM5ZTk3MjMyNWZiNjY0MDY4ZjM5YTdkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTgzNDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5ODM0OSAtMDYwMAoKUGFpciBoaXN0b3JpY2FsIGRpc3BhdGNoIHJlZ3Jlc3Npb24gd2l0aCBpdHMgcGlubmVkIEFJUiBzaGFkZXIK",
+      "sha": "605ad3ac8228e78f2f4135101bbb6ee461c2d4d5",
+      "subject": "Pair historical dispatch regression with its pinned AIR shader"
+    },
+    {
+      "commitObject": "dHJlZSBhMWRkM2FhMGE3NTU0NDU2ZWM3MDNiMTJmYTUxNTZmNzk2YTBlNTI5CnBhcmVudCA4ODQ0MTBhYTNiZWVmNDNiMDlkMWYyY2M2YmQwMGVkOTFiNTM1NjBjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTc0NTUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5NzQ1NSAtMDYwMAoKQmluZCBoaXN0b3JpY2FsIHNoZWxsIGFwcGVhcmFuY2UgcmVjZWlwdCB0byBwcmUtc3RyZW5ndGhlbmluZyBzb3VyY2VzCg==",
+      "sha": "92bf49ac236cc942839e972325fb664068f39a7d",
+      "subject": "Bind historical shell appearance receipt to pre-strengthening sources"
+    },
+    {
+      "commitObject": "dHJlZSBhMmI5M2Q2YjZhNTE0YjFlMDJjNTVhYTQ3MDk4ZmE5NDNhNDllZGEyCnBhcmVudCAwYWIwMTY4ODBlZDc0MWE4MmMxOTk4Y2M2MTIyODUwZGNkY2JlYjliCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTczOTEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5NzM5MSAtMDYwMAoKU3RyZW5ndGhlbiBQYXNzIDE5IG5hdGl2ZSBhcHBlYXJhbmNlIGFuZCBCR1JBOCBvcHRpY2FsIHF1YWxpZmljYXRpb24K",
+      "sha": "884410aa3beef43b09d1f2cc6bd00ed91b53560c",
+      "subject": "Strengthen Pass 19 native appearance and BGRA8 optical qualification"
+    },
+    {
+      "commitObject": "dHJlZSA5NzQ4MjA5ZjliOTBlYmZhN2Y1ZGIxMWY0NDFlMDE0MzkyM2QzYjczCnBhcmVudCA2YTM0YmQ3Zjk1NDk2MjcxNWU0ZmNjOGM5NDBkNTM2NWFkZjMxN2Q4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTQ5MjIgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5NDkyMiAtMDYwMAoKU2hhcmQgZXhoYXVzdGl2ZSBiYWNrZ3JvdW5kIEdQVSBxdWFsaWZpY2F0aW9uIHdpdGggc3RyaWN0IGFnZ3JlZ2F0ZSBjb3ZlcmFnZQo=",
+      "sha": "0ab016880ed741a82c1998cc6122850dcdcbeb9b",
+      "subject": "Shard exhaustive background GPU qualification with strict aggregate coverage"
+    },
+    {
+      "commitObject": "dHJlZSBmNDYwMzdmNzZlNTQzODQ2N2E3Mjg2MTQ3ODRhZjE0MjJkNWYxNDQyCnBhcmVudCA1MzdiYzU2M2Y2NTFiZmY2Nzg2ZGNmZTg0Mjk0MWY0ODNkNzViZjk4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTQ2NDYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5NDY0NiAtMDYwMAoKUHJlc2VydmUgZXhhY3QgRmxvYXQzMiBmdXNlZCBmb3JlZ3JvdW5kIHRhcCBhY2N1bXVsYXRpb24gYWNyb3NzIFdlYkdQVSBiYWNrZW5kcwo=",
+      "sha": "6a34bd7f954962715e4fcc8c940d5365adf317d8",
+      "subject": "Preserve exact Float32 fused foreground tap accumulation across WebGPU backends"
+    },
+    {
+      "commitObject": "dHJlZSA0MWQ2NjM1MzFlOGM1MGUzMmExNmY1YTI1MGFkYjkwMTYzNDIzMGE0CnBhcmVudCBmNDEzOTY0ZjkxOTk1YjhhOWQxZjVmNTZmMWJkOWE1MDE2MDdjNzQ2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTQxMzQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5NDEzNCAtMDYwMAoKUmVnZW5lcmF0ZSBjbG9zdXJlIGNyb3Nzd2FsayB3aXRoIHNwZWNpYWxpemVkIHBoeXNpY2FsIHJlY2VpcHRzCg==",
+      "sha": "537bc563f651bff6786dcfe842941f483d75bf98",
+      "subject": "Regenerate closure crosswalk with specialized physical receipts"
+    },
+    {
+      "commitObject": "dHJlZSBlOGZiNDkyMzA2ODhhNTMwNWQ0Y2ZjMjU4NWMyMzNmNmJmMTVhZGMwCnBhcmVudCBmOGYzMDg5ZmQ1ZmEzNjVlMzJhNjE5NmQwYjdlOWUyNjNhMzI1NTIwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTQxMjQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5NDEyNCAtMDYwMAoKU3BlY2lhbGl6ZSBvcHRpY2FsIHBpcGVsaW5lcyBhbmQgcmV0YWluIGV4YWN0IFBhc3MgMTkgcXVhbGlmaWNhdGlvbgo=",
+      "sha": "f413964f91995b8a9d1f5f56f1bd9a501607c746",
+      "subject": "Specialize optical pipelines and retain exact Pass 19 qualification"
+    },
+    {
+      "commitObject": "dHJlZSBmM2I0MmEzOTkxM2UxMzZlNzlkNzZhMTUzYTA4YzM3ZmU5NDJkNTYwCnBhcmVudCA2MDEwOGM4ZWU4NTUxZjVkYjc3ODNhYWNiOWFjNmQwMjAzODIxMmU2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1OTM2MzggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU5MzYzOCAtMDYwMAoKUGFzcyAxOTogcmVjb3ZlciBib3VuZGVkIGZpbml0ZSBmb3JlZ3JvdW5kIGFuZCBiYWNrZ3JvdW5kIG9wdGljYWwgY29uc3VtZXJzCg==",
+      "sha": "f8f3089fd5fa365e32a6196d0b7e9e263a325520",
+      "subject": "Pass 19: recover bounded finite foreground and background optical consumers"
+    },
+    {
+      "commitObject": "dHJlZSAxYzFkMDY4ZGMyOWU1MjI1MTY3NTE1ZTFkNmVhYzc5MTk5Y2IzZTg2CnBhcmVudCA5OGY0NDkyNTkyNjE4MmIzOGE4YTRiYmM1ODVjNDVjMDE3ZTM1OTFhCmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NTg4NDk5IC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NTg4NDk5IC0wNjAwCgpDSTogc3ViZGl2aWRlIGNvbnRyb2wgYW5kIG9wdGljYWwgcXVhbGlmaWNhdGlvbiB3aXRoIGV4YWN0IGNvdmVyYWdlIGNoZWNrcw==",
+      "sha": "60108c8ee8551f5db7783aacb9ac6d02038212e6",
+      "subject": "CI: subdivide control and optical qualification with exact coverage checks"
+    },
+    {
+      "commitObject": "dHJlZSA2MTI4YTk1YWI2NWRmNWE0ODhhYWJmMzZiMTI4YmQwNGJmOTQ5YzgxCnBhcmVudCBmYmM0ZGU2MTFlN2U5MmZlYmQyNzczMjIyZTdhZWM0ZTkwNzgzYzI3CmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NTg3MDEwIC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NTg3MDEwIC0wNjAwCgpDSTogc2hhcmQgV2ViR1BVIHF1YWxpZmljYXRpb24gd2l0aG91dCByZWR1Y2luZyBjb3ZlcmFnZQ==",
+      "sha": "98f44925926182b38a8a4bbc585c45c017e3591a",
+      "subject": "CI: shard WebGPU qualification without reducing coverage"
+    },
+    {
+      "commitObject": "dHJlZSBiODE3ZmM4YzBkOGNkMDMxYmQ3YjcyZmU3YWI5NzE1ZWIzZGM0NTU4CnBhcmVudCBmY2UzMGYwYmExMzAxNzA4YTI2YTBmNzgwMTA5ODM1MDZkYzhlNTBhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODQ2MTMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4NDYxMyAtMDYwMAoKUXVhbGlmeSBlbmNvZGVkIEJHUkE4IGZpbml0ZSByZWZyYWN0aW9uIGNvbXBvc2l0aW9uCg==",
+      "sha": "fbc4de611e7e92febd2773222e7aec4e90783c27",
+      "subject": "Qualify encoded BGRA8 finite refraction composition"
+    },
+    {
+      "commitObject": "dHJlZSA5ZjEyMDUxZjNlYTQ5MzkyNDI4NDgzMTYwYjJhODQ3NTUxNGQwMzZjCnBhcmVudCBlMzk0Yzc1M2ZjZGIwMWMyM2UzZDFkYTA3MjllYmI2NjgwMzJjMzRkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODQwODMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4NDA4MyAtMDYwMAoKSW50ZWdyYXRlIGNhdXNhbGx5IHJlY292ZXJlZCBmaW5pdGUgcmVmcmFjdGlvbiBpbnRvIGJvdW5kIG9wdGljYWwgY29uc3VtZXJzCg==",
+      "sha": "fce30f0ba1301708a26a0f78010983506dc8e50a",
+      "subject": "Integrate causally recovered finite refraction into bound optical consumers"
+    },
+    {
+      "commitObject": "dHJlZSAyZGFhMDBmN2I5YjdmYmRhYmNkZmE3NGI5MTcyNjliY2M1OWY4NjYwCnBhcmVudCBhYWQ2ZTNjNGJjMDJmN2EyMjM2ZThlZDEyMmVmZjFlMmE5MGY5YWQ4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODM1MjkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4MzUyOSAtMDYwMAoKSXNvbGF0ZSBuYXRpdmUgcmVmcmFjdGlvbiBjYXN0LCBtaXhpbmcgYW5kIExPRCBhc3NvY2lhdGlvbiBhZ2FpbnN0IGhlbGQtb3V0IGNvbnRyb2xzCg==",
+      "sha": "e394c753fcdb01c23e3d1da0729ebb668032c34d",
+      "subject": "Isolate native refraction cast, mixing and LOD association against held-out controls"
+    },
+    {
+      "commitObject": "dHJlZSBhMDU1ZjJjYTE2NDE3NWM4ZGQ5ODUxYWRlYTY0NGZiOTIzODY5YTljCnBhcmVudCAzNzEzYTFiZTZlMThlZmZiOWU4ODQ1YmZlOTE3NDY4YmU1NzYyYjg0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODE3OTkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4MTc5OSAtMDYwMAoKUmVnZW5lcmF0ZSBwcmVjaXNpb24gY29udHJhY3QgY3Jvc3N3YWxrIGZvciBQYXNzIDE4IGV2aWRlbmNlCg==",
+      "sha": "aad6e3c4bc02f7a2236e8ed122eff1e2a90f9ad8",
+      "subject": "Regenerate precision contract crosswalk for Pass 18 evidence"
+    },
+    {
+      "commitObject": "dHJlZSAyMWZkMDMzNTRlNGVkOWU2MDgwYTEzNmJkMmQ3MTM1ODA0YzgwNDE5CnBhcmVudCBmNjdhNjMzMzI3YzAzNTg3Y2Y3OWZkZjVmMDZjZWI2ZjBlMjY3N2RlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODE1MjAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4MTUyMCAtMDYwMAoKSW50ZWdyYXRlIGJvdW5kZWQgbWF0ZXJpYWwgcmVmcmFjdGlvbiBoYW5kb2ZmIGFuZCByZXRhaW4gbmF0aXZlIGV4ZWN1dGlvbiBjb3VudGVyZXhhbXBsZXMK",
+      "sha": "3713a1be6e18effb9e8845bfe917468be5762b84",
+      "subject": "Integrate bounded material refraction handoff and retain native execution counterexamples"
+    },
+    {
+      "commitObject": "dHJlZSAxOTNjZTY2Zjk0NTA0YjM2YTFjYmMxY2E3ZWUxNGIzYTM1YWZlZTRjCnBhcmVudCA0NzRkYmM2NzQ3NzhjNjQyNjk5MTYxN2ZjYTAxMjI4YjQ0MWMxYWQwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODExMDcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4MTEwNyAtMDYwMAoKUXVhbGlmeSBuYXRpdmUgcmVmcmFjdGlvbiBpbnRlcnZlbnRpb25zIGFuZCBtb3VudGVkIGFjdGl2ZSBiaW5kaW5nIHJlcGxheQo=",
+      "sha": "f67a633327c03587cf79fdf5f06ceb6f0e2677de",
+      "subject": "Qualify native refraction interventions and mounted active binding replay"
+    },
+    {
+      "commitObject": "dHJlZSBkYTEwNGUzNzI5MWFiYzU0NjQ3ZmFiMjM0MDVhNzU4NGJjNGI2YTg4CnBhcmVudCA1NTU5MTZkMGQzMjY0ZGEwYzcwN2U1ZjljYmMwMTYxMWM3ZjdjOTE0CnBhcmVudCA4OGU2ODgxNTMzYmYyMzI3MDgxNTJhNzhlOTkyMmQ5OTY1ZDIwYzhlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODA3NTIgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4MDc1MiAtMDYwMAoKTWVyZ2UgYnJhbmNoICdwYXNzMTgtcmVmcmFjdGlvbi11bnF1YWxpZmllZC05ZTAzNDdjJyBvZiBodHRwczovL2dpdGh1Yi5jb20vbHVrZWhhbm5hMTIvbGlxdWlkLXBsZXhpZ2xhc3MtMjYK",
+      "sha": "474dbc674778c6426991617fca01228b441c1ad0",
+      "subject": "Merge branch 'pass18-refraction-unqualified-9e0347c' of https://github.com/lukehanna12/liquid-plexiglass-26"
+    },
+    {
+      "commitObject": "dHJlZSBiZDJkMWQ0OTg5YmIwMTJmNmRmMDYxN2Q5YjcyNGEzMDE0ZTY0ZjRhCnBhcmVudCA5ZTAzNDdjMzc2ODA4YWM2MTY3MDE2M2RjMGM0NTkzMGVhNWE0ZWIzCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1ODA3MzcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjU4MDczNyAtMDYwMAoKUHJlc2VydmUgb3JpZ2luYWwgcmVwZWF0ZWQgdGFyZ2V0IHJlZnJhY3Rpb24gcmVhZGJhY2tzIGFuZCBpbmRlcGVuZGVudCBjYW5kaWRhdGUgcmVwbGF5Cg==",
+      "sha": "555916d0d3264da0c707e5f9cbc01611c7f7c914",
+      "subject": "Preserve original repeated target refraction readbacks and independent candidate replay"
+    },
+    {
+      "commitObject": "dHJlZSA2ZTgwOGUwZTA0MzJmODEzMThhMGRmYmE2NTRlMTljMWVmYjY1YzQzCnBhcmVudCBlNzY5ZGVlMTU2MDQzMTljYjAwZjIwZjViMzliM2VjNTA4MTM5MmIyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1MDk4NTcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjUwOTg1NyAtMDYwMAoKVmVyaWZ5IGhpc3RvcmljYWwgc291cmNlIHJlY2VpcHQgYWdhaW5zdCBpbW11dGFibGUgcHJlLVYyIGxheWVyCg==",
+      "sha": "9e0347c376808ac61670163dc0c45930ea5a4eb3",
+      "subject": "Verify historical source receipt against immutable pre-V2 layer"
+    },
+    {
+      "commitObject": "dHJlZSAwZTRkNDljMGY1NjFmY2U2NWFmZWZmZmI1NjQwYWIxZTEzMTlmMTdjCnBhcmVudCAwZTZhOWEyNDUzNmI3ZmQ0YzllYzQ2NGY4MDE2ZGEyMDVlNGY4MWFlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1MDk2ODYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjUwOTY4NiAtMDYwMAoKSW50ZWdyYXRlIHJlc29sdmVkIG5hdGl2ZSBhbmFseXRpYyBiaW5kaW5ncyBpbnRvIG9wdGljYWwgcmVuZGVyaW5nCg==",
+      "sha": "e769dee15604319cb00f20f5b39b3ec5081392b2",
+      "subject": "Integrate resolved native analytic bindings into optical rendering"
+    },
+    {
+      "commitObject": "dHJlZSAwNWQ0ZDU2Yzk3YTA3ZjFjNmIyOTc2ZjYwODQzNjIxMTFmNWMyNGZhCnBhcmVudCA1MzhiOTc1MTlhNDIxYTA5Yjc2MjJkYWY3NDI3ODE3MTc1ZThlYmVmCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1MDU3NjYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjUwNTc2NiAtMDYwMAoKUGFpciBoaXN0b3JpY2FsIGRpc3BhdGNoIGNvbXBhcmlzb24gd2l0aCBpdHMgcGlubmVkIEFQSSBmYWNhZGUK",
+      "sha": "0e6a9a24536b7fd4c9ec464f8016da205e4f81ae",
+      "subject": "Pair historical dispatch comparison with its pinned API facade"
+    },
+    {
+      "commitObject": "dHJlZSA4N2Q0YTVjMmIyYzA5OWU5YjliNDJmODk1YjA3YzU2NGEzM2ZiZDgxCnBhcmVudCAxM2M2M2NkM2Y3ZDMwODNiN2MyODY5ZTRmY2M3NmJlMmE4ZjE3OGE2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY1MDQwOTUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjUwNDA5NSAtMDYwMAoKUXVhbGlmeSB2ZXJzaW9uZWQgbmF0aXZlIExQSCBiaW5kaW5nIHRyYW5zcG9ydCBhbmQgc2FtcGxlZCBkcmF3IGpvaW5zCg==",
+      "sha": "538b97519a421a09b7622daf7427817175e8ebef",
+      "subject": "Qualify versioned native LPH binding transport and sampled draw joins"
+    },
+    {
+      "commitObject": "dHJlZSBmY2E3YjU5NjJlN2UyZjYyMTFiYzA3ZGVlYmI3YWFlNDI4NTkzODJjCnBhcmVudCAyOGFlYjNiZmM5NTgzMzE0MzU0ZGYxODBiMmZjNjQ1M2RhMzUxNzI5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0OTkyMjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ5OTIyMyAtMDYwMAoKUXVhbGlmeSBpbmFjdGl2ZSBzb3VyY2UgYXJpdGhtZXRpYywgb3JkaW5hcnkgdGludCBzZWxlY3Rpb24gYW5kIGFuaW1hdGVkIGZhY2Ugb3duZXJzaGlwCg==",
+      "sha": "13c63cd3f7d3083b7c2869e4fcc76be2a8f178a6",
+      "subject": "Qualify inactive source arithmetic, ordinary tint selection and animated face ownership"
+    },
+    {
+      "commitObject": "dHJlZSAzNzEzZjRhMDNjODEzZjZiNWNjNjFhMjg5OTI0MzUxNzIyMTcyYzFhCnBhcmVudCA1YWYxZTlkMzQ5ZGEwMWVkZjdjNTg3MGEyZTkwZDA5ZTFjMGE3YjBmCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0OTM3MDEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ5MzcwMSAtMDYwMAoKUXVhbGlmeSBpbmFjdGl2ZSB1bmlmb3JtIHNvdXJjZS10by1mYWNlLXRvLXRpbnQgaGFuZG9mZiBhbmQgaW50ZXJpb3IgZG9tYWluCg==",
+      "sha": "28aeb3bfc9583314354df180b2fc6453da351729",
+      "subject": "Qualify inactive uniform source-to-face-to-tint handoff and interior domain"
+    },
+    {
+      "commitObject": "dHJlZSA2ZWY0ZDFjYjk2YTg1NmUwMzRiNjVjYzYwN2M2MTU1Yjk0YjVmMzMxCnBhcmVudCA1ZTY5M2EwNjVjZWY0OGUxZjYzYWY4NGQwMGQ5MGZmNjVkNGEwM2I2CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0OTMwODEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ5MzA4MSAtMDYwMAoKUXVhbGlmeSBpbmFjdGl2ZSBwb3NpdGl2ZSB0aW50IGhhbGYgY29tcG9zaXRpb24gYW5kIHJlc29sdmVkIGNvbG9yIGhhbmRvZmYK",
+      "sha": "5af1e9d349da01edf7c5870a2e90d09e1c0a7b0f",
+      "subject": "Qualify inactive positive tint half composition and resolved color handoff"
+    },
+    {
+      "commitObject": "dHJlZSAzZDU2MmYyMDMwYmRlYzhjZjg1ZTIyZTU1MjljMGQ3Yjk1ZWJiZDQxCnBhcmVudCAwMTg5ZGMzZjVjNGNiMDVjM2RlMTI0NTc3YmY5MmE2YzI5MDllZmMxCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0OTA2NTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ5MDY1NCAtMDYwMAoKUXVhbGlmeSBib3VuZGVkIG5hdGl2ZSBmYWNlIGFuZCBpbmFjdGl2ZSB0aW50IGludGVncmF0aW9uIChwYXNzIDE2IHBhcnRpYWwpCg==",
+      "sha": "5e693a065cef48e1f63af84d00d90ff65d4a03b6",
+      "subject": "Qualify bounded native face and inactive tint integration (pass 16 partial)"
+    },
+    {
+      "commitObject": "dHJlZSBiZjlmN2FkYThlMGMxMTIwZDVkMDFiZGZkZTI3YzYzNWJhMGM0MDgyCnBhcmVudCAyNDdmYWU2NzliZTA3NjBjYjE2MWQ0NjNjYmM0ZTc1YzU1MjU3NGMzCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0ODQ4NDggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ4NDg0OCAtMDYwMAoKQ0k6IGFsbG93IGZ1bGwgV2ViR1BVIHJlZ3Jlc3Npb24gc3VpdGUgdG8gZmluaXNoIHdpdGhpbiBqb2IgYnVkZ2V0Cg==",
+      "sha": "0189dc3f5c4cb05c3de124577bf92a6c2909efc1",
+      "subject": "CI: allow full WebGPU regression suite to finish within job budget"
+    },
+    {
+      "commitObject": "dHJlZSA2YmMwZDI1YzNmOTMwZjAxYzI2YjZhZTJiZjVlNDVkNzAxOTBjOGNiCnBhcmVudCA5M2QyZjBjYTNmN2Y1ODgxOWU3YTMyMTNhMzcyNzc1MjZiY2U4M2FlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0ODIzMzAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ4MjMzMCAtMDYwMAoKUXVhbGlmeSBib3VuZGVkIG5hdGl2ZSBtYXRlcmlhbCBzY2FsYXJzIGFuZCBjYXVzYWwgYmx1ciB3b3JkcyAocGFzcyAxNSkK",
+      "sha": "247fae679be0760cb161d463cbc4e75c552574c3",
+      "subject": "Qualify bounded native material scalars and causal blur words (pass 15)"
+    },
+    {
+      "commitObject": "dHJlZSBmMzg1ZGZhNGYyNzM2YTRiZmYwMWVhNmZjNzBhYjQyYWRiZGVkMGM4CnBhcmVudCA4ZmI1NzY5MWQ4NmM5YmY2NmMwMjViZTBiOWM4ZjBjYjVjYjdkMzhhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0Nzg5MzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ3ODkzNSAtMDYwMAoKUGFzcyAxNDogcXVhbGlmeSBtaXhlZC1zdHlsZSBvcmRlcmluZyBhbmQgcmVmcmVzaCBwcmVjaXNpb24gY29udHJhY3QK",
+      "sha": "93d2f0ca3f7f58819e7a3213a37277526bce83ae",
+      "subject": "Pass 14: qualify mixed-style ordering and refresh precision contract"
+    },
+    {
+      "commitObject": "dHJlZSBkOGYwMDNkOGFmOWNmMGJlMGYwOTgzNWQ5YTkzYTI5OWMwYjk3ZmFiCnBhcmVudCAxODM2ZjNiNjc2YzBiMTJjMjk2MGQ5OTdlNGM4ZDJiMTA5Y2Q0NWY4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0Nzg0NzAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ3ODQ3MCAtMDYwMAoKUGFzcyAxNDogcXVhbGlmeSBtb3VudGVkIGNvbnRhaW5lciBvcmRlcmluZyBhbmQgcmVzb2x2ZWQgb3duZXJzaGlwCg==",
+      "sha": "8fb57691d86c9bf66c025be0b9c8f0cb5cb7d38a",
+      "subject": "Pass 14: qualify mounted container ordering and resolved ownership"
+    },
+    {
+      "commitObject": "dHJlZSAxMjFmNjA0OTQ0ZmIwMzE1N2Y1ZGM1YWVmMDMyYmRjZGNkY2MyYTkyCnBhcmVudCBlMWFlZDI1YWE4NTFlNmVkMjY4MDZlZmIxYjA3N2VlMTQzOGI1ZDMyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NzQxMDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ3NDEwOSAtMDYwMAoKUGFzcyAxMzogcXVhbGlmeSBzaWduZWQgYmFja2Ryb3AgcmVkdWN0aW9uIGFuZCBvYnNlcnZlZCB0YXJnZXQgdHJhbnNwb3J0Cg==",
+      "sha": "1836f3b676c0b12c2960d997e4c8d2b109cd45f8",
+      "subject": "Pass 13: qualify signed backdrop reduction and observed target transport"
+    },
+    {
+      "commitObject": "dHJlZSBjYzFlY2FlZTNlYjEyY2NlMjBhMzliMWE2Y2QxMGYwMzNmOTg5ODI1CnBhcmVudCA2OTk5YmZiMGVlZjUwYzVkMmM2NzI4MzVjMTEzMGI3MWJiYTEyMjdiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NzEzNjYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ3MTM2NiAtMDYwMAoKUGFzcyAxMjogcXVhbGlmeSBleHBsaWNpdCBwdWJsaWMgc291cmNlIHNhbXBsZXIgYW5kIHNpbmdsZS1zdGFnZSBtaXAgY29udHJhY3RzCg==",
+      "sha": "e1aed25aa851e6ed26806efb1b077ee1438b5d32",
+      "subject": "Pass 12: qualify explicit public source sampler and single-stage mip contracts"
+    },
+    {
+      "commitObject": "dHJlZSA3ZDhmNzYwN2NkN2Q1MDBkNjFmMzMwNjlkMjI2NzRhNTJjMGE0NjQ5CnBhcmVudCBkM2U5ZmZhMmJmYWZlYTYwNDc2ZjAzZTk2NmE5OWU0NTZlYTQ4NzRkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NjY3OTUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ2Njc5NSAtMDYwMAoKUGFzcyAxMSBjb250aW51ZWQ6IHJlc29sdmUgbG9jYWwgY2FwdHVyZSBncmlkIGFuZCBTdXJmYWNlIGlucHV0IHRyYW5zcG9ydAo=",
+      "sha": "6999bfb0eef50c5d2c672835c1130b71bba1227b",
+      "subject": "Pass 11 continued: resolve local capture grid and Surface input transport"
+    },
+    {
+      "commitObject": "dHJlZSBiZGRhNTI3ZGNmODRjNGUyMDlmZWNhMDBhOTM1ODlkZDIzY2NlMmYxCnBhcmVudCAxYWQzYTE2YjA0NjIxYmY2OGMzOWRjYjBmNmNlNDU3OTJkYTQ4ODgxCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NjUwOTUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ2NTA5NSAtMDYwMAoKUmVnZW5lcmF0ZSBjYXB0dXJlIGRlc2NyaXB0b3IgbnVtZXJpY2FsIGNvbnRyYWN0IGNyb3Nzd2Fsawo=",
+      "sha": "d3e9ffa2bfafea60476f03e966a99e456ea4874d",
+      "subject": "Regenerate capture descriptor numerical contract crosswalk"
+    },
+    {
+      "commitObject": "dHJlZSBkMzA1NDU5MjcxY2E2MWNmMDkxNGNkYTA5YTRiZjc2MzE3N2VlNjgzCnBhcmVudCBmNDAyOWM2ZDk3MmFjNTEwZjlmZjc4MTkzZWI3MzE1OTUyMmRiMzIwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NjQ5NTEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ2NDk1MSAtMDYwMAoKUGFzcyAxMTogcmVzb2x2ZSBjYXB0dXJlIHNjYWxlIGFuZCBDUFUgaGVscGVyIGRlc2NyaXB0b3I7IHJldGFpbiBzb3VyY2UtbGluZWFnZSBsaW1pdHMK",
+      "sha": "1ad3a16b04621bf68c39dcb0f6ce45792da48881",
+      "subject": "Pass 11: resolve capture scale and CPU helper descriptor; retain source-lineage limits"
+    },
+    {
+      "commitObject": "dHJlZSA1OGY5NDVhNTUxYTY1ZTc1ZjE3NWIxZWI5ZTExMWE5NDA4NTI1YmRkCnBhcmVudCAzOGE5M2Q4MDQzZTNmNTA1NzFkYTIxM2I4ZjkzODM0MDViNjM3YmUzCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NjA3OTUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ2MDc5NSAtMDYwMAoKUHJlc2VydmUgdGhlIHRlcm1pbmFsIFJ1c3QgZXh0ZW5zaW9uIGRlY2xhcmF0aW9uIGFuZCB1cGRhdGUgZXhhY3Qgc291cmNlIHByb3ZlbmFuY2UK",
+      "sha": "f4029c6d972ac510f9ff78193eb73159522db320",
+      "subject": "Preserve the terminal Rust extension declaration and update exact source provenance"
+    },
+    {
+      "commitObject": "dHJlZSBlZDIzYmJiMTlkZWQ5ZGE3NjQyM2Q3NWQzOTRjN2IwNzhmZGQzYWIzCnBhcmVudCA2ZDMyY2IxNjZhOTRkNDllMmQzZmQ3ZTViYjVjMzc5N2I5N2Q0Yzc0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NjA0NzkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ2MDQ3OSAtMDYwMAoKQWNjb3VudCBmb3IgdGhlIGFkZGl0aXZlIHJlc29sdmVkIG1lc2ggZXhwb3J0IGluIHRoZSBzdGFibGUgaW50ZXJmYWNlIGF1ZGl0Cg==",
+      "sha": "38a93d8043e3f50571da213b8f9383405b637be3",
+      "subject": "Account for the additive resolved mesh export in the stable interface audit"
+    },
+    {
+      "commitObject": "dHJlZSA0YWU5OTcwN2I3ZjU2NDZiMmJiZmE0MjcyMGFlZjM2ODUwNWY0NDgzCnBhcmVudCBiNTBmODRiMjMzMjJjZDZhM2IzN2Q2NzMxMGU2MDVhMGQ0MmQ5OWYxCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NjA0MTcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ2MDQxNyAtMDYwMAoKUXVhbGlmeSBuYXRpdmUgU0RGIG1lc2ggaGVscGVyIGV4ZWN1dGlvbiBhbmQgZXhwbGljaXQgZmluYWwgc2FtcGxpbmcK",
+      "sha": "6d32cb166a94d49e2d3fd7e5bb5c3797b97d4c74",
+      "subject": "Qualify native SDF mesh helper execution and explicit final sampling"
+    },
+    {
+      "commitObject": "dHJlZSBkY2QwZDIxM2IzZDcxNjkxODE0OWQxYzYwYzhhNTcyOTlhZTU1MGVhCnBhcmVudCBhNjE2OGYxZDY0ZmEwODRjNWY5ZjU5MWIzZWY4YmIwZmY3MTI3ZTU5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NTY5NzMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ1Njk3MyAtMDYwMAoKTWFrZSB0YXJnZXQgR1BVIHJlY2FwdHVyZSByZWxvY2F0aW9uIHNhZmUgd2l0aG91dCB3ZWFrZW5pbmcgcmVhZGJhY2sgY2hlY2tzCg==",
+      "sha": "b50f84b23322cd6a3b37d67310e605a0d42d99f1",
+      "subject": "Make target GPU recapture relocation safe without weakening readback checks"
+    },
+    {
+      "commitObject": "dHJlZSBiZGNlYzk1ZDY5Y2JhMTcyZTQwZDhmNWE0Nzc0OTBjYzMxNjgzNmE5CnBhcmVudCBiMWQ3NjMzNzQwZTliZTAwYzY3NTUwMDdhOWMxZDMwMWZjYWU2ZGNmCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NTY2OTcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ1NjY5NyAtMDYwMAoKUmVnZW5lcmF0ZSBhZ2dyZWdhdGUgbnVtZXJpYyByZWNlaXB0IGZyb20gY29tbWl0dGVkIHN1cHBsZW1lbnQK",
+      "sha": "a6168f1d64fa084c5f9f591b3ef8bb0ff7127e59",
+      "subject": "Regenerate aggregate numeric receipt from committed supplement"
+    },
+    {
+      "commitObject": "dHJlZSAwYmVhOTQ2ZDBlN2EyOTIxYjU5ZGMxYTE0NDg1ZTU2NWY1MzhjMjc5CnBhcmVudCA1ZWUwM2RmNDIxZjljMzgzNmMxYWJmOGJlNTA5MTRjZWQ4NDBkNjRlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NTYyODggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ1NjI4OCAtMDYwMAoKUXVhbGlmeSBleGhhdXN0aXZlIGhhbGYgdW5hcnkgYW5kIHZlY3RvciBhcml0aG1ldGljIHdpdG5lc3Nlcwo=",
+      "sha": "b1d7633740e9be00c6755007a9c1d301fcae6dcf",
+      "subject": "Qualify exhaustive half unary and vector arithmetic witnesses"
+    },
+    {
+      "commitObject": "dHJlZSBhNGI2NTE0YjdhMjUyOGNiZmNmOTUyZGI0YzNiMDBlOWUwY2FhNDMzCnBhcmVudCBiNjY1NTg0MzdjN2QwOThjZjNhMjQxNGI0MjY4NjE2OGFmZmZkZWZjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NTU3NzEgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ1NTc3MSAtMDYwMAoKUXVhbGlmeSB0YXJnZXQgR1BVIG51bWVyaWMgY29ycHVzIGFuZCByZXRhaW4gbmF0aXZlIGV4ZWN1dGlvbiBmcm9udGllcgo=",
+      "sha": "5ee03df421f9c3836c1abf8be50914ced840d64e",
+      "subject": "Qualify target GPU numeric corpus and retain native execution frontier"
+    },
+    {
+      "commitObject": "dHJlZSBmZmNjYjgyMmZhZDRkNWJmOGRjMWI5YzRmZWYzZDZkNzA4MzI5ZmQ1CnBhcmVudCA3NmFhMzYyMDljYTJiNzg3NTQ1MjA4NjY4ZWRmNTIwOTE1NjUzZDNmCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NTI1NDUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ1MjU0NSAtMDYwMAoKUXVhbGlmeSB2ZXJzaW9uZWQgbmF0aXZlIFNERiBwcmVmaXggYW5kIGRyYXcgYmluZGluZyBmcm9udGllcgo=",
+      "sha": "b66558437c7d098cf3a2414b42686168afffdefc",
+      "subject": "Qualify versioned native SDF prefix and draw binding frontier"
+    },
+    {
+      "commitObject": "dHJlZSBmMDAzZTUyMDFjNjk3YmYyOGFjYTdjOWFlNjE3Y2Q1M2ZiZTVkZjg3CnBhcmVudCBhZGMzYjk0Y2NiOGZlNjA2NGRhY2YzNjAxOTUzMjlmMThkYmQxNzM5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NDk2NTkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ0OTY1OSAtMDYwMAoKUXVhbGlmeSBsaXZlIHB1YmxpYyBzY2FsYXIgcmFkaXVzIGFuZCBzaGFwZSByb3V0ZSBzZWxlY3Rpb24K",
+      "sha": "76aa36209ca2b787545208668edf520915653d3f",
+      "subject": "Qualify live public scalar radius and shape route selection"
+    },
+    {
+      "commitObject": "dHJlZSAxZDk0ODU0NTJmYTRhNjdlZDM0MDM0MTM1OTEyNDU2ODU5NzA2OTg2CnBhcmVudCBhZWE4YTQyNTMwNTYyNzBlMjA0MzJmMGEzMzM0OGNmZGU3N2FmNDJlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NDcwNjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ0NzA2MyAtMDYwMAoKU3luY2hyb25pemUgcHVibGljIHJlY3RhbmdsZSBwcmVjaXNpb24gY29udHJhY3QK",
+      "sha": "adc3b94ccb8fe6064dacf360195329f18dbd1739",
+      "subject": "Synchronize public rectangle precision contract"
+    },
+    {
+      "commitObject": "dHJlZSA1YmQ4ZWUwZjg4ZTk5YWQxNWJjM2E2MDc1NzBmOThkYTY4NzE3ZDRhCnBhcmVudCA4MjdlMDE3MTY1NTAzZTk1Nzg0OTk0YmU1ZTVhMjk4YmFjNzAwNDRlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NDY3MjQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ0NjcyNCAtMDYwMAoKUXVhbGlmeSBwdWJsaWMgcmVjdGFuZ2xlIHJlbGF0aW9ucyBhbmQgcmV0YWluIHByaXZhdGUgYm91bmRzIGZyb250aWVyCg==",
+      "sha": "aea8a4253056270e20432f0a33348cfde77af42e",
+      "subject": "Qualify public rectangle relations and retain private bounds frontier"
+    },
+    {
+      "commitObject": "dHJlZSAwZmY1ODVhN2VkODBjYjYwY2IxOWJiM2Q4Y2I2ZTFjMTkyMjZjMjNiCnBhcmVudCBjNTc5ODM4YzRjOGMyMGQ4MWQxMTUzODkzZDVkYWI1MGE5ZGRiNzdiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NDI3NDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ0Mjc0OSAtMDYwMAoKUXVhbGlmeSBwdWJsaWMgYWZmaW5lIGNvbXBvc2l0aW9uIGFuZCByZXRhaW4gcHJpdmF0ZSB0cmFuc2Zvcm0gZnJvbnRpZXIK",
+      "sha": "827e017165503e95784994be5e5a298bac70044e",
+      "subject": "Qualify public affine composition and retain private transform frontier"
+    },
+    {
+      "commitObject": "dHJlZSAzZDk4NDYzMWU2NGJhZjAwN2E1MGVkNjYxZGU0M2I3N2Y0NTMyNDJiCnBhcmVudCBlMmY1ZmVlN2I2ZjFkMWVjMjFkMzJjMDY5ZTk4ODA0YThiNjZiOGU5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0NDAxNDQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQ0MDE0NCAtMDYwMAoKUmVmaW5lIG5hdGl2ZSBwdWJsaWMgcGF0aCBzdG9yYWdlIGFuZCBtb3VudGVkIGdlb21ldHJ5IGpvaW5zCg==",
+      "sha": "c579838c4c8c20d81d1153893d5dab50a9ddb77b",
+      "subject": "Refine native public path storage and mounted geometry joins"
+    },
+    {
+      "commitObject": "dHJlZSA0MjM1MGI3YTg4MjQ3Y2U2YTNlMGRjMTUwZmMyYmMwNWNjOTgzNzU0CnBhcmVudCBjMDc3YzZlM2ViMzAxMGM3OWI2ZDM4ZmY2OGQ1N2FlNTUyN2Y3MTQ5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0Mzc3MTAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzNzcxMCAtMDYwMAoKUHJlc2VydmUgaGlzdG9yaWNhbCBzb3VyY2UgcmVjZWlwdHMgYW5kIHJlZ2lzdGVyIGFkZGl0aXZlIGdlb21ldHJ5IGV4cG9ydHMK",
+      "sha": "e2f5fee7b6f1d1ec21d32c069e98804a8b66b8e9",
+      "subject": "Preserve historical source receipts and register additive geometry exports"
+    },
+    {
+      "commitObject": "dHJlZSBjNWI4MWUwM2QwOTFhMWRiZDMxOWFiZDg2ZDVkNWJmOTQ0OTZmOTVjCnBhcmVudCBlMGVhNDFkYjJmNmY2OGYzMzNhZjBkOThlYWYyNjRiNjg1ZjZmMWVhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0Mzc2MTIgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzNzYxMiAtMDYwMAoKUmVjb3ZlciBib3VuZGVkIG5hdGl2ZSBwdWJsaWMgcGF0aCBjb250cm9scyBhbmQgY29udGludW91cyB2ZWN0b3IgZ2VvbWV0cnkK",
+      "sha": "c077c6e3eb3010c79b6d38ff68d57ae5527f7149",
+      "subject": "Recover bounded native public path controls and continuous vector geometry"
+    },
+    {
+      "commitObject": "dHJlZSA1YjI3MTVjMmY1YmY1NWFmM2ZkYTRkMGUzNTgzZjBhZWQ2ZGY0NjE0CnBhcmVudCAyYjQ1MzJlZjM2NWE3NjNhYjdlNTBkZmU1N2I0ZDg4NzIyNzE5Y2Q5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MzU1NzUgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzNTU3NSAtMDYwMAoKRXhjbHVkZSB1bnJlbGF0ZWQgT1Mtd2luZG93IHNoYWRvdyBhY3F1aXNpdGlvbiB3aXRob3V0IHdhaXZpbmcgb3B0aWNhbCBldmlkZW5jZQo=",
+      "sha": "e0ea41db2f6f68f333af0d98eaf264b685f6f1ea",
+      "subject": "Exclude unrelated OS-window shadow acquisition without waiving optical evidence"
+    },
+    {
+      "commitObject": "dHJlZSA0YjIxNTM4ODU2Y2M4ZGI0Mjc3YzQ3OTdiODBlZTA0YjExYjI3ODkxCnBhcmVudCA1ZjdmMWNjZmMzODE3ZmJjYjgxYTE1YmM0YjE1MmI5Y2Y3NjlmYTYzCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MzM3NTggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzMzc1OCAtMDYwMAoKUmVnZW5lcmF0ZSBwcmVjaXNpb24gY3Jvc3N3YWxrIGZvciBlbnZpcm9ubWVudCByZXNpZHVhbHMK",
+      "sha": "2b4532ef365a763ab7e50dfe57b4d88722719cd9",
+      "subject": "Regenerate precision crosswalk for environment residuals"
+    },
+    {
+      "commitObject": "dHJlZSA2NTRmZjYzMTZlNzY3NmVmODRhODQzZDFiMTEwMDg2ODRmNDVmOTk5CnBhcmVudCBlMzk0MjRiM2I5YTIxMGFjNWU5NzFkZjEwYjllMjBkYTNmN2MyMWU1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MzM2OTkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzMzY5OSAtMDYwMAoKUmV0YWluIGVudmlyb25tZW50IHJlcGVhdGFiaWxpdHkgY291bnRlcmV4YW1wbGVzIGFuZCBleGFjdCBzY29wZWQgZ2F0ZQo=",
+      "sha": "5f7f1ccfc3817fbcb81a15bc4b152b9cf769fa63",
+      "subject": "Retain environment repeatability counterexamples and exact scoped gate"
+    },
+    {
+      "commitObject": "dHJlZSBjMDNkZjRkMWZlYWZhYWUyZjMwMWM0OTEzMDc4YjJlZDIwZjM0NWFiCnBhcmVudCAyZmEwMjI3M2NjYWY2YmI5NGE1OThlYmQ4ZDVjZmMwZTM0MWY0OGRlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MzI3NzMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzMjc3MyAtMDYwMAoKUXVhbGlmeSBleHBsaWNpdCBlbnZpcm9ubWVudCBhbmQgc2lnbmVkIGNvbG9yIHJlc29sdXRpb24gKHBhc3MgMDMpCg==",
+      "sha": "e39424b3b9a210ac5e971df10b9e20da3f7c21e5",
+      "subject": "Qualify explicit environment and signed color resolution (pass 03)"
+    },
+    {
+      "commitObject": "dHJlZSA0OTQyNDg3ZDk3YmVkZDk5Nzg1YmRmMmZkMjZmMjZkZWUyY2NkNjc5CnBhcmVudCA2ZTc1ODQyZDZjYTA2MjI5ODIyNDc1M2Y5NmM1NjdjMzdmM2M5YmI1CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MzA0MjYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzMDQyNiAtMDYwMAoKS2VlcCBxdWFsaWZpZWQgZnVzZWQgaGVscGVyIGludGVybmFsIHRvIHByZXNlcnZlIHB1YmxpYyBhZmZpbmUgZXhwb3J0cwo=",
+      "sha": "2fa02273ccaf6bb94a598ebd8d5cfc0e341f48de",
+      "subject": "Keep qualified fused helper internal to preserve public affine exports"
+    },
+    {
+      "commitObject": "dHJlZSBiZDNjYTM5MjI5ZWIyZDE1ZWI3ZjBmMDEzYWEzZGU2NjgyOGM3MTBkCnBhcmVudCA4YmYyYzVlMTc0MjUyMDJiM2MxMzQ2MGYxY2Y0YzFkZTA4MTZmMTg4CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MzAzMjAgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQzMDMyMCAtMDYwMAoKUXVhbGlmeSBDUFUgYXJpdGhtZXRpYyBhbmQgZml4ZWQtd2lkdGggbnVtZXJpYyB0cmFuc3BvcnQgYm91bmRhcmllcyAocGFzcyAwMikK",
+      "sha": "6e75842d6ca062298224753f96c567c37f3c9bb5",
+      "subject": "Qualify CPU arithmetic and fixed-width numeric transport boundaries (pass 02)"
+    },
+    {
+      "commitObject": "dHJlZSA1NTIyM2ViYzBiMzk2NjdiZmFiYzNiOTZhN2U3OGM3ZDA4M2Y4NjNkCnBhcmVudCA5MzZhYmFiYTM3M2RlNjY4NzE1ZWIyYzBiNTFkMDk4NjY1NTY1MDEwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MjgzMDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQyODMwOSAtMDYwMAoKRXN0YWJsaXNoIGRlcGVuZGVuY3kgY2xvc3VyZSB3b3JrbGlzdCBhbmQgb3duZWQgT3JhY2xlIG9ic2VydmF0aW9uIHdvcmtmbG93Cg==",
+      "sha": "8bf2c5e17425202b3c13460f1cf4c1de0816f188",
+      "subject": "Establish dependency closure worklist and owned Oracle observation workflow"
+    }
+  ],
+  "immutableLedgerCommit": "f214de60e0316c9af867fc9b0f5dfd3e224f3c04",
+  "initialLedgerCommit": "04fa98a53e340ee25a4b59477a63e38f862b3993",
+  "preProgramLedgerHistory": [
+    {
+      "commitObject": "dHJlZSA5OTA1ZDAyNzQ5ZDY1OTYwODBiZWRiNTA5ODkwNGUyNTI5YWJkZjAwCnBhcmVudCAzYzY2MWM4ZTY4N2I1ODY4YTQxMGM2YWE5ZDQwZGUwY2Q3NmYxMjcyCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MjQ3MzMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQyNDczMyAtMDYwMAoKUmVjb3ZlciBtb3VudGVkIG5hdGl2ZSBzaGFwZSwgYWZmaW5lIGJvdW5kcyBhbmQgc291cmNlIHRvcG9sb2d5Cg==",
+      "sha": "936ababa373de668715eb2c0b51d098665565010"
+    },
+    {
+      "commitObject": "dHJlZSBjOWZhYTJlMWFmYTk3YmJhMTU1ZGQ5ZDgwNjkyYjAyMjAyZTY2MzQ4CnBhcmVudCA1YzY0ZDhjMzdmYTQ2ODJkOWE4YzRkYzViYmU4NGIxNjVhMzdjZDlhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MjI3MDggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQyMjcwOCAtMDYwMAoKUmVjb3ZlciBuYXRpdmUgbW91bnRlZCBkaXNwbGF5IHNjYWxlIGFuZCBvcHRpY2FsIGxheW91dCBwcm9kdWNlcgo=",
+      "sha": "3c661c8e687b5868a410c6aa9d40de0cd76f1272"
+    },
+    {
+      "commitObject": "dHJlZSAxZWM3NWEwMGQwMDgzNGVmMjlkOWU2YWQ4YjUwMGUxMmRhMThiNTIyCnBhcmVudCBhMDdhMWIwNTU3M2E2YWY3ZmRlNWYwOTM4NjFiNTdiNTg0ZGQ5MTIwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MjE4NzkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQyMTg3OSAtMDYwMAoKUXVhbGlmeSBuYXRpdmUgcHVibGljIGNvbG9yIHJlc29sdXRpb24gYW5kIEhEUiBhbmltYXRpb24gaGFuZG9mZgo=",
+      "sha": "5c64d8c37fa4682d9a8c4dc5bbe84b165a37cd9a"
+    },
+    {
+      "commitObject": "dHJlZSAxODFiMDViYWE0ODk1NDBkZmY3Y2Y3NzcyMWQzZDlhNzFhZDYyYzgzCnBhcmVudCBmOTg5ZmU2Nzg4ZDFjMWM0MDExY2ZhMzVjMmVkYjhiN2RiNTdmNjJlCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MjExMjQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQyMTEyNCAtMDYwMAoKUmVjb3ZlciBuYXRpdmUgVW5pdFBvaW50IGZvY3VzIGNvb3JkaW5hdGVzIGFuZCBzcHJpbmcgY29tcG9zaXRpb24K",
+      "sha": "a07a1b05573a6af7fde5f093861b57b584dd9120"
+    },
+    {
+      "commitObject": "dHJlZSBiZTkyMmY4MjdiZDViN2VmZjVhNjdlMDVhNDA4OTQwOWIxZTYxNGUwCnBhcmVudCA3MWMxNWNhN2EzNTdjNDA2OTk5NzYxZjhmOTg3ZThkNGNhZjBhMmJiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MjAyOTYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQyMDI5NiAtMDYwMAoKSWRlbnRpZnkgbmF0aXZlIHJlc29sdmVkIG1hdGVyaWFsIHN0eWxlIGtleXMgYW5kIG1peHR1cmUgdHJhbnNwb3J0Cg==",
+      "sha": "f989fe6788d1c1c4011cfa35c2edb8b7db57f62e"
+    },
+    {
+      "commitObject": "dHJlZSBmMTIwYjZjOTM2ZWFhOWIzYzFlNmUxNGIxNjM5OTUwZTU5M2JlN2Y2CnBhcmVudCBmZjE0YTc0MWZlYTg4NTM4ZDI3YWRmMzRkYWI2NzllMDAxZTZjOTdhCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTkwNTMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxOTA1MyAtMDYwMAoKUmVjb3ZlciByZXNvbHZlZCBuYXRpdmUgSERSIGNvbG9yIGFuaW1hdGlvbiBwcm9kdWNlciBhbmQgaW52ZXJzZQo=",
+      "sha": "71c15ca7a357c406999761f8f987e8d4caf0a2bb"
+    },
+    {
+      "commitObject": "dHJlZSAwZWQ2NTQ4ZmZlZmJhN2QyMTljMzIwYjRiMmU3ZDg4Y2QwYzc4ZjQxCnBhcmVudCA4ZGY2OTZhNmQyZjE3YzI4N2Q4ZjZmODQ2MDA0NWJkMDM1OWNkN2JjCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTgzOTQgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxODM5NCAtMDYwMAoKUmVjb3ZlciBuYXRpdmUgcHJpdmF0ZSBzcGFyc2UgYW5kIEhEUiBtYXRlcmlhbCB2ZWN0b3IgYXJpdGhtZXRpYwo=",
+      "sha": "ff14a741fea88538d27adf34dab679e001e6c97a"
+    },
+    {
+      "commitObject": "dHJlZSAyMjJjYjdlNDQ5ZTc4YzY4MDE4OTNlYzNmODYyZjA0ZmM1YWE3ZDRiCnBhcmVudCAxNDA4Y2IzY2VmYzdkMGQxNGRmMTBkYzQ1ODcxMzUwNWIzNzZmM2QwCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTcxODkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxNzE4OSAtMDYwMAoKUmVjb3ZlciBuYXRpdmUgYW5pbWF0aW9uIHdyYXBwZXIgc3RhdGUgYW5kIHRyYW5zYWN0aW9uIHByb3BhZ2F0aW9uCg==",
+      "sha": "8df696a6d2f17c287d8f6f8460045bd0359cd7bc"
+    },
+    {
+      "commitObject": "dHJlZSA5NzRlNGQ1NGNjMThhYmRjYWNhNzdhYzY4NmY4NzRlOTJlNWJmMmRmCnBhcmVudCAzNmU5NmYzOTIyNGZiZDIzMDQwYjc1MzJkZTY1Mzk2M2RkNTBhNWY5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTYyMzYgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxNjIzNiAtMDYwMAoKUmVjb3ZlciBuYXRpdmUgY2lyY3VsYXIgdGltaW5nIGFuZCBhbmFseXRpYyBpbnRlcnBvbGF0aW5nIHNwcmluZyBzdGF0ZQo=",
+      "sha": "1408cb3cefc7d0d14df10dc458713505b376f3d0"
+    },
+    {
+      "commitObject": "dHJlZSA0NTRhMzhmMzhiMzYxYTg2OGM4MGVkOTFlM2UxMTdhNTU1NDhkMmYwCnBhcmVudCA5YmVmNDY3NmI4OTUxNDAyNDU2MzQyNGEwZjQ3NzlhMWEzNTRkNzU5CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTUxNDkgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxNTE0OSAtMDYwMAoKUmVjb3ZlciByZXNvbHZlZCBuYXRpdmUgY3ViaWMgdGltaW5nIGFuZCBpbnRlZ3JhdGVkIGZsdWlkIHNwcmluZyBoYW5kb2ZmCg==",
+      "sha": "36e96f39224fbd23040b7532de653963dd50a5f9"
+    },
+    {
+      "commitObject": "dHJlZSAyNzEzY2ZhNGI3N2Q1MGViMmRlMjdjMTlmZTZmMGRkMjM3OTNkZDk1CnBhcmVudCAyMTg1NmUxNTg3NWU5ODMyZDQ5NjZjODE2N2E3MWExNjc2Y2VlNDNkCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTQ0NTggLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxNDQ1OCAtMDYwMAoKUXVhbGlmeSBnZW5lcmljIG5hdGl2ZSBzcHJpbmcgbWVyZ2VzLCBjcm9zcy1mYW1pbHkgaGFuZG9mZiBhbmQgcHVibGljIHBhcmFtZXRlcnMK",
+      "sha": "9bef4676b89514024563424a0f4779a1a354d759"
+    },
+    {
+      "commitObject": "dHJlZSA0YmYwZGFkNGJkZTc5M2VkYjA5YjY2OGUwNjU0MmZlMWZlMjAyZDYyCnBhcmVudCAxMzI1ODc1NTg1NjdhM2Y4ZjllN2EyYzkzOWI1NjM2ZTY1ZWRlNTJiCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTM4NjIgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxMzg2MiAtMDYwMAoKUmVjb3ZlciByZXNvbHZlZCBuYXRpdmUgc3ByaW5nIHJlY3VycmVuY2UsIGNsb2NrIGFuZCByZXRhcmdldCBzdGF0ZQo=",
+      "sha": "21856e15875e9832d4966c8167a71a1676cee43d"
+    },
+    {
+      "commitObject": "dHJlZSBiNTgyZTI2ZjE0NTEwNmExYmYwOTAwMzY3ZTgyY2MzMWNmMTMzM2ZhCnBhcmVudCAwNGZhOThhNTNlMzQwZWUyNWE0YjU5NDc3YTYzZTM4Zjg2MmIzOTkzCmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTIzMjMgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxMjMyMyAtMDYwMAoKUmVjb3ZlciBuYXRpdmUgc2NhbGFyIGNvbXBsZXRpb24gYW5kIGludGVycnVwdGVkIHNwcmluZyByZXNwb25zZSBzdGF0ZQo=",
+      "sha": "132587558567a3f8f9e7a2c939b5636e65ede52b"
+    },
+    {
+      "commitObject": "dHJlZSA3MGY5OTIyMDU0YzM3Mjc3ZDllNjg2NjgxMjYwYWI3MzYxMTc2YWQ3CnBhcmVudCBmMjE0ZGU2MGUwMzE2YzlhZjg2N2ZjOWIwZjVkZmQzZTIyNGYzYzA0CmF1dGhvciBMdWtlIEhhbm5hIDxsdWtla2FoYW5uYUBnbWFpbC5jb20+IDE3OTY0MTEyMjcgLTA2MDAKY29tbWl0dGVyIEx1a2UgSGFubmEgPGx1a2VrYWhhbm5hQGdtYWlsLmNvbT4gMTc5NjQxMTIyNyAtMDYwMAoKRXN0YWJsaXNoIG5hdGl2ZSByZW5kZXItc3RhdGUgZGVwZW5kZW5jeSBsZWRnZXIgYW5kIHF1YWxpZnkgY29uY3JldGUgc3ByaW5nIHNjYWxhciB0cmFuc3BvcnQK",
+      "sha": "04fa98a53e340ee25a4b59477a63e38f862b3993"
+    },
+    {
+      "commitObject": "dHJlZSAwYjgwNzM2NmI4NjExYWJmMWRmOTkxMTEwMGIxMjNjOWJjZTgwMGZkCnBhcmVudCAzZDhjY2VlYzM4ZDVlZDk1ZGZkMGM1ZmU0Yjg4ZmRlMzY2ZTRlNzU3CmF1dGhvciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NDA2Nzc2IC0wNjAwCmNvbW1pdHRlciBMdWtlIEhhbm5hIDwxMDUyNTM3ODcrbHVrZWhhbm5hMTJAdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2NDA2Nzc2IC0wNjAwCgpRdWFsaWZ5IG5hdGl2ZSBncmlkIHRyYW5zcG9ydCBvdmVyIDYwMDAwIHRyYW5zZm9ybWVkIGNvbnRyb2xzIGFuZCByZXRhaW5lZCBwcml2YXRlIGNvcm5lciBqb2lucw==",
+      "sha": "f214de60e0316c9af867fc9b0f5dfd3e224f3c04"
+    }
+  ],
+  "programBaseline": "936ababa373de668715eb2c0b51d098665565010",
+  "programReconciliation": {
+    "assignmentsMatched": 35,
+    "document": "Liquid Plexiglass 26 | 35-Pass Native Equivalence Program",
+    "normalization": "collapse whitespace; exact string equality with native-pass-ownership.json",
+    "revision": "AHj4eMS6K2ZcmfHuV2793KV2JenJSMAdML_QQftrviNBSwhy8nZOvzGTHL4r_qt1TRORwogcL1r1DCPZeXH4FxYoGd2DXyytFom_dwsBmN4",
+    "scope": "Read-only external document reconciliation performed during audit; document not a repository file.",
+    "scopesMatched": 35
+  },
+  "replacedFiles": [
+    {
+      "bytes": 173374,
+      "gitBlob": "db28de49401fe660ae1b3b2f62ad145daf8f8cec",
+      "mode": "100644",
+      "path": ".github/workflows/quality.yml",
+      "sha256": "5bcff0c631013125a691bc3deafc4462b54f76184b93c359c5f149481aed1378"
+    },
+    {
+      "bytes": 11514,
+      "gitBlob": "23236e02b9f6e5020abddb034dfaa29772f3680d",
+      "mode": "100644",
+      "path": "README.md",
+      "sha256": "2eb3a7bd85be302b947fa710493dc760374dad2585e2399d99108141d9751882"
+    },
+    {
+      "bytes": 5102,
+      "gitBlob": "b7bf60750f738ff4aa1cc5f97b902faf981e552b",
+      "mode": "100644",
+      "path": "docs/PRODUCTION.md",
+      "sha256": "5edd317140b92ee5f41c6f3dc44b21b1988c76cf7122ddf1030d68a130da63b8"
+    },
+    {
+      "bytes": 6536,
+      "gitBlob": "810f674c262c00e489ec50eeb6e381681782b58e",
+      "mode": "100644",
+      "path": "evidence/optimization/ci-execution-session/packed-plan.json",
+      "sha256": "b184f3d15249a8983d72128680bf2322be7957736dc35f02f6bd5b63c16c4740"
+    },
+    {
+      "bytes": 34265,
+      "gitBlob": "3b9ab8a5b0e284163c852f01db6e2fbd3a20ee3c",
+      "mode": "100644",
+      "path": "evidence/optimization/ci-execution-session/quality.unpacked.yml",
+      "sha256": "9b5b25bb4ce3f095e522f20e4e02c890e84cd96fbc1c760b34d59c0aedaa8613"
+    },
+    {
+      "bytes": 8755,
+      "gitBlob": "7b5700347eb0fa3460ed0d196e4d2a83963eb412",
+      "mode": "100644",
+      "path": "scripts/check-ci-coverage.py",
+      "sha256": "57b354e1aa85db783c37832d025f64fd4653f9bca8dc4e01e62f12aa2e56cafe"
+    }
+  ],
+  "schema": 1,
+  "scope": "Directly read and SHA-1 Git-blob checked all tracked files at the audited revision. SHA-256 aggregates bind byte content and paths; commit objects and handoff revisions are checked. This is byte/provenance and structural inventory, not semantic review of every byte, proof of each historical claim, or rerun of every historical commit.",
+  "totalBytes": 587793140,
+  "trackedFiles": 6665
+}

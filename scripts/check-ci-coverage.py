@@ -105,6 +105,7 @@ assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py"]=
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1-supplement/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"]==1
+assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/final_audit.py"]==1
 
 for s in steps(after):
     if "lossless-dispatch-check.mjs" in s or "npm run check:extensions:gpu" in s:

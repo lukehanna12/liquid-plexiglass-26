@@ -1,0 +1,541 @@
+{
+  "adverseEvidence": {
+    "additionalHistoricalFalsifiers": "See retained operation limitations, prior handoffs, raw receipts and falsifiers; no historical adverse result is erased or counted as a new error.",
+    "analyticTerminal": {
+      "guarded": 10758,
+      "residuals": 37,
+      "scope": "Finite public primitive causal discrimination, not a universal libm or terminal proof. Original underdamped guard unchanged; neighboring critical/underdamped transitions and admitted outer boundary samples tested."
+    },
+    "composition": {
+      "cases": 56,
+      "counts": {
+        "callbacks": 112,
+        "drawableWords": 114688,
+        "initialWords": 114688,
+        "mipsWords": 602112,
+        "publicResolvedWords": 3072,
+        "recaptureWords": 602112,
+        "sourceWords": 458752,
+        "stageWords": 458752,
+        "submissions": 112,
+        "zero": 112
+      },
+      "repeatRuns": 2,
+      "scope": "Fresh public SwiftUI color resolution and Float32 premultiplication, authored half source arrangement, explicit resolved transaction/animation and straight geometry projection, actual native compute and optical/appearance draw chain, same live final attachment to owned drawable. No automatic private source/material/event/clock selection, active display transform or positive presentation."
+    },
+    "density": {
+      "conditionalBlendResiduals": 0,
+      "conditionalBlendWords": 157056,
+      "downstreamPropagatedResiduals": 18,
+      "firstOpticalResiduals": 11,
+      "fragmentResiduals": 20,
+      "fragmentWords": 157056,
+      "recaptureWords": 53760,
+      "residuals": 29,
+      "scope": "conditional observed operand substitution is not unconditional prediction",
+      "words": 376832
+    },
+    "externalInputScope": "Four retained graph operand residuals, not waived; causal external-window attribution unproved.",
+    "presentation": {
+      "observedWords": 983040,
+      "positiveCallbacks": 358,
+      "scope": "Exact owned pre-presentation attachment quantization and public drawable/link notification joins only. Resolved tone-map outputs explicitly supplied; no automatic system compositor, post-compositor pixel words, physical dither, coefficient selection, or unrestricted scheduling proof.",
+      "uniqueWords": 40960,
+      "zeroCallbacks": 122
+    },
+    "taggedP3": {
+      "commonScaleCases": 28,
+      "distinct": 15,
+      "impossibleCommonScale": 7,
+      "mainHeldoutResiduals": 24,
+      "residuals": 240,
+      "supplementHeldoutResiduals": 13,
+      "words": 2048
+    }
+  },
+  "auditedCommit": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+  "auditedTree": "21ae92c60c7efde1c52cb9a24db00487a0ba0766",
+  "completeNativeEquivalence": false,
+  "decision": "NOT_CERTIFIED",
+  "finalReleaseGate": "This report is not a receipt for its containing commit. Exact final commit CI, private artifact manifest and registry qualification must be independently verified after publication.",
+  "globalFidelityPercentage": null,
+  "inputs": {
+    "cross-stage-physical.json": "27c90f86b7d5ca00ce3bc86537d77b5306cc588cda409ac738c0fc92493949be",
+    "drawable-physical.json": "55b8cb63961a5b33469afbaefbba6bb2301ac92ea07c322d3a067b7c3f52d7f7",
+    "general-physical.json": "4adb4e73cb213c6d93cb2b9fe8091b2d823c322f9c45fabeb59c39c00ae3195c",
+    "local-replay.json": "3401a901bba1786c231c26415329ca138b4dceb72df1d7988d9a8554cfeda840",
+    "snapshot.json": "84461e9e19e489d41f68b3a55dbe443fc073b664bdf7cea727f495281c2f7267"
+  },
+  "localReplay": {
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "native/verify-render-state-ledger.py",
+          "--json"
+        ],
+        "exitCode": 0,
+        "name": "ledger",
+        "output": "{\n  \"target\": \"25F80 / Apple M2 / G14G\",\n  \"baselineOperations\": 116,\n  \"currentOperations\": 153,\n  \"dependencyEdges\": 355,\n  \"baselineClasses\": {\n    \"bounded-native\": 69,\n    \"open\": 26,\n    \"portable\": 7,\n    \"instruction-derived\": 13,\n    \"native-proof\": 1\n  },\n  \"currentClasses\": {\n    \"bounded-native\": 122,\n    \"open\": 10,\n    \"portable\": 4,\n    \"native-proof\": 12,\n    \"instruction-derived\": 5\n  },\n  \"baselineUncertaintiesEliminated\": 0,\n  \"admittedSuboperationsProven\": 11,\n  \"boundedEvidenceAdvances\": 53,\n  \"registeredSources\": 196,\n  \"assumptionAnnotations\": 660,\n  \"oracleCapabilities\": 86,\n  \"priorityFrontier\": [\n    {\n      \"id\": \"numeric-cpu\",\n      \"unresolvedDescendants\": 138,\n      \"unresolvedPrerequisites\": 0\n    },\n    {\n      \"id\": \"numeric-gpu\",\n      \"unresolvedDescendants\": 32,\n      \"unresolvedPrerequisites\": 0\n    },\n    {\n      \"id\": \"env-color-modifiers-resolved\",\n      \"unresolvedDescendants\": 118,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-color-p3-matrix-resolved\",\n      \"unresolvedDescendants\": 118,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-color-rgb-resolved\",\n      \"unresolvedDescendants\": 118,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-platform\",\n      \"unresolvedDescendants\": 116,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-public\",\n      \"unresolvedDescendants\": 116,\n      \"unresolvedPrerequisites\": 4\n    },\n    {\n      \"id\": \"geometry-public\",\n      \"unresolvedDescendants\": 85,\n      \"unresolvedPrerequisites\": 6\n    },\n    {\n      \"id\": \"source-capture\",\n      \"unresolvedDescendants\": 70,\n      \"unresolvedPrerequisites\": 6\n    },\n    {\n      \"id\": \"sdf.transform-source\",\n      \"unresolvedDescendants\": 50,\n      \"unresolvedPrerequisites\": 7\n    },\n    {\n      \"id\": \"sdf.bounds-source\",\n      \"unresolvedDescendants\": 50,\n      \"unresolvedPrerequisites\": 8\n    },\n    {\n      \"id\": \"sdf.transform\",\n      \"unresolvedDescendants\": 49,\n      \"unresolvedPrerequisites\": 8\n    },\n    {\n      \"id\": \"sdf.descriptor-bound-selection\",\n      \"unresolvedDescendants\": 49,\n      \"unresolvedPrerequisites\": 9\n    },\n    {\n      \"id\": \"time-wrapper-clock-resolved\",\n      \"unresolvedDescendants\": 48,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"sdf.radius-source\",\n      \"unresolvedDescendants\": 48,\n      \"unresolvedPrerequisites\": 7\n    }\n  ],\n  \"globalFidelityPercentage\": null\n}",
+        "sourceSHA256": "4c1f3e3f23ff3529a25deb155b3b43c5fb70b7c5a747c9be535f6ae27e5e3499"
+      },
+      {
+        "command": [
+          "python3",
+          "native/observation/closure_matrix.py"
+        ],
+        "exitCode": 0,
+        "name": "closure",
+        "output": "{\"operations\": 153, \"obligations\": 3, \"baseline\": 116}",
+        "sourceSHA256": "d98af1d3d9fdf82678b6464288778517ba62bdb571024f3ea473391eb761951f"
+      },
+      {
+        "command": [
+          "python3",
+          "native/observation/cross_stage_audit.py"
+        ],
+        "exitCode": 0,
+        "name": "cross-audit",
+        "output": "Cross-stage structural audit: 153 operations, 355 edges, {'bounded-native': 122, 'open': 10, 'instruction-derived': 5, 'native-proof': 12, 'portable': 4}",
+        "sourceSHA256": "39884513528e2c1213955c492df5739cdf6b3432a9f9db7206d6eb8867ac91e0"
+      },
+      {
+        "command": [
+          "python3",
+          "native/numeric/contracts.py"
+        ],
+        "exitCode": 0,
+        "name": "numeric",
+        "output": "{\"operations\": 153, \"scope\": \"Precision contract crosswalk, not a proof of all numerical kernels or private execution.\"}",
+        "sourceSHA256": "0c2e7bbc82be825274693e1e460cb5cf685553691b6b63de35f4f96fbfea0d9b"
+      },
+      {
+        "command": [
+          "python3",
+          "native/residual-discriminator-v1/verify.py"
+        ],
+        "exitCode": 0,
+        "name": "residuals",
+        "output": "{\"density\": {\"captureResiduals\": 0, \"counts\": {\"blendResiduals\": 0, \"blendWords\": 157056, \"conditionalResiduals\": 11, \"fragmentResiduals\": 20, \"fragmentWords\": 157056}, \"fragmentPixels\": 7, \"unconditionalResiduals\": 29, \"unconditionalWords\": 376832}, \"negativeControls\": {\"bestResiduals\": 77, \"constantCoverageCases\": 112, \"constantCoverageUniqueWords\": 3136, \"distanceCandidates\": 96, \"foregroundWords\": 58880}, \"p3\": {\"alpha\": {\"0\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 2, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"1\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 2, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"2\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"3\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"4\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"5\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}}, \"cases\": 48, \"counts\": {\"mode0\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 0, \"heldoutToOwnBitmap\": 24, \"heldoutWords\": 128, \"historicalToOriginalP3\": 0, \"historicalToOwnBitmap\": 15, \"historicalWords\": 128, \"oldFrame1Residuals\": 0}, \"mode1\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 0, \"heldoutToOwnBitmap\": 24, \"heldoutWords\": 128, \"historicalToOriginalP3\": 0, \"historicalToOwnBitmap\": 15, \"historicalWords\": 128}, \"mode2\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 24, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOriginalP3\": 15, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128}, \"mode3\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 24, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOriginalP3\": 15, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128}, \"mode4\": {\"frame1To2Residuals\": 144, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128, \"oldFrame1Residuals\": 0}, \"mode5\": {\"frame1To2Residuals\": 144, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128}}, \"intervalCounts\": {\"combinedEmpty\": 7, \"nonzeroAlpha\": 28, \"p3Empty\": 7, \"sRGBEmpty\": 0}, \"runs\": 2}, \"scope\": \"Diagnostic conditional joins, not a fitted correction or automatic native producer. Historical residuals retained. New constant-alpha sweep and rejected candidates are separately retained negative evidence.\", \"target\": \"25F80 / Apple M2 / G14G\"}",
+        "sourceSHA256": "ed1d3b6fe87bff042ca08f5f07d722b53588d3d641ea50f8380a936bfc12a267"
+      },
+      {
+        "command": [
+          "python3",
+          "native/residual-discriminator-v1-supplement/verify.py"
+        ],
+        "exitCode": 0,
+        "name": "supplement",
+        "output": "{\"constant\": {\"discovery\": {\"coveredWords\": 5184, \"residuals\": 0}, \"heldout\": {\"coveredWords\": 5184, \"residuals\": 0}}, \"density\": {\"conditionalModelResiduals\": 11, \"historicalCaptureWords\": 53760, \"historicalStageWords\": 376832, \"outsideNonzeroWords\": 9888, \"rawReblendResiduals\": 0, \"unblendedCoveredWords\": 157056, \"unblendedOutsideWords\": 39552, \"unblendedResiduals\": 20}, \"p3\": {\"heldoutResiduals\": 13, \"heldoutWords\": 128, \"historicalResiduals\": 15, \"historicalWords\": 128}, \"scalar\": {\"convertedFloatBitmapFactorOutside\": 9, \"convertedFloatCases\": 56, \"convertedFloatImpossibleScalar\": 13, \"unmappedHalfBitmapFactorOutside\": 27, \"unmappedHalfCases\": 56}, \"taps\": {\"residuals\": 0, \"words\": 528}}",
+        "sourceSHA256": "02592beb8e8fcf94c18538ab0956d13e37161814d095439ed4f01ae14e0c3ea3"
+      },
+      {
+        "command": [
+          "python3",
+          "native/cross-stage-v1/verify.py"
+        ],
+        "exitCode": 0,
+        "name": "cross-stage",
+        "output": "{\"cases\": 56, \"counts\": {\"callbacks\": 112, \"drawableWords\": 114688, \"initialWords\": 114688, \"mipsWords\": 602112, \"publicResolvedWords\": 3072, \"recaptureWords\": 602112, \"sourceWords\": 458752, \"stageWords\": 458752, \"submissions\": 112, \"zero\": 112}, \"fixtureSHA256\": \"6ddc2f7492a4066c27ebe334347da60463884559bb7933520106dfa6f7046cce\", \"formats\": {\"bgra10XR\": 11, \"bgra10XR_sRGB\": 10, \"bgra8Unorm\": 12, \"bgra8Unorm_sRGB\": 12, \"rgba16Float\": 11}, \"repeatRuns\": 2, \"scope\": \"Fresh public SwiftUI color resolution and Float32 premultiplication, authored half source arrangement, explicit resolved transaction/animation and straight geometry projection, actual native compute and optical/appearance draw chain, same live final attachment to owned drawable. No automatic private source/material/event/clock selection, active display transform or positive presentation.\", \"sequences\": 8, \"target\": \"25F80 / Apple M2 / G14G\", \"tsvSHA256\": \"6f21cb604b65a24000bfbec794d6820156c8b4adcd96c3c77a468f0338530852\", \"uniqueBlobs\": 586}",
+        "sourceSHA256": "77202d8acf6feb6411854cf7324c616d6290170d248b915b2898885c17298acb"
+      },
+      {
+        "command": [
+          "python3",
+          "native/display-present-v1/verify.py"
+        ],
+        "exitCode": 0,
+        "name": "presentation",
+        "output": "{\"displayLink\": {\"callbacks\": 240, \"cases\": 32, \"deliberatelySkipped\": 48, \"observedUpdates\": 288, \"positive\": 160, \"submissions\": 240, \"updates\": 288, \"words\": 491520, \"zero\": 80}, \"manual\": {\"counts\": {\"callbacks\": 240, \"changedOutputPairs\": 40, \"changedSourcePairs\": 40, \"crossCadenceRepeatGroups\": 20, \"crossCadenceRepeatResidualGroups\": 0, \"positivePresentation\": 198, \"sameSourceTemporalPairs\": 160, \"scheduledPositive\": 100, \"zeroPresentation\": 42}, \"formats\": {\"bgra10XR\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"bgra10XR_sRGB\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"bgra8Unorm\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"bgra8Unorm_sRGB\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"rgba16Float\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}}, \"headroomStates\": [[1, 2, 0], [1.0490882396697998, 2, 0]], \"residualFrames\": []}, \"observedOutputWords\": 983040, \"scope\": \"Exact owned pre-presentation attachment quantization and public drawable/link notification joins only. Resolved tone-map outputs explicitly supplied; no automatic system compositor, post-compositor pixel words, physical dither, coefficient selection, or unrestricted scheduling proof.\", \"target\": \"25F80 / Apple M2 / G14G\", \"timing\": {\"displayLink\": {\"30/0\": {\"opportunities\": 72, \"positive\": 56, \"submitted\": 72, \"zero\": 16}, \"30/1\": {\"opportunities\": 72, \"positive\": 32, \"skipped\": 24, \"submitted\": 48, \"zero\": 16}, \"60/0\": {\"opportunities\": 72, \"positive\": 48, \"submitted\": 72, \"zero\": 24}, \"60/1\": {\"opportunities\": 72, \"positive\": 24, \"skipped\": 24, \"submitted\": 48, \"zero\": 24}}, \"manual\": {\"0\": {\"opportunities\": 120, \"positive\": 98, \"submitted\": 120, \"zero\": 22}, \"1\": {\"opportunities\": 120, \"positive\": 100, \"submitted\": 120, \"zero\": 20}}, \"targetPresentationIntervalNanoseconds\": {\"30\": {\"max\": 33332000, \"median\": 33332000.0, \"min\": 33332000, \"samples\": 128}, \"60\": {\"max\": 16666000, \"median\": 16666000.0, \"min\": 16666000, \"samples\": 128}}, \"targetToPresentationNanoseconds\": {\"max\": 33332000, \"median\": 33332000.0, \"min\": 33332000}}, \"toneWords\": 48, \"uniqueOutputWords\": 40960}",
+        "sourceSHA256": "eb6732654f445b1d327defa53ef91037a513e425dd58db13ae50d612ac958222"
+      }
+    ],
+    "commit": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+    "scope": "Eight previously executed local checks on the fresh full audited checkout; reported exit codes individually confirmed. Existing replay implementations retain their existing finite domains.",
+    "target": "25F80 / Apple M2 / G14G"
+  },
+  "objective": "Complete native render-state equivalence across space, time and interaction, excluding authored extensions.",
+  "physicalReplay": {
+    "crossStage": {
+      "adapter": {
+        "architecture": "metal-3",
+        "isFallbackAdapter": false,
+        "vendor": "apple"
+      },
+      "colorWords": 1536,
+      "fixtureSHA256": "6ddc2f7492a4066c27ebe334347da60463884559bb7933520106dfa6f7046cce",
+      "native": true,
+      "outputWords": 57344,
+      "residuals": [],
+      "scope": "Resolved public colors, authored source layout and timing, independent GPU optics and final fixed encoder, not an automatic native state producer.",
+      "scriptSHA256": "b8bdcc9db9a1cc39b47f1b7c62ff4e2913be9ebd611a09fa6a5cc95f901ada16",
+      "stats": {
+        "currentCaptures": 56,
+        "finished": 8,
+        "frames": 56,
+        "logical": 24,
+        "positionChanges": 36,
+        "sequences": 8,
+        "sourceChanges": 24,
+        "words": 229376
+      }
+    },
+    "drawable": {
+      "consumerSHA256": "b6089f8b2f3be00601b36c9500a050b2c46414c2d17d93d3e79c7eb79a74f484",
+      "encoderAdapter": {
+        "architecture": "metal-3",
+        "isFallbackAdapter": false,
+        "vendor": "apple"
+      },
+      "encoderShaderSHA256": "fe90c4ef3a4dd2a8b82246e15bcc729bbdd43481f1de81ee6fc1c54e5de9f439",
+      "fixtureSHA256": "9b3e1e84cc5ac89b21b20aa2a0aacfb6a094aa6623667bdbba1297a712ee65cb",
+      "native": true,
+      "observedWords": 983040,
+      "scope": "20 unique source/format groups repeated in 480 owned drawable submissions; independent WGSL composition of 16 resolved tone rows and fixed encoder. Not physical display pixels.",
+      "scriptSHA256": "5cab76162a4f4851208e3787ea44e3b768aab6085a160799515de402e9a198eb",
+      "toneAdapter": {
+        "architecture": "metal-3",
+        "isFallbackAdapter": false,
+        "vendor": "apple"
+      },
+      "toneShaderSHA256": "a937d0a667afdd85bbbb54c6b2eb18371ee6dc1d619fc25673f55fb1b1f08e40",
+      "toneWords": 48,
+      "uniqueWords": 40960
+    },
+    "general": {
+      "adapter": {
+        "architecture": "metal-3",
+        "description": "",
+        "device": "",
+        "isFallbackAdapter": false,
+        "vendor": "apple"
+      },
+      "airBackgroundMaxAbsoluteError": 7.96981538653263e-07,
+      "airBackgroundQueries": 60,
+      "canvas": "offscreen fragment readback, scene update, stale frame rejection, resize and disposal; display pixels not qualified",
+      "colorMaxAbsoluteError": 5.686362103407561e-07,
+      "deepZoom": "f64 direct final-frame fallback at 1e6x",
+      "fieldMaxAbsoluteError": 9.919079069220516e-06,
+      "native": true,
+      "presentation": "headed canvas submit, resize and direct deep zoom",
+      "queries": 270,
+      "resolvedAffineBlurMaxAbsoluteError": 1.0735807831618871e-07,
+      "resolvedAffineBlurQueries": 24
+    },
+    "scope": "Fresh replay of unchanged finite implementation on Apple Metal; no new native capture or physical display pixel witness."
+  },
+  "priorQualifiedRelease": {
+    "artifactManifestSHA256": "7d5b7eb881f0ce992ea944baddcecb0ba1f86bcfaaba48b939260619e0393fe4",
+    "commit": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+    "privateArtifactFiles": 31,
+    "qualityJobs": 40,
+    "qualityRun": 48250102412,
+    "registryRun": 48250842598,
+    "registryVersion": "0.1.0-rc.6.q.358.g063f31487e29.r2"
+  },
+  "programBaseline": "936ababa373de668715eb2c0b51d098665565010",
+  "reportLimit": "The complete tracked base byte inventory and history are verified; not a line-by-line semantic proof of every source/old claim, exhaustive rerun of each historical revision, every public input, each causal edge or unrestricted native operation. No access controls bypassed. No runtime source, ledger status, tolerance, baseline denominator or Oracle obligation changed. A passing CI run verifies this negative audit, not native closure.",
+  "schema": 1,
+  "snapshot": {
+    "allFilesSHA256": "1802912f0e83a06c02a1cc72fefe443be107a3ac6df4e9f3eafb92a727d51136",
+    "handoffs": 30,
+    "historyCommits": 138,
+    "scope": "Directly read and SHA-1 Git-blob checked all tracked files at the audited revision. SHA-256 aggregates bind byte content and paths; commit objects and handoff revisions are checked. This is byte/provenance and structural inventory, not semantic review of every byte, proof of each historical claim, or rerun of every historical commit.",
+    "totalBytes": 587793140,
+    "trackedFiles": 6665
+  },
+  "sourceSHA256": "358a8e5b8ae8bdf21fce4fd80edabe3bff44a3ad7a2ad7ad4ffa748899e0711c",
+  "structural": {
+    "admittedOperations": 37,
+    "admittedSuboperationsProven": 11,
+    "assumptionAnnotations": 660,
+    "baselineOperations": 116,
+    "baselineUncertaintiesEliminated": 0,
+    "boundedEvidenceAdvances": 53,
+    "currentBaselineClasses": {
+      "bounded-native": 96,
+      "instruction-derived": 5,
+      "native-proof": 1,
+      "open": 10,
+      "portable": 4
+    },
+    "currentClasses": {
+      "bounded-native": 122,
+      "instruction-derived": 5,
+      "native-proof": 12,
+      "open": 10,
+      "portable": 4
+    },
+    "edges": 355,
+    "edgesIncidentToUnclosed": 355,
+    "evidenceFiles": 419,
+    "explicitOpenOperations": [
+      {
+        "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Native dither, quantization order, temporal sequence and target selection. Pass 33: no observable spatial or temporal dither at the owned explicit pre-presentation fixed-format write/readback boundary in tested controls: 61,440 constant-patch pixels, 160 unchanged-source temporal pairs and 20 cross-cadence/source-format repeat groups exact, threshold-neighbor inputs and changed source counterfactuals retained. This rules out nonzero output variation there only; active-display dither order, spatial/temporal sequence, seeds and consumption remain open.",
+        "id": "display-dither",
+        "scope": "Native dither, quantization order, temporal sequence and target selection. Pass 33: no observable spatial or temporal dither at the owned explicit pre-presentation fixed-format write/readback boundary in tested controls: 61,440 constant-patch pixels, 160 unchanged-source temporal pairs and 20 cross-cadence/source-format repeat groups exact, threshold-neighbor inputs and changed source counterfactuals retained. This rules out nonzero output variation there only; active-display dither order, spatial/temporal sequence, seeds and consumption remain open."
+      },
+      {
+        "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Native GPU sampling footprint, crop, weighting, and scale producer for feedback. Pass 13: 156 centered nonvacuous owned destination readbacks and 136 postinitial unchanged primary face observations; 300 centered white-initial observations including 8 missing dark frames. Actual reduction footprint/crop/weight/scale and resource lineage remain unknown.",
+        "id": "feedback-footprint",
+        "scope": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback. Pass 13: 156 centered nonvacuous owned destination readbacks and 136 postinitial unchanged primary face observations; 300 centered white-initial observations including 8 missing dark frames. Actual reduction footprint/crop/weight/scale and resource lineage remain unknown."
+      },
+      {
+        "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim. Pass 34B: eight repeated owned density cases preserve all 29 historical attachment differences and every recapture. Separate unblended outputs isolate 20 fragment-word residuals in seven pixels (19 foreground, one background); all 157,056 conditional blend words exact. Three local half-alpha candidates that erase the 19 foreground errors introduce >6,600 new errors across 58,880 foreground words. 112 constant-alpha/phase controls retain 3,136 unique words; 96 independent interpolation/distance candidates leave at least 77 residuals. No universal derivative/coverage or native interpolation law. Supplementary Pass 34B: 24 constant-alpha original/+/-1/1024 phase cases reproduce 10368 covered edge words exactly. This narrower domain coexists with the main Pass 34B fine-phase counterexamples; no general coverage correction.",
+        "id": "numeric-derivatives",
+        "scope": "Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim. Pass 34B: eight repeated owned density cases preserve all 29 historical attachment differences and every recapture. Separate unblended outputs isolate 20 fragment-word residuals in seven pixels (19 foreground, one background); all 157,056 conditional blend words exact. Three local half-alpha candidates that erase the 19 foreground errors introduce >6,600 new errors across 58,880 foreground words. 112 constant-alpha/phase controls retain 3,136 unique words; 96 independent interpolation/distance candidates leave at least 77 residuals. No universal derivative/coverage or native interpolation law. Supplementary Pass 34B: 24 constant-alpha original/+/-1/1024 phase cases reproduce 10368 covered edge words exactly. This narrower domain coexists with the main Pass 34B fine-phase counterexamples; no general coverage correction."
+      },
+      {
+        "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim. Pass 34B: separate owned unblended target isolates the density residuals before hardware blending. All previous falsifiers remain; no authoritative GPU operation semantics or native program proof. Supplementary Pass 34B: independently repeated 528/528 explicit owned Metal sample words at predicted tap coordinates/LODs of the discrepant fragments and covered neighbors, not actual internal fragment tap lineage.",
+        "id": "numeric-gpu",
+        "scope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim. Pass 34B: separate owned unblended target isolates the density residuals before hardware blending. All previous falsifiers remain; no authoritative GPU operation semantics or native program proof. Supplementary Pass 34B: independently repeated 528/528 explicit owned Metal sample words at predicted tap coordinates/LODs of the discrepant fragments and covered neighbors, not actual internal fragment tap lineage."
+      },
+      {
+        "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open. Pass 04B public vertex conversion resolves all seven prior triangle extent residuals: all 40 retained transformed triangle rects exact, with 512 fresh public vertex/bounds controls. Private source obligation stays open. Pass 06 public same-space signed rectangles and ordered fused AABB projection are exact on 17,313 repeated public controls. Public negative/subpixel origins and signed dimensions are not actual private source rectangles. The seven historical triangle residuals were resolved in Pass 04B, not counted again.",
+        "id": "sdf.bounds-source",
+        "scope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open. Pass 04B public vertex conversion resolves all seven prior triangle extent residuals: all 40 retained transformed triangle rects exact, with 512 fresh public vertex/bounds controls. Private source obligation stays open. Pass 06 public same-space signed rectangles and ordered fused AABB projection are exact on 17,313 repeated public controls. Public negative/subpixel origins and signed dimensions are not actual private source rectangles. The seven historical triangle residuals were resolved in Pass 04B, not counted again."
+      },
+      {
+        "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: External call at 0x26c and target-space selection are not recovered. Pass 06 exact public CGRect intersection distinguishes null from finite empty and from intersects: 6,942 finite empty, 4,723 finite-but-nonintersecting and 2,219 empty-but-intersects controls. Public same-space intersection is not evidence of external private clip at 0x26c, its target-space selection or actual acceptance.",
+        "id": "sdf.clip",
+        "scope": "External call at 0x26c and target-space selection are not recovered. Pass 06 exact public CGRect intersection distinguishes null from finite empty and from intersects: 6,942 finite empty, 4,723 finite-but-nonintersecting and 2,219 empty-but-intersects controls. Public same-space intersection is not evidence of external private clip at 0x26c, its target-space selection or actual acceptance."
+      },
+      {
+        "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof.",
+        "id": "sdf.gpu-finite-execution",
+        "scope": "Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof."
+      },
+      {
+        "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure. Pass 07 retains actual same-thread private descriptor presence and raw radius words for 56 repeated public-only mode-4 occurrences, alongside independently computed mounted shape radius and curve. The finite no-cache explicit-scalar branch is supported. The actual unrestricted writer chain, automatic sentinel, absent descriptor, cache-set and indirect public selection are not established. Sixteen negative occurrences have no completed materializer join, not proof of absent native rendering.",
+        "id": "sdf.radius-source",
+        "scope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure. Pass 07 retains actual same-thread private descriptor presence and raw radius words for 56 repeated public-only mode-4 occurrences, alongside independently computed mounted shape radius and curve. The finite no-cache explicit-scalar branch is supported. The actual unrestricted writer chain, automatic sentinel, absent descriptor, cache-set and indirect public selection are not established. Sixteen negative occurrences have no completed materializer join, not proof of absent native rendering."
+      },
+      {
+        "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure. Pass 05: Public composition and bounded wrapper placement recovered, not actual private source selection or consumed record. Combined experimental verifier failed and correction was blocked, with unqualified draft and synthetic data preserved; no private adapter shipped.",
+        "id": "sdf.transform-source",
+        "scope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure. Pass 05: Public composition and bounded wrapper placement recovered, not actual private source selection or consumed record. Combined experimental verifier failed and correction was blocked, with unqualified draft and synthetic data preserved; no private adapter shipped."
+      },
+      {
+        "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 31B: actual mounted owned resource IDs and snapshot-to-bind joins establish 54 capture-to-mip, 180 mip-to-glass (126 same-frame, 54 prior-frame), and 51 offscreen-to-target same-frame edges; no general private scene source or system compositor claim.",
+        "id": "source-capture",
+        "scope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 31B: actual mounted owned resource IDs and snapshot-to-bind joins establish 54 capture-to-mip, 180 mip-to-glass (126 same-frame, 54 prior-frame), and 51 offscreen-to-target same-frame edges; no general private scene source or system compositor claim."
+      }
+    ],
+    "inputProviderScope": "evidence/native-input-provider-scope.json",
+    "operations": 153,
+    "oracleCapabilities": 86,
+    "oracleObligations": [
+      {
+        "id": "LG-P-SCALARS",
+        "pinnedOracleRequired": "Structurally derive or exhaust all reachable writer/selection paths in DesignLibrary.GlassMaterialProvider and SwiftUI SDFStyle beyond the 52 public frame/style heldouts, including view hierarchy/containers, tint and environment-dependent branches. Prove public/render-driven choice of LayerNode cache scale, reciprocal override, surface/mipmap/downsample and transform paths for all reachable states, including historical radius-5 behavior, instead of assuming the 0.25 cached scale or 0.4 rendered factor observed in eight current cases is universal. Generalize the now-exact eight-case public CPU\u2192full-MTLBuffer encoder join and independent held-out validation to the entire declared target domain, then integrate with the nine previously validated scalar families through a deterministic verification that derives 10/10 rather than edits status booleans. The global unrestricted obligation remains OPEN until those requirements are met. The purported public child-transform no-recompute anomaly was disproved by corrected native case alignment and is not a remaining requirement; future probes must place the initial case marker before public mutation and initialize the event index to zero. Verify true cache reuse only if separately grounded by exact same-case actor/resource events. In particular, structurally derive the public affine-transform update ordering, the Surface+0x94 mipmap-selection predicate across renderer and display states, and any nonzero Renderer+0x408 reciprocal-control producer; the observed 2.01\u20132.02x transition is not a universal decision law. The direct MetalContext Surface bit7 writer and conditional half-scale consumer are now joined on the finite public 54-case domain. Derive the upstream creation-time internal [sp+0xc0] Boolean from the entire reachable public/material/renderer state, including the observed affine 2.01-2.02 transition and alternate Surface/renderer code paths, rather than generalizing these finite joins. The finite 100-case helper mip-level selection law is now retained with full target native function bytes. To close the global family, prove from all reachable public hierarchy/material/renderer states how the native integer dimensions and Float32 scale inputs are created, prove the internal global gate and any alternate helper/Surface paths structurally, establish the historical radius-5 behavior and validate complete public-to-fragment producer equations without assuming the observed finite log2 thresholds generalize. Remaining source-to-caller obligations include structural proof from all public and environment states to BackdropGroup two Float32 parameter fields, actual renderer 2x2 transform selection, BackdropBuffer source selection, all guarded alternative branches and historical radius-5 below-threshold heldouts, without relying solely on finite repeated public-state samples. The selected finite +0x2cc/+0x2d0 writer path is now source-to-consumer joined with exact native opcodes. To close the global claim, structurally exhaust the upstream CAFilter/BackdropGroup item source and property getter across all public/material/environment states, all writer branches including alternative +0x2cc at 0x18a794a3c and other mutation paths, and validate the historical final_blur_radius_scale below-5 behavior through actual renderer/downsample choice without assuming group-radius writer equality is a global renderer proof.",
+        "prerequisites": [
+          "source-capture",
+          "source-scale",
+          "material-blur-radius",
+          "material-blur-word",
+          "sdf.radius-source"
+        ],
+        "required": "Structurally derive or exhaust all reachable writer/selection paths in DesignLibrary.GlassMaterialProvider and SwiftUI SDFStyle beyond the 52 public frame/style heldouts, including view hierarchy/containers, tint and environment-dependent branches. Prove public/render-driven choice of LayerNode cache scale, reciprocal override, surface/mipmap/downsample and transform paths for all reachable states, including historical radius-5 behavior, instead of assuming the 0.25 cached scale or 0.4 rendered factor observed in eight current cases is universal. Generalize the now-exact eight-case public CPU\u2192full-MTLBuffer encoder join and independent held-out validation to the entire declared target domain, then integrate with the nine previously validated scalar families through a deterministic verification that derives 10/10 rather than edits status booleans. The global unrestricted obligation remains OPEN until those requirements are met. The purported public child-transform no-recompute anomaly was disproved by corrected native case alignment and is not a remaining requirement; future probes must place the initial case marker before public mutation and initialize the event index to zero. Verify true cache reuse only if separately grounded by exact same-case actor/resource events. In particular, structurally derive the public affine-transform update ordering, the Surface+0x94 mipmap-selection predicate across renderer and display states, and any nonzero Renderer+0x408 reciprocal-control producer; the observed 2.01\u20132.02x transition is not a universal decision law. The direct MetalContext Surface bit7 writer and conditional half-scale consumer are now joined on the finite public 54-case domain. Derive the upstream creation-time internal [sp+0xc0] Boolean from the entire reachable public/material/renderer state, including the observed affine 2.01-2.02 transition and alternate Surface/renderer code paths, rather than generalizing these finite joins. The finite 100-case helper mip-level selection law is now retained with full target native function bytes. To close the global family, prove from all reachable public hierarchy/material/renderer states how the native integer dimensions and Float32 scale inputs are created, prove the internal global gate and any alternate helper/Surface paths structurally, establish the historical radius-5 behavior and validate complete public-to-fragment producer equations without assuming the observed finite log2 thresholds generalize. Remaining source-to-caller obligations include structural proof from all public and environment states to BackdropGroup two Float32 parameter fields, actual renderer 2x2 transform selection, BackdropBuffer source selection, all guarded alternative branches and historical radius-5 below-threshold heldouts, without relying solely on finite repeated public-state samples. The selected finite +0x2cc/+0x2d0 writer path is now source-to-consumer joined with exact native opcodes. To close the global claim, structurally exhaust the upstream CAFilter/BackdropGroup item source and property getter across all public/material/environment states, all writer branches including alternative +0x2cc at 0x18a794a3c and other mutation paths, and validate the historical final_blur_radius_scale below-5 behavior through actual renderer/downsample choice without assuming group-radius writer equality is a global renderer proof. Additionally determine, for all reachable public states, whether the MeshTransform 1.0f reset (0x18a684f58), the emit_filter out-scale multiply (0x18a8ef698), the failure-path zero (0x18a6820d0) and the reciprocal override (0x18a681e4c) are reachable, and resolve the two frame-pointer stores and all callee/other-function writers of BackdropBuffer +0x18/+0x1c. Resolve downstream out_scale writes through FilterSubclass slot +0x60 and Context blur_surface / variable_blur_surface, including reachable implementations outside the retained QuartzCore image.",
+        "status": "OPEN"
+      },
+      {
+        "id": "LG-Q-NUMERICAL",
+        "pinnedOracleRequired": "Retain a repeated two-seed same-case runtime lineage from exact ColorSync destination bytes through the actual output-management resource, prove nontrivial EDR/headroom consumption bit-exactly, and retain ordered tone-map/dither/quantization/final-encoding behavior through exact active-display final internal-target bytes.",
+        "prerequisites": [
+          "display-edr",
+          "display-dither",
+          "display-present"
+        ],
+        "required": "Retain a repeated two-seed same-case runtime lineage from exact ColorSync destination bytes through the actual output-management resource, prove nontrivial EDR/headroom consumption bit-exactly, and retain ordered tone-map/dither/quantization/final-encoding behavior through exact active-display final internal-target bytes.",
+        "status": "OPEN"
+      },
+      {
+        "id": "LG-SR-NATIVE",
+        "pinnedOracleRequired": "Obtain a retained nonvacuous direct configuration for glass_foreground_sdf_lph, validate authoritative G14G descriptor/instruction semantics over every used path, and mechanically prove all 11 AIR/native semantic relations (or retain another exhaustive/formal proof). Finite matching outputs alone do not close this obligation.",
+        "prerequisites": [
+          "numeric-gpu",
+          "optics-foreground"
+        ],
+        "required": "Pair the retained native-only nonvacuous glass_foreground_sdf_lph configuration with independently evaluated AIR reference outputs; validate authoritative G14G descriptor/instruction semantics over every used path, and mechanically prove all 11 AIR/native semantic relations (or retain another exhaustive/formal proof). Finite matching outputs alone do not close this obligation.",
+        "status": "OPEN"
+      }
+    ],
+    "originalBaselineClasses": {
+      "bounded-native": 69,
+      "instruction-derived": 13,
+      "native-proof": 1,
+      "open": 26,
+      "portable": 7
+    },
+    "proofEvents": [
+      {
+        "check": "native/verify-native-spring-state.py",
+        "evidence": "evidence/qualification/native-spring-state/receipt.json",
+        "independentVerification": "Exact ARM instruction words for fmul/fcvt, max and inclusive conditional branches; four causal native controls; independent compiled ARM reference on 4102 resolved finite boundary inputs; Python, Rust and JavaScript replay.",
+        "operation": "time-finish-resolved-scalar",
+        "scope": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof.",
+        "sha256": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df"
+      },
+      {
+        "check": "native/verify-native-spring-batch.py",
+        "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+        "independentVerification": "Retained exact native specialized and generic instruction ranges; direct native SwiftUI animate/velocity batch plus independent Python, Rust and JavaScript bit-exact replays.",
+        "operation": "time-spring-resolved-recurrence",
+        "scope": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish.",
+        "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad"
+      },
+      {
+        "check": "native/verify-native-spring-batch.py",
+        "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+        "independentVerification": "Native instruction-derived clock branch and increments, verified across explicit irregular time samples and gap controls in three independent replays.",
+        "operation": "time-spring-resolved-clock",
+        "scope": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim.",
+        "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad"
+      },
+      {
+        "check": "native/verify-native-spring-parameters.py",
+        "evidence": "evidence/qualification/native-spring-parameters/receipt.json",
+        "independentVerification": "macOS 26.5 SDK inline constructor branch arithmetic and direct 25F80 Animation.base words for 1368 triples; independent Python, JavaScript and Rust replay of 1224 finite triples plus 144 native infinite damping rejections.",
+        "operation": "time-spring-public-parameters",
+        "scope": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim.",
+        "sha256": "ba89f24a369f0d561c91fa86e9b1ee11bef4726df8ef9ab7d197d474274eaf4c"
+      },
+      {
+        "check": "native/verify-native-cubic-timing.py",
+        "evidence": "evidence/qualification/native-cubic-timing/receipt.json",
+        "independentVerification": "Native ARM instruction sequence for cubic output (0x22d41876c through 0x22d41877c; same sequence in BezierAnimation.animate); 25,832 exact UnitCurve values and 13,870 native animation samples independently replayed.",
+        "operation": "time-cubic-quantization",
+        "scope": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof.",
+        "sha256": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6"
+      },
+      {
+        "check": "native/verify-native-circular-analytic.py",
+        "evidence": "evidence/qualification/native-circular-analytic/receipt.json",
+        "independentVerification": "Retained 25F80 SwiftUICore UnitCurve value and velocity instruction ranges with pinned arithmetic words; 6201 direct native curve samples exactly replayed in Python, Rust and JavaScript.",
+        "operation": "time-circular-value-resolved",
+        "scope": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded.",
+        "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9"
+      },
+      {
+        "check": "native/verify-native-material-vector.py",
+        "evidence": "evidence/qualification/native-material-vector/receipt.json",
+        "independentVerification": "Retained native typed scaling instruction body, 80 causal nonzero multikey scale calls at all five native spring integration call sites and exact independent Python/Rust/JS replay.",
+        "operation": "time-material-sparse-scale-resolved",
+        "scope": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation.",
+        "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7"
+      },
+      {
+        "check": "native/verify-native-material-vector.py",
+        "evidence": "evidence/qualification/native-material-vector/receipt.json",
+        "independentVerification": "Actual native dispatch from DesignLibrary extra norm to SwiftUICore Color.ResolvedHDR._Animatable.magnitudeSquared; pinned 48-byte body and 72 complete causal live four-lane joins, independent exact Python/Rust/JS. Four incomplete joins excluded.",
+        "operation": "time-material-hdr-norm-resolved",
+        "scope": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope.",
+        "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7"
+      },
+      {
+        "check": "native/verify-native-hdr-producer.py",
+        "evidence": "evidence/qualification/native-hdr-producer/receipt.json",
+        "independentVerification": "Pinned setter and conversion instructions/constants; 20513 native decode inputs including 33 actual mounted glass setter joins, 102565 exact output fields including headroom sentinel in independent Python/Rust/JS.",
+        "operation": "time-material-hdr-decode-resolved",
+        "scope": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted.",
+        "sha256": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e"
+      },
+      {
+        "check": "native/verify-native-hdr-producer.py",
+        "evidence": "evidence/qualification/native-hdr-producer/receipt.json",
+        "independentVerification": "5120 public native contexts including 4392 differing metadata pairs, exact 10240 add/sub and 5120 scale joins, exact sentinel decode, pinned getter/setter and prior arithmetic bodies. Independent Python/Rust/JS.",
+        "operation": "time-material-hdr-metadata-resolved",
+        "scope": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded.",
+        "sha256": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e"
+      },
+      {
+        "check": "native/verify-native-style-keys.py",
+        "evidence": "evidence/qualification/native-style-keys/receipt.json",
+        "independentVerification": "Actual native sparse subtraction key metadata causal join at 0x2400278bc, reflected nominal field descriptors, size/stride and offset vectors, retained native tag injection bytes and independent structural verification; live key projection passes production Rust and JS.",
+        "operation": "time-material-style-key-layout",
+        "scope": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred.",
+        "sha256": "2fba7b83c1c9a76938e8eca99b8c8acc78fb6bd69ba98581e6b807ade7fe6b07"
+      }
+    ],
+    "proofNodesWithUnclosedAncestors": [
+      "optics-program-select",
+      "time-circular-value-resolved",
+      "time-cubic-quantization",
+      "time-finish-resolved-scalar",
+      "time-material-hdr-decode-resolved",
+      "time-material-hdr-metadata-resolved",
+      "time-material-hdr-norm-resolved",
+      "time-material-sparse-scale-resolved",
+      "time-material-style-key-layout",
+      "time-spring-public-parameters",
+      "time-spring-resolved-clock",
+      "time-spring-resolved-recurrence"
+    ],
+    "registeredSources": 196,
+    "scopedProofs": [
+      {
+        "id": "optics-program-select",
+        "scope": "Oracle target-locked LPF/LPH suffix selector structurally exhausted; this is selector proof only, not whole renderer closure. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 reobserves analytic no-bleed program with exact same-encoder argument/EDR/source slots and 4/-4/0 transport. Six selector variants independently dispatch to raw WGSL continuous consumers, not executed native shader proof. Retained nonvacuous direct bleed and foreground native diagnostics do not establish automatic ordinary producer-to-draw joins. Selector proof scope unchanged."
+      },
+      {
+        "id": "time-circular-value-resolved",
+        "scope": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded. Pass 22 adds 39 sampled resolved value/derivative controls; original proof scope unchanged."
+      },
+      {
+        "id": "time-cubic-quantization",
+        "scope": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof. Pass 22 preserves exact quantization arithmetic and proof scope; sampled root controls do not establish an unrestricted producer."
+      },
+      {
+        "id": "time-finish-resolved-scalar",
+        "scope": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof. Pass 24: preserved prior finite resolved scalar proof unchanged; 53 additional exact pre-settling scalar position observations. Whole mixed normal gate separately bounded; no true early finish."
+      },
+      {
+        "id": "time-material-hdr-decode-resolved",
+        "scope": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted. Pass 23: 211 actual mounted setters, 1055 exact fields including optional metadata; finite inverse proof scope preserved. Private default selector and nonfinite behavior outside scope."
+      },
+      {
+        "id": "time-material-hdr-metadata-resolved",
+        "scope": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded. Pass 23: 135 observed outputs retain positive headroom with zero HDR arithmetic lanes; actual private values 0 through 5, no same-key unequal metadata in these captures. Existing finite public max, scale and sentinel proof unchanged; automatic private headroom production unresolved."
+      },
+      {
+        "id": "time-material-hdr-norm-resolved",
+        "scope": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope. Pass 23: 369 concrete HDR components in 234 complete actual extra reductions reproduce the existing scoped four-square norm. Metadata excluded; no scope promotion. Passes 23/24 strengthening: 102 actual whole-vector/extra reduction results preserve existing four-Float32-square proof; no change to primitive proof domain."
+      },
+      {
+        "id": "time-material-sparse-scale-resolved",
+        "scope": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation. Pass 23: 369 actual exact complete outer scaling joins strengthen the existing scoped nonzero finite multiplication proof. Zero clearing, underflow and native allocation remain outside scope. Passes 23/24 strengthening: 125 exact additional mixed scale operations preserve previously proved finite nonzero multiplication scope."
+      },
+      {
+        "id": "time-material-style-key-layout",
+        "scope": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred. Pass 23: 49-byte semantic projection and 56-byte stride retained in actual sparse operands; no inference from padding, native dictionary hashing or automatic descriptor construction. Existing layout proof unchanged."
+      },
+      {
+        "id": "time-spring-public-parameters",
+        "scope": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim. Pass 22 preserves the original proof domain and hash-links retained constructor receipts; sampled public spring presets do not expand that proof."
+      },
+      {
+        "id": "time-spring-resolved-clock",
+        "scope": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference. Passes 23/24 strengthening: Preserves existing resolved-clock proof; new late frame observations deliberately do not infer native clock from debugger timing."
+      },
+      {
+        "id": "time-spring-resolved-recurrence",
+        "scope": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof. Passes 23/24 strengthening: Preserves previous finite proof scope; 25 concrete private four-tint ticks extend bounded mixed evidence."
+      }
+    ],
+    "unclosedOperations": 141,
+    "unclosedRoots": [
+      {
+        "id": "numeric-cpu",
+        "scope": "Retained CPU Float32/Float64 boundaries and fused lanes; 15,972 exact owned target instruction results in FPCR=0, independent rational, Rust and JS replay. This bounds ordinary CPU instruction semantics and fixed-width codecs only; actual private FPCR, alternate rounding modes, exceptional payloads, reachable private operands and host-library transcendentals remain unproved.",
+        "unclosedDescendants": 138
+      },
+      {
+        "id": "numeric-gpu",
+        "scope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim. Pass 34B: separate owned unblended target isolates the density residuals before hardware blending. All previous falsifiers remain; no authoritative GPU operation semantics or native program proof. Supplementary Pass 34B: independently repeated 528/528 explicit owned Metal sample words at predicted tap coordinates/LODs of the discrepant fragments and covered neighbors, not actual internal fragment tap lineage.",
+        "unclosedDescendants": 32
+      }
+    ],
+    "unrestrictedEdgeProofsNotEstablishedByInventory": true
+  },
+  "target": "25F80 / Apple M2 / G14G"
+}

@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "native/verify-render-state-ledger.py",
+        "--json"
+      ],
+      "exitCode": 0,
+      "name": "ledger",
+      "output": "{\n  \"target\": \"25F80 / Apple M2 / G14G\",\n  \"baselineOperations\": 116,\n  \"currentOperations\": 153,\n  \"dependencyEdges\": 355,\n  \"baselineClasses\": {\n    \"bounded-native\": 69,\n    \"open\": 26,\n    \"portable\": 7,\n    \"instruction-derived\": 13,\n    \"native-proof\": 1\n  },\n  \"currentClasses\": {\n    \"bounded-native\": 122,\n    \"open\": 10,\n    \"portable\": 4,\n    \"native-proof\": 12,\n    \"instruction-derived\": 5\n  },\n  \"baselineUncertaintiesEliminated\": 0,\n  \"admittedSuboperationsProven\": 11,\n  \"boundedEvidenceAdvances\": 53,\n  \"registeredSources\": 196,\n  \"assumptionAnnotations\": 660,\n  \"oracleCapabilities\": 86,\n  \"priorityFrontier\": [\n    {\n      \"id\": \"numeric-cpu\",\n      \"unresolvedDescendants\": 138,\n      \"unresolvedPrerequisites\": 0\n    },\n    {\n      \"id\": \"numeric-gpu\",\n      \"unresolvedDescendants\": 32,\n      \"unresolvedPrerequisites\": 0\n    },\n    {\n      \"id\": \"env-color-modifiers-resolved\",\n      \"unresolvedDescendants\": 118,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-color-p3-matrix-resolved\",\n      \"unresolvedDescendants\": 118,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-color-rgb-resolved\",\n      \"unresolvedDescendants\": 118,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-platform\",\n      \"unresolvedDescendants\": 116,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"env-public\",\n      \"unresolvedDescendants\": 116,\n      \"unresolvedPrerequisites\": 4\n    },\n    {\n      \"id\": \"geometry-public\",\n      \"unresolvedDescendants\": 85,\n      \"unresolvedPrerequisites\": 6\n    },\n    {\n      \"id\": \"source-capture\",\n      \"unresolvedDescendants\": 70,\n      \"unresolvedPrerequisites\": 6\n    },\n    {\n      \"id\": \"sdf.transform-source\",\n      \"unresolvedDescendants\": 50,\n      \"unresolvedPrerequisites\": 7\n    },\n    {\n      \"id\": \"sdf.bounds-source\",\n      \"unresolvedDescendants\": 50,\n      \"unresolvedPrerequisites\": 8\n    },\n    {\n      \"id\": \"sdf.transform\",\n      \"unresolvedDescendants\": 49,\n      \"unresolvedPrerequisites\": 8\n    },\n    {\n      \"id\": \"sdf.descriptor-bound-selection\",\n      \"unresolvedDescendants\": 49,\n      \"unresolvedPrerequisites\": 9\n    },\n    {\n      \"id\": \"time-wrapper-clock-resolved\",\n      \"unresolvedDescendants\": 48,\n      \"unresolvedPrerequisites\": 1\n    },\n    {\n      \"id\": \"sdf.radius-source\",\n      \"unresolvedDescendants\": 48,\n      \"unresolvedPrerequisites\": 7\n    }\n  ],\n  \"globalFidelityPercentage\": null\n}",
+      "sourceSHA256": "4c1f3e3f23ff3529a25deb155b3b43c5fb70b7c5a747c9be535f6ae27e5e3499"
+    },
+    {
+      "command": [
+        "python3",
+        "native/observation/closure_matrix.py"
+      ],
+      "exitCode": 0,
+      "name": "closure",
+      "output": "{\"operations\": 153, \"obligations\": 3, \"baseline\": 116}",
+      "sourceSHA256": "d98af1d3d9fdf82678b6464288778517ba62bdb571024f3ea473391eb761951f"
+    },
+    {
+      "command": [
+        "python3",
+        "native/observation/cross_stage_audit.py"
+      ],
+      "exitCode": 0,
+      "name": "cross-audit",
+      "output": "Cross-stage structural audit: 153 operations, 355 edges, {'bounded-native': 122, 'open': 10, 'instruction-derived': 5, 'native-proof': 12, 'portable': 4}",
+      "sourceSHA256": "39884513528e2c1213955c492df5739cdf6b3432a9f9db7206d6eb8867ac91e0"
+    },
+    {
+      "command": [
+        "python3",
+        "native/numeric/contracts.py"
+      ],
+      "exitCode": 0,
+      "name": "numeric",
+      "output": "{\"operations\": 153, \"scope\": \"Precision contract crosswalk, not a proof of all numerical kernels or private execution.\"}",
+      "sourceSHA256": "0c2e7bbc82be825274693e1e460cb5cf685553691b6b63de35f4f96fbfea0d9b"
+    },
+    {
+      "command": [
+        "python3",
+        "native/residual-discriminator-v1/verify.py"
+      ],
+      "exitCode": 0,
+      "name": "residuals",
+      "output": "{\"density\": {\"captureResiduals\": 0, \"counts\": {\"blendResiduals\": 0, \"blendWords\": 157056, \"conditionalResiduals\": 11, \"fragmentResiduals\": 20, \"fragmentWords\": 157056}, \"fragmentPixels\": 7, \"unconditionalResiduals\": 29, \"unconditionalWords\": 376832}, \"negativeControls\": {\"bestResiduals\": 77, \"constantCoverageCases\": 112, \"constantCoverageUniqueWords\": 3136, \"distanceCandidates\": 96, \"foregroundWords\": 58880}, \"p3\": {\"alpha\": {\"0\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 2, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"1\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 2, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"2\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"3\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"4\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}, \"5\": {\"alphaSweepChannels\": 24, \"emptyStraightIntervals\": 0, \"frameAccumulationResiduals\": 0, \"frameAccumulationWords\": 256}}, \"cases\": 48, \"counts\": {\"mode0\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 0, \"heldoutToOwnBitmap\": 24, \"heldoutWords\": 128, \"historicalToOriginalP3\": 0, \"historicalToOwnBitmap\": 15, \"historicalWords\": 128, \"oldFrame1Residuals\": 0}, \"mode1\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 0, \"heldoutToOwnBitmap\": 24, \"heldoutWords\": 128, \"historicalToOriginalP3\": 0, \"historicalToOwnBitmap\": 15, \"historicalWords\": 128}, \"mode2\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 24, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOriginalP3\": 15, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128}, \"mode3\": {\"frame1To2Residuals\": 144, \"heldoutToOriginalP3\": 24, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOriginalP3\": 15, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128}, \"mode4\": {\"frame1To2Residuals\": 144, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128, \"oldFrame1Residuals\": 0}, \"mode5\": {\"frame1To2Residuals\": 144, \"heldoutToOwnBitmap\": 0, \"heldoutWords\": 128, \"historicalToOwnBitmap\": 0, \"historicalWords\": 128}}, \"intervalCounts\": {\"combinedEmpty\": 7, \"nonzeroAlpha\": 28, \"p3Empty\": 7, \"sRGBEmpty\": 0}, \"runs\": 2}, \"scope\": \"Diagnostic conditional joins, not a fitted correction or automatic native producer. Historical residuals retained. New constant-alpha sweep and rejected candidates are separately retained negative evidence.\", \"target\": \"25F80 / Apple M2 / G14G\"}",
+      "sourceSHA256": "ed1d3b6fe87bff042ca08f5f07d722b53588d3d641ea50f8380a936bfc12a267"
+    },
+    {
+      "command": [
+        "python3",
+        "native/residual-discriminator-v1-supplement/verify.py"
+      ],
+      "exitCode": 0,
+      "name": "supplement",
+      "output": "{\"constant\": {\"discovery\": {\"coveredWords\": 5184, \"residuals\": 0}, \"heldout\": {\"coveredWords\": 5184, \"residuals\": 0}}, \"density\": {\"conditionalModelResiduals\": 11, \"historicalCaptureWords\": 53760, \"historicalStageWords\": 376832, \"outsideNonzeroWords\": 9888, \"rawReblendResiduals\": 0, \"unblendedCoveredWords\": 157056, \"unblendedOutsideWords\": 39552, \"unblendedResiduals\": 20}, \"p3\": {\"heldoutResiduals\": 13, \"heldoutWords\": 128, \"historicalResiduals\": 15, \"historicalWords\": 128}, \"scalar\": {\"convertedFloatBitmapFactorOutside\": 9, \"convertedFloatCases\": 56, \"convertedFloatImpossibleScalar\": 13, \"unmappedHalfBitmapFactorOutside\": 27, \"unmappedHalfCases\": 56}, \"taps\": {\"residuals\": 0, \"words\": 528}}",
+      "sourceSHA256": "02592beb8e8fcf94c18538ab0956d13e37161814d095439ed4f01ae14e0c3ea3"
+    },
+    {
+      "command": [
+        "python3",
+        "native/cross-stage-v1/verify.py"
+      ],
+      "exitCode": 0,
+      "name": "cross-stage",
+      "output": "{\"cases\": 56, \"counts\": {\"callbacks\": 112, \"drawableWords\": 114688, \"initialWords\": 114688, \"mipsWords\": 602112, \"publicResolvedWords\": 3072, \"recaptureWords\": 602112, \"sourceWords\": 458752, \"stageWords\": 458752, \"submissions\": 112, \"zero\": 112}, \"fixtureSHA256\": \"6ddc2f7492a4066c27ebe334347da60463884559bb7933520106dfa6f7046cce\", \"formats\": {\"bgra10XR\": 11, \"bgra10XR_sRGB\": 10, \"bgra8Unorm\": 12, \"bgra8Unorm_sRGB\": 12, \"rgba16Float\": 11}, \"repeatRuns\": 2, \"scope\": \"Fresh public SwiftUI color resolution and Float32 premultiplication, authored half source arrangement, explicit resolved transaction/animation and straight geometry projection, actual native compute and optical/appearance draw chain, same live final attachment to owned drawable. No automatic private source/material/event/clock selection, active display transform or positive presentation.\", \"sequences\": 8, \"target\": \"25F80 / Apple M2 / G14G\", \"tsvSHA256\": \"6f21cb604b65a24000bfbec794d6820156c8b4adcd96c3c77a468f0338530852\", \"uniqueBlobs\": 586}",
+      "sourceSHA256": "77202d8acf6feb6411854cf7324c616d6290170d248b915b2898885c17298acb"
+    },
+    {
+      "command": [
+        "python3",
+        "native/display-present-v1/verify.py"
+      ],
+      "exitCode": 0,
+      "name": "presentation",
+      "output": "{\"displayLink\": {\"callbacks\": 240, \"cases\": 32, \"deliberatelySkipped\": 48, \"observedUpdates\": 288, \"positive\": 160, \"submissions\": 240, \"updates\": 288, \"words\": 491520, \"zero\": 80}, \"manual\": {\"counts\": {\"callbacks\": 240, \"changedOutputPairs\": 40, \"changedSourcePairs\": 40, \"crossCadenceRepeatGroups\": 20, \"crossCadenceRepeatResidualGroups\": 0, \"positivePresentation\": 198, \"sameSourceTemporalPairs\": 160, \"scheduledPositive\": 100, \"zeroPresentation\": 42}, \"formats\": {\"bgra10XR\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"bgra10XR_sRGB\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"bgra8Unorm\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"bgra8Unorm_sRGB\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}, \"rgba16Float\": {\"constantPatchPixels\": 12288, \"constantPatchResidualPixels\": 0, \"frames\": 48, \"residuals\": 0, \"words\": 98304}}, \"headroomStates\": [[1, 2, 0], [1.0490882396697998, 2, 0]], \"residualFrames\": []}, \"observedOutputWords\": 983040, \"scope\": \"Exact owned pre-presentation attachment quantization and public drawable/link notification joins only. Resolved tone-map outputs explicitly supplied; no automatic system compositor, post-compositor pixel words, physical dither, coefficient selection, or unrestricted scheduling proof.\", \"target\": \"25F80 / Apple M2 / G14G\", \"timing\": {\"displayLink\": {\"30/0\": {\"opportunities\": 72, \"positive\": 56, \"submitted\": 72, \"zero\": 16}, \"30/1\": {\"opportunities\": 72, \"positive\": 32, \"skipped\": 24, \"submitted\": 48, \"zero\": 16}, \"60/0\": {\"opportunities\": 72, \"positive\": 48, \"submitted\": 72, \"zero\": 24}, \"60/1\": {\"opportunities\": 72, \"positive\": 24, \"skipped\": 24, \"submitted\": 48, \"zero\": 24}}, \"manual\": {\"0\": {\"opportunities\": 120, \"positive\": 98, \"submitted\": 120, \"zero\": 22}, \"1\": {\"opportunities\": 120, \"positive\": 100, \"submitted\": 120, \"zero\": 20}}, \"targetPresentationIntervalNanoseconds\": {\"30\": {\"max\": 33332000, \"median\": 33332000.0, \"min\": 33332000, \"samples\": 128}, \"60\": {\"max\": 16666000, \"median\": 16666000.0, \"min\": 16666000, \"samples\": 128}}, \"targetToPresentationNanoseconds\": {\"max\": 33332000, \"median\": 33332000.0, \"min\": 33332000}}, \"toneWords\": 48, \"uniqueOutputWords\": 40960}",
+      "sourceSHA256": "eb6732654f445b1d327defa53ef91037a513e425dd58db13ae50d612ac958222"
+    }
+  ],
+  "commit": "063f31487e29deb4c53dda66dae3c747d2feb2e8",
+  "scope": "Eight previously executed local checks on the fresh full audited checkout; reported exit codes individually confirmed. Existing replay implementations retain their existing finite domains.",
+  "target": "25F80 / Apple M2 / G14G"
+}
