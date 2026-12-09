@@ -1,0 +1,1681 @@
+{
+  "cases": 212,
+  "total": 1982464,
+  "nativeResiduals": 0,
+  "modelTotal": 491520,
+  "candidateResiduals": 60,
+  "partial": 92168,
+  "nonUnitShadow": 182976,
+  "overNormal": 6684,
+  "stats": {
+    "generated/face": {
+      "cases": 32,
+      "words": 98304,
+      "residuals": 0,
+      "generatedWords": 98304,
+      "generatedResiduals": 10
+    },
+    "generated/clamp": {
+      "cases": 32,
+      "words": 98304,
+      "residuals": 0,
+      "generatedWords": 98304,
+      "generatedResiduals": 14
+    },
+    "generated/shadow": {
+      "cases": 32,
+      "words": 98304,
+      "residuals": 0,
+      "generatedWords": 98304,
+      "generatedResiduals": 12
+    },
+    "generated/bleed": {
+      "cases": 32,
+      "words": 98304,
+      "residuals": 0,
+      "generatedWords": 98304,
+      "generatedResiduals": 12
+    },
+    "generated/combined": {
+      "cases": 32,
+      "words": 98304,
+      "residuals": 0,
+      "generatedWords": 98304,
+      "generatedResiduals": 12
+    },
+    "spatial/refraction": {
+      "cases": 16,
+      "words": 16384,
+      "residuals": 0,
+      "generatedWords": 0,
+      "generatedResiduals": 0
+    },
+    "actual/face": {
+      "cases": 12,
+      "words": 491520,
+      "residuals": 0,
+      "generatedWords": 0,
+      "generatedResiduals": 0
+    },
+    "actual/shadow": {
+      "cases": 12,
+      "words": 491520,
+      "residuals": 0,
+      "generatedWords": 0,
+      "generatedResiduals": 0
+    },
+    "actual/combined": {
+      "cases": 12,
+      "words": 491520,
+      "residuals": 0,
+      "generatedWords": 0,
+      "generatedResiduals": 0
+    }
+  },
+  "details": [
+    {
+      "name": "geometry-0-face-0-1",
+      "outputHash": "be62f7c0c6dbe71b81b3ce660292114bf5925a679dda35797344b3621628f561",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-face-0-3",
+      "outputHash": "4b91985923975571e736eba2e37920d5ba10aefc0925f910d7f1e54a9d40ee04",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-face-1-1",
+      "outputHash": "be62f7c0c6dbe71b81b3ce660292114bf5925a679dda35797344b3621628f561",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-face-1-3",
+      "outputHash": "4b91985923975571e736eba2e37920d5ba10aefc0925f910d7f1e54a9d40ee04",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-clamp-0-1",
+      "outputHash": "68eb7e24538dccb5b02f63e7217431d1e0469aa9b8e4130a599dd716fe06c511",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-clamp-0-3",
+      "outputHash": "4e0a485708a624b60af103276d65dd08106c44ae68eda3f8f396e1e0c5bffffc",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-clamp-1-1",
+      "outputHash": "68eb7e24538dccb5b02f63e7217431d1e0469aa9b8e4130a599dd716fe06c511",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-clamp-1-3",
+      "outputHash": "4e0a485708a624b60af103276d65dd08106c44ae68eda3f8f396e1e0c5bffffc",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-shadow-0-1",
+      "outputHash": "53639fbe691f21934457a297a9d87300da8a07a7c62ca61c2b806fe179860432",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-shadow-0-3",
+      "outputHash": "391bfa89cf2ae67b67e8549d774020a20d1729883043556abb00d8767b302cda",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-shadow-1-1",
+      "outputHash": "53639fbe691f21934457a297a9d87300da8a07a7c62ca61c2b806fe179860432",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-shadow-1-3",
+      "outputHash": "391bfa89cf2ae67b67e8549d774020a20d1729883043556abb00d8767b302cda",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-bleed-0-1",
+      "outputHash": "bb43b4529788e15ea8bae72e047740a9e6e29877510a53d7a96878c1ed5baff2",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-bleed-0-3",
+      "outputHash": "c370a912d49d08fee847b8327a6cf69cbeed414c3c3bf06861828deb59483803",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-bleed-1-1",
+      "outputHash": "bb43b4529788e15ea8bae72e047740a9e6e29877510a53d7a96878c1ed5baff2",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-bleed-1-3",
+      "outputHash": "c370a912d49d08fee847b8327a6cf69cbeed414c3c3bf06861828deb59483803",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-combined-0-1",
+      "outputHash": "2986ec21a6c9cbf2e896fc17bfe434d541789a4f7fa109ef87252eb5c2eb3029",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-combined-0-3",
+      "outputHash": "4948121f60f52a8ed358d2abe9e655eeaecfb13d73e736cac1e4e9b4bf6c1fa2",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-combined-1-1",
+      "outputHash": "2986ec21a6c9cbf2e896fc17bfe434d541789a4f7fa109ef87252eb5c2eb3029",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-0-combined-1-3",
+      "outputHash": "4948121f60f52a8ed358d2abe9e655eeaecfb13d73e736cac1e4e9b4bf6c1fa2",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-face-0-1",
+      "outputHash": "ce1afe1133ad5df3bf758a9842310089cc6272653564c0c40d18c708bb8e9568",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-face-0-3",
+      "outputHash": "a9c4b86b6ce0e505551523099fec8618be8ab7fd4582edb32164d4cfe900727a",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-face-1-1",
+      "outputHash": "ce1afe1133ad5df3bf758a9842310089cc6272653564c0c40d18c708bb8e9568",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-face-1-3",
+      "outputHash": "a9c4b86b6ce0e505551523099fec8618be8ab7fd4582edb32164d4cfe900727a",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-clamp-0-1",
+      "outputHash": "5913217847f45a8e45db86ddf885b16c6e73165e0ef5e55e4214a91be1c90066",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-clamp-0-3",
+      "outputHash": "4df61774a605b573e7c08b58a5b9ac79ee16308944efbd0824dccfe6e8ac5e70",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-clamp-1-1",
+      "outputHash": "5913217847f45a8e45db86ddf885b16c6e73165e0ef5e55e4214a91be1c90066",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-clamp-1-3",
+      "outputHash": "4df61774a605b573e7c08b58a5b9ac79ee16308944efbd0824dccfe6e8ac5e70",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-shadow-0-1",
+      "outputHash": "7592989b4dfeac9bd689fd8a1f5f8fc31407c5823e169fde28cbc144c3d66682",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-shadow-0-3",
+      "outputHash": "a85c92eefb7c8236df7a85ad64a698a14daf2a39845743b72007f1b0af5ff6b2",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-shadow-1-1",
+      "outputHash": "7592989b4dfeac9bd689fd8a1f5f8fc31407c5823e169fde28cbc144c3d66682",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-shadow-1-3",
+      "outputHash": "a85c92eefb7c8236df7a85ad64a698a14daf2a39845743b72007f1b0af5ff6b2",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-bleed-0-1",
+      "outputHash": "fb5e51d1f84110cc3ee49011bfdf56a903cf92839df91608eb53d1a82e0da948",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-bleed-0-3",
+      "outputHash": "8fe9ce865be37a43ff34362e1589f6bd516929db81fa728c2567fe9e829762d4",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-bleed-1-1",
+      "outputHash": "fb5e51d1f84110cc3ee49011bfdf56a903cf92839df91608eb53d1a82e0da948",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-bleed-1-3",
+      "outputHash": "8fe9ce865be37a43ff34362e1589f6bd516929db81fa728c2567fe9e829762d4",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-combined-0-1",
+      "outputHash": "84f6d045db3139d1f138764ae9965f6f0cd0f9fae8260151015b289ba540ff8e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-combined-0-3",
+      "outputHash": "f503dea0fcb487ad7f3e3d55c1b0e732bbd574d019bc29232fb7c5ca4048cd1d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-combined-1-1",
+      "outputHash": "84f6d045db3139d1f138764ae9965f6f0cd0f9fae8260151015b289ba540ff8e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-7-combined-1-3",
+      "outputHash": "f503dea0fcb487ad7f3e3d55c1b0e732bbd574d019bc29232fb7c5ca4048cd1d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-face-0-1",
+      "outputHash": "c04d672083bb33a09034691e35b248c87e34607f2ec7c499d6935696fda9ac1c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-face-0-3",
+      "outputHash": "e73ad52da76c2dd7a8c39a39bc93d288dd50a3b5cd0d04c49591e52fcd47b1bf",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-face-1-1",
+      "outputHash": "c04d672083bb33a09034691e35b248c87e34607f2ec7c499d6935696fda9ac1c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-face-1-3",
+      "outputHash": "e73ad52da76c2dd7a8c39a39bc93d288dd50a3b5cd0d04c49591e52fcd47b1bf",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-clamp-0-1",
+      "outputHash": "cc2ab3ef3cba5e1f19e01a7a3fb8457b89812018de0fcb3fc48844ad0d65f66b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-clamp-0-3",
+      "outputHash": "75307f4f92314aa9ca8a529cada764e3ca6b6920410c483c8c3959a66a88f1ce",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-clamp-1-1",
+      "outputHash": "cc2ab3ef3cba5e1f19e01a7a3fb8457b89812018de0fcb3fc48844ad0d65f66b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-clamp-1-3",
+      "outputHash": "75307f4f92314aa9ca8a529cada764e3ca6b6920410c483c8c3959a66a88f1ce",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-shadow-0-1",
+      "outputHash": "71255f877e08e38cdf7d918f6ea909def6de430cea6777ec6135008086082a0d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-shadow-0-3",
+      "outputHash": "f59c2527ae5bfc0b3bbe8421375e695df702c4a24817469803f30a7e002ed41e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-shadow-1-1",
+      "outputHash": "71255f877e08e38cdf7d918f6ea909def6de430cea6777ec6135008086082a0d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-shadow-1-3",
+      "outputHash": "f59c2527ae5bfc0b3bbe8421375e695df702c4a24817469803f30a7e002ed41e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-bleed-0-1",
+      "outputHash": "230f1258fa6dd61adf14ab64b915d20a4b419c127c46656977fe0f78f26ba741",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-bleed-0-3",
+      "outputHash": "460a67bfee67e370c6d1b37fc6d5319eacf17f927e019d7595e850f8144a5e3b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-bleed-1-1",
+      "outputHash": "230f1258fa6dd61adf14ab64b915d20a4b419c127c46656977fe0f78f26ba741",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-bleed-1-3",
+      "outputHash": "460a67bfee67e370c6d1b37fc6d5319eacf17f927e019d7595e850f8144a5e3b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-combined-0-1",
+      "outputHash": "2e64475048a9c6a501d63f77f0ebd586004865312bfb55c1088b9db534c14752",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-combined-0-3",
+      "outputHash": "1e33719ddb18634f7594b6b5d8d3fd271e2b6a39c0f91f942222728506f753a0",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-combined-1-1",
+      "outputHash": "2e64475048a9c6a501d63f77f0ebd586004865312bfb55c1088b9db534c14752",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-14-combined-1-3",
+      "outputHash": "1e33719ddb18634f7594b6b5d8d3fd271e2b6a39c0f91f942222728506f753a0",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-face-0-1",
+      "outputHash": "461f0c5243677d187780a6a3355f7409c208d4f782cbb672c4cc0d344e8803b6",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-face-0-3",
+      "outputHash": "649d22e5f25cb494588ea49d2048e53732a85fb3fc22b8c75b9bd3fb1b616d70",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-face-1-1",
+      "outputHash": "461f0c5243677d187780a6a3355f7409c208d4f782cbb672c4cc0d344e8803b6",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-face-1-3",
+      "outputHash": "649d22e5f25cb494588ea49d2048e53732a85fb3fc22b8c75b9bd3fb1b616d70",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-clamp-0-1",
+      "outputHash": "2b7b428830c7bb23e6a338276ade3ec118339b93cb4b6cda85f213700c37b00b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-clamp-0-3",
+      "outputHash": "9cd697e0acb71cd06aaab35b81f3ebf5a0dfc1a7e2726b971989842a8f54bd57",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-clamp-1-1",
+      "outputHash": "2b7b428830c7bb23e6a338276ade3ec118339b93cb4b6cda85f213700c37b00b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-clamp-1-3",
+      "outputHash": "9cd697e0acb71cd06aaab35b81f3ebf5a0dfc1a7e2726b971989842a8f54bd57",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-shadow-0-1",
+      "outputHash": "895af0fd7481eb5aff16c116a3bed8e3ed697282635ded9c14d5cd4ab7643f09",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-shadow-0-3",
+      "outputHash": "c646828f9a3699d30a2b15f5e98d93086f2a2de94b63e83d25809d83e66f4808",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-shadow-1-1",
+      "outputHash": "895af0fd7481eb5aff16c116a3bed8e3ed697282635ded9c14d5cd4ab7643f09",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-shadow-1-3",
+      "outputHash": "c646828f9a3699d30a2b15f5e98d93086f2a2de94b63e83d25809d83e66f4808",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-bleed-0-1",
+      "outputHash": "63c442a45d2fd4775c73ffacf888fc4c1c18de82f9555bc09066ab3f7ebde2ed",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-bleed-0-3",
+      "outputHash": "dad50c71b549b32a5167ae4a03c2e82b4be3d372f02b848d87ac50a157e8c1d8",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-bleed-1-1",
+      "outputHash": "63c442a45d2fd4775c73ffacf888fc4c1c18de82f9555bc09066ab3f7ebde2ed",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-bleed-1-3",
+      "outputHash": "dad50c71b549b32a5167ae4a03c2e82b4be3d372f02b848d87ac50a157e8c1d8",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-combined-0-1",
+      "outputHash": "4ff04e87ad7ac6100a41a91090b1e270b21efc471ccfaca84f3559eb31827756",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-combined-0-3",
+      "outputHash": "3b8ea4536e9e2456504185dad474e5e59a548c4ae0648de1624a18a0080f8573",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-combined-1-1",
+      "outputHash": "4ff04e87ad7ac6100a41a91090b1e270b21efc471ccfaca84f3559eb31827756",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-17-combined-1-3",
+      "outputHash": "3b8ea4536e9e2456504185dad474e5e59a548c4ae0648de1624a18a0080f8573",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-1-0-0-0",
+      "outputHash": "ec273cdc9bbd596e08881a5fe6b19b58165003faf3a0313d909379953703edac",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-1-0-0-1",
+      "outputHash": "91f36269e089f6fe8648d4233f3c8093a36732d03b08eaab285e22757f31c81e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-1-0--1-0",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-1-0--1-1",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial--1-0-0-0",
+      "outputHash": "dd0d705bcd094b93573865877b9becfe1bfdd51558b2cd5d3da14ac1b159a019",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial--1-0-0-1",
+      "outputHash": "4ee846a7103203dcffac12646930edf4ca057a0ba821a1e71d5deb1627eedc02",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial--1-0--1-0",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial--1-0--1-1",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0-1-0-0",
+      "outputHash": "368866455cc33396c21523a8c4c4bfb246f67c2fd491207b67d062e6f4733e00",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0-1-0-1",
+      "outputHash": "1637ff8b17f1c4aee076f5b776fc1288e14c94654e19d584d2ccb5943c8cbd5e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0-1--1-0",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0-1--1-1",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0--1-0-0",
+      "outputHash": "da7ae1195bfa3adc16306055700c4e91b5ebad57c3e36661b4ef4ce9a9338d2b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0--1-0-1",
+      "outputHash": "da384fa991d422bc61971dd8bc195ef6113bdeeb51007e064c1fbc936b749c84",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0--1--1-0",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "spatial-0--1--1-1",
+      "outputHash": "a9fdc103d172d2c815b72af81626cd88b6eac3b4b2113f93557adef11e3e70b5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-face-0-1",
+      "outputHash": "b8cfc2cdc252b2390fdc1b49dbdc955adee23834d3daaf6aa1c35fa575bdf76b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-face-0-3",
+      "outputHash": "0ab024966ff282fd441a7cb308154c61514c6d710c3a9888fce27fc35f392a79",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-face-1-1",
+      "outputHash": "b8cfc2cdc252b2390fdc1b49dbdc955adee23834d3daaf6aa1c35fa575bdf76b",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-face-1-3",
+      "outputHash": "0ab024966ff282fd441a7cb308154c61514c6d710c3a9888fce27fc35f392a79",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-clamp-0-1",
+      "outputHash": "592c6e4dc411b298b4df3c6552e11b5be7a7290c58085b36c683728ec1d962fe",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-clamp-0-3",
+      "outputHash": "5698ba6dbab07231b42a021160ad5bd31bbc9a355c9f91e345e00a0d0ce45b97",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-clamp-1-1",
+      "outputHash": "592c6e4dc411b298b4df3c6552e11b5be7a7290c58085b36c683728ec1d962fe",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-clamp-1-3",
+      "outputHash": "5698ba6dbab07231b42a021160ad5bd31bbc9a355c9f91e345e00a0d0ce45b97",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-shadow-0-1",
+      "outputHash": "7ecd0483ea0c1e79162a99cef67b7231c162388d29bb656df1e1385c5af1059c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-shadow-0-3",
+      "outputHash": "8614140dcba5c7d76251ae552e250d4868123d37381ff303217042a1ea1b9d18",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-shadow-1-1",
+      "outputHash": "7ecd0483ea0c1e79162a99cef67b7231c162388d29bb656df1e1385c5af1059c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-shadow-1-3",
+      "outputHash": "8614140dcba5c7d76251ae552e250d4868123d37381ff303217042a1ea1b9d18",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-bleed-0-1",
+      "outputHash": "1d82e1ae8c9ea0482419879b9958c17aa419e3d4de88325bfa2da8b28faedb27",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-bleed-0-3",
+      "outputHash": "a7e68d1aa624b43b4547bd937eeb2b3d6ac0a8d5bb095708ee6bf24f7eed1f53",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-bleed-1-1",
+      "outputHash": "1d82e1ae8c9ea0482419879b9958c17aa419e3d4de88325bfa2da8b28faedb27",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-bleed-1-3",
+      "outputHash": "a7e68d1aa624b43b4547bd937eeb2b3d6ac0a8d5bb095708ee6bf24f7eed1f53",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-combined-0-1",
+      "outputHash": "c252d5e84d45fb138e7489f33d67340c890dd9e801fd7dba1bbaae8bd0df0ce5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-combined-0-3",
+      "outputHash": "b78ba791bff4e151324ac558fbdc8b3ceb19c51915588131362b7e71407e3935",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-combined-1-1",
+      "outputHash": "c252d5e84d45fb138e7489f33d67340c890dd9e801fd7dba1bbaae8bd0df0ce5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-11-combined-1-3",
+      "outputHash": "b78ba791bff4e151324ac558fbdc8b3ceb19c51915588131362b7e71407e3935",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-face-0-1",
+      "outputHash": "6894f6a46beae114defcf1ddd6933ca5656e7547811d66d57772f5cc154c3ae0",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-face-0-3",
+      "outputHash": "5fdd78a0987000a6b088b0cefcaf74e7e2d8a21dbe2131a76ec5b5c2a42135e5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-face-1-1",
+      "outputHash": "6894f6a46beae114defcf1ddd6933ca5656e7547811d66d57772f5cc154c3ae0",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-face-1-3",
+      "outputHash": "5fdd78a0987000a6b088b0cefcaf74e7e2d8a21dbe2131a76ec5b5c2a42135e5",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-clamp-0-1",
+      "outputHash": "d6527e3fb548ab4d9bc30ff5830613a7644bc417020405017b15dc88213f136d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-clamp-0-3",
+      "outputHash": "32a1fb1fbb1edbce2ec891253a50387b46431ff92f2f4e71d7552fc3df99e066",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-clamp-1-1",
+      "outputHash": "d6527e3fb548ab4d9bc30ff5830613a7644bc417020405017b15dc88213f136d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-clamp-1-3",
+      "outputHash": "32a1fb1fbb1edbce2ec891253a50387b46431ff92f2f4e71d7552fc3df99e066",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-shadow-0-1",
+      "outputHash": "648bc100fa5626334d140fd26ee47206ef43244680503609426dd9f923b70794",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-shadow-0-3",
+      "outputHash": "a36b98d13cb617a267503869224d9edeefc44877b2b15f057860ff13f02b24f6",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-shadow-1-1",
+      "outputHash": "648bc100fa5626334d140fd26ee47206ef43244680503609426dd9f923b70794",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-shadow-1-3",
+      "outputHash": "a36b98d13cb617a267503869224d9edeefc44877b2b15f057860ff13f02b24f6",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-bleed-0-1",
+      "outputHash": "32580e5d5c0c31f298575e630a641bfc5e5c40e11a51171d693e1e75dc929264",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-bleed-0-3",
+      "outputHash": "795d54fd0d8696d96b4e6644e1a86351775b39a920750549cfaf2d23ad932f53",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-bleed-1-1",
+      "outputHash": "32580e5d5c0c31f298575e630a641bfc5e5c40e11a51171d693e1e75dc929264",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-bleed-1-3",
+      "outputHash": "795d54fd0d8696d96b4e6644e1a86351775b39a920750549cfaf2d23ad932f53",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-combined-0-1",
+      "outputHash": "65a898abe1d1cfa3d28d1ba2746d38545106f3af8680283013e3db847f476ce9",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-combined-0-3",
+      "outputHash": "a7b031bf4433ec287ff70a3807265206c830ef7b91de7173f267c6c60eb3cbbc",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-combined-1-1",
+      "outputHash": "65a898abe1d1cfa3d28d1ba2746d38545106f3af8680283013e3db847f476ce9",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-12-combined-1-3",
+      "outputHash": "a7b031bf4433ec287ff70a3807265206c830ef7b91de7173f267c6c60eb3cbbc",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-face-0-1",
+      "outputHash": "8a19b13d04e220e7b966adffb9cd6f3206dfa3891cb11e5ed61c10a904f610e4",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-face-0-3",
+      "outputHash": "c1e4f54dcf0cfcd50a477a8ac1b25c8ab86dca652f88f0fdee6a6652d1be475d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-face-1-1",
+      "outputHash": "8a19b13d04e220e7b966adffb9cd6f3206dfa3891cb11e5ed61c10a904f610e4",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-face-1-3",
+      "outputHash": "c1e4f54dcf0cfcd50a477a8ac1b25c8ab86dca652f88f0fdee6a6652d1be475d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-clamp-0-1",
+      "outputHash": "31b5f8752860330e28a23ea82b626992b685515907d63f19caab7ef3728e1072",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-clamp-0-3",
+      "outputHash": "b56ba33e0f1d2a201ad122d44a1031cc742758a9f7bb283a4500e88716cc8e12",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-clamp-1-1",
+      "outputHash": "31b5f8752860330e28a23ea82b626992b685515907d63f19caab7ef3728e1072",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-clamp-1-3",
+      "outputHash": "b56ba33e0f1d2a201ad122d44a1031cc742758a9f7bb283a4500e88716cc8e12",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-shadow-0-1",
+      "outputHash": "8a49815cf254d4fc6fb340dda62ba4674ea844c4616367667dad128ee219b560",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-shadow-0-3",
+      "outputHash": "daf8150940b506d82d6bdf45e06650628c58f8a2e37106421fba2cb14ef1583c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-shadow-1-1",
+      "outputHash": "8a49815cf254d4fc6fb340dda62ba4674ea844c4616367667dad128ee219b560",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-shadow-1-3",
+      "outputHash": "daf8150940b506d82d6bdf45e06650628c58f8a2e37106421fba2cb14ef1583c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-bleed-0-1",
+      "outputHash": "821702f53f0304d41091cd62807846656edc53ec418dd036dfde520e5d3a16ed",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-bleed-0-3",
+      "outputHash": "ffceefcabfb6063a23edd59a2a49e5e30de6a3283fc35ffc1a61a384f80d6822",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-bleed-1-1",
+      "outputHash": "821702f53f0304d41091cd62807846656edc53ec418dd036dfde520e5d3a16ed",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-bleed-1-3",
+      "outputHash": "ffceefcabfb6063a23edd59a2a49e5e30de6a3283fc35ffc1a61a384f80d6822",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-combined-0-1",
+      "outputHash": "349d2219eda0653703cbd0e913477bde45f9355e5aacbf9e13a915481ef17486",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-combined-0-3",
+      "outputHash": "c63d8b14dd861c65f7ba5d94f21b15037c7aebefb800d2ddbdb0e4e44ed8d928",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-combined-1-1",
+      "outputHash": "349d2219eda0653703cbd0e913477bde45f9355e5aacbf9e13a915481ef17486",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-13-combined-1-3",
+      "outputHash": "c63d8b14dd861c65f7ba5d94f21b15037c7aebefb800d2ddbdb0e4e44ed8d928",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "geometry-15-face-0-1",
+      "outputHash": "f5f3f168f268e27beb8129e680cc7f4b53c7c41ce3409d091b5336bd7c24c4d6",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12052,
+          12050
+        ],
+        [
+          1393,
+          13138,
+          13136
+        ],
+        [
+          1394,
+          11193,
+          11192
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-face-0-3",
+      "outputHash": "d4c931968f1a97aa14a32133011468a269fd744cda201a5f8706916d83d3505a",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-face-1-1",
+      "outputHash": "f5f3f168f268e27beb8129e680cc7f4b53c7c41ce3409d091b5336bd7c24c4d6",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12052,
+          12050
+        ],
+        [
+          1393,
+          13138,
+          13136
+        ],
+        [
+          1394,
+          11193,
+          11192
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-face-1-3",
+      "outputHash": "d4c931968f1a97aa14a32133011468a269fd744cda201a5f8706916d83d3505a",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-clamp-0-1",
+      "outputHash": "86817ee4fca2f4885b9699da741c9997175634eb000f3fe2d456e83b53c6f247",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12217,
+          12216
+        ],
+        [
+          1393,
+          13241,
+          13240
+        ],
+        [
+          1394,
+          10534,
+          10533
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-clamp-0-3",
+      "outputHash": "fe31203a4cafd6e3c9f3ed107f09a04a7e548a5b3e61c803ea0815e5161004f1",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12912,
+          12910
+        ],
+        [
+          1393,
+          13936,
+          13934
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-clamp-1-1",
+      "outputHash": "86817ee4fca2f4885b9699da741c9997175634eb000f3fe2d456e83b53c6f247",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12217,
+          12216
+        ],
+        [
+          1393,
+          13241,
+          13240
+        ],
+        [
+          1394,
+          10534,
+          10533
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-clamp-1-3",
+      "outputHash": "fe31203a4cafd6e3c9f3ed107f09a04a7e548a5b3e61c803ea0815e5161004f1",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12912,
+          12910
+        ],
+        [
+          1393,
+          13936,
+          13934
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-shadow-0-1",
+      "outputHash": "e25d854982c2c65cb9ad34f47e8f1183aab3c7005e6bb6c2471bff43172e226b",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12301,
+          12300
+        ],
+        [
+          1393,
+          13322,
+          13321
+        ],
+        [
+          1394,
+          10935,
+          10934
+        ],
+        [
+          1395,
+          14299,
+          14298
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-shadow-0-3",
+      "outputHash": "dc9d57569cfca6f3cea90a4bea01c1f37dbaecb8a7f03988f9ddf491601bbcd5",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1393,
+          14343,
+          14342
+        ],
+        [
+          1395,
+          14598,
+          14597
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-shadow-1-1",
+      "outputHash": "e25d854982c2c65cb9ad34f47e8f1183aab3c7005e6bb6c2471bff43172e226b",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12301,
+          12300
+        ],
+        [
+          1393,
+          13322,
+          13321
+        ],
+        [
+          1394,
+          10935,
+          10934
+        ],
+        [
+          1395,
+          14299,
+          14298
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-shadow-1-3",
+      "outputHash": "dc9d57569cfca6f3cea90a4bea01c1f37dbaecb8a7f03988f9ddf491601bbcd5",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1393,
+          14343,
+          14342
+        ],
+        [
+          1395,
+          14598,
+          14597
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-bleed-0-1",
+      "outputHash": "c81cb59de6a25c5a3a80e6c6c1a6d6433bd0b862e737c671153f65390af5fc2f",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12224,
+          12223
+        ],
+        [
+          1393,
+          13211,
+          13210
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-bleed-0-3",
+      "outputHash": "6d94d51d710163f133d85f05d6b0b2c57c657a4e18eceb37f4ff7b4c1d2a47eb",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12924,
+          12923
+        ],
+        [
+          1394,
+          11425,
+          11424
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-bleed-1-1",
+      "outputHash": "c81cb59de6a25c5a3a80e6c6c1a6d6433bd0b862e737c671153f65390af5fc2f",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12224,
+          12223
+        ],
+        [
+          1393,
+          13211,
+          13210
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-bleed-1-3",
+      "outputHash": "6d94d51d710163f133d85f05d6b0b2c57c657a4e18eceb37f4ff7b4c1d2a47eb",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12924,
+          12923
+        ],
+        [
+          1394,
+          11425,
+          11424
+        ],
+        [
+          1395,
+          14045,
+          14044
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-combined-0-1",
+      "outputHash": "afa57cbaec8b40da1833b0a2658f20d1ff07806424006896760248ae1872e926",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12163,
+          12162
+        ],
+        [
+          1393,
+          13208,
+          13206
+        ],
+        [
+          1394,
+          11438,
+          11437
+        ],
+        [
+          1395,
+          14299,
+          14298
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-combined-0-3",
+      "outputHash": "2ead19f4fad4c2b05b9f06a769036d8bc81288169a35654d420a9a9b0ecd6ebb",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          13123,
+          13122
+        ],
+        [
+          1395,
+          14598,
+          14597
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-combined-1-1",
+      "outputHash": "afa57cbaec8b40da1833b0a2658f20d1ff07806424006896760248ae1872e926",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          12163,
+          12162
+        ],
+        [
+          1393,
+          13208,
+          13206
+        ],
+        [
+          1394,
+          11438,
+          11437
+        ],
+        [
+          1395,
+          14299,
+          14298
+        ]
+      ]
+    },
+    {
+      "name": "geometry-15-combined-1-3",
+      "outputHash": "2ead19f4fad4c2b05b9f06a769036d8bc81288169a35654d420a9a9b0ecd6ebb",
+      "residuals": [],
+      "generatedResiduals": [
+        [
+          1392,
+          13123,
+          13122
+        ],
+        [
+          1395,
+          14598,
+          14597
+        ]
+      ]
+    },
+    {
+      "name": "actual-0-face-0",
+      "outputHash": "2e8f0d4fd59492564ddca147acb23d1ca20eeabd1891ae0f797c165db44bc22c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-0-face-1",
+      "outputHash": "2e8f0d4fd59492564ddca147acb23d1ca20eeabd1891ae0f797c165db44bc22c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-0-shadow-0",
+      "outputHash": "35aa37373be9a62c135477d2996f1b62f6658f51b78a83bce99c5195a3d6008e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-0-shadow-1",
+      "outputHash": "35aa37373be9a62c135477d2996f1b62f6658f51b78a83bce99c5195a3d6008e",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-0-combined-0",
+      "outputHash": "0b6c5bbaa39174d5fa778735974e9477d07b88fc2bfeea0f72940d557858e198",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-0-combined-1",
+      "outputHash": "0b6c5bbaa39174d5fa778735974e9477d07b88fc2bfeea0f72940d557858e198",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-1-face-0",
+      "outputHash": "67a39cbf5ace4b10faacb970f4a289ae48337ae07b989d7b619134ffaceafe48",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-1-face-1",
+      "outputHash": "67a39cbf5ace4b10faacb970f4a289ae48337ae07b989d7b619134ffaceafe48",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-1-shadow-0",
+      "outputHash": "c0259b1fe02f0ae0bef43f886f30a5621a5ba07f8e42767ef9cd52d6667b6e05",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-1-shadow-1",
+      "outputHash": "c0259b1fe02f0ae0bef43f886f30a5621a5ba07f8e42767ef9cd52d6667b6e05",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-1-combined-0",
+      "outputHash": "e1a23c628f981aa9ad6bfc44e53fc2a4892a7062c964d9e44fd187e3141c562d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-1-combined-1",
+      "outputHash": "e1a23c628f981aa9ad6bfc44e53fc2a4892a7062c964d9e44fd187e3141c562d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-2-face-0",
+      "outputHash": "626513efe639718dd605c46749d6bba1374ded6ec0b0ecf112d5b7db83734db3",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-2-face-1",
+      "outputHash": "626513efe639718dd605c46749d6bba1374ded6ec0b0ecf112d5b7db83734db3",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-2-shadow-0",
+      "outputHash": "0c990add87fa76c78e8a0e68fa1a98553da3b08d6a582a14d9f2094443f6df37",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-2-shadow-1",
+      "outputHash": "0c990add87fa76c78e8a0e68fa1a98553da3b08d6a582a14d9f2094443f6df37",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-2-combined-0",
+      "outputHash": "0b6837940e300bb894d120cc0e95d42bb2386692c6d1cf9d19dcf802137d18ef",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-2-combined-1",
+      "outputHash": "0b6837940e300bb894d120cc0e95d42bb2386692c6d1cf9d19dcf802137d18ef",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-3-face-0",
+      "outputHash": "ef7c5ea80c918ac1c2b1f3ddaa1ecc0771e40919c3e415563911e461762f1ab4",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-3-face-1",
+      "outputHash": "ef7c5ea80c918ac1c2b1f3ddaa1ecc0771e40919c3e415563911e461762f1ab4",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-3-shadow-0",
+      "outputHash": "643191110cc1e1bed6be7d7db43c96fe079f2a310687d68ecf38c6eca3f33c93",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-3-shadow-1",
+      "outputHash": "643191110cc1e1bed6be7d7db43c96fe079f2a310687d68ecf38c6eca3f33c93",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-3-combined-0",
+      "outputHash": "9116fea07a0e5fb822ba94242c603d95bea8dca024b2c87a025e2c246aad40cd",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-3-combined-1",
+      "outputHash": "9116fea07a0e5fb822ba94242c603d95bea8dca024b2c87a025e2c246aad40cd",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-4-face-0",
+      "outputHash": "e17dc7a1e84517c06dd2e1f7081c9240315930b4f5cce4826fb15dd68215ac6c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-4-face-1",
+      "outputHash": "e17dc7a1e84517c06dd2e1f7081c9240315930b4f5cce4826fb15dd68215ac6c",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-4-shadow-0",
+      "outputHash": "e23b7d8408303aa94ac64c2b112414cd4067668bc58bd72f0f90ab4e325d150d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-4-shadow-1",
+      "outputHash": "e23b7d8408303aa94ac64c2b112414cd4067668bc58bd72f0f90ab4e325d150d",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-4-combined-0",
+      "outputHash": "96cff21459278af5175fd75f05a78305bd1d454025105399f02188270edd9929",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-4-combined-1",
+      "outputHash": "96cff21459278af5175fd75f05a78305bd1d454025105399f02188270edd9929",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-5-face-0",
+      "outputHash": "a19936849f576b7b6a5ccfe8df0610e5ad3f6e40eeafc7ba3863dff4bb5d3d94",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-5-face-1",
+      "outputHash": "a19936849f576b7b6a5ccfe8df0610e5ad3f6e40eeafc7ba3863dff4bb5d3d94",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-5-shadow-0",
+      "outputHash": "8269925288974df6390cc1b267f1c7f021ef6174d275bda9895228405fb5c2de",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-5-shadow-1",
+      "outputHash": "8269925288974df6390cc1b267f1c7f021ef6174d275bda9895228405fb5c2de",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-5-combined-0",
+      "outputHash": "f8230a0ccae72de00739c2c23dc8f70bb04f282301079f496ad59e02e4456896",
+      "residuals": [],
+      "generatedResiduals": []
+    },
+    {
+      "name": "actual-5-combined-1",
+      "outputHash": "f8230a0ccae72de00739c2c23dc8f70bb04f282301079f496ad59e02e4456896",
+      "residuals": [],
+      "generatedResiduals": []
+    }
+  ],
+  "sourceHashes": {
+    "web/sampled-sdf-background-v1.mjs": "21a4da861cb25dedc1e9ab8fbf66ec6553031f1d50b6c152f670cf6e03a31765",
+    "web/air-optics.mjs": "e85828d828759f39a551561af88537f630c51976fef9601c3b7477a3066c26a1",
+    "web/air-uniforms.mjs": "2fec9beffec19bb5156e7e0b5b475b9b2c58e21d95c623dc5e625695bac9a93c",
+    "web/native-field-image-v2.mjs": "9fa4e599085a7898fc0864efe3d7ffd8b5300555e2b0881b4e539f7b098be86a",
+    "web/native-field.mjs": "9a985ace6901a04796e59fb1e71e7e427eb29f565f47de7025f29ddd2a8d2cca",
+    "web/binary16.mjs": "28acdd5b85bcb6293750260273c3deafd08d94aae657c0f5e7889ef8f29baaed",
+    "evidence/qualification/control-geometry-arithmetic-v2/heldout.json.gz": "901e01365b64b5ee273b51d5d6570599753993d195c3a6f5062562ce8baf95d0",
+    "evidence/qualification/control-offscreen-state-lineage-v1/observations.json.gz": "c2a088884eaa7e6259aa46a67d6061f62cf2694451f5aac2ab080a302799c579",
+    "evidence/qualification/control-sampled-optical-v1/Optical.swift": "295da1987f591b95f844143937c835e9b6f8197363d0802e4dea5f27b5d5b782",
+    "evidence/qualification/control-sampled-optical-v1/observations.json.gz": "6da30f4591040cc47ca5f5c3b31275d80256a81f2a11dd79e6689a649f70f3e9"
+  }
+}

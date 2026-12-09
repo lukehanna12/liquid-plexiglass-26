@@ -10,3 +10,5 @@ export {AIR_LPH_EPSILON} from "./air-material.mjs";
 export {airLPHFace} from "./air-material.mjs";
 export {airLPHBackground} from "./air-material.mjs";
 export {airLPHComposite} from "./air-material.mjs";
+
+export {evaluateSampledSdfBackgroundV1} from "./sampled-sdf-background-v1.mjs";

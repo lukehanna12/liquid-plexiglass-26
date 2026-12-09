@@ -223,6 +223,8 @@ export interface AirForegroundPoint {uv:Vec2;normal:Vec2;distance:number;fwidth:
 export function validateAirBleed<T extends AirBleed>(bleed:T):T;
 export type FiniteRefractionState = {readonly inverse:Vec2;readonly wide:boolean;readonly background?:false} | {readonly inverse:Vec4;readonly wide:boolean;readonly background:true};
 export function evaluateAirBackground(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed?:AirBleed|null,finiteRefraction?:FiniteRefractionState|null):AirResult;
+/** Explicit sampled geometry and shifted shadow operands; no automatic source/derivative inference. */
+export function evaluateSampledSdfBackgroundV1(p:{uv:Vec2;fieldWords:[number,number,number,number];shadowWords:[number,number];derivativeWidthWord:number},u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed:AirBleed|null,state:Extract<FiniteRefractionState,{background:true}>):AirResult;
 export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number;nativeFiniteRefraction?:boolean;nativeFiniteBackground?:boolean}):Readonly<{uniforms:AirUniforms;bleed:AirBleed;finiteRefraction?:FiniteRefractionState}>;
 export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;

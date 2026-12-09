@@ -14,3 +14,5 @@ export type {AirUniforms} from "./index.mjs";
 export type {AirPoint} from "./index.mjs";
 export type {AirResult} from "./index.mjs";
 export type {AirBleed} from "./index.mjs";
+
+export {evaluateSampledSdfBackgroundV1} from "./index.mjs";
