@@ -444,8 +444,10 @@
         "native/output-producer-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/compositor.rs",
         "rust/output_color.rs",
         "rust/presentation.rs",
+        "web/api-core.mjs",
         "web/canvas.mjs",
         "web/canvas.wgsl",
         "web/gpu-batch.mjs",
@@ -3434,6 +3436,7 @@
         "rust/compositor.rs",
         "rust/half_sampler.rs",
         "web/air-mip-source.mjs",
+        "web/api-core.mjs",
         "web/binary16.mjs",
         "web/half-sampler-gpu.mjs",
         "web/half-sampler.mjs",
