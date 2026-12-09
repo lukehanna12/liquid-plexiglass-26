@@ -1,0 +1,1359 @@
+{
+  "cases": 20,
+  "constantMipWords": 204800,
+  "details": [
+    {
+      "captureMatchingPixels": 494,
+      "captures": 1,
+      "case": "clear-0.125",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 11,
+      "finalHash": "6f534b5f1f2a80a8db6ca1c94c811c5b35a61426403808e8154d75146ea3f8ec",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1136
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 56,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2640
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 59,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4832
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 62,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 94,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 97,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 100,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "b378a5879dc056385901581196bddf702a4171158b97ee218ccf15b2be10e7f2",
+        "4b3b37d248ca591a024dc91b6fda451c03faa61bb13cf4a8918a1dd6ffcf5cb3"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 494,
+      "captures": 1,
+      "case": "clear-0.875",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 11,
+      "finalHash": "29fb4023b604c47d4e915e070b24d475e53de48fa869f2dfdc887d5ef372de57",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1136
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 56,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2640
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 59,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4832
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 62,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 94,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 97,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 100,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "5982f7ba8878c10f6464e278225247f2cc2cd70ef30d0103c122d8cfc059f93f",
+        "977de565c0e010d056bd550865d6702d1f3344100486581310dfe74b446419b1"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captures": 0,
+      "case": "dropdown-0.125",
+      "commands": 5,
+      "draws": 14,
+      "finalHash": "107d432185e1a533e346e6a9cb1947781d4ecb439dd4591340afe9fc861de0ec",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captures": 0,
+      "case": "dropdown-0.875",
+      "commands": 5,
+      "draws": 14,
+      "finalHash": "959bb11d85a16938bb2322b237ee851e268fafbd8961f26f665e60ec48a5b0bc",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captureMatchingPixels": 301,
+      "captures": 1,
+      "case": "glass-segment-0.125",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 31,
+      "finalHash": "c9221561c58ac5f5566915fad068cd095ccbe1563840504ad863d70c9898572b",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1120
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2624
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4816
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            35,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 153,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            35,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 156,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            35,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 159,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "b378a5879dc056385901581196bddf702a4171158b97ee218ccf15b2be10e7f2",
+        "4b3b37d248ca591a024dc91b6fda451c03faa61bb13cf4a8918a1dd6ffcf5cb3"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 301,
+      "captures": 1,
+      "case": "glass-segment-0.875",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 31,
+      "finalHash": "b46c7870a9ec6587cf99430671a7087f0b1beaa300dd40f3788872bad21a5c1f",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1120
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2624
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4816
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            35,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 153,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            35,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 156,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            35,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 159,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "5982f7ba8878c10f6464e278225247f2cc2cd70ef30d0103c122d8cfc059f93f",
+        "977de565c0e010d056bd550865d6702d1f3344100486581310dfe74b446419b1"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 98,
+      "captures": 1,
+      "case": "glass-toggle-0.125",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 25,
+      "finalHash": "4eecef032c4e46bb695fb9af14a9d1fc8e183b97345cf5916e44aa9c0141e366",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            2144
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            3648
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            5840
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            34,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 148,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            34,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 151,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            34,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 154,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "b378a5879dc056385901581196bddf702a4171158b97ee218ccf15b2be10e7f2",
+        "4b3b37d248ca591a024dc91b6fda451c03faa61bb13cf4a8918a1dd6ffcf5cb3"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 98,
+      "captures": 1,
+      "case": "glass-toggle-0.875",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 25,
+      "finalHash": "06c3574bc20fed16037a96e9edac8d21bf603b3c99b075d48a85debdca89fe75",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            2144
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            3648
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            5840
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            34,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 148,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            34,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 151,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            34,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 154,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "5982f7ba8878c10f6464e278225247f2cc2cd70ef30d0103c122d8cfc059f93f",
+        "977de565c0e010d056bd550865d6702d1f3344100486581310dfe74b446419b1"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captures": 0,
+      "case": "none-0.125",
+      "commands": 5,
+      "draws": 2,
+      "finalHash": "ef59bfbc1f46d962e7efaa033af1110aa3fd1536cdee09fbbed2291721423bd8",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captures": 0,
+      "case": "none-0.875",
+      "commands": 5,
+      "draws": 2,
+      "finalHash": "5dbc0258d48f59a0da521a0b4b92e1abf774471d1a66eb522861d7226b228354",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captureMatchingPixels": 133,
+      "captures": 1,
+      "case": "prominent-0.125",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 11,
+      "finalHash": "b05ce38b0dd4f2668a4dd1c081d0cfa8441d499b506284789094d3ffd9c1e5be",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1120
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2624
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4816
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 92,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 95,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 98,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "b378a5879dc056385901581196bddf702a4171158b97ee218ccf15b2be10e7f2",
+        "4b3b37d248ca591a024dc91b6fda451c03faa61bb13cf4a8918a1dd6ffcf5cb3"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 133,
+      "captures": 1,
+      "case": "prominent-0.875",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 11,
+      "finalHash": "871407c351208c2b2735e6449aeff81512d446c92a8c80a318aaa5ae428d31ec",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1120
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2624
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4816
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 92,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 95,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 98,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "5982f7ba8878c10f6464e278225247f2cc2cd70ef30d0103c122d8cfc059f93f",
+        "977de565c0e010d056bd550865d6702d1f3344100486581310dfe74b446419b1"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 133,
+      "captures": 1,
+      "case": "regular-0.125",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 11,
+      "finalHash": "b05ce38b0dd4f2668a4dd1c081d0cfa8441d499b506284789094d3ffd9c1e5be",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1120
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2624
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4816
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 92,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 95,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 98,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "b378a5879dc056385901581196bddf702a4171158b97ee218ccf15b2be10e7f2",
+        "4b3b37d248ca591a024dc91b6fda451c03faa61bb13cf4a8918a1dd6ffcf5cb3"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captureMatchingPixels": 133,
+      "captures": 1,
+      "case": "regular-0.875",
+      "commands": 5,
+      "constantMipWords": 20480,
+      "draws": 11,
+      "finalHash": "871407c351208c2b2735e6449aeff81512d446c92a8c80a318aaa5ae428d31ec",
+      "glassDraws": [
+        {
+          "binding": [
+            7,
+            1120
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 54,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            2624
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 57,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            7,
+            4816
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 1,
+          "seq": 60,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            528
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 92,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            1968
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 95,
+          "source": 15,
+          "targetWriter": 13
+        },
+        {
+          "binding": [
+            25,
+            4160
+          ],
+          "capture": 8,
+          "captureSeq": 27,
+          "copySeq": 35,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "frame": 2,
+          "seq": 98,
+          "source": 15,
+          "targetWriter": 13
+        }
+      ],
+      "mipCopies": 1,
+      "mipHashes": [
+        "5982f7ba8878c10f6464e278225247f2cc2cd70ef30d0103c122d8cfc059f93f",
+        "977de565c0e010d056bd550865d6702d1f3344100486581310dfe74b446419b1"
+      ],
+      "readbackWords": 359424,
+      "readbacks": 6
+    },
+    {
+      "captures": 0,
+      "case": "segment-0.125",
+      "commands": 5,
+      "draws": 24,
+      "finalHash": "6fc454d4f58dd26a1ca87df62c559fbf480004775a191e5fdad4b5981fc3240c",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captures": 0,
+      "case": "segment-0.875",
+      "commands": 5,
+      "draws": 24,
+      "finalHash": "7612f9b580cc84fa81f04161fc39c3436c4ebe3df3689e48621080354a2140f6",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captures": 0,
+      "case": "slider-0.125",
+      "commands": 5,
+      "draws": 40,
+      "finalHash": "8d06209e0f3360f9b132af218d4e7a7f1fab3b2affdec3f7798e0d5921892c67",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 444416,
+      "readbacks": 8,
+      "sliderConsumerJoins": [
+        {
+          "frame": 1,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 98,
+          "source": 13,
+          "writer": 48
+        },
+        {
+          "frame": 1,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 101,
+          "source": 13,
+          "writer": 48
+        },
+        {
+          "frame": 1,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 105,
+          "source": 13,
+          "writer": 48
+        },
+        {
+          "frame": 1,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 116,
+          "source": 10,
+          "writer": 34
+        },
+        {
+          "frame": 1,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 119,
+          "source": 10,
+          "writer": 34
+        },
+        {
+          "frame": 1,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 123,
+          "source": 10,
+          "writer": 34
+        },
+        {
+          "frame": 1,
+          "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+          "seq": 134,
+          "source": 4,
+          "writer": 20
+        },
+        {
+          "frame": 2,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 241,
+          "source": 13,
+          "writer": 220
+        },
+        {
+          "frame": 2,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 244,
+          "source": 13,
+          "writer": 220
+        },
+        {
+          "frame": 2,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 248,
+          "source": 13,
+          "writer": 220
+        },
+        {
+          "frame": 2,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 254,
+          "source": 10,
+          "writer": 206
+        },
+        {
+          "frame": 2,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 257,
+          "source": 10,
+          "writer": 206
+        },
+        {
+          "frame": 2,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 261,
+          "source": 10,
+          "writer": 206
+        },
+        {
+          "frame": 2,
+          "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+          "seq": 267,
+          "source": 4,
+          "writer": 192
+        }
+      ],
+      "sliderProviderHashes": [
+        "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+        "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+        "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+      ]
+    },
+    {
+      "captures": 0,
+      "case": "slider-0.875",
+      "commands": 5,
+      "draws": 40,
+      "finalHash": "e81d36cb8e435ca8c2893c653f426db153fe067f99d3a5f7d6f67902e24f54c3",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 444416,
+      "readbacks": 8,
+      "sliderConsumerJoins": [
+        {
+          "frame": 1,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 98,
+          "source": 13,
+          "writer": 48
+        },
+        {
+          "frame": 1,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 101,
+          "source": 13,
+          "writer": 48
+        },
+        {
+          "frame": 1,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 105,
+          "source": 13,
+          "writer": 48
+        },
+        {
+          "frame": 1,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 116,
+          "source": 10,
+          "writer": 34
+        },
+        {
+          "frame": 1,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 119,
+          "source": 10,
+          "writer": 34
+        },
+        {
+          "frame": 1,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 123,
+          "source": 10,
+          "writer": 34
+        },
+        {
+          "frame": 1,
+          "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+          "seq": 134,
+          "source": 4,
+          "writer": 20
+        },
+        {
+          "frame": 2,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 241,
+          "source": 13,
+          "writer": 220
+        },
+        {
+          "frame": 2,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 244,
+          "source": 13,
+          "writer": 220
+        },
+        {
+          "frame": 2,
+          "hash": "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9",
+          "seq": 248,
+          "source": 13,
+          "writer": 220
+        },
+        {
+          "frame": 2,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 254,
+          "source": 10,
+          "writer": 206
+        },
+        {
+          "frame": 2,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 257,
+          "source": 10,
+          "writer": 206
+        },
+        {
+          "frame": 2,
+          "hash": "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+          "seq": 261,
+          "source": 10,
+          "writer": 206
+        },
+        {
+          "frame": 2,
+          "hash": "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+          "seq": 267,
+          "source": 4,
+          "writer": 192
+        }
+      ],
+      "sliderProviderHashes": [
+        "57925441b5bf60108f351655d26831dc02e7efc5c3f5cfeb0bb4bf531060ef4a",
+        "7bd99fe58e4a50338abf91f37f6427255ad5c16fed3292371fcfae12f6167fbd",
+        "e7123b44ccb6ca5e8c7a8a0704cdbf607bd3d88346e50176f817e6c3d5c02ee9"
+      ]
+    },
+    {
+      "captures": 0,
+      "case": "toggle-0.125",
+      "commands": 5,
+      "draws": 18,
+      "finalHash": "60906b7db67ccd23406a95ad55a4a4aaa9d0e1a63d6196044454219edc2a083d",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    },
+    {
+      "captures": 0,
+      "case": "toggle-0.875",
+      "commands": 5,
+      "draws": 18,
+      "finalHash": "1206a1de4ac6e4813f52a6aa0d86a12fcf815137da02d5a096df1dabe3652c7f",
+      "glassDraws": [],
+      "mipCopies": 0,
+      "readbackWords": 215040,
+      "readbacks": 2
+    }
+  ],
+  "glassDraws": 60,
+  "readbackWords": 6203392,
+  "readbacks": 92,
+  "sliderConsumerJoins": 28,
+  "snapshotFrameHashMatches": 60,
+  "sourceHashes": {
+    "evidence/qualification/control-offscreen-provider-v1/observations.json.gz": "d49f1d7aeec93d1f55c27cf2eea1bc8f4f0e9207937241e03c4e2f10da8db11f",
+    "evidence/qualification/control-offscreen-resource-words-v1/Snapshot.swift": "39e2ec0dd446009b1f8065b2c3daa52bb2dc65eae59aff33b372114cc5907e84",
+    "evidence/qualification/control-offscreen-resource-words-v1/observations.json.gz": "106f0fb81c528fc6e14be388110890bd6f20fc5c71860f4e1602b635626d0875",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f",
+    "native/control-offscreen-provider-v1/verify.py": "5ae09f969a40d395b9e5e19d85a55c7bf73275e43270d767bb4465e92172fa3d"
+  }
+}
