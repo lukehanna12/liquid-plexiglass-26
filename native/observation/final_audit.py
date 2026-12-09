@@ -7,7 +7,6 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
 import argparse
-import base64
 import hashlib
 import heapq
 import gzip
@@ -116,10 +115,12 @@ def snapshot(record=False):
         by[r["path"].split("/")[0]].append(r)
     require({k:dict(files=len(v),bytes=sum(x["bytes"] for x in v),sha256=digest(v)) for k,v in sorted(by.items())}==s["directories"], "directory digest mismatch")
     index={r["path"]:r for r in rows}
+    require(git("rev-parse","--is-shallow-repository").strip()==b"false", "final audit requires complete Git history")
     h=s["history"]
     require(len(h)==138 and h[0]["sha"]==BASE, "history count or tip mismatch")
     for i,r in enumerate(h):
-        raw=base64.b64decode(r["commitObject"],validate=True)
+        require(set(r)=={"sha"}, "historical commit metadata must not be duplicated")
+        raw=git("cat-file","commit",r["sha"])
         require(git_object("commit",raw)==r["sha"], "commit object hash differs")
         header=raw.split(b"\n\n",1)[0].splitlines()
         parents=[x.split()[1].decode() for x in header if x.startswith(b"parent ")]
@@ -129,7 +130,8 @@ def snapshot(record=False):
     pre=s["preProgramLedgerHistory"]
     require(len(pre)==15 and pre[0]["sha"]==PROGRAM and pre[-1]["sha"]==s["immutableLedgerCommit"],"pre-program baseline ancestry differs")
     for i,r in enumerate(pre):
-        raw=base64.b64decode(r["commitObject"],validate=True)
+        require(set(r)=={"sha"}, "historical commit metadata must not be duplicated")
+        raw=git("cat-file","commit",r["sha"])
         require(git_object("commit",raw)==r["sha"],"pre-program commit hash differs")
         parents=[x.split()[1].decode() for x in raw.split(b"\n\n",1)[0].splitlines() if x.startswith(b"parent ")]
         if i+1<len(pre):

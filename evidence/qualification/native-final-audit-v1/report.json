@@ -64,7 +64,7 @@
     "drawable-physical.json": "55b8cb63961a5b33469afbaefbba6bb2301ac92ea07c322d3a067b7c3f52d7f7",
     "general-physical.json": "4adb4e73cb213c6d93cb2b9fe8091b2d823c322f9c45fabeb59c39c00ae3195c",
     "local-replay.json": "3401a901bba1786c231c26415329ca138b4dceb72df1d7988d9a8554cfeda840",
-    "snapshot.json": "84461e9e19e489d41f68b3a55dbe443fc073b664bdf7cea727f495281c2f7267"
+    "snapshot.json": "1c36662b229cc128e7a7a5d38715f58c9356ca40eb17c2c4b5983ceaff122cae"
   },
   "localReplay": {
     "checks": [
@@ -240,11 +240,11 @@
     "allFilesSHA256": "1802912f0e83a06c02a1cc72fefe443be107a3ac6df4e9f3eafb92a727d51136",
     "handoffs": 30,
     "historyCommits": 138,
-    "scope": "Directly read and SHA-1 Git-blob checked all tracked files at the audited revision. SHA-256 aggregates bind byte content and paths; commit objects and handoff revisions are checked. This is byte/provenance and structural inventory, not semantic review of every byte, proof of each historical claim, or rerun of every historical commit.",
+    "scope": "Directly read and SHA-1 Git-blob checked all tracked files at the audited revision. SHA-256 aggregates bind byte content and paths. Commit objects are checked directly from Git history without duplicating author or committer metadata in the snapshot. This is byte/provenance and structural inventory, not semantic review of every byte, proof of each historical claim, or rerun of every historical commit.",
     "totalBytes": 587793140,
     "trackedFiles": 6665
   },
-  "sourceSHA256": "358a8e5b8ae8bdf21fce4fd80edabe3bff44a3ad7a2ad7ad4ffa748899e0711c",
+  "sourceSHA256": "158182eda32666b1f4938ca038d7beeb5b5798e1b04353b1f7858616c24c7366",
   "structural": {
     "admittedOperations": 37,
     "admittedSuboperationsProven": 11,
