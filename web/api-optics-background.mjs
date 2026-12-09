@@ -12,3 +12,5 @@ export {airLPHBackground} from "./air-material.mjs";
 export {airLPHComposite} from "./air-material.mjs";
 
 export {evaluateSampledSdfBackgroundV1} from "./sampled-sdf-background-v1.mjs";
+
+export {evaluateSampledSdfForegroundV1} from "./sampled-sdf-foreground-v1.mjs";

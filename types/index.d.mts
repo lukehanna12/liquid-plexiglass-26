@@ -229,6 +229,8 @@ export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"ba
 export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
+/** Sampled geometry, explicit promoted f32 derivative width and source coordinate. */
+export function evaluateSampledSdfForegroundV1(p:{uv:Vec2;fieldWords:[number,number,number,number];derivativeWidth:number},u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
 export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null,finiteBackground?:Extract<FiniteRefractionState,{background:true}>|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;evaluateBinding(points:readonly (AirPoint|AirForegroundPoint)[],bytes:Uint8Array,route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):Promise<AirResult[]>;dispose():void}>;
 export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 /** Explicit owned native finite straight-strip route; no automatic mounted binding/geometry selection. */
