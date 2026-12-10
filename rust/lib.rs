@@ -2001,9 +2001,9 @@ pub mod components {
         pub use crate::native_controls::Style;
         pub use crate::native_controls::DEFAULT_ACCENT;
         pub use crate::native_controls::{
-            active_control_face_black, advance_focused_control_key, appkit_menu_placement,
-            intrinsic_metrics, layout_with_intrinsic, CommandMenuState, IntrinsicControlMetrics,
-            IntrinsicControlSize,
+            active_control_face_black, advance_focused_control_key, appkit_centered_menu_placement,
+            appkit_menu_placement, intrinsic_metrics, layout_with_intrinsic, CommandMenuState,
+            IntrinsicControlMetrics, IntrinsicControlSize,
         };
         pub use crate::native_controls::{
             control_wrapper_appearance, control_wrapper_feedback_optics, ControlWrapperAppearance,

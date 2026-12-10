@@ -41,3 +41,19 @@ Resting standard slider fill reaches zero and full track width. The bounded cont
 ## Verification
 
 Replays: `native/control-constituents-v1/verify.py`; `tests/control-constituents-v1.test.mjs`; Rust/JS parity via `native/control-constituents-v1/parity.mjs` (208 cases, 4,992 channel comparisons, maximum 9.05e-8); physical Metal-3 WebGPU via `LP_NATIVE=1 node native/control-constituents-v1/gpu.mjs` (40 frames, 1,920 channels, maximum 8.95e-8). These are independent portable implementation comparisons, not native framebuffer equality. The original historical receipts remain bound to the exact previous source; the separate constituent successor record is additive.
+
+## Cumulative successor frontier (motion v2, feedback v3, segment v4, menu v5)
+
+This update records the subsequent bounded results without replacing the original evidence above. The complete historical receipt remains pinned. None of these successor claims establishes unrestricted native framebuffer identity.
+
+| Constituent | Additional qualified coverage | Next causal dependency |
+|---|---|---|
+| Slider moving thumb and fill | 600 exact drag values, resting-width visual travel, 25% held-size endpoint, five held fill layers, 300 joined checkpoints | Actual intermediate phase/clock producer, edge ramp and snapping, physical active resource joins |
+| Toggle and glass-toggle | 16 rest/held endpoint pairs at all four intrinsic sizes; pressed track constituent and wrapped matrix | Insertion/removal timing, material clock, independent dark thumb and shadow kernel |
+| Ordinary glass wrapper | 156 delegate notifications, 32 actual observer targets, 96 latest-descriptor joins; 72 additional size-holdout cases, exact face/shadow/scalar evaluations | Sampled source to native notification, dynamic feedback and hysteresis, native resource/encoder binding, highlight mask |
+| Segmented and glass-segmented | 2,020 programmatic samples; 33,930 model/presentation comparisons; persistent selection group, explicit widths and resolved RTL; four intrinsic divider families | Physical input/press transition producer, half-point overlap and auto-width producer, labels and masks |
+| Dropdown / command menu | 48 settled native cases, 144 placements and 768 rows; standard and separator heights, selected highlight geometry, hidden pull-down title, explicit widths; 276 text/shortcut fields | Section-dependent column producer, native glyph and separator masks/color, scroll arrows, constrained placement, active feedback and dismissal clock |
+| Regular, Clear, Prominent button | Earlier source-bound optical/reconstruction and foreground records retained | Automatic active material/press selection, full compositing and resource/storage producer |
+| Toolbar-segmented | Earlier separate toolbar optical and layout route retained | Independent provider, all variants and pressed/foreground masks |
+
+Reports: [Motion v2](CONTROL_MOTION_V2.md), [Feedback v3](CONTROL_FEEDBACK_V3.md), [Segment v4](CONTROL_SEGMENT_MOTION_V4.md), [Menu v5](CONTROL_MENU_V5.md). The new wrapper renderer is explicitly host-notification driven; menu separator color and menu width remain explicit host inputs. Portable render comparisons do not qualify the missing native producers.

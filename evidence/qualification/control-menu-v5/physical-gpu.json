@@ -1,0 +1,20 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 48,
+  "channels": 2304,
+  "maxAbsoluteError": 1.1920928955078125e-7,
+  "scope": "Independent JS/WGSL portable menu projections; not native framebuffer equivalence",
+  "sourceSHA256": {
+    "web/native-controls.mjs": "c99aa0da22582897c5600d06ae76026d3c5daccaf7334e1c1f792621907d17c1",
+    "web/native-appearance.mjs": "e77a86ed0efe94e1bf89d004fcaae778b7a21a64118831845813cb29453b0be5",
+    "web/control-gpu.mjs": "f092d8a8fdfe75daa7a716a2621bfcd7483d190527639e30ffcf42bf0b574c2f",
+    "web/air-optics.mjs": "e85828d828759f39a551561af88537f630c51976fef9601c3b7477a3066c26a1",
+    "native/control-menu-v5/gpu.mjs": "2fc08ddf0e52db7ad0121b3a56a82d9c1ca53f5359d8a1a478a029efd46c3d7b",
+    "evidence/qualification/control-menu-v5/layout.json": "e9114dc14d453a07b3280740956700a779a54c33f888bed095b93301ab9668f1"
+  }
+}

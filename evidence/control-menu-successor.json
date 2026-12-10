@@ -1,0 +1,53 @@
+{
+  "parent": "aaf4208bbc8ec88cd76b5d07c925eb2face926be",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "f396207fba8b2dd811bab6e8f60a2514f9de44fc",
+      "priorGitBlob": "426953bdb8e4cb5f61a8045a19678d468f134cc7",
+      "baselineSource": "benchmarks/baselines/control-segment-motion-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-menu-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned popup committed row and separator geometry with explicit native width and centered interior placement; host separator color, unresolved text/scroll/edge/feedback producer and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_MENU_V5.md",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher."
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "2e625aebaebf714a3ff229fed49a2a11ec983776",
+      "priorGitBlob": "a4b082a821139a4679c3b9fd7191a9bf97caf86a",
+      "baselineSource": "benchmarks/baselines/control-segment-motion-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-menu-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned popup committed row and separator geometry with explicit native width and centered interior placement; host separator color, unresolved text/scroll/edge/feedback producer and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_MENU_V5.md",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured"
+    },
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "68676f65c30bf56019bd324435a54e22bc95c1c5",
+      "priorGitBlob": "f1bc509da977c62f894d8095c96597c6cd5a3f88",
+      "baselineSource": "benchmarks/baselines/control-feedback-successor/rust-lib.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-menu-successor/rust-lib.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned popup committed row and separator geometry with explicit native width and centered interior placement; host separator color, unresolved text/scroll/edge/feedback producer and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_MENU_V5.md",
+      "line": 1,
+      "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry."
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "27349ce15819b4689f5717dd3d655a0e7467c2d6",
+      "priorGitBlob": "4f4c772aaf22bc03f53b7f4a8d6bdfbde7c8219b",
+      "baselineSource": "benchmarks/baselines/control-feedback-successor/types-index.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-menu-successor/types-index.d.mts.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned popup committed row and separator geometry with explicit native width and centered interior placement; host separator color, unresolved text/scroll/edge/feedback producer and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_MENU_V5.md",
+      "line": 1,
+      "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */"
+    }
+  ]
+}

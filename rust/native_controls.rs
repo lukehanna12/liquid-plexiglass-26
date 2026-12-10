@@ -1366,6 +1366,13 @@ impl CommandMenuState {
         Ok(n)
     }
     pub fn layout(&self, o: LayoutOptions) -> Result<ControlLayout> {
+        self.layout_with_geometry(o, None)
+    }
+    pub fn layout_with_geometry(
+        &self,
+        o: LayoutOptions,
+        geometry: Option<AppKitControlGeometry<'_>>,
+    ) -> Result<ControlLayout> {
         self.validate()?;
         let mut s = State::new(Kind::Dropdown);
         s.count = self.count;
@@ -1389,11 +1396,45 @@ impl CommandMenuState {
                 )?;
             }
         }
-        layout(&s, self.time, o)
+        layout_impl(&s, self.time, o, geometry, true)
     }
 }
+/// Owned interior centered-anchor positioning. None denotes nil positioning
+/// item; Some(row_top) is an explicit top offset in the measured menu.
+pub fn appkit_centered_menu_placement(
+    button: Rect,
+    popup: Vec2,
+    screen: Rect,
+    rtl: bool,
+    row_top: Option<f64>,
+) -> Result<Rect> {
+    if !rect_ok(button)
+        || !rect_ok(screen)
+        || !popup
+            .into_iter()
+            .all(|v| v.is_finite() && v > 0. && v.fract() == 0.)
+        || [button[0], button[1], button[3]]
+            .into_iter()
+            .chain(screen)
+            .any(|v| v.fract() != 0.)
+        || (2. * button[2]).fract() != 0.
+        || ![16., 20., 24., 28.].contains(&button[3])
+        || row_top
+            .is_some_and(|v| !v.is_finite() || v.fract() != 0. || v < 5. || v + 16. > popup[1])
+    {
+        return Err(Error("unqualified centered AppKit menu positioning"));
+    }
+    let [sx, sy, sw, sh] = screen;
+    let [w, h] = popup;
+    let x = button[0] - if rtl { w } else { 0. };
+    let y = button[1] + button[3] / 2. + row_top.unwrap_or(0.) - h;
+    if x < sx + 6. || x + w > sx + sw - 6. || y < sy + 6. || y + h > sy + sh - 6. {
+        return Err(Error("unqualified centered AppKit menu edge placement"));
+    }
+    Ok([x, y, w, h])
+}
 /// Exact bounded public AppKit nil-positioning-item route at (0,0) in the
-/// owned button; screen coordinates grow upward. Other anchor modes are open.
+/// owned button; screen coordinates grow upward.
 pub fn appkit_menu_placement(button: Rect, popup: Vec2, screen: Rect, rtl: bool) -> Result<Rect> {
     if !rect_ok(button)
         || !rect_ok(screen)
@@ -1467,6 +1508,7 @@ pub struct ControlLayout {
     pub rtl: bool,
     pub rect: Rect,
     pub items: Vec<Rect>,
+    pub menu_separators: Vec<(usize, Rect)>,
     pub thumb: Option<Rect>,
     pub track: Option<Rect>,
     pub popup: Option<Rect>,
@@ -1530,7 +1572,14 @@ pub fn native_button_radius(h: f64) -> Result<f64> {
 #[derive(Clone, Copy, Debug)]
 pub enum AppKitControlGeometry<'a> {
     SegmentWidths(&'a [f64]),
-    RestingSlider { display_scale: f64 },
+    MenuRows {
+        separators: &'a [usize],
+        origin: Option<Vec2>,
+        separator_color: Option<Color>,
+    },
+    RestingSlider {
+        display_scale: f64,
+    },
 }
 /// AppKit size classes for the bounded public text-only measurement route.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1699,6 +1748,7 @@ fn layout_impl(
     let [x, y, w, h] = o.rect;
     let mut native_items = None;
     let mut native_slider = None;
+    let mut native_menu = None;
     match geometry {
         Some(AppKitControlGeometry::SegmentWidths(widths)) => {
             let total = widths.iter().sum::<f64>() + widths.len().saturating_sub(1) as f64;
@@ -1738,6 +1788,26 @@ fn layout_impl(
                     .collect::<Vec<_>>(),
             );
         }
+        Some(AppKitControlGeometry::MenuRows {
+            separators,
+            origin,
+            separator_color,
+        }) => {
+            if s.kind != Kind::Dropdown
+                || ![16., 20., 24., 28.].contains(&h)
+                || o.row_height != 24.
+                || o.menu_width < 33.
+                || o.menu_width.fract() != 0.
+                || separators.iter().enumerate().any(|(j, i)| {
+                    *i >= s.count || !s.disabled_items.contains(i) || separators[..j].contains(i)
+                })
+                || origin.is_some_and(|a| !a.into_iter().all(f64::is_finite))
+                || separator_color.is_some_and(|a| !a.into_iter().all(unit))
+            {
+                return Err(Error("unqualified AppKit menu rows"));
+            }
+            native_menu = Some((separators, origin, separator_color));
+        }
         Some(AppKitControlGeometry::RestingSlider { display_scale }) => {
             let (kw, bh) = match h {
                 12. => (16., 4.),
@@ -1775,6 +1845,7 @@ fn layout_impl(
         rtl: s.rtl,
         rect: o.rect,
         items: vec![],
+        menu_separators: vec![],
         thumb: None,
         track: None,
         popup: None,
@@ -2245,9 +2316,11 @@ fn layout_impl(
         Kind::Dropdown => {
             if p.visible {
                 let mw = o.menu_width;
-                let mh = o.row_height * s.count as f64 + 10.;
-                let px = if s.rtl { x + w - mw } else { x };
-                let py = y + h + o.menu_gap;
+                let (separators, origin, separator_color) =
+                    native_menu.unwrap_or((&[], None, None));
+                let mh = o.row_height * s.count as f64 + 10. - 13. * separators.len() as f64;
+                let [px, py] =
+                    origin.unwrap_or([if s.rtl { x + w - mw } else { x }, y + h + o.menu_gap]);
                 let r = [px, py, mw, mh];
                 l.popup = Some(r);
                 l.glass = Some(OpticalLayer {
@@ -2257,15 +2330,24 @@ fn layout_impl(
                     pressed: false,
                     opacity: p.opacity,
                 });
+                let mut top = py + 5.;
                 for i in 0..s.count {
-                    l.items.push([
-                        px + 5.,
-                        py + 5. + i as f64 * o.row_height,
-                        mw - 10.,
-                        o.row_height,
-                    ]);
+                    let sep = separators.contains(&i);
+                    let rh = if sep { 11. } else { o.row_height };
+                    if native_menu.is_none() {
+                        top = py + 5. + i as f64 * o.row_height;
+                    }
+                    l.items.push([px + 5., top, mw - 10., rh]);
+                    if sep {
+                        let line = [px + 16., top + 5., mw - 32., 1.];
+                        l.menu_separators.push((i, line));
+                        if let Some(color) = separator_color {
+                            q(&format!("menu-separator-{i}"), line, 0., color, 1.)?;
+                        }
+                    }
+                    top += rh;
                 }
-                if let Some(i) = s.highlight {
+                if let Some(i) = s.highlight.filter(|i| !separators.contains(i)) {
                     q(
                         "menu-highlight",
                         l.items[i],
@@ -2319,7 +2401,12 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         } else {
             hit(l.rect) || l.popup.is_some_and(hit) || l.thumb.is_some_and(hit)
         },
-        index: l.items.iter().position(|&b| hit(b)),
+        index: l
+            .items
+            .iter()
+            .enumerate()
+            .find(|(i, b)| hit(**b) && !l.menu_separators.iter().any(|(j, _)| i == j))
+            .map(|(i, _)| i),
         thumb: l.thumb.is_some_and(hit),
         position,
         travel: l.thumb.map(|b| {
@@ -3516,7 +3603,11 @@ fn render_frame_impl(
                 let mut c = background.as_ref().map_or([0.; 4], |b| {
                     b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
                 });
-                for a in l.solid.iter().filter(|a| a.id != "menu-highlight") {
+                for a in l
+                    .solid
+                    .iter()
+                    .filter(|a| a.id != "menu-highlight" && !a.id.starts_with("menu-separator-"))
+                {
                     let sample = control_solid_sample(a, p)?;
                     if matches!(l.kind, Kind::GlassSegmented | Kind::GlassToggle) && sample[3] > 0.
                     {
@@ -3606,6 +3697,13 @@ fn render_frame_impl(
                                 q = over(q, a.solid_sample(p)?, 1.);
                             }
                         }
+                    }
+                    for a in l
+                        .solid
+                        .iter()
+                        .filter(|a| a.id.starts_with("menu-separator-"))
+                    {
+                        q = over(q, a.solid_sample(p)?, 1.);
                     }
                     c = over(c, q, g.opacity);
                 }

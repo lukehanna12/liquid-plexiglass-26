@@ -241,7 +241,15 @@ export function advanceNativeCommandMenu(s,event,time,{index=null,enabled=null}=
 }
 // Owned AppKit popUpMenuPositioningItem:nil at (0,0) in the button,
 // integral native screen coordinates. No arbitrary anchor/selected-row inference.
-export function nativeAppKitMenuPlacement(button,popupSize,screen,rtl=false){
+export function nativeAppKitMenuPlacement(button,popupSize,screen,rtl=false,positionedRowTop=undefined){
+ // Interior centered-anchor positioning observed on owned popup and pull-down
+ // menus. null means no positioning item; a numeric row top is explicit.
+ if(positionedRowTop!==undefined){
+  if(!rect(button)||!rect(screen)||!vec(popupSize,2)||popupSize.some(v=>v<=0)||typeof rtl!=="boolean"||![button[0],button[1],button[3],...popupSize,...screen].every(Number.isInteger)||!Number.isInteger(2*button[2])||![16,20,24,28].includes(button[3])||positionedRowTop!==null&&(!Number.isInteger(positionedRowTop)||positionedRowTop<5||positionedRowTop+11+5>popupSize[1]))throw RangeError("Unqualified centered AppKit menu positioning");
+  const [sx,sy,sw,sh]=screen,[w,h]=popupSize,x=button[0]-(rtl?w:0),y=button[1]+button[3]/2+(positionedRowTop??0)-h;
+  if(x<sx+6||x+w>sx+sw-6||y<sy+6||y+h>sy+sh-6)throw RangeError("Unqualified centered AppKit menu edge placement");
+  return freeze([x,y,w,h]);
+ }
  if(!rect(button)||!rect(screen)||!vec(popupSize,2)||popupSize.some(v=>v<=0)||typeof rtl!=="boolean"||![...button,...popupSize,...screen].every(Number.isInteger))throw RangeError("Unqualified AppKit popup placement");
  const [sx,sy,sw,sh]=screen,[w,h]=popupSize,lo=sx+6,hi=sx+sw-6-w;
  if(hi<lo)throw RangeError("Popup wider than qualified screen");
@@ -273,8 +281,13 @@ function segmentedRadius(h){return h<=24?h/4:nativeButtonRadius(h);}
 // pointer dispatch, glyph measurement or presentation timing.
 function appKitControlGeometry(s,p,r,g){
  if(g===undefined)return null;
- if(!g||!rect(r)||!["segmented","slider-rest"].includes(g.kind))throw RangeError("Invalid AppKit control geometry");
+ if(!g||!rect(r)||!["segmented","slider-rest","menu-rows"].includes(g.kind))throw RangeError("Invalid AppKit control geometry");
  const [x,y,w,h]=r;
+ if(g.kind==="menu-rows"){
+  const separators=g.separators;
+  if(s.kind!=="dropdown"||![16,20,24,28].includes(h)||!Array.isArray(separators)||new Set(separators).size!==separators.length||!separators.every(i=>integer(i,s.count)&&s.disabledItems.includes(i))||g.origin!==undefined&&!vec(g.origin,2)||g.separatorColor!==undefined&&(!vec(g.separatorColor,4)||!g.separatorColor.every(unit)))throw RangeError("Unqualified AppKit menu rows");
+  return {menuRows:{separators,origin:g.origin,separatorColor:g.separatorColor}};
+ }
  if(g.kind==="segmented"){
   const widths=g.widths;
   if(!["segmented","glass-segmented"].includes(s.kind)||![16,20,24,28].includes(h)||!Array.isArray(widths)||widths.length!==s.count||!widths.every(v=>Number.isFinite(v)&&v>=1&&v<=4096&&Number.isInteger(2*v))||(s.kind==="glass-segmented"?widths.reduce((a,b)=>a+b,0)+widths.length-1:Math.ceil(widths.reduce((a,b)=>a+b,0)+widths.length-1))!==w)throw RangeError("Unqualified AppKit segment geometry");
@@ -337,6 +350,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   resolvedWrapperAppearance(s.scheme,windowActive,r.slice(2),wrapperFeedback);
  }
  const nativeGeometry=appKitControlGeometry(s,p,r,appKitGeometry);
+ if(nativeGeometry?.menuRows&&(rowHeight!==24||menuWidth<33||!Number.isInteger(menuWidth)))throw RangeError("Expected explicit integral native menu width and standard row height");
  const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
  const segR=s.kind==="glass-segmented"?segmentedRadius(h):h===28?14:6*k,segInset=s.kind==="glass-segmented"?1:k,segAlpha=s.kind==="glass-segmented"?.08:overlayAlpha;
  const background=()=>{q("base",r,segR,neutral(scheme,s.kind==="glass-segmented"?(scheme==="dark"?.08:.04):baseAlpha),s.enabled?1:s.kind==="dropdown"?.5:1);q("base-2",r,segR,neutral(scheme,.03),s.enabled?1:s.kind==="dropdown"?.5:1);};
@@ -408,10 +422,17 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   glass.push({id:"button",rect:r,radius:Math.min(nativeButtonRadius(h),w/2),profile:!s.enabled&&s.style==="prominent"?"regular":s.style,pressed:s.pressed,opacity:1});
  }else{
   background();if(p.visible){
-   const mw=Math.max(menuWidth,Math.min(w,menuWidth)),mh=rowHeight*s.count+10,px=s.rtl?x+w-mw:x,py=y+h+menuGap;
+   const m=nativeGeometry?.menuRows,sep=m?.separators??[],mw=menuWidth,mh=rowHeight*s.count+10-13*sep.length,[px,py]=m?.origin??[s.rtl?x+w-mw:x,y+h+menuGap];
    regions.popup=[px,py,mw,mh];glass.push({id:"popup",rect:regions.popup,radius:Math.min(12,mw/2,mh/2),profile:"menu",pressed:false,opacity:p.opacity});
-   for(let i=0;i<s.count;i++)regions.items.push([px+5,py+5+i*rowHeight,mw-10,rowHeight]);
-   if(s.highlight!==null){const b=regions.items[s.highlight];q("menu-highlight",b,7,scheme==="dark"?[.09020001450005832,.413474287014596,.9011678930430325,1]:[.03922000527381897,.5098000168800354,1,1],1);}
+   let top=py+5;
+   if(m)regions.menuSeparators=[];
+   for(let i=0;i<s.count;i++){
+    const isSep=sep.includes(i),rh=isSep?11:rowHeight;if(!m)top=py+5+i*rowHeight;
+    regions.items.push([px+5,top,mw-10,rh]);
+    if(isSep){const line=[px+16,top+5,mw-32,1];regions.menuSeparators.push({index:i,rect:line});if(m.separatorColor)q("menu-separator-"+i,line,0,m.separatorColor);}
+    top+=rh;
+   }
+   if(s.highlight!==null&&!sep.includes(s.highlight)){const b=regions.items[s.highlight];q("menu-highlight",b,7,scheme==="dark"?[.09020001450005832,.413474287014596,.9011678930430325,1]:[.03922000527381897,.5098000168800354,1,1],1);}
   }
  }
  const backdrop=hasWrapper(s.kind)?{id:"control-wrapper",rect:r.slice(),radius:Math.min(w,h)/2,profile:s.kind==="toolbar-segmented"?"toolbar-wrapper":"control-wrapper",pressed:s.pressed,opacity:1}:null;
@@ -420,7 +441,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
 export function nativeControlHitTest(layout,point){
  if(!vec(point,2))throw RangeError("Invalid point");
  const hit=b=>b&&point[0]>=b[0]&&point[0]<=b[0]+b[2]&&point[1]>=b[1]&&point[1]<=b[1]+b[3];
- const index=layout.regions.items.findIndex(hit),thumb=!!hit(layout.regions.thumb);
+ const index=layout.regions.items.findIndex((r,i)=>hit(r)&&!layout.regions.menuSeparators?.some(v=>v.index===i)),thumb=!!hit(layout.regions.thumb);
  let position=null,travel=null;if(layout.kind==="slider"||isToggle(layout.kind)){const [x,,w,h]=layout.rect,tw=layout.regions.thumb[2],edge=isToggle(layout.kind)?0:tw/2;travel=w-2*edge;position=travel===0?.5:(point[0]-x-edge)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
  const [x,y,w,h]=layout.rect,inside=isToggle(layout.kind)?point[0]>=x&&point[0]<x+w&&point[1]>=y&&point[1]<y+h:!!hit(layout.rect)||!!hit(layout.regions.popup)||thumb;
  return freeze({inside,index:index<0?null:index,thumb,position,travel});
@@ -696,7 +717,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    }
    const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
    // The dropdown trigger is below the popup; native popup highlight is above it.
-   const below=layout.solid.filter(l=>l.id!=="menu-highlight"),above=layout.solid.filter(l=>l.id==="menu-highlight");
+   const isAbove=l=>l.id==="menu-highlight"||l.id.startsWith("menu-separator-"),below=layout.solid.filter(l=>!isAbove(l)),above=layout.solid.filter(isAbove);
    const solids=async layers=>{
     if(!layers.length)return;
     if(layout.kind==="glass-segmented"||layout.kind==="glass-toggle"){
@@ -741,7 +762,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     }
     if(optical.profile==="menu"&&above.length){
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
-     for(const l of above)await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu);
+     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu);else await solids([l]);}
     }else await solids(above);
     for(let i=0;i<n;i++)trigger.set(over(Array.from(trigger.subarray(i*4,i*4+4)),Array.from(plane.subarray(i*4,i*4+4)),optical.opacity),i*4);
     plane=trigger;
