@@ -14,11 +14,26 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const read=p=>readFile(new URL(p,root));
+const rawRead=p=>readFile(new URL(p,root));
+const constituent=JSON.parse(await rawRead("evidence/control-constituent-successor.json"));
+const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
+const read=p=>rawRead(constituentChanges.get(p)?.baselineSource??p);
 const successor=JSON.parse(await read("evidence/control-successor.json"));
 const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("constituent successor extends rather than replaces historical source bindings",async()=>{
+ const previous=JSON.parse(await rawRead("evidence/control-successor.json"));
+ assert.equal(constituentChanges.size,constituent.changes.length);
+ for(const r of constituent.changes){
+  const old=previous.changes.find(p=>p.path===r.path);
+  assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
+  assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
+  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.ok(["maintenance","bounded-native"].includes(r.classification));assert.ok((await rawRead(r.evidence)).length>0);
+ }
+});
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
  assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/"))].map(r=>r.path).sort());

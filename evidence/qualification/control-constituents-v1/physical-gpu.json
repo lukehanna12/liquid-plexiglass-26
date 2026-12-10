@@ -1,0 +1,19 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 40,
+  "channels": 1920,
+  "maxAbsoluteError": 8.940696716308594e-8,
+  "scope": "Independent WGSL and JS constituent composition; native GPU adapter is not native framebuffer equivalence",
+  "sourceSHA256": {
+    "web/native-controls.mjs": "f244f635cbb957ce72d91e2bf830365cff8911951b1a2855ebd5146f0a9cbd31",
+    "web/native-appearance.mjs": "e77a86ed0efe94e1bf89d004fcaae778b7a21a64118831845813cb29453b0be5",
+    "web/control-gpu.mjs": "f092d8a8fdfe75daa7a716a2621bfcd7483d190527639e30ffcf42bf0b574c2f",
+    "web/air-optics.mjs": "e85828d828759f39a551561af88537f630c51976fef9601c3b7477a3066c26a1",
+    "native/control-constituents-v1/gpu.mjs": "5f83a140afe0cc8305f63b564d8fb74db328105dd597e74c5721a324a63dcb01"
+  }
+}

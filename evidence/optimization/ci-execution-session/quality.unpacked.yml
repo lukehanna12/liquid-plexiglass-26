@@ -741,6 +741,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-constituents-v1/verify.py
+      - run: node native/control-constituents-v1/parity.mjs
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-provider-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-resource-words-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-state-lineage-v1/verify.py

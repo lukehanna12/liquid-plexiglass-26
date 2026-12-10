@@ -1452,6 +1452,7 @@ pub struct OpticalLayer {
 }
 #[derive(Clone, Debug)]
 pub struct ControlLayout {
+    pub window_active: bool,
     pub kind: Kind,
     pub scheme: Scheme,
     pub rtl: bool,
@@ -1622,7 +1623,7 @@ pub fn layout_with_intrinsic(
     }
 }
 pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
-    layout_impl(s, t, o, None)
+    layout_impl(s, t, o, None, true)
 }
 pub fn layout_with_appkit_geometry(
     s: &State,
@@ -1630,13 +1631,24 @@ pub fn layout_with_appkit_geometry(
     o: LayoutOptions,
     geometry: AppKitControlGeometry<'_>,
 ) -> Result<ControlLayout> {
-    layout_impl(s, t, o, Some(geometry))
+    layout_impl(s, t, o, Some(geometry), true)
+}
+/// Resolve window activity independently of the control interaction state.
+pub fn layout_with_window_activity(
+    s: &State,
+    t: f64,
+    o: LayoutOptions,
+    geometry: Option<AppKitControlGeometry<'_>>,
+    window_active: bool,
+) -> Result<ControlLayout> {
+    layout_impl(s, t, o, geometry, window_active)
 }
 fn layout_impl(
     s: &State,
     t: f64,
     o: LayoutOptions,
     geometry: Option<AppKitControlGeometry<'_>>,
+    window_active: bool,
 ) -> Result<ControlLayout> {
     let p = s.pose(t)?;
     if !rect_ok(o.rect)
@@ -1717,6 +1729,7 @@ fn layout_impl(
     }
     let k = h / 24.;
     let mut l = ControlLayout {
+        window_active,
         kind: s.kind,
         scheme: s.scheme,
         rtl: s.rtl,
@@ -1889,11 +1902,23 @@ fn layout_impl(
             };
             let r = inset_rect(s.selected);
             let z = if s.enabled { 1. } else { 0.25 };
-            for (i, c) in [a(1.), n(seg_alpha), a(0.5), a(0.5)]
-                .into_iter()
-                .enumerate()
-            {
-                q(&format!("selected-{i}"), r, seg_r, c, z)?;
+            if window_active {
+                for (i, c) in [a(1.), n(seg_alpha), a(0.5), a(0.5)]
+                    .into_iter()
+                    .enumerate()
+                {
+                    q(&format!("selected-{i}"), r, seg_r, c, z)?;
+                }
+            } else {
+                for (i, c) in [n(seg_alpha), n(0.03)].into_iter().enumerate() {
+                    q(
+                        &format!("selected-inactive-{i}"),
+                        r,
+                        seg_r,
+                        c,
+                        if s.enabled { 1. } else { 0.5 },
+                    )?;
+                }
             }
             if let Some(i) = s.highlight.filter(|&i| i != s.selected && s.tracking) {
                 let r = inset_rect(i);
@@ -1966,19 +1991,47 @@ fn layout_impl(
             l.track = Some(o.rect);
             l.thumb = Some(thumb);
             let z = if s.enabled { 1. } else { 0.5 };
+            let alpha = if s.kind == Kind::GlassToggle {
+                0.08
+            } else {
+                oa
+            };
             q(
                 "toggle-off",
                 o.rect,
                 h / 2.,
-                n(oa),
-                z * (1. - clamp(p.value)),
+                n(alpha),
+                z * if window_active {
+                    1. - clamp(p.value)
+                } else {
+                    1.
+                },
             )?;
-            for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
+            if window_active {
+                for (i, c) in [a(1.), n(alpha), a(0.5), a(0.5)].into_iter().enumerate() {
+                    q(
+                        &format!("toggle-on-{i}"),
+                        o.rect,
+                        h / 2.,
+                        c,
+                        (if s.enabled { 1. } else { 0.25 }) * clamp(p.value),
+                    )?;
+                }
+            } else {
+                let secondary = if s.kind == Kind::GlassToggle {
+                    if s.scheme == Scheme::Dark {
+                        0.08
+                    } else {
+                        0.04
+                    }
+                } else {
+                    0.0470588244497776
+                };
                 q(
-                    &format!("toggle-on-{i}"),
+                    "toggle-inactive-1",
                     o.rect,
                     h / 2.,
-                    c,
+                    n(secondary),
                     z * clamp(p.value),
                 )?;
             }
@@ -2039,10 +2092,32 @@ fn layout_impl(
                     [x, y + 5. * k, w, 6. * k]
                 }
             });
+            // Bounded resting endpoint interpolation. Eight half-point residuals
+            // are retained; this is not a recovered private coefficient.
+            let value = clamp(p.value);
+            let edge_ramp = 50.75;
+            let mut fill_w = if s.rtl { x + w - cx } else { cx - x };
+            if matches!(h, 12. | 14. | 16. | 20.)
+                && w >= rest_w
+                && p.thumb_progress == [0., 0.]
+                && p.thumb_material == 0.
+                && (value < 1. / edge_ramp || value > 1. - 1. / edge_ramp)
+            {
+                fill_w = (w - rest_w) * value
+                    + rest_w / 2.
+                        * (clamp(edge_ramp * value) + clamp(1. - edge_ramp * (1. - value)));
+                if native_slider.is_some() {
+                    fill_w = if s.rtl {
+                        w - (2. * (w - fill_w)).round() / 2.
+                    } else {
+                        (2. * fill_w).round() / 2.
+                    };
+                }
+            }
             let fill = if s.rtl {
-                [cx, track[1], x + w - cx, track[3]]
+                [x + w - fill_w, track[1], fill_w, track[3]]
             } else {
-                [x, track[1], cx - x, track[3]]
+                [x, track[1], fill_w, track[3]]
             };
             let thumb = native_slider
                 .map(|(r, _)| r)
@@ -2052,7 +2127,17 @@ fn layout_impl(
             l.thumb = Some(thumb);
             q("track", track, radius, n(oa), 1.)?;
             if fill[2] > 0. {
-                if s.enabled {
+                if !window_active {
+                    for (i, c) in [n(oa), n(0.0470588244497776)].into_iter().enumerate() {
+                        q(
+                            &format!("fill-inactive-{i}"),
+                            fill,
+                            radius,
+                            c,
+                            if s.enabled { 1. } else { 0.5 },
+                        )?;
+                    }
+                } else if s.enabled {
                     for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
                         q(&format!("fill-{i}"), fill, radius, c, 1.)?;
                     }
@@ -2685,14 +2770,40 @@ pub fn button_resolved_face_optics(
 pub fn glass_segment_layer_matrix(scheme: Scheme, role: &str) -> Result<Option<([f32; 20], f64)>> {
     let index = match role {
         "base" => 0,
-        "base-2" => 1,
-        "selected-1" | "press" | "press-2" => 0,
+        "base-2" | "selected-inactive-1" => 1,
+        "selected-1" | "selected-inactive-0" | "press" | "press-2" => 0,
+        _ if role.starts_with("divider-") => 0,
         _ => return Ok(None),
     };
     let (mut m, _, c) = wrapped_control_matrix(Kind::GlassSegmented, scheme, index)?;
-    if matches!(role, "selected-1" | "press" | "press-2") {
+    if matches!(
+        role,
+        "selected-1" | "selected-inactive-0" | "press" | "press-2"
+    ) || role.starts_with("divider-")
+    {
         m[18] = 0.08;
     }
+    Ok(Some((m, c)))
+}
+fn control_layer_matrix(
+    kind: Kind,
+    scheme: Scheme,
+    role: &str,
+) -> Result<Option<([f32; 20], f64)>> {
+    if kind == Kind::GlassSegmented {
+        return glass_segment_layer_matrix(scheme, role);
+    }
+    if kind != Kind::GlassToggle
+        || !matches!(role, "toggle-off" | "toggle-on-1" | "toggle-inactive-1")
+    {
+        return Ok(None);
+    }
+    let (mut m, _, c) = wrapped_control_matrix(Kind::GlassToggle, scheme, 0)?;
+    m[18] = if role == "toggle-inactive-1" && scheme == Scheme::Light {
+        0.04
+    } else {
+        0.08
+    };
     Ok(Some((m, c)))
 }
 /// Captured vibrant-color matrices; exact private masks remain host supplied.
@@ -3050,7 +3161,26 @@ fn render_frame_impl(
         Some(if g.profile == Style::ToolbarWrapper {
             toolbar_wrapper_optics([g.rect[2], g.rect[3]], source_rect, 1.)?
         } else {
-            control_wrapper_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
+            let mut b = control_wrapper_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?;
+            if !l.window_active {
+                let effect = Effect::new(
+                    "control-wrapper",
+                    g.rect,
+                    Glass::REGULAR.appearance(l.scheme),
+                    PublicShape::Rounded([g.radius; 4]),
+                )?;
+                // Shared inactive branch; compact face selection remains a bounded proxy.
+                b.uniforms = crate::window_appearance::inactive_window_uniforms(
+                    &effect,
+                    Some(&b.uniforms),
+                    crate::window_appearance::InactiveOptions::new(source_rect),
+                )?;
+                b.uniforms.blur_word = f64::from(crate::observed_blur_word(2., 1., 0.25)?);
+                b.bleed.opacity = 0.;
+                b.shadow_offset = [0., 0.];
+                b.bytes.clear();
+            }
+            b
         })
     } else {
         None
@@ -3134,8 +3264,10 @@ fn render_frame_impl(
                 });
                 for a in l.solid.iter().filter(|a| a.id != "menu-highlight") {
                     let sample = control_solid_sample(a, p)?;
-                    if l.kind == Kind::GlassSegmented && sample[3] > 0. {
-                        if let Some((m, clamp_limit)) = glass_segment_layer_matrix(l.scheme, &a.id)?
+                    if matches!(l.kind, Kind::GlassSegmented | Kind::GlassToggle) && sample[3] > 0.
+                    {
+                        if let Some((m, clamp_limit)) =
+                            control_layer_matrix(l.kind, l.scheme, &a.id)?
                         {
                             c = native_appearance::vibrant_color_matrix(Vibrant {
                                 source_alpha: a.opacity,

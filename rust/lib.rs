@@ -2006,7 +2006,7 @@ pub mod components {
             IntrinsicControlSize,
         };
         pub use crate::native_controls::{
-            layout, layout_with_appkit_geometry, AppKitControlGeometry,
+            layout, layout_with_appkit_geometry, layout_with_window_activity, AppKitControlGeometry,
         };
         pub use crate::native_controls::{render_frame, render_frame_with_button_appearance};
         pub use crate::native_interaction::ButtonAppearance;

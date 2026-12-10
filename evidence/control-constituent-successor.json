@@ -1,0 +1,53 @@
+{
+  "parent": "5f57f5112849fe9e0c5ca3ecaca9e685d1af9c7a",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "a1c6a93b8605d8389365b1f724e043aea4b93922",
+      "priorGitBlob": "12325b873a07ec7a7bd00eacabba7ecdaee330cd",
+      "baselineSource": "benchmarks/baselines/control-successor/rust-lib.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-constituent-successor/rust-lib.rs.reviewed",
+      "classification": "maintenance",
+      "scope": "Host-resolved window activity, measured constituent layer selection and inactive wrapper optical switches; bounded slider endpoint and adaptive face projections; no unrestricted native framebuffer equivalence.",
+      "evidence": "docs/CONTROL_CONSTITUENT_COVERAGE.md",
+      "line": 1,
+      "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry."
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "b7569be6afb156569f0bd220718209d14efb7182",
+      "priorGitBlob": "8c78dc85d09d5da83a9038950820e53dc987199b",
+      "baselineSource": "benchmarks/baselines/control-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-constituent-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Host-resolved window activity, measured constituent layer selection and inactive wrapper optical switches; bounded slider endpoint and adaptive face projections; no unrestricted native framebuffer equivalence.",
+      "evidence": "docs/CONTROL_CONSTITUENT_COVERAGE.md",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "4557f180ebf8c0d300299bc2f2d3c077f57f80f1",
+      "priorGitBlob": "fe944b863da69885953463095f99526c7031cdbd",
+      "baselineSource": "benchmarks/baselines/control-successor/types-index.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-constituent-successor/types-index.d.mts.reviewed",
+      "classification": "maintenance",
+      "scope": "Host-resolved window activity, measured constituent layer selection and inactive wrapper optical switches; bounded slider endpoint and adaptive face projections; no unrestricted native framebuffer equivalence.",
+      "evidence": "docs/CONTROL_CONSTITUENT_COVERAGE.md",
+      "line": 1,
+      "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "a6f71fa2a68eecc41e8540af7a368d1a303d7502",
+      "priorGitBlob": "01cb31cc54e7b036f623677d55675f0170d558bc",
+      "baselineSource": "benchmarks/baselines/control-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-constituent-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Host-resolved window activity, measured constituent layer selection and inactive wrapper optical switches; bounded slider endpoint and adaptive face projections; no unrestricted native framebuffer equivalence.",
+      "evidence": "docs/CONTROL_CONSTITUENT_COVERAGE.md",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher."
+    }
+  ]
+}
