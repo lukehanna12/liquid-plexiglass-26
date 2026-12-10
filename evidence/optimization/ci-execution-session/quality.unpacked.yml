@@ -745,6 +745,8 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-motion-v2/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-feedback-v3/verify.py
       - run: node native/control-feedback-v3/parity.mjs
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-segment-motion-v4/verify.py
+      - run: node native/control-segment-motion-v4/parity.mjs
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-constituents-v1/verify.py
       - run: node native/control-constituents-v1/parity.mjs
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-offscreen-provider-v1/verify.py

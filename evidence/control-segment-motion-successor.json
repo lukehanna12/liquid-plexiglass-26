@@ -1,0 +1,29 @@
+{
+  "parent": "89851d7015fd3b726ff4420d263ec6d4ac2c0607",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "426953bdb8e4cb5f61a8045a19678d468f134cc7",
+      "priorGitBlob": "75700579686e4ddf1ce691aefecd597940f6e1b1",
+      "baselineSource": "benchmarks/baselines/control-feedback-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-segment-motion-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned sampled committed selection geometry and shared intrinsic divider dimensions; explicit widths, resolved direction and exact-fit wrapped admission; half-point overlap, native timing and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_SEGMENT_MOTION_V4.md",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher."
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "a4b082a821139a4679c3b9fd7191a9bf97caf86a",
+      "priorGitBlob": "22d6945bf9bc6de9f9ba91c89180101956b04ef3",
+      "baselineSource": "benchmarks/baselines/control-feedback-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-segment-motion-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned sampled committed selection geometry and shared intrinsic divider dimensions; explicit widths, resolved direction and exact-fit wrapped admission; half-point overlap, native timing and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_SEGMENT_MOTION_V4.md",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured"
+    }
+  ]
+}

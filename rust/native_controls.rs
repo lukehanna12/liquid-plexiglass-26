@@ -1701,13 +1701,18 @@ fn layout_impl(
     let mut native_slider = None;
     match geometry {
         Some(AppKitControlGeometry::SegmentWidths(widths)) => {
-            if s.kind != Kind::Segmented
+            let total = widths.iter().sum::<f64>() + widths.len().saturating_sub(1) as f64;
+            if !matches!(s.kind, Kind::Segmented | Kind::GlassSegmented)
                 || ![16., 20., 24., 28.].contains(&h)
                 || widths.len() != s.count
                 || !widths
                     .iter()
                     .all(|&v| (1. ..=4096.).contains(&v) && (2. * v).fract() == 0.)
-                || (widths.iter().sum::<f64>() + (widths.len() - 1) as f64).ceil() != w
+                || (if s.kind == Kind::GlassSegmented {
+                    total
+                } else {
+                    total.ceil()
+                }) != w
             {
                 return Err(Error("unqualified AppKit segment geometry"));
             }
@@ -1971,9 +1976,11 @@ fn layout_impl(
                 {
                     continue;
                 }
-                let (dy, dh, dw) = match (s.kind, h) {
-                    (Kind::Segmented, 20.) => (4., 12., 1.),
-                    (Kind::Segmented, 28.) => (5., 18., 1.),
+                let (dy, dh, dw) = match h {
+                    16. => (3., 10., 1.),
+                    20. => (4., 12., 1.),
+                    24. => (5., 14., 1.),
+                    28. => (5., 18., 1.),
                     _ => (5. * k, 14. * k, k),
                 };
                 q(

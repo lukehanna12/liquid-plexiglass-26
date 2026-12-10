@@ -68,6 +68,6 @@ test("explicit AppKit modes reject unsupported domains without changing default 
  assert.throws(()=>layout(advance(s,"down",0,{position:.5}),{rect,appKitGeometry:{kind:"slider-rest",displayScale:2}}));
  assert.throws(()=>layout(s,{rect:[0,0,240,18],appKitGeometry:{kind:"slider-rest",displayScale:2}}));
  assert.throws(()=>layout(seg,{rect,appKitGeometry:{kind:"segmented",widths:[80,80,80]}}));
- assert.throws(()=>layout(state("glass-segmented"),{rect,appKitGeometry:{kind:"segmented",widths:[80,79,79]}}));
+ assert.throws(()=>layout(state("glass-segmented"),{rect,appKitGeometry:{kind:"segmented",widths:[80,79,78.5]}}));
  assert.deepEqual(layout(seg,{rect}).regions.items,[[0,0,80,16],[80,0,80,16],[160,0,80,16]]);
 });

@@ -6,9 +6,12 @@ import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
 const rawRead=p=>readFile(new URL(p,root));
-const feedback=JSON.parse(await rawRead("evidence/control-feedback-successor.json"));
+const segment=JSON.parse(await rawRead("evidence/control-segment-motion-successor.json"));
+const segmentChanges=new Map(segment.changes.map(r=>[r.path,r]));
+const preSegmentRead=p=>rawRead(segmentChanges.get(p)?.baselineSource??p);
+const feedback=JSON.parse(await preSegmentRead("evidence/control-feedback-successor.json"));
 const feedbackChanges=new Map(feedback.changes.map(r=>[r.path,r]));
-const preFeedbackRead=p=>rawRead(feedbackChanges.get(p)?.baselineSource??p);
+const preFeedbackRead=p=>preSegmentRead(feedbackChanges.get(p)?.baselineSource??p);
 const motion=JSON.parse(await preFeedbackRead("evidence/control-motion-successor.json"));
 const motionChanges=new Map(motion.changes.map(r=>[r.path,r]));
 const preMotionRead=p=>preFeedbackRead(motionChanges.get(p)?.baselineSource??p);
@@ -17,6 +20,17 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("segment motion successor preserves exact feedback source review",async()=>{
+ assert.equal(segmentChanges.size,segment.changes.length);
+ for(const r of segment.changes){
+  const old=feedbackChanges.get(r.path);
+  assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
+  assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
+  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.equal(r.classification,"bounded-native");assert.ok((await rawRead(r.evidence)).length>0);
+ }
+});
 test("feedback successor preserves preceding exact source reviews",async()=>{
  const previous=JSON.parse(await rawRead("evidence/control-successor.json"));
  assert.equal(feedbackChanges.size,feedback.changes.length);
@@ -24,7 +38,7 @@ test("feedback successor preserves preceding exact source reviews",async()=>{
   const old=motionChanges.get(r.path)??constituentChanges.get(r.path)??previous.changes.find(p=>p.path===r.path);
   assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
   assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
-  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  const bytes=await preSegmentRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
   assert.equal(r.classification,"bounded-native");assert.ok((await rawRead(r.evidence)).length>0);
  }

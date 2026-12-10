@@ -1,0 +1,20 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 32,
+  "channels": 1536,
+  "maxAbsoluteError": 5.960464477539063e-8,
+  "scope": "Independent JS/WGSL portable segment projections; not native framebuffer equivalence",
+  "sourceSHA256": {
+    "web/native-controls.mjs": "ba832876a21972dd8b9de84e690575c9e8bc91feb9a62a309988ef8a45e5f892",
+    "web/native-appearance.mjs": "e77a86ed0efe94e1bf89d004fcaae778b7a21a64118831845813cb29453b0be5",
+    "web/control-gpu.mjs": "f092d8a8fdfe75daa7a716a2621bfcd7483d190527639e30ffcf42bf0b574c2f",
+    "web/air-optics.mjs": "e85828d828759f39a551561af88537f630c51976fef9601c3b7477a3066c26a1",
+    "native/control-segment-motion-v4/gpu.mjs": "d79a31209eb3151cc63dcbd7673c65d59be38ab520717e4195ae9a4272357954",
+    "evidence/qualification/control-segment-motion-v4/layout.json": "616444ae4778e35783d238390ce0e5aafda99df8e4be0068744e5888e21b82ba"
+  }
+}

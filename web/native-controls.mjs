@@ -277,7 +277,7 @@ function appKitControlGeometry(s,p,r,g){
  const [x,y,w,h]=r;
  if(g.kind==="segmented"){
   const widths=g.widths;
-  if(s.kind!=="segmented"||![16,20,24,28].includes(h)||!Array.isArray(widths)||widths.length!==s.count||!widths.every(v=>Number.isFinite(v)&&v>=1&&v<=4096&&Number.isInteger(2*v))||Math.ceil(widths.reduce((a,b)=>a+b,0)+widths.length-1)!==w)throw RangeError("Unqualified AppKit segment geometry");
+  if(!["segmented","glass-segmented"].includes(s.kind)||![16,20,24,28].includes(h)||!Array.isArray(widths)||widths.length!==s.count||!widths.every(v=>Number.isFinite(v)&&v>=1&&v<=4096&&Number.isInteger(2*v))||(s.kind==="glass-segmented"?widths.reduce((a,b)=>a+b,0)+widths.length-1:Math.ceil(widths.reduce((a,b)=>a+b,0)+widths.length-1))!==w)throw RangeError("Unqualified AppKit segment geometry");
   const slack=w-(widths.reduce((a,b)=>a+b,0)+widths.length-1);let offset=0;const items=widths.map(v=>{const b=[x+(s.rtl?w-offset-v:slack+offset),y,v,h];offset+=v+1;return b;});
   return {items};
  }
@@ -357,7 +357,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   if(windowActive)for(const [i,c] of [a(1),neutral(scheme,segAlpha),a(.5),a(.5)].entries())q("selected-"+i,selection,segR,c,z);
   else for(const [i,c] of [neutral(scheme,segAlpha),neutral(scheme,.03)].entries())q("selected-inactive-"+i,selection,segR,c,s.enabled?1:.5);
   if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const r=insetRect(s.highlight);q("press",r,segR,neutral(scheme,segAlpha));q("press-2",r,segR,neutral(scheme,segAlpha));}
-  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const measured=s.kind==="segmented"&&(h===20||h===28),dy=measured?(h===20?4:5):5*k,dh=measured?(h===20?12:18):14*k,dw=measured?1:k;const b=nativeGeometry?.items?[regions.items[left][0]+regions.items[left][2],y+dy,1,dh]:f([j*sw,dy,Math.min(dw,sw*.1),dh]);q("divider-"+j,b,dw/2,neutral(scheme,overlayAlpha));}
+  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const measured={16:[3,10],20:[4,12],24:[5,14],28:[5,18]}[h],dy=measured?measured[0]:5*k,dh=measured?measured[1]:14*k,dw=measured?1:k;const b=nativeGeometry?.items?[regions.items[left][0]+regions.items[left][2],y+dy,1,dh]:f([j*sw,dy,Math.min(dw,sw*.1),dh]);q("divider-"+j,b,dw/2,neutral(scheme,overlayAlpha));}
  }else if(isToggle(s.kind)){
   // Native normal switch: 54x24 track, 32x20 rest, 50x31 lift; fixed 18-point center travel.
   // Both ordinary and wrapped native switches share the four measured
