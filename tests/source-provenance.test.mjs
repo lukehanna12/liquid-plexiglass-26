@@ -6,21 +6,36 @@ import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
 const rawRead=p=>readFile(new URL(p,root));
-const motion=JSON.parse(await rawRead("evidence/control-motion-successor.json"));
+const feedback=JSON.parse(await rawRead("evidence/control-feedback-successor.json"));
+const feedbackChanges=new Map(feedback.changes.map(r=>[r.path,r]));
+const preFeedbackRead=p=>rawRead(feedbackChanges.get(p)?.baselineSource??p);
+const motion=JSON.parse(await preFeedbackRead("evidence/control-motion-successor.json"));
 const motionChanges=new Map(motion.changes.map(r=>[r.path,r]));
-const preMotionRead=p=>rawRead(motionChanges.get(p)?.baselineSource??p);
+const preMotionRead=p=>preFeedbackRead(motionChanges.get(p)?.baselineSource??p);
 const constituent=JSON.parse(await preMotionRead("evidence/control-constituent-successor.json"));
 const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("feedback successor preserves preceding exact source reviews",async()=>{
+ const previous=JSON.parse(await rawRead("evidence/control-successor.json"));
+ assert.equal(feedbackChanges.size,feedback.changes.length);
+ for(const r of feedback.changes){
+  const old=motionChanges.get(r.path)??constituentChanges.get(r.path)??previous.changes.find(p=>p.path===r.path);
+  assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
+  assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
+  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.equal(r.classification,"bounded-native");assert.ok((await rawRead(r.evidence)).length>0);
+ }
+});
 test("motion successor preserves the exact preceding constituent source review",async()=>{
  assert.equal(motionChanges.size,motion.changes.length);
  for(const r of motion.changes){
   const old=constituentChanges.get(r.path);
   assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
   assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
-  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  const bytes=await preFeedbackRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
   assert.equal(r.classification,"bounded-native");assert.ok((await rawRead(r.evidence)).length>0);
  }

@@ -1450,9 +1450,18 @@ pub struct OpticalLayer {
     pub pressed: bool,
     pub opacity: f64,
 }
+/// A host-observed settled fresh-mount notification and resolved Context gamma.
+#[derive(Clone, Copy, Debug)]
+pub struct ControlWrapperFeedback {
+    pub notification: f32,
+    pub context_gamma: f32,
+    pub fresh_mount: bool,
+    pub settled: bool,
+}
 #[derive(Clone, Debug)]
 pub struct ControlLayout {
     pub window_active: bool,
+    pub wrapper_feedback: Option<ControlWrapperFeedback>,
     pub kind: Kind,
     pub scheme: Scheme,
     pub rtl: bool,
@@ -1465,6 +1474,31 @@ pub struct ControlLayout {
     pub glass: Option<OpticalLayer>,
     pub backdrop: Option<OpticalLayer>,
     pub pose: Pose,
+}
+impl ControlLayout {
+    /// No automatic inference from an arbitrary source image or clock.
+    pub fn with_wrapper_feedback(mut self, feedback: ControlWrapperFeedback) -> Result<Self> {
+        let g = self
+            .backdrop
+            .as_ref()
+            .filter(|g| g.profile == Style::ControlWrapper)
+            .ok_or(Error(
+                "settled wrapper feedback requires ordinary glass wrapper",
+            ))?;
+        if !matches!(self.kind, Kind::GlassToggle | Kind::GlassSegmented) {
+            return Err(Error(
+                "settled wrapper feedback requires ordinary glass wrapper",
+            ));
+        }
+        control_wrapper_appearance(
+            self.scheme,
+            self.window_active,
+            [g.rect[2], g.rect[3]],
+            feedback,
+        )?;
+        self.wrapper_feedback = Some(feedback);
+        Ok(self)
+    }
 }
 fn neutral(s: Scheme, a: f64) -> Color {
     let c = if s == Scheme::Dark { 1. } else { 0. };
@@ -1730,6 +1764,7 @@ fn layout_impl(
     let k = h / 24.;
     let mut l = ControlLayout {
         window_active,
+        wrapper_feedback: None,
         kind: s.kind,
         scheme: s.scheme,
         rtl: s.rtl,
@@ -2536,6 +2571,184 @@ fn slider_thumb_foreground(
         edr,
     }
 }
+/// Qualified settled face descriptors on ordinary 2x wrappers. Geometry
+/// outside the four observed intrinsic heights and dynamic branch history
+/// are not admitted. Source notification is explicitly supplied by the host.
+#[derive(Clone, Copy, Debug)]
+pub struct ControlWrapperAppearance {
+    pub notification: f32,
+    pub target: f32,
+    pub branch: Scheme,
+    pub active: bool,
+    pub face: native_filter::Matrix,
+    pub shadow: native_filter::Matrix,
+    pub bleed: native_filter::Matrix,
+    pub raw_shadow_alpha: f32,
+    pub clamp: f32,
+    pub scalars: crate::public::NativeMaterialScalars,
+}
+pub fn control_wrapper_appearance(
+    scheme: Scheme,
+    active: bool,
+    size: Vec2,
+    feedback: ControlWrapperFeedback,
+) -> Result<ControlWrapperAppearance> {
+    if !size.into_iter().all(f64::is_finite)
+        || size[0] < size[1]
+        || size[0] > 200.
+        || ![16., 20., 24., 28.].contains(&size[1])
+        || !feedback.fresh_mount
+        || !feedback.settled
+        || !feedback.context_gamma.is_finite()
+        || feedback.context_gamma <= 0.
+    {
+        return Err(Error(
+            "expected settled fresh-mount wrapper and explicit finite Context gamma",
+        ));
+    }
+    let q = crate::backdrop_feedback::native_backdrop_observer_target(feedback.notification)?;
+    let light = q
+        >= if scheme == Scheme::Dark {
+            29. / 32.
+        } else {
+            7. / 32.
+        };
+    let branch = if light { Scheme::Light } else { Scheme::Dark };
+    let white = if active {
+        ((f64::from(q) + 0.45) as f32).clamp(0.45, if light { 1.03 } else { 0.9 })
+    } else {
+        ((f64::from(q) + if light { 0.4 } else { 0.5 }) as f32)
+            .clamp(0.5, if light { 0.97 } else { 0.9 })
+    };
+    let black = if active {
+        (q - 0.15f32).clamp(0.1, 0.85)
+    } else {
+        (q - if light { 0.2f32 } else { 0.15f32 - 0.05f32 }).clamp(0.1, 0.8)
+    };
+    let alpha = if light {
+        let t = f64::from((f64::from(q) - 0.3) as f32) / 0.7;
+        (0.25f32 + ((1. - t) as f32) * (0.6f32 - 0.25f32)).clamp(0.25, 0.6)
+    } else {
+        (0.25f32 + (f64::from(q) * 5. / 14.) as f32).clamp(0.25, 0.5)
+    };
+    let raw_shadow_alpha = if light {
+        let (lo, hi, a, b) = (0.4f32, 0.95f32, 0.3f32, 0.18f32);
+        if q > hi {
+            0.05
+        } else {
+            let t = f64::from(q - lo) / f64::from(hi - lo);
+            (b + ((1. - t) * f64::from(a - b)) as f32).clamp(0.18, 0.3)
+        }
+    } else {
+        0.
+    };
+    let scalars = crate::public::native_material_scalars(
+        crate::public::Style::Regular,
+        branch,
+        if active {
+            crate::public::ContainerMaterialProfile::Active
+        } else {
+            crate::public::ContainerMaterialProfile::Inactive
+        },
+        size[1],
+        size[1],
+        2.,
+    )?;
+    let matrix = |w, b, s, a, white_fill| {
+        let c = if white_fill { a } else { 0. };
+        native_filter::Matrix {
+            white: w,
+            black: b,
+            saturation: s,
+            premultiplied_fill: [c, c, c, a],
+        }
+    };
+    let face = matrix(white, black, 1., alpha, light);
+    let shadow = matrix(
+        if light { 1. } else { 0.5 },
+        0.,
+        if light { 1.8 } else { 1. },
+        raw_shadow_alpha + scalars.filter.sdr_shadow_opacity as f32,
+        false,
+    );
+    let bleed = matrix(
+        if light { 1. } else { 0.5 },
+        if light { 0.9 } else { 0. },
+        if light { 1.2 } else { 1. },
+        0.,
+        false,
+    );
+    Ok(ControlWrapperAppearance {
+        notification: feedback.notification,
+        target: q,
+        branch,
+        active,
+        face,
+        shadow,
+        bleed,
+        raw_shadow_alpha,
+        clamp: crate::window_appearance::native_window_face_clamp(white)?,
+        scalars,
+    })
+}
+#[derive(Clone, Copy, Debug)]
+pub struct ControlWrapperFeedbackContext {
+    pub size: Vec2,
+    pub source_rect: Rect,
+    pub source_dimensions: [u32; 2],
+    pub edr: f64,
+    pub selected_surface_scale: f64,
+    pub active: bool,
+    pub feedback: ControlWrapperFeedback,
+}
+/// Compose settled wrapper appearance with the existing complete resolved
+/// material writer. This is a portable logical remap, not native resource
+/// or prefix reconstruction.
+pub fn control_wrapper_feedback_optics(
+    scheme: Scheme,
+    c: ControlWrapperFeedbackContext,
+) -> Result<(Binding, ControlWrapperAppearance)> {
+    let a = control_wrapper_appearance(scheme, c.active, c.size, c.feedback)?;
+    if !rect_ok(c.source_rect) {
+        return Err(Error("invalid wrapper logical source rectangle"));
+    }
+    let p = a.scalars.filter;
+    let q = native_filter::Inputs {
+        source_dimensions: c.source_dimensions,
+        transform_scale: 1.,
+        selected_surface_scale: c.selected_surface_scale,
+        blur_radius: p.blur_radius,
+        bleed_opacity: p.bleed_opacity,
+        bleed_blur_radius: p.bleed_blur_radius,
+        shadow_opacity: p.shadow_opacity,
+        shadow_blur_radius: p.shadow_blur_radius,
+        shadow_offset: [0., if c.active { 8. } else { 0. }],
+        face: a.face,
+        shadow: a.shadow,
+        bleed: a.bleed,
+        bleed_darken: a.branch == Scheme::Light,
+        holding_tone_enabled: a.scalars.sdr_holding_tone_enabled,
+        clamp: f64::from(a.clamp),
+        gamma: f64::from(c.feedback.context_gamma),
+        debug_clamp_override: 0.,
+        resolved_auxiliary_blur_words: Some([0., 0.]),
+    };
+    let words =
+        native_filter::BindingWordsV1::unpack(&[0; 224], native_filter::BindingLayoutV1::Base224)?;
+    let mut b = native_filter::resolve_window_material_binding(&words, c.edr, q, a.scalars)?;
+    b.uniforms.displacement_matrix = [1. / c.source_rect[2], 0., 0., -1. / c.source_rect[3]];
+    if !b
+        .uniforms
+        .displacement_matrix
+        .into_iter()
+        .all(f64::is_finite)
+    {
+        return Err(Error("wrapper logical mapping exhausted"));
+    }
+    b.bytes.clear();
+    Ok((b, a))
+}
+
 /// Owned .glassEffect wrapper graph; explicit face witness, not adaptive selection.
 pub fn control_wrapper_optics(scheme: Scheme, size: Vec2, sr: Rect, edr: f64) -> Result<Binding> {
     let mut b = menu_optics(scheme, size, sr, edr)?;
@@ -3167,8 +3380,32 @@ fn render_frame_impl(
         None
     };
     let b = binding.or(owned.as_ref());
+    if l.wrapper_feedback.is_some()
+        && (!matches!(l.kind, Kind::GlassToggle | Kind::GlassSegmented)
+            || l.backdrop
+                .as_ref()
+                .is_none_or(|g| g.profile != Style::ControlWrapper))
+    {
+        return Err(Error(
+            "settled wrapper feedback requires ordinary glass wrapper",
+        ));
+    }
     let wrapper = if let Some(g) = &l.backdrop {
-        Some(if g.profile == Style::ToolbarWrapper {
+        Some(if let Some(feedback) = l.wrapper_feedback {
+            control_wrapper_feedback_optics(
+                l.scheme,
+                ControlWrapperFeedbackContext {
+                    size: [g.rect[2], g.rect[3]],
+                    source_rect,
+                    source_dimensions: source.dimensions().map(|d| d as u32),
+                    edr: 1.,
+                    selected_surface_scale: 0.25,
+                    active: l.window_active,
+                    feedback,
+                },
+            )?
+            .0
+        } else if g.profile == Style::ToolbarWrapper {
             toolbar_wrapper_optics([g.rect[2], g.rect[3]], source_rect, 1.)?
         } else {
             let mut b = control_wrapper_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?;

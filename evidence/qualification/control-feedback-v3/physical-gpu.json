@@ -1,0 +1,22 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 24,
+  "channels": 1152,
+  "maxAbsoluteError": 1.1920928955078125e-7,
+  "scope": "Independent WGSL and JS resolved wrapper projection; physical native GPU is not native framebuffer equivalence",
+  "sourceSHA256": {
+    "web/native-controls.mjs": "e709f9440e583eef1a89acfb3038e91978f3a10f36ead318b18511ea35dbc163",
+    "web/native-filter.mjs": "6baafc26e1fa14383c30664a445e33aa9aaae840ce2fc08070f53e004acc251c",
+    "web/native-appearance.mjs": "e77a86ed0efe94e1bf89d004fcaae778b7a21a64118831845813cb29453b0be5",
+    "web/control-gpu.mjs": "f092d8a8fdfe75daa7a716a2621bfcd7483d190527639e30ffcf42bf0b574c2f",
+    "web/air-optics.mjs": "e85828d828759f39a551561af88537f630c51976fef9601c3b7477a3066c26a1",
+    "native/control-feedback-v3/gpu.mjs": "9ff446afd7d249bd2c5bab916f0ebd7f9cc8782f633f82196021eb9847096c89",
+    "native/control-feedback-v3/fixtures.mjs": "d3214296d774fc51b545f3e4d1e74ba29c877c38ec3d91e542cedfd7393973cf",
+    "evidence/qualification/control-feedback-v3/appearance.tsv": "336a9a78a05e07128241a09b9d664d25fe6f25b10f1ae50999fc794662f21295"
+  }
+}

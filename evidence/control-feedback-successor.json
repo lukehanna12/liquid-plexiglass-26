@@ -1,0 +1,65 @@
+{
+  "parent": "f335c062cc8cd94b09cb6cfb465f1a7105525883",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "75700579686e4ddf1ce691aefecd597940f6e1b1",
+      "priorGitBlob": "e94d45c2839d1874fbe6e511a557450590401ae6",
+      "baselineSource": "benchmarks/baselines/control-motion-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-feedback-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned settled wrapper feedback and observer joins across the four intrinsic heights; explicit notification, Context gamma and source dimensions; unresolved dynamic feedback, private native binding and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_FEEDBACK_V3.md",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher."
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "22d6945bf9bc6de9f9ba91c89180101956b04ef3",
+      "priorGitBlob": "fbfee9d85dba85743d1b63ff0d6006b2380cbeaa",
+      "baselineSource": "benchmarks/baselines/control-motion-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-feedback-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned settled wrapper feedback and observer joins across the four intrinsic heights; explicit notification, Context gamma and source dimensions; unresolved dynamic feedback, private native binding and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_FEEDBACK_V3.md",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured"
+    },
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "f1bc509da977c62f894d8095c96597c6cd5a3f88",
+      "priorGitBlob": "a1c6a93b8605d8389365b1f724e043aea4b93922",
+      "baselineSource": "benchmarks/baselines/control-constituent-successor/rust-lib.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-feedback-successor/rust-lib.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned settled wrapper feedback and observer joins across the four intrinsic heights; explicit notification, Context gamma and source dimensions; unresolved dynamic feedback, private native binding and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_FEEDBACK_V3.md",
+      "line": 1,
+      "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry."
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "4f4c772aaf22bc03f53b7f4a8d6bdfbde7c8219b",
+      "priorGitBlob": "4557f180ebf8c0d300299bc2f2d3c077f57f80f1",
+      "baselineSource": "benchmarks/baselines/control-constituent-successor/types-index.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-feedback-successor/types-index.d.mts.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned settled wrapper feedback and observer joins across the four intrinsic heights; explicit notification, Context gamma and source dimensions; unresolved dynamic feedback, private native binding and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_FEEDBACK_V3.md",
+      "line": 1,
+      "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "f35e3e052ce633015936eedfb16429e3c0e5cbbd",
+      "priorGitBlob": "2f60c1b62a10b9320592b5bcb26443eaded26c18",
+      "baselineSource": "benchmarks/baselines/control-successor/types-api-components-controls.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-feedback-successor/types-api-components-controls.d.mts.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned settled wrapper feedback and observer joins across the four intrinsic heights; explicit notification, Context gamma and source dimensions; unresolved dynamic feedback, private native binding and framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_FEEDBACK_V3.md",
+      "line": 1,
+      "anchor": "export {CONTROL_EVIDENCE} from \"./index.mjs\";"
+    }
+  ]
+}

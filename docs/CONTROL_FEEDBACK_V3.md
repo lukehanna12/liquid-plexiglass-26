@@ -1,0 +1,14 @@
+# Settled native wrapper feedback — pass v3
+
+## Scope and observation
+Owned SwiftUI glass-toggle and glass-segmented controls on the existing native target. Four independently captured colored-backdrop runs (32 fresh mounts) yielded 156 delegate notifications, 32 observer targets, 872 descriptor events and 96 settled graph checkpoints. At every checkpoint the latest preceding descriptor matches the filter graph exactly. Eight further graph-only runs cover 72 cases and 216 checkpoints at the other intrinsic heights (16, 20, 28 pt; traced runs use 24 pt). All 104 cases reproduce the measured face, shadow and branch equations. The neutral-level holdouts do not constitute independently traced feedback. Exploratory observations are retained separately, not admitted as causal evidence; unsuccessful launch attempts and an unreliable exploratory marker/descriptor join are excluded.
+
+The observer target is a 1/32 lattice derived from the delegate notification. A fresh mount selects light at q >= 7/32 in light context and q >= 29/32 in dark context. Face white/black, fill alpha, raw shadow alpha, and branch use the retained Float32 arithmetic order, including the light-shadow discontinuity above Float32(.95). No sampled-image-to-notification rule or dynamic branch hysteresis is claimed.
+
+## Runtime
+The existing ordinary wrapper rendering path now accepts explicit settled feedback. For example, supply `wrapperFeedback: {notification: observedNotification, contextGamma: observedGamma, freshMount: true, settled: true}` and `windowActive` to nativeControlLayout. The renderer resolves the binding once per frame. nativeControlOptics accepts the same feedback with source dimensions, source rect and control size. Rust exposes ControlWrapperFeedback, ControlWrapperFeedbackContext, ControlLayout::with_wrapper_feedback, control_wrapper_appearance and control_wrapper_feedback_optics. The ordinary no-feedback path remains unchanged, and explicit bindings retain precedence. Admission is limited to the four observed intrinsic heights and widths from height through 200 pt; toolbar and unresolved active motion are excluded.
+
+The shared material/binding writers produce the portable projection; source dimensions, logical displacement map and Context gamma remain explicit. This does not establish actual native wrapper shader binding equivalence, source capture, resource selection, dynamic feedback, or native framebuffer equality.
+
+## Qualification
+Both runtime implementations independently match 50 graph scalars per case (5,200 each). Cross-language: 104 bindings, 8,632 exact Float32 words, 24 rendered frames, 1,152 channel comparisons, max error 7.988465633435027e-8. Independent JS/WGSL on physical Apple Metal-3: 24 frames, 1,152 channels, max error 1.1920928955078125e-7. These are portable renderer comparisons, not native framebuffer comparisons.

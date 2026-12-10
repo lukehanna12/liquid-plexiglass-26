@@ -8,8 +8,10 @@ import {AirMipSource} from "./air-mip-source.mjs";
 import {vibrantColorMatrix} from "./native-appearance.mjs";
 import {nativeAffineMatrix} from "./native-affine.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
-import {observedBlurWord} from "./public-scalars.mjs";
-import {inactiveWindowUniforms} from "./window-appearance.mjs";
+import {observedBlurWord,nativeMaterialScalars} from "./public-scalars.mjs";
+import {inactiveWindowUniforms,nativeWindowFaceClamp} from "./window-appearance.mjs";
+import {nativeBackdropObserverTarget} from "./backdrop-feedback.mjs";
+import {resolveWindowMaterialBinding,unpackNativeBindingV1} from "./native-filter.mjs";
 import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {BUTTON_CAPTURES,BUTTON_MATRICES,MENU_REPLAY_TEMPLATES} from "./control-captures.mjs";
@@ -325,11 +327,15 @@ export function nativeControlIntrinsicLayout(s,{origin=[0,0],controlSize,labelWi
  const r=[...origin,...m.frame],appKitGeometry=s.kind==="segmented"?{kind:"segmented",widths:m.items.map(b=>b[2])}:s.kind==="slider"?{kind:"slider-rest",displayScale:2}:undefined;
  return nativeControlLayout(s,{...options,rect:r,appKitGeometry});
 }
-export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4,resolvedButtonAppearance,appKitGeometry,windowActive=true}={}){
+export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4,resolvedButtonAppearance,appKitGeometry,windowActive=true,wrapperFeedback}={}){
  if(typeof windowActive!=="boolean")throw RangeError("Invalid window activity");
  const p=nativeControlPose(s,time);
  if(resolvedButtonAppearance!==undefined&&(s.kind!=="button"||!["regular","clear"].includes(s.style)))throw RangeError("Resolved appearance requires regular or clear button");
  if(!rect(r)||!vec(accent,4)||!accent.every(unit)||!Number.isFinite(menuWidth)||menuWidth<24||!Number.isFinite(rowHeight)||rowHeight<12||!Number.isFinite(menuGap)||menuGap<0)throw RangeError("Invalid control geometry");
+ if(wrapperFeedback!==undefined){
+  if(!["glass-toggle","glass-segmented"].includes(s.kind))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");
+  resolvedWrapperAppearance(s.scheme,windowActive,r.slice(2),wrapperFeedback);
+ }
  const nativeGeometry=appKitControlGeometry(s,p,r,appKitGeometry);
  const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
  const segR=s.kind==="glass-segmented"?segmentedRadius(h):h===28?14:6*k,segInset=s.kind==="glass-segmented"?1:k,segAlpha=s.kind==="glass-segmented"?.08:overlayAlpha;
@@ -409,7 +415,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   }
  }
  const backdrop=hasWrapper(s.kind)?{id:"control-wrapper",rect:r.slice(),radius:Math.min(w,h)/2,profile:s.kind==="toolbar-segmented"?"toolbar-wrapper":"control-wrapper",pressed:s.pressed,opacity:1}:null;
- return freeze({kind:s.kind,scheme,rtl:s.rtl,windowActive,rect:r.slice(),regions,solid,glass,backdrop,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled,resolvedButtonAppearance):null,pose:p});
+ return freeze({kind:s.kind,scheme,rtl:s.rtl,windowActive,...(wrapperFeedback===undefined?{}:{wrapperFeedback:{notification:wrapperFeedback.notification,contextGamma:wrapperFeedback.contextGamma,freshMount:true,settled:true}}),rect:r.slice(),regions,solid,glass,backdrop,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled,resolvedButtonAppearance):null,pose:p});
 }
 export function nativeControlHitTest(layout,point){
  if(!vec(point,2))throw RangeError("Invalid point");
@@ -472,8 +478,42 @@ export function sliderThumbOptics(scheme,size,sourceRect,edr=1,scale=.25){
  validateAirUniforms(uniforms);validateAirBleed(bleed);
  return freeze({uniforms,bleed,foreground,sourceRect:sourceRect.slice(),scope:"Measured native slider lift filter graph; explicit bounded AIR parameter projection",captured:false});
 }
-export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true,size=null}={}){
+// Settled, freshly mounted ordinary 2x wrappers. Native delegate words,
+ // not arbitrary source RGB, drive the recovered observer/descriptor path.
+function resolvedWrapperAppearance(scheme,active,size,feedback){
+ if(!["dark","light"].includes(scheme)||typeof active!=="boolean"||!vec(size,2)||size[0]<size[1]||size[0]>200||![16,20,24,28].includes(size[1])||
+    !feedback||feedback.freshMount!==true||feedback.settled!==true||typeof feedback.contextGamma!=="number"||!Number.isFinite(Math.fround(feedback.contextGamma))||Math.fround(feedback.contextGamma)<=0)
+  throw RangeError("Expected settled fresh-mount wrapper and explicit finite Context gamma");
+ const f=Math.fround,q=nativeBackdropObserverTarget(feedback.notification),light=q>=(scheme==="dark"?29/32:7/32),branch=light?"light":"dark";
+ const clip=(x,a,b)=>Math.max(f(a),Math.min(f(b),x));
+ const white=active?clip(f(q+.45),.45,light?1.03:.9):clip(f(q+(light?.4:.5)),.5,light?.97:.9);
+ const black=active?clip(f(q-f(.15)),.1,.85):clip(f(q-(light?f(.2):f(f(.15)-f(.05)))),.1,.8);
+ const alpha=light?clip(f(.25+f(f(1-f(q-.3)/.7)*(f(.6)-.25))),.25,.6):clip(f(.25+f(q*5/14)),.25,.5);
+ const lo=f(.4),hi=f(.95),a=f(.3),b=f(.18);
+ const rawShadowAlpha=light?(q>hi?f(.05):clip(f(b+f((1-f(q-lo)/f(hi-lo))*(a-b))),.18,.3)):0;
+ const scalars=nativeMaterialScalars("regular",branch,active?"active":"inactive",size[1],size[1],2);
+ const matrix=(w,b,s,a=0,whiteFill=false)=>({white:f(w),black:f(b),saturation:f(s),premultipliedFill:[whiteFill?a:0,whiteFill?a:0,whiteFill?a:0,a].map(f)});
+ const face=matrix(white,black,1,alpha,light),shadow=matrix(light?1:.5,0,light?1.8:1,f(rawShadowAlpha+scalars.filter.sdrShadowOpacity)),bleed=matrix(light?1:.5,light?.9:0,light?1.2:1);
+ return freeze({notification:feedback.notification,target:q,branch,active,face,shadow,bleed,rawShadowAlpha,clamp:nativeWindowFaceClamp(white),scalars});
+}
+function settledWrapperBinding(scheme,{sourceRect,sourceDimensions,size,edr,selectedSurfaceScale,windowActive,wrapperFeedback}){
+ const a=resolvedWrapperAppearance(scheme,windowActive,size,wrapperFeedback);
+ if(!vec(sourceDimensions,2)||!sourceDimensions.every(v=>Number.isSafeInteger(v)&&v>0&&v<=0xffffffff))throw RangeError("Explicit wrapper source dimensions required");
+ // Complete known background fields, with a zero-initialized base payload
+ // (no sampled/analytic shape prefix is claimed). The portable logical map
+ // replaces the encoder's resource-space displacement as in other controls.
+ const q={layout:"base224",edr,sourceDimensions,transformScale:1,selectedSurfaceScale:selectedSurfaceScale??.25,shadowOffset:[0,a.active?8:0],face:a.face,shadow:a.shadow,bleed:a.bleed,bleedDarken:a.branch==="light",clamp:a.clamp,gamma:wrapperFeedback.contextGamma,resolvedAuxiliaryBlurWords:[0,0]};
+ const b=resolveWindowMaterialBinding(unpackNativeBindingV1(new Uint8Array(224),"base224"),q,a.scalars);
+ const uniforms={...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]};
+ validateAirUniforms(uniforms);
+ return freeze({uniforms,bleed:b.bleed,sourceRect:sourceRect.slice(),resolvedWrapper:a,captured:false,scope:"Owned fresh-mount settled wrapper descriptor and shared binding arithmetic; host notification, Context gamma and source mapping explicit; not a native framebuffer or arbitrary feedback producer"});
+}
+export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true,size=null,wrapperFeedback,windowActive=true,sourceDimensions}={}){
  if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu","slider-thumb","control-wrapper","toolbar-wrapper"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
+ if(wrapperFeedback!==undefined){
+  if(profile!=="control-wrapper"||face!==null)throw RangeError("Settled wrapper feedback cannot be combined with another optical route");
+  return settledWrapperBinding(scheme,{sourceRect,sourceDimensions,size,edr,selectedSurfaceScale,windowActive,wrapperFeedback});
+ }
  if(profile==="toolbar-wrapper"){
   const b=nativeControlOptics("control-wrapper","dark",{sourceRect,edr,selectedSurfaceScale,size:size??[184.5,36],face:face??{white:Math.fround(.5676470398902893),black:Math.fround(.1),saturation:Math.fround(1.3),fill:[0,0,0,0]}});
   const uniforms={...b.uniforms,blurWord:observedBlurWord(2/3,1,selectedSurfaceScale??.25)};
@@ -623,9 +663,20 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  if(n*count*(layout.solid.length+layout.glass.length+1+Number(!!layout.backdrop)+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
  const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
  if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
- const optical=layout.glass[0],backdrop=layout.backdrop??null;for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
+ const optical=layout.glass[0],backdrop=layout.backdrop??null;if(layout.wrapperFeedback!==undefined&&(!["glass-toggle","glass-segmented"].includes(layout.kind)||backdrop?.profile!=="control-wrapper"))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
  const src=optical||backdrop?(source??shellSourceFromScene(scene)):null;
  if((optical||backdrop)&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
+ // Resolve once per logical frame, not once per output subsample.
+ let wrapperBinding=null,wrapperSurface=null;
+ if(backdrop){
+  const feedback=layout.wrapperFeedback;
+  wrapperBinding=bindings[backdrop.id]??nativeControlOptics(backdrop.profile,layout.scheme,{sourceRect:src.sourceRect,edr:src.edr??1,size:backdrop.rect.slice(2),...(feedback===undefined?{}:{wrapperFeedback:feedback,windowActive:layout.windowActive,sourceDimensions:[src.source.width,src.source.height]})});
+  wrapperSurface=glassEffect({rect:backdrop.rect,shape:"rounded-rectangle",radii:[backdrop.radius,backdrop.radius,backdrop.radius,backdrop.radius],glass:new Glass({scheme:layout.scheme})});
+  if(!bindings[backdrop.id]&&feedback===undefined&&backdrop.profile==="control-wrapper"&&layout.windowActive===false){
+   const u=inactiveWindowUniforms(wrapperSurface,{sourceRect:src.sourceRect,active:wrapperBinding.uniforms,edr:src.edr??1});
+   wrapperBinding={...wrapperBinding,uniforms:{...u,blurWord:observedBlurWord(2,1,.25)},bleed:null};
+  }
+ }
  let gpu=null,appearance=null,rowGpu=null;
  try{
   const localScale=Math.max(v.width/v.rate,v.height/v.rate,...[...layout.solid,...layout.glass,...(backdrop?[backdrop]:[])].flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
@@ -639,14 +690,8 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
    let plane=new Float32Array(n*4);
    if(backdrop){
-    let b=bindings[backdrop.id]??nativeControlOptics(backdrop.profile,layout.scheme,{sourceRect:src.sourceRect,edr:src.edr??1,size:backdrop.rect.slice(2)});
-    const surface=glassEffect({rect:backdrop.rect,shape:"rounded-rectangle",radii:[backdrop.radius,backdrop.radius,backdrop.radius,backdrop.radius],glass:new Glass({scheme:layout.scheme})});
-    // Retain the measured inactive graph switches; the existing compact face is a bounded proxy.
-    if(!bindings[backdrop.id]&&backdrop.profile==="control-wrapper"&&layout.windowActive===false){
-     const u=inactiveWindowUniforms(surface,{sourceRect:src.sourceRect,active:b.uniforms,edr:src.edr??1});
-     b={...b,uniforms:{...u,blurWord:observedBlurWord(2,1,.25)},bleed:null};
-    }
-    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
+    const b=wrapperBinding;
+    const f=await renderAirFrame(wrapperSurface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
     plane=backdrop.opacity===1?f.rgba:f.rgba.map(v=>v*backdrop.opacity);
    }
    const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
