@@ -1,0 +1,29 @@
+{
+  "parent": "833db664c994caa73d77493969a961c6cc42e854",
+  "changes": [
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "fbfee9d85dba85743d1b63ff0d6006b2380cbeaa",
+      "priorGitBlob": "b7569be6afb156569f0bd220718209d14efb7182",
+      "baselineSource": "benchmarks/baselines/control-constituent-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-motion-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned intrinsic slider and ordinary/wrapped switch held geometry, physical grab mapping and pressed constituent routing; intermediate timing, sampled alignment, adaptive feedback and native framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_MOTION_V2.md",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "e94d45c2839d1874fbe6e511a557450590401ae6",
+      "priorGitBlob": "a6f71fa2a68eecc41e8540af7a368d1a303d7502",
+      "baselineSource": "benchmarks/baselines/control-constituent-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-motion-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Owned intrinsic slider and ordinary/wrapped switch held geometry, physical grab mapping and pressed constituent routing; intermediate timing, sampled alignment, adaptive feedback and native framebuffer equivalence remain bounded.",
+      "evidence": "docs/CONTROL_MOTION_V2.md",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher."
+    }
+  ]
+}

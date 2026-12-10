@@ -354,18 +354,18 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const measured=s.kind==="segmented"&&(h===20||h===28),dy=measured?(h===20?4:5):5*k,dh=measured?(h===20?12:18):14*k,dw=measured?1:k;const b=nativeGeometry?.items?[regions.items[left][0]+regions.items[left][2],y+dy,1,dh]:f([j*sw,dy,Math.min(dw,sw*.1),dh]);q("divider-"+j,b,dw/2,neutral(scheme,overlayAlpha));}
  }else if(isToggle(s.kind)){
   // Native normal switch: 54x24 track, 32x20 rest, 50x31 lift; fixed 18-point center travel.
-  // Native AppKit resting model frames at the four intrinsic track sizes.
-  // Unmeasured lift dimensions retain their prior projected increment.
-  const measured=[[36,16,21,13,12],[44,20,26,16,14],[54,24,32,20,18],[64,28,38,24,22]].find(v=>v[0]===w&&v[1]===h&&(s.kind==="toggle"||h===20||h===28));
+  // Both ordinary and wrapped native switches share the four measured
+  // intrinsic rest/lift endpoints. Intermediate motion remains projected.
+  const measured=[[36,16,21,13,12,33,20.5],[44,20,26,16,14,40.5,25],[54,24,32,20,18,50,31],[64,28,38,24,22,59,37.5]].find(v=>v[0]===w&&v[1]===h);
   const restW=measured?.[2]??Math.min(w,32*k),restH=measured?.[3]??20*k,travel=measured?.[4]??Math.max(0,w-36*k);
-  const tw=restW+18*k*p.thumbProgress[0],th=measured&&h!==24?restH+11*k*p.thumbProgress[1]:(20+11*p.thumbProgress[1])*k,ty=y+(h-th)/2;
+  const tw=restW+(measured?measured[5]-restW:18*k)*p.thumbProgress[0],th=restH+(measured?measured[6]-restH:11*k)*p.thumbProgress[1],ty=y+(h-th)/2;
   const edge=measured?(w-travel)/2:Math.min(w/2,18*k),v=s.rtl?1-p.value:p.value,cx=x+edge+(w-2*edge)*v;
   regions.track=r.slice();regions.thumb=[cx-tw/2,ty,tw,th];
   const z=s.enabled?1:.5,alpha=s.kind==="glass-toggle"?.08:overlayAlpha;
   q("toggle-off",r,h/2,neutral(scheme,alpha),z*(windowActive?1-clamp(p.value):1));
   if(windowActive)for(const [i,c] of [a(1),neutral(scheme,alpha),a(.5),a(.5)].entries())q("toggle-on-"+i,r,h/2,c,(s.enabled?1:.25)*clamp(p.value));
   else q("toggle-inactive-1",r,h/2,neutral(scheme,s.kind==="glass-toggle"?(scheme==="dark"?.08:.04):baseAlpha),z*clamp(p.value));
-  if(p.thumbMaterial>0)q("toggle-press",r,h/2,neutral(scheme,overlayAlpha),z*p.thumbMaterial);
+  if(p.thumbMaterial>0)q("toggle-press",r,h/2,neutral(scheme,s.kind==="glass-toggle"?.08:overlayAlpha),z*p.thumbMaterial);
   const body=scheme==="dark"?.9531050324440002:1,opaque=z*(1-p.thumbMaterial);
   const l=shellLayer("toggle-thumb-shadow",[cx-tw/2,ty+k,tw,th],Math.min(tw,th)/2,scheme,"solid",[0,0,0,.07773755939056767],opaque);
   solid.push({...l,shadowSigma:th/10});q("thumb",regions.thumb,th/2,[body,body,body,1],opaque);
@@ -373,19 +373,20 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
  }else if(s.kind==="slider"){
   // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
   const k=h/16,measured={12:[16,4],14:[18,4],16:[20,6],20:[24,6]}[h],restW=measured?.[0]??20*k,barH=measured?.[1]??6*k;
-  const tw=nativeGeometry?.thumb[2]??Math.min(w,measured&&h!==16?restW+5*k*p.thumbProgress[0]:(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=nativeGeometry?nativeGeometry.thumb[0]+tw/2:x+tw/2+(w-tw)*v,track=nativeGeometry?.bar??(measured&&h!==16?[x,y+(h-barH)/2,w,barH]:[x,y+5*k,w,6*k]),radius=track[3]/2;
+  // The native lifted thumb grows 25% about the resting-width travel centre.
+  const standard=!!measured&&w>=1.25*restW,tw=nativeGeometry?.thumb[2]??Math.min(w,standard?restW*(1+.25*p.thumbProgress[0]):measured&&h!==16?restW+5*k*p.thumbProgress[0]:(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,travelW=standard?restW:tw,cx=nativeGeometry?nativeGeometry.thumb[0]+tw/2:x+travelW/2+(w-travelW)*v,track=nativeGeometry?.bar??(measured&&h!==16?[x,y+(h-barH)/2,w,barH]:[x,y+5*k,w,6*k]),radius=track[3]/2;
   // Bounded resting endpoint interpolation: 560/568 mounted half-point widths;
   // the eight half-point residuals are retained. No private coefficient proof.
   const value=clamp(p.value),edgeRamp=50.75;
   let fillW=s.rtl?x+w-cx:cx-x;
-  if(measured&&w>=restW&&p.thumbProgress.every(z=>z===0)&&p.thumbMaterial===0&&(value<1/edgeRamp||value>1-1/edgeRamp)){
+  if(measured&&w>=restW&&(standard||p.thumbProgress.every(z=>z===0)&&p.thumbMaterial===0)&&(value<1/edgeRamp||value>1-1/edgeRamp)){
    fillW=(w-restW)*value+restW/2*(clamp(edgeRamp*value)+clamp(1-edgeRamp*(1-value)));
    if(nativeGeometry)fillW=s.rtl?w-Math.round(2*(w-fillW))/2:Math.round(2*fillW)/2;
   }
   const fill=s.rtl?[x+w-fillW,track[1],fillW,track[3]]:[x,track[1],fillW,track[3]];
   regions.track=track;regions.thumb=nativeGeometry?.thumb??[cx-tw/2,ty,tw,th];
   q("track",track,radius,neutral(scheme,overlayAlpha));
-  if(fill[2]>0){if(!windowActive)for(const [i,c] of [neutral(scheme,overlayAlpha),neutral(scheme,baseAlpha)].entries())q("fill-inactive-"+i,fill,radius,c,s.enabled?1:.5);else if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,radius,c);else q("fill-disabled",fill,radius,neutral(scheme,overlayAlpha),.25);}
+  if(fill[2]>0){if(!windowActive)for(const [i,c] of [neutral(scheme,overlayAlpha),neutral(scheme,baseAlpha)].entries())q("fill-inactive-"+i,fill,radius,c,s.enabled?1:.5);else if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,radius,c);else q("fill-disabled",fill,radius,neutral(scheme,overlayAlpha),.25);if(standard&&windowActive&&s.enabled&&s.tracking&&s.pressed)q("fill-press",fill,radius,neutral(scheme,overlayAlpha));}
   // Native light thumb has two shadow layers; dark is a private RBDrawingLayer.
   // Analytic Gaussian parameters are fitted to owned native cacheDisplay samples.
   const dark=scheme==="dark",z=(s.enabled?1:.5)*(1-p.thumbMaterial),body=dark?.9531050324440002:1;
@@ -567,7 +568,7 @@ export function glassSegmentLayerMatrix(scheme,role){
 }
 function controlLayerMatrix(kind,scheme,role){
  if(kind==="glass-segmented")return glassSegmentLayerMatrix(scheme,role);
- if(kind!=="glass-toggle"||!["toggle-off","toggle-on-1","toggle-inactive-1"].includes(role))return null;
+ if(kind!=="glass-toggle"||!["toggle-off","toggle-on-1","toggle-inactive-1","toggle-press"].includes(role))return null;
  const m=nativeControlMatrix("glass-toggle",scheme,0),matrix=[...m.matrix];
  matrix[18]=Math.fround(role==="toggle-inactive-1"&&scheme==="light"?.04:.08);
  return freeze({...m,matrix});

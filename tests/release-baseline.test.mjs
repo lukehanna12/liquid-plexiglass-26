@@ -15,13 +15,27 @@ import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
 const rawRead=p=>readFile(new URL(p,root));
-const constituent=JSON.parse(await rawRead("evidence/control-constituent-successor.json"));
+const motion=JSON.parse(await rawRead("evidence/control-motion-successor.json"));
+const motionChanges=new Map(motion.changes.map(r=>[r.path,r]));
+const preMotionRead=p=>rawRead(motionChanges.get(p)?.baselineSource??p);
+const constituent=JSON.parse(await preMotionRead("evidence/control-constituent-successor.json"));
 const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
-const read=p=>rawRead(constituentChanges.get(p)?.baselineSource??p);
+const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const successor=JSON.parse(await read("evidence/control-successor.json"));
 const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("motion successor preserves the exact preceding constituent source review",async()=>{
+ assert.equal(motionChanges.size,motion.changes.length);
+ for(const r of motion.changes){
+  const old=constituentChanges.get(r.path);
+  assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
+  assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
+  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.equal(r.classification,"bounded-native");assert.ok((await rawRead(r.evidence)).length>0);
+ }
+});
 test("constituent successor extends rather than replaces historical source bindings",async()=>{
  const previous=JSON.parse(await rawRead("evidence/control-successor.json"));
  assert.equal(constituentChanges.size,constituent.changes.length);
@@ -29,7 +43,7 @@ test("constituent successor extends rather than replaces historical source bindi
   const old=previous.changes.find(p=>p.path===r.path);
   assert.ok(old,r.path);assert.equal(r.priorGitBlob,old.gitBlob);assert.equal(r.baselineSource,old.reviewedSource);
   assert.equal(blob(await rawRead(r.baselineSource)),r.priorGitBlob);
-  const bytes=await rawRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await rawRead(r.reviewedSource),r.path);
+  const bytes=await preMotionRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await preMotionRead(r.reviewedSource),r.path);
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
   assert.ok(["maintenance","bounded-native"].includes(r.classification));assert.ok((await rawRead(r.evidence)).length>0);
  }

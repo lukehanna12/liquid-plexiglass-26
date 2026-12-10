@@ -1956,29 +1956,23 @@ fn layout_impl(
         }
         Kind::Toggle | Kind::GlassToggle => {
             // Observed normal switch dimensions, continuous logical scaling and fixed travel.
-            let measured = if s.kind == Kind::Toggle || h == 20. || h == 28. {
-                [
-                    (36., 16., 21., 13., 12.),
-                    (44., 20., 26., 16., 14.),
-                    (54., 24., 32., 20., 18.),
-                    (64., 28., 38., 24., 22.),
-                ]
-                .into_iter()
-                .find(|v| v.0 == w && v.1 == h)
-            } else {
-                None
-            };
+            // Ordinary and wrapped native switches share measured intrinsic
+            // resting and held endpoints; intermediate timing is projected.
+            let measured = [
+                (36., 16., 21., 13., 12., 33., 20.5),
+                (44., 20., 26., 16., 14., 40.5, 25.),
+                (54., 24., 32., 20., 18., 50., 31.),
+                (64., 28., 38., 24., 22., 59., 37.5),
+            ]
+            .into_iter()
+            .find(|v| v.0 == w && v.1 == h);
             let (rest_w, rest_h, travel) = measured.map(|v| (v.2, v.3, v.4)).unwrap_or((
                 w.min(32. * k),
                 20. * k,
                 (w - 36. * k).max(0.),
             ));
-            let tw = rest_w + 18. * k * p.thumb_progress[0];
-            let th = if measured.is_some() && h != 24. {
-                rest_h + 11. * k * p.thumb_progress[1]
-            } else {
-                (20. + 11. * p.thumb_progress[1]) * k
-            };
+            let tw = rest_w + measured.map_or(18. * k, |v| v.5 - rest_w) * p.thumb_progress[0];
+            let th = rest_h + measured.map_or(11. * k, |v| v.6 - rest_h) * p.thumb_progress[1];
             let ty = y + (h - th) / 2.;
             let edge = if measured.is_some() {
                 (w - travel) / 2.
@@ -2036,7 +2030,13 @@ fn layout_impl(
                 )?;
             }
             if p.thumb_material > 0. {
-                q("toggle-press", o.rect, h / 2., n(oa), z * p.thumb_material)?;
+                q(
+                    "toggle-press",
+                    o.rect,
+                    h / 2.,
+                    n(alpha),
+                    z * p.thumb_material,
+                )?;
             }
             let body = if s.scheme == Scheme::Dark {
                 0.9531050324440002
@@ -2071,8 +2071,12 @@ fn layout_impl(
                 20. => (24., 6.),
                 _ => (20. * k, 6. * k),
             };
+            // Held native thumb grows around the resting-width travel centre.
+            let standard = matches!(h, 12. | 14. | 16. | 20.) && w >= 1.25 * rest_w;
             let tw = native_slider.map(|(r, _)| r[2]).unwrap_or_else(|| {
-                w.min(if matches!(h, 12. | 14. | 20.) {
+                w.min(if standard {
+                    rest_w * (1. + 0.25 * p.thumb_progress[0])
+                } else if matches!(h, 12. | 14. | 20.) {
                     rest_w + 5. * k * p.thumb_progress[0]
                 } else {
                     (20. + 5. * p.thumb_progress[0]) * k
@@ -2082,9 +2086,10 @@ fn layout_impl(
             let tk = th / 16.;
             let ty = y + (h - th) / 2.;
             let v = if s.rtl { 1. - p.value } else { p.value };
+            let travel_w = if standard { rest_w } else { tw };
             let cx = native_slider
                 .map(|(r, _)| r[0] + tw / 2.)
-                .unwrap_or_else(|| x + tw / 2. + (w - tw) * v);
+                .unwrap_or_else(|| x + travel_w / 2. + (w - travel_w) * v);
             let track = native_slider.map(|(_, r)| r).unwrap_or_else(|| {
                 if matches!(h, 12. | 14. | 20.) {
                     [x, y + (h - bar_h) / 2., w, bar_h]
@@ -2099,8 +2104,7 @@ fn layout_impl(
             let mut fill_w = if s.rtl { x + w - cx } else { cx - x };
             if matches!(h, 12. | 14. | 16. | 20.)
                 && w >= rest_w
-                && p.thumb_progress == [0., 0.]
-                && p.thumb_material == 0.
+                && (standard || (p.thumb_progress == [0., 0.] && p.thumb_material == 0.))
                 && (value < 1. / edge_ramp || value > 1. - 1. / edge_ramp)
             {
                 fill_w = (w - rest_w) * value
@@ -2143,6 +2147,9 @@ fn layout_impl(
                     }
                 } else {
                     q("fill-disabled", fill, radius, n(oa), 0.25)?;
+                }
+                if standard && window_active && s.enabled && s.tracking && s.pressed {
+                    q("fill-press", fill, radius, n(oa), 1.)?;
                 }
             }
             let z = (if s.enabled { 1. } else { 0.5 }) * (1. - p.thumb_material);
@@ -2794,7 +2801,10 @@ fn control_layer_matrix(
         return glass_segment_layer_matrix(scheme, role);
     }
     if kind != Kind::GlassToggle
-        || !matches!(role, "toggle-off" | "toggle-on-1" | "toggle-inactive-1")
+        || !matches!(
+            role,
+            "toggle-off" | "toggle-on-1" | "toggle-inactive-1" | "toggle-press"
+        )
     {
         return Ok(None);
     }
