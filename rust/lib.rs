@@ -2042,7 +2042,9 @@ pub mod components {
         pub use crate::public_sdk::ToolbarSpacerSizing;
         pub use crate::public_sdk::ToolbarVisibility;
         pub use crate::public_sdk::APPKIT_GLASS_BEZEL_STYLE;
-        pub use crate::segment_lens_v1::{segment_lens_target_v1, SegmentLensTargetV1};
+        pub use crate::segment_lens_v1::{
+            segment_lens_spring_v1, segment_lens_target_v1, SegmentLensTargetV1,
+        };
     }
     pub mod clock {
         pub use crate::clock_font::clock_content_lanes;

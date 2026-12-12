@@ -33,4 +33,4 @@ export {createSampledControlMeshEvaluatorV1} from "./sampled-control-mesh-gpu-v1
 export {createExplicitSdfImageEvaluatorV1} from "./sampled-sdf-image-gpu-v1.mjs";
 export {explicitHalfStorageTruncationV1} from "./explicit-storage-truncation-v1.mjs";
 export {tryConstantHalfStorageBlockV1} from "./constant-half-storage-block-v1.mjs";
-export {segmentLensTargetV1,segmentLensV1Parameters} from "./segment-lens-v1.mjs";
+export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1} from "./segment-lens-v1.mjs";

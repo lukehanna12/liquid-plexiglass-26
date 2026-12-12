@@ -1,0 +1,91 @@
+{
+  "parent": "b9185111b3d9660d0a45ffad93a2055db36a5293",
+  "previousReview": "evidence/control-segment-lens-v1-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "d5850f569adcd5153dec6aed74702ec1bad3cd22",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/rust-lib.rs.reviewed",
+      "priorGitBlob": "37aa28473627d57e8cb671e24541d52281e715ee",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/rust-lib.rs.prior",
+      "line": 2046,
+      "anchor": "segment_lens_spring_v1, segment_lens_target_v1, SegmentLensTargetV1,",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "c64a10a7009b969297cbfc066942857af7deb9d1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "063172693d9558583c805c53bf72124619461d25",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/rust-segment_lens_v1.rs.prior",
+      "line": 103,
+      "anchor": "pub fn segment_lens_spring_v1(",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "8407acb640b3cd2238c1cc31376ffe8061ed28bc",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "c70d6134beb78f1d46229cda01f80e851a4abb48",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "cbcd778e972bf7870f6b65564c92f6288d23c647",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/types-index.d.mts.reviewed",
+      "priorGitBlob": "208d521feb69a62b88b5f95d9f7c8017d03f230b",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/types-index.d.mts.prior",
+      "line": 821,
+      "anchor": "export function segmentLensSpringV1(input:{position:number;velocity:number;target:number;elapsed:number;response:number;dampingRatio:number}):Readonly<{position:number;velocity:number}>;",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "269be04cffbcc1205d80b39d06ff67ab5db9fdc1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "a2c395652ed203d91bccbe3f7ace16d0a4515278",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "daf609c11f63e65a3400fa528db570a2eb4a918c",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/web-index.mjs.reviewed",
+      "priorGitBlob": "bedcd3c27292e512d42cd788f3d358e7682822b2",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "079feb84b7eaf4a1625169616006efbaaf75db64",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v2/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "a8eecc85dd3e38c97435c7c8c8db99267b47d330",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v2/web-segment-lens-v1.mjs.prior",
+      "line": 29,
+      "anchor": "export function segmentLensSpringV1({position,velocity,target,elapsed,response,dampingRatio}){",
+      "classification": "bounded-native",
+      "scope": "Native phase-conditioned scalar spring flow with exact interruption state; no display-clock or optical approximation.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V2.md"
+    }
+  ],
+  "additions": []
+}

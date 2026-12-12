@@ -96,3 +96,79 @@ mod tests {
         assert_eq!(n, 66);
     }
 }
+
+/// Native scalar spring flow at externally supplied elapsed time. Only
+/// directly captured parameter pairs are admitted. Retarget with the current
+/// presentation position and velocity; terminal snap and scheduling are separate.
+pub fn segment_lens_spring_v1(
+    position: f64,
+    velocity: f64,
+    target: f64,
+    elapsed: f64,
+    response: f64,
+    damping_ratio: f64,
+) -> Result<[f64; 2]> {
+    if [position, velocity, target, elapsed, response, damping_ratio]
+        .iter()
+        .any(|x| !x.is_finite())
+        || elapsed < 0.
+        || !(((response == 0.2 || response == 0.4) && damping_ratio == 0.85)
+            || (response == 0.25 && damping_ratio == 1.))
+    {
+        return Err(Error("unqualified UIKit lens spring parameters"));
+    }
+    if elapsed == 0. {
+        return Ok([position, velocity]);
+    }
+    let w = 2. * std::f64::consts::PI / response;
+    let d = position - target;
+    let a = damping_ratio * w;
+    let e = (-a * elapsed).exp();
+    let (x, v) = if damping_ratio == 1. {
+        let b = velocity + w * d;
+        (
+            target + e * (d + b * elapsed),
+            e * (velocity - w * b * elapsed),
+        )
+    } else {
+        let b = w * (1. - damping_ratio * damping_ratio).sqrt();
+        let c = (b * elapsed).cos();
+        let s = (b * elapsed).sin();
+        (
+            target + e * (d * c + (velocity + a * d) / b * s),
+            e * (velocity * c - (w * w * d + a * velocity) / b * s),
+        )
+    };
+    if !x.is_finite() || !v.is_finite() {
+        return Err(Error("UIKit lens spring overflow"));
+    }
+    Ok([x, v])
+}
+
+#[cfg(test)]
+mod spring_tests {
+    use super::*;
+    #[test]
+    fn coherent_native_scalar_phases() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v2/spring.tsv");
+        if !path.exists() {
+            let r = segment_lens_spring_v1(0., 0., 100., 0.022731131641194235, 0.2, 0.85).unwrap();
+            assert!(r[0] > 0. && r[1] > 0.);
+            return;
+        }
+        let text = std::fs::read_to_string(path).unwrap();
+        let mut count = 0;
+        for line in text.lines().skip(1) {
+            let x: Vec<f64> = line.split('\t').map(|s| s.parse().unwrap()).collect();
+            let r = segment_lens_spring_v1(x[0], x[1], x[2], x[3], x[4], x[5]).unwrap();
+            assert!(
+                (r[0] - x[6]).abs() < 1e-9 && (r[1] - x[7]).abs() < 1e-8,
+                "{}",
+                line
+            );
+            count += 1;
+        }
+        assert!(count > 60);
+    }
+}

@@ -1,0 +1,1076 @@
+{
+  "scope": "Native UIKit scalar flow conditioned on internal phase, not a reconstruction of display-clock scheduling, snapping, or every position property. Phase calculated from the direction of the native underdamped state vector or critical velocity+displacement; independent amplitude/remaining state component checks; no pixel fitting.",
+  "rawHashes": {
+    "lens-c2.jsonl": "f195575da6ff5fa5821f612d7eae86ea2c44094f76d338c0c9b01e11785079c3",
+    "lens-scalar-warm.jsonl": "8e18d0715e667a1df76378c0038c69f11c1f0d6642b8a89e73646ec3c01ab1a5",
+    "lens-scalar.jsonl": "00ceb3a303e271c8b6d32a1ad01446c0579f8cc46b82d07fdc8cd99e78a10fa8"
+  },
+  "resolvedBehaviors": [
+    {
+      "class": "UIViewSpringAnimationBehaviorSettings",
+      "from": 0,
+      "to": 2,
+      "doubles": [
+        1,
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": [
+        false,
+        false
+      ],
+      "count": 217
+    },
+    {
+      "class": "UIViewSpringAnimationBehaviorSettings",
+      "from": 2,
+      "to": 2,
+      "doubles": [
+        1,
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": [
+        false,
+        false
+      ],
+      "count": 179
+    },
+    {
+      "class": "UIViewSpringAnimationBehavior",
+      "from": 0,
+      "to": 2,
+      "doubles": [
+        0.85,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": [
+        false,
+        false
+      ],
+      "count": 1
+    },
+    {
+      "class": "UIViewSpringAnimationBehavior",
+      "from": 2,
+      "to": 2,
+      "doubles": [
+        0.85,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": [
+        false,
+        false
+      ],
+      "count": 3
+    },
+    {
+      "class": "UIViewSpringAnimationBehavior",
+      "from": 2,
+      "to": 2,
+      "doubles": [
+        0.85,
+        0.4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": [
+        false,
+        false
+      ],
+      "count": 2
+    }
+  ],
+  "retargets": [
+    {
+      "before": {
+        "kind": "scalar",
+        "model": 0,
+        "position": 0,
+        "stage": "first-before",
+        "time": 717471.7998324585,
+        "velocity": 0
+      },
+      "after": {
+        "kind": "scalar",
+        "model": 100,
+        "position": 0,
+        "stage": "first-after",
+        "time": 717471.7999908752,
+        "velocity": 0
+      }
+    },
+    {
+      "before": {
+        "kind": "scalar",
+        "model": 100,
+        "position": 96.22124170715516,
+        "stage": "reverse-before",
+        "time": 717471.9308832502,
+        "velocity": 201.6066801222653
+      },
+      "after": {
+        "kind": "scalar",
+        "model": -50,
+        "position": 96.22124170715516,
+        "stage": "reverse-after",
+        "time": 717471.9310240002,
+        "velocity": 201.6066801222653
+      }
+    },
+    {
+      "before": {
+        "kind": "scalar",
+        "model": -50,
+        "position": -33.732182090542764,
+        "stage": "settle-before",
+        "time": 717472.0187366252,
+        "velocity": -625.2301713957061
+      },
+      "after": {
+        "kind": "scalar",
+        "model": 75,
+        "position": -33.732182090542764,
+        "stage": "settle-after",
+        "time": 717472.0189894168,
+        "velocity": -625.2301713957061
+      }
+    },
+    {
+      "before": {
+        "kind": "scalar",
+        "model": 75,
+        "position": 74.99552011725714,
+        "stage": "critical-before",
+        "time": 717472.8022506668,
+        "velocity": 0.0064552996138373744
+      },
+      "after": {
+        "kind": "scalar",
+        "model": 1,
+        "position": 74.99552011725714,
+        "stage": "critical-after",
+        "time": 717472.8029143752,
+        "velocity": 0.0064552996138373744
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "position equals previous sample, velocity equals following sample; split getter display tick",
+      "sample": {
+        "kind": "scalar",
+        "model": 75,
+        "position": -38.83529681854108,
+        "stage": "sample",
+        "time": 717472.0519554585,
+        "velocity": 356.3445853492974
+      },
+      "previous": {
+        "kind": "scalar",
+        "model": 75,
+        "position": -38.83529681854108,
+        "stage": "sample",
+        "time": 717472.0354381251,
+        "velocity": -27.936481845662456
+      },
+      "following": {
+        "kind": "scalar",
+        "model": 75,
+        "position": -35.844349319890966,
+        "stage": "sample",
+        "time": 717472.0523585835,
+        "velocity": 356.3445853492974
+      }
+    }
+  ],
+  "duplicates": 153,
+  "settledStatesExcludedFromODE": 1,
+  "maxPositionResidual": 3.552713678800501e-14,
+  "maxVelocityResidual": 1.0444978215673473e-12,
+  "rows": [
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.022731131641194235,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 17.0068791672132,
+      "expectedVelocity": 1194.0192642623988,
+      "observationTime": 717471.8206522919,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.03939713165163996,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 38.04957593209103,
+      "expectedVelocity": 1263.7174540713306,
+      "observationTime": 717471.8435919168,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.05606313166208568,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 57.68418615988912,
+      "expectedVelocity": 1068.071748464862,
+      "observationTime": 717471.8519204168,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.07272913167253137,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 73.2561537915978,
+      "expectedVelocity": 798.1902325837581,
+      "observationTime": 717471.8685782502,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.08939513168297704,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 84.3964357240908,
+      "expectedVelocity": 545.7203213671768,
+      "observationTime": 717471.8961350002,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.10606113169342286,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 91.73996278888819,
+      "expectedVelocity": 345.20450895699196,
+      "observationTime": 717471.9083125418,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 0,
+      "velocity": 0,
+      "target": 100,
+      "elapsed": 0.12272713170386859,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 96.22124170715516,
+      "expectedVelocity": 201.6066801222653,
+      "observationTime": 717471.9186584585,
+      "retargetTime": 717471.7999908752
+    },
+    {
+      "position": 96.22124170715516,
+      "velocity": 201.6066801222653,
+      "target": -50,
+      "elapsed": 0.016666000010445714,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 83.4556553999798,
+      "expectedVelocity": -1454.2085967061353,
+      "observationTime": 717471.9429730001,
+      "retargetTime": 717471.9310240002
+    },
+    {
+      "position": 96.22124170715516,
+      "velocity": 201.6066801222653,
+      "target": -50,
+      "elapsed": 0.03333200002089143,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 54.530149837313445,
+      "expectedVelocity": -1876.0519197784117,
+      "observationTime": 717471.9551255002,
+      "retargetTime": 717471.9310240002
+    },
+    {
+      "position": 96.22124170715516,
+      "velocity": 201.6066801222653,
+      "target": -50,
+      "elapsed": 0.04999800003133715,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": 24.102284545343622,
+      "expectedVelocity": -1716.3369480866197,
+      "observationTime": 717471.9686187918,
+      "retargetTime": 717471.9310240002
+    },
+    {
+      "position": 96.22124170715516,
+      "velocity": 201.6066801222653,
+      "target": -50,
+      "elapsed": 0.0666639999253675,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": -1.5426087196319216,
+      "expectedVelocity": -1346.1651562363263,
+      "observationTime": 717471.9929567085,
+      "retargetTime": 717471.9310240002
+    },
+    {
+      "position": 96.22124170715516,
+      "velocity": 201.6066801222653,
+      "target": -50,
+      "elapsed": 0.08332999993581322,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": -20.67244413670008,
+      "expectedVelocity": -955.2676180448145,
+      "observationTime": 717472.0051677502,
+      "retargetTime": 717471.9310240002
+    },
+    {
+      "position": 96.22124170715516,
+      "velocity": 201.6066801222653,
+      "target": -50,
+      "elapsed": 0.09999599994625895,
+      "response": 0.2,
+      "dampingRatio": 0.85,
+      "expectedPosition": -33.732182090542764,
+      "expectedVelocity": -625.2301713957061,
+      "observationTime": 717472.0186233335,
+      "retargetTime": 717471.9310240002
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.016666000010445693,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": -38.83529681854108,
+      "expectedVelocity": -27.936481845662456,
+      "observationTime": 717472.0352943335,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.03333200002089147,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": -35.844349319890966,
+      "expectedVelocity": 356.3445853492974,
+      "observationTime": 717472.0523585835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.04999800003133719,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": -27.83124771532448,
+      "expectedVelocity": 582.991911352205,
+      "observationTime": 717472.0686302918,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.06666400004178286,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": -17.040685909095586,
+      "expectedVelocity": 696.162121647041,
+      "observationTime": 717472.0852545002,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.08333000005222858,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": -5.063821098623492,
+      "expectedVelocity": 730.3920017304049,
+      "observationTime": 717472.1019756668,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.0999960000626743,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 7.014489112989736,
+      "expectedVelocity": 712.1544189567934,
+      "observationTime": 717472.1186310418,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.11666200007312003,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 18.49349068896884,
+      "expectedVelocity": 661.2988745474577,
+      "observationTime": 717472.1353052085,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.13332800008356568,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 28.957104263473205,
+      "expectedVelocity": 592.3388955862741,
+      "observationTime": 717472.1519517085,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.14999399997759608,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 38.19455396858673,
+      "expectedVelocity": 515.5704755790699,
+      "observationTime": 717472.1685696251,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.16665999998804182,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 46.13821501630805,
+      "expectedVelocity": 438.0207332945382,
+      "observationTime": 717472.1853103335,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.18332599999848753,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 52.81591262344517,
+      "expectedVelocity": 364.2356061228703,
+      "observationTime": 717472.2019577918,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.19999200000893325,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 58.315105957849134,
+      "expectedVelocity": 296.92106468212637,
+      "observationTime": 717472.2186191669,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.21665800001937888,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 62.75665714482613,
+      "expectedVelocity": 237.45520299452562,
+      "observationTime": 717472.2352866668,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.2333240000298248,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 66.27618536205847,
+      "expectedVelocity": 186.28941851006908,
+      "observationTime": 717472.2519415835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.2499900000402703,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 69.01130693561326,
+      "expectedVelocity": 143.25645631662,
+      "observationTime": 717472.2685740835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.26665600005071594,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 71.09334897582085,
+      "expectedVelocity": 107.80182949133405,
+      "observationTime": 717472.2852783335,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.28332200006116165,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 72.6423854033394,
+      "expectedVelocity": 79.15341077976782,
+      "observationTime": 717472.3019270002,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.2999880000716075,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 73.76467497756009,
+      "expectedVelocity": 56.4420769427762,
+      "observationTime": 717472.3186386669,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.316654000082053,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 74.55177943311698,
+      "expectedVelocity": 38.78435224088324,
+      "observationTime": 717472.3395990835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.3333199999760835,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.08080672624129,
+      "expectedVelocity": 25.336155683287824,
+      "observationTime": 717472.3519961252,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.34998599998652913,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.41536188808216,
+      "expectedVelocity": 15.325075023041471,
+      "observationTime": 717472.3686052918,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.36665199999697484,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.60689896959673,
+      "expectedVelocity": 8.067106802137218,
+      "observationTime": 717472.3852724585,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.39998400001786627,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.71522081427916,
+      "expectedVelocity": -0.4555709034601403,
+      "observationTime": 717472.4186102501,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.4333160000387571,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.63277365270736,
+      "expectedVelocity": -3.8743216728682057,
+      "observationTime": 717472.4519352502,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.4499820000492038,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.56255869419431,
+      "expectedVelocity": -4.460366742810585,
+      "observationTime": 717472.4685984168,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.4833140000700934,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.41120060610042,
+      "expectedVelocity": -4.421535962049553,
+      "observationTime": 717472.5085518751,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.5333119999850162,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.21976712040052,
+      "expectedVelocity": -3.133988217099745,
+      "observationTime": 717472.5519617918,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.5499779999954555,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.17159715537181,
+      "expectedVelocity": -2.649589225398427,
+      "observationTime": 717472.5685850001,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.5666440000059102,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.13129199168655,
+      "expectedVelocity": -2.193458298823516,
+      "observationTime": 717472.5852699585,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.5833100000163501,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.09824338548003,
+      "expectedVelocity": -1.7805289760747225,
+      "observationTime": 717472.6019239168,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.5999760000268043,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.07166246014792,
+      "expectedVelocity": -1.417994522119304,
+      "observationTime": 717472.6185862501,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.6166420000372482,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.05068797871327,
+      "expectedVelocity": -1.1076926166712715,
+      "observationTime": 717472.6352549585,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.63330800004767,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.03445970439796,
+      "expectedVelocity": -0.8479280181134927,
+      "observationTime": 717472.6519152084,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.649974000058115,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.02216535491141,
+      "expectedVelocity": -0.6348348356036995,
+      "observationTime": 717472.6686115835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.6999719999730868,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 75.0019650526878,
+      "expectedVelocity": -0.22322878270465468,
+      "observationTime": 717472.7186040835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.7166379999835109,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 74.99893832015661,
+      "expectedVelocity": -0.14380860251633457,
+      "observationTime": 717472.7352195835,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.7333039999939432,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 74.9970571893577,
+      "expectedVelocity": -0.0850067543510786,
+      "observationTime": 717472.7519512085,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.7499700000043626,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 74.99601362111902,
+      "expectedVelocity": -0.04265122861337994,
+      "observationTime": 717472.7685841252,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.7666360000148141,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 74.9955641581193,
+      "expectedVelocity": -0.013164052260214852,
+      "observationTime": 717472.7852095418,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": -33.732182090542764,
+      "velocity": -625.2301713957061,
+      "target": 75,
+      "elapsed": 0.7833020000252614,
+      "response": 0.4,
+      "dampingRatio": 0.85,
+      "expectedPosition": 74.99552011725714,
+      "expectedVelocity": 0.0064552996138373744,
+      "observationTime": 717472.8019538334,
+      "retargetTime": 717472.0189894168
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.03333200002089142,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 59.839284880668274,
+      "expectedVelocity": -674.1042833973786,
+      "observationTime": 717472.8352176668,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.08333000005222856,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 29.19827889707859,
+      "expectedVelocity": -479.66658277892395,
+      "observationTime": 717472.8852850834,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.13332799996715036,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 12.285191647030157,
+      "expectedVelocity": -218.43941504738433,
+      "observationTime": 717472.9352482918,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.14999399997759608,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 9.137988031430314,
+      "expectedVelocity": -161.64936641658338,
+      "observationTime": 717472.9519205418,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.1999920000089332,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 3.926482871701756,
+      "expectedVelocity": -61.345700719951964,
+      "observationTime": 717473.0149510001,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.23332400002982462,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 2.4422964680865182,
+      "expectedVelocity": -30.96790477095704,
+      "observationTime": 717473.0352552502,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.29998799995519243,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.3359448509084684,
+      "expectedVelocity": -7.454492258160138,
+      "observationTime": 717473.1019168751,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.3166539999656381,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.2318219502753986,
+      "expectedVelocity": -5.175944415768568,
+      "observationTime": 717473.1186549169,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.3333199999760837,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.1596212256657006,
+      "expectedVelocity": -3.5839045731166697,
+      "observationTime": 717473.1352522084,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.3499859999865292,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.1096880575835342,
+      "expectedVelocity": -2.475347492825775,
+      "observationTime": 717473.1519049169,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.36665199999697456,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.0752373212636783,
+      "expectedVelocity": -1.7058074141500144,
+      "observationTime": 717473.1685807084,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.38331800000741995,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.0515200730565633,
+      "expectedVelocity": -1.173074486754528,
+      "observationTime": 717473.1852488335,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.3999840000178663,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.035224534859283,
+      "expectedVelocity": -0.8051919623869396,
+      "observationTime": 717473.2019092918,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.4166500000283118,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.024048605264218,
+      "expectedVelocity": -0.5517198803600414,
+      "observationTime": 717473.2185715418,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.4333160000387568,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.0163966501146666,
+      "expectedVelocity": -0.3774352061810706,
+      "observationTime": 717473.2352485418,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.4499820000492044,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.011165575174245,
+      "expectedVelocity": -0.2578239503261952,
+      "observationTime": 717473.2518862918,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.516645999974561,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.002375003393204,
+      "expectedVelocity": -0.05542209314344643,
+      "observationTime": 717473.3185301252,
+      "retargetTime": 717472.8029143752
+    },
+    {
+      "position": 74.99552011725714,
+      "velocity": 0.0064552996138373744,
+      "target": 1,
+      "elapsed": 0.566644000005802,
+      "response": 0.25,
+      "dampingRatio": 1,
+      "expectedPosition": 1.0007367225023598,
+      "expectedVelocity": -0.01730100953622672,
+      "observationTime": 717473.3686459585,
+      "retargetTime": 717472.8029143752
+    }
+  ]
+}
