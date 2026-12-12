@@ -6,6 +6,7 @@ import {contourField} from "./vector-field.mjs";
 import {controlSolidBounds} from "./control-gpu.mjs";
 import {validateViewport} from "./precision.mjs";
 import {createFramePresenter} from "./presentation.mjs";
+import {controlExecution,createControlExecution,createControlSourcePool,markControlCoverage} from "./control-execution.mjs";
 import {nativeControlState,nativeControlPose,nativeButtonRadius,advanceNativeControl,advanceNativeFocusedControlKey,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,nativeAppKitMenuPlacement,renderNativeControlFrame} from "./native-controls.mjs";
 import {SHELL_EVIDENCE,desktopWidget,nativeSquareWidgetHost,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,nativeNotificationIntrinsic} from "./shell-notifications.mjs";
@@ -51,7 +52,9 @@ function mountView(host,context,config,spec){
  const doc=checkHost(host),win=doc.defaultView;
  const root=element(doc,"div","position:relative;display:inline-block;vertical-align:middle;box-sizing:border-box;isolation:isolate;overflow:visible;font:13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;");
  const visual=element(doc,"div","position:absolute;pointer-events:none;z-index:-1;");
- visual.setAttribute("aria-hidden","true");root.append(visual);host.append(root);
+ visual.setAttribute("aria-hidden","true");root.append(visual);
+ const displayHost=spec.atomicPresentation?visual.cloneNode(false):null;
+ if(displayHost)root.append(displayHost);host.append(root);
  const start=win.performance.now(),clock=()=>Math.max(0,(win.performance.now()-start)/1000);
  let destroyed=false,queued=false,running=false,raf=0,current=null,lastKey=null,lastScene=null,lastRect=null,force=true,error=null,waiters=[],lastPlan=null;
  let preparedRevision=-1,prepared=null,rendered=0,skipped=0;
@@ -76,7 +79,7 @@ function mountView(host,context,config,spec){
   }
   const v={...viewport,origin:[viewport.origin[0]+prepared.world[0],viewport.origin[1]+prepared.world[1]]};
   return prepared.render(v);
- },{retainLastFrame:true,trackGeometry:true,...context.presentation,...config.presentation,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
+ },{retainLastFrame:true,trackGeometry:true,immediateDraw:spec.immediateDraw??false,...context.presentation,...config.presentation,displayHost,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
  const cleanups=[];
  function on(el,type,fn,options){el.addEventListener(type,fn,options);cleanups.push(()=>el.removeEventListener(type,fn,options));}
  function settle(){if(running||queued||raf)return;const ws=waiters;waiters=[];for(const w of ws)error?w.reject(error):presenter.whenIdle().then(w.resolve,w.reject);}
@@ -145,7 +148,7 @@ function buttonForeground(doc,config,layout,viewport){
   ctx.textBaseline="alphabetic";ctx.fillText(text,w/2,(h+ascent-descent)/2);
  }
  const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data,stride=canvas.width;
- return (_x,_y,i,sx,sy)=>rgba[((Math.floor(i/v.width)*S+sy)*stride+(i%v.width)*S+sx)*4+3]/255;
+ return markControlCoverage((_x,_y,i,sx,sy)=>rgba[((Math.floor(i/v.width)*S+sy)*stride+(i%v.width)*S+sx)*4+3]/255);
 }
 function titleAdvances(kind,c,doc){
  if(c.labelWidths!==undefined)return [...c.labelWidths];
@@ -292,7 +295,10 @@ function mountControl(host,context,initial){
    while((i+=dir)>=0&&i<state.count)if(!state.disabledItems.includes(i)){dispatch("move",{index:i});break;}
   }
  }
+ const execution=createControlExecution(context.controlSources);
  const mounted=mountView(host,context,config,{
+  immediateDraw:true,atomicPresentation:true,
+  dispose(){execution.dispose();},
   mount(env){
    ui=env;serial++;
    const {root,on}=env;root.style.touchAction="none";root.setAttribute("data-lp26-control",kind);
@@ -380,10 +386,10 @@ function mountControl(host,context,initial){
    const captured=state,l=layout([0,0],Math.max(state.time,time),captured),frameSize=size.slice(),frameConfig={...config,layout:{...config.layout}};
    sync(l);
    const rect=localRect(size),extent=extentOf(rect,[l.regions.popup,l.regions.thumb,...l.solid.map(a=>a.id==="menu-highlight"&&l.regions.menuClip?l.regions.menuClip:controlSolidBounds(a)),...l.glass.map(x=>x.rect)],config.outset??0);
-   const backend=config.backend??context.backend,options={...config.renderOptions,backend};
+   const backend=config.backend??context.backend,options={...config.renderOptions,backend,[controlExecution]:execution};
    return {rect,extent,key:{layout:l,label:kind==="button"?config.label:null,font:controlFont(config),foreground:config.foreground,foregroundPath:config.foregroundPath,foregroundVector:config.foregroundVector,coverage:config.foregroundCoverage},animate:kind!=="command-menu"&&nativeControlAnimationPending(state,Math.max(state.time,time)),make:(origin,scene)=>{
     const world=resolveLayout(captured,origin,Math.max(captured.time,time),frameSize,frameConfig);
-    return v=>renderNativeControlFrame(world,scene,v,kind==="button"&&frameConfig.foreground!=="dom"?{...options,foregroundCoverage:buttonForeground(doc,frameConfig,world,v)}:options);
+    return v=>execution.frame(()=>renderNativeControlFrame(world,scene,v,kind==="button"&&frameConfig.foreground!=="dom"?{...options,foregroundCoverage:buttonForeground(doc,frameConfig,world,v)}:options));
    }};
   }
  });
@@ -784,7 +790,7 @@ function mountDock(host,context,initial={}){
 // is the real source scene; all mounting and interaction machinery is owned
 // here. Existing lower-level APIs remain unchanged and usable alongside it.
 export function createLP26UI(options){
- const context={scene:snapshotScene(options?.scene),coordinateRoot:options.coordinateRoot??null,scheme:options.scheme??"dark",backend:options.backend??"auto",samples:options.samples??2,presentation:options.presentation??{},views:new Set()};
+ const context={scene:snapshotScene(options?.scene),coordinateRoot:options.coordinateRoot??null,scheme:options.scheme??"dark",backend:options.backend??"auto",samples:options.samples??2,presentation:options.presentation??{},views:new Set(),controlSources:createControlSourcePool()};
  if(!["light","dark"].includes(context.scheme)||!["auto","cpu","gpu"].includes(context.backend))throw RangeError("Invalid LP26 host settings");
  let disposed=false;
  const call=(f,...args)=>{if(disposed)throw Error("LP26 UI disposed");return f(...args);};

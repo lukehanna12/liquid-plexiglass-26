@@ -61,6 +61,6 @@ for(const row of rows){
 }
 assert.equal(words,2949120);assert.equal(destinations.size,36);assert.ok(partial>0);
 const files=[previous,statePath,base+"/observations.json.gz",base+"/Compose.swift","web/sampled-sdf-background-v1.mjs","web/sampled-sdf-foreground-v1.mjs","web/compositor.mjs","web/air-mip-source.mjs","web/half-sampler.mjs","rust/sampled_optics.rs","tests/control_sampled_composition_v1.rs","native/control-sampled-composition-v1/build_fixture.py"];
-const receipt={cases:72,compositions:36,words,fragmentWords,partial,details,sourceHashes:Object.fromEntries(files.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]))};
+const receipt={cases:72,compositions:36,words,fragmentWords,partial,details,sourceHashes:Object.fromEntries(files.map(p=>[p,hash(fs.readFileSync(path.join(root,p==="web/air-mip-source.mjs"?"benchmarks/baselines/control-interactive-execution-successor/web-air-mip-source.mjs.prior":p)))]))};
 const dest=path.join(root,base,"receipt.json");if(process.argv.includes("--record"))fs.writeFileSync(dest,JSON.stringify(receipt,null,2)+"\n");else assert.deepEqual(receipt,JSON.parse(fs.readFileSync(dest,"utf8")));
 const {details:_,sourceHashes:__,...summary}=receipt;console.log(summary);

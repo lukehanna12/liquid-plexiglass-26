@@ -1,0 +1,138 @@
+{
+  "parent": "9d4366469ec102db266171737b1bddc95d0b2ade",
+  "previousReview": "evidence/control-render-performance-v6-successor.json",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "2c31050c749f4244265ba11b39a806ecd0f97b75",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-controls.mjs.reviewed",
+      "line": 824,
+      "anchor": "export async function renderNativeControlFrame",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Exact saturated-shadow early-return elision with source guard and larger bounded typed batches including menu quadrature. Bounded binary64 zero-blend simplification and conservative optical lattice support, exact shadow saturation, integer-copy compact transport, independent packed menu quadrature and valid-prefix GPU stage replay. Prepared binary64 geometry and source axes, distance-only shadow evaluation, larger coalesced AIR batches, validated RGBA-only readback, shared solid staging, and ordered GPU-resident optical/appearance button composition. Larger bounded optical batches, contiguous exact transport, signed-zero-preserving axis normals, reusable wrapper stage buffers and matrix coverage axes, shared mounted resource leases, packed foreground rows and integer positive-zero output packing. Exact same-input stage reuse with bounded lifecycle and coordinate overlap, tighter certified mode-4 support, direct packed analytic operand writes, GPU integer-copy valid-prefix selection, and compact menu highlight storage.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
+      "baselineSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "3c3be7abf3c69e66e77339d67bc924325d94e098",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-ui.mjs.reviewed",
+      "line": 188,
+      "anchor": "function mountControl",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Share immutable AIR source GPU allocation within a UI context; reference-counted retirement and failure isolation.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "e2eec0b4681e3774fdb1345a51fdcdc7e778d5de",
+      "baselineSource": "benchmarks/baselines/control-solid-menu-successor/web-ui.mjs.reviewed"
+    },
+    {
+      "path": "web/control-gpu.mjs",
+      "gitBlob": "8aa58b2dae40b63f3aa2c97661eeef5855e7c8cc",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-gpu.mjs.reviewed",
+      "line": 57,
+      "anchor": "export async function createControlSolidEvaluator",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Bounded binary64 zero-blend simplification and conservative optical lattice support, exact shadow saturation, integer-copy compact transport, independent packed menu quadrature and valid-prefix GPU stage replay. Prepared binary64 geometry and source axes, distance-only shadow evaluation, larger coalesced AIR batches, validated RGBA-only readback, shared solid staging, and ordered GPU-resident optical/appearance button composition. Larger bounded optical batches, contiguous exact transport, signed-zero-preserving axis normals, reusable wrapper stage buffers and matrix coverage axes, shared mounted resource leases, packed foreground rows and integer positive-zero output packing. Exact same-input stage reuse with bounded lifecycle and coordinate overlap, tighter certified mode-4 support, direct packed analytic operand writes, GPU integer-copy valid-prefix selection, and compact menu highlight storage.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "ede15bc5e00eb2f5315b36c63a256b73832a7d1b",
+      "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed"
+    },
+    {
+      "path": "web/presentation.mjs",
+      "gitBlob": "c1068e2f8976ba1544998007f34fe50acc0bff2e",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-presentation.mjs.reviewed",
+      "line": 51,
+      "anchor": "export function createFramePresenter",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "e0c15308e1f69b8d9097d167595288b6342063ad",
+      "baselineSource": "benchmarks/baselines/turnkey-zoom-successor/web-presentation.mjs.reviewed"
+    },
+    {
+      "path": "web/api-core.mjs",
+      "gitBlob": "d6de5e1eda13dc473f1760ab0e772fe35964f700",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.reviewed",
+      "line": 1226,
+      "anchor": "export async function renderAirUnionFrame",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Exact saturated-shadow early-return elision with source guard and larger bounded typed batches including menu quadrature. Bounded binary64 zero-blend simplification and conservative optical lattice support, exact shadow saturation, integer-copy compact transport, independent packed menu quadrature and valid-prefix GPU stage replay. Prepared binary64 geometry and source axes, distance-only shadow evaluation, larger coalesced AIR batches, validated RGBA-only readback, shared solid staging, and ordered GPU-resident optical/appearance button composition. Larger bounded optical batches, contiguous exact transport, signed-zero-preserving axis normals, reusable wrapper stage buffers and matrix coverage axes, shared mounted resource leases, packed foreground rows and integer positive-zero output packing. Exact same-input stage reuse with bounded lifecycle and coordinate overlap, tighter certified mode-4 support, direct packed analytic operand writes, GPU integer-copy valid-prefix selection, and compact menu highlight storage.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "51dacef27eb858dd502eac56e6fc524667f52025",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.prior"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "gitBlob": "b34d3b0c8b1800768bbefcd85e1b5de54832ef44",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.reviewed",
+      "line": 22,
+      "anchor": "export async function createAirOpticsEvaluator",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Exact saturated-shadow early-return elision with source guard and larger bounded typed batches including menu quadrature. Bounded binary64 zero-blend simplification and conservative optical lattice support, exact shadow saturation, integer-copy compact transport, independent packed menu quadrature and valid-prefix GPU stage replay. Prepared binary64 geometry and source axes, distance-only shadow evaluation, larger coalesced AIR batches, validated RGBA-only readback, shared solid staging, and ordered GPU-resident optical/appearance button composition. Larger bounded optical batches, contiguous exact transport, signed-zero-preserving axis normals, reusable wrapper stage buffers and matrix coverage axes, shared mounted resource leases, packed foreground rows and integer positive-zero output packing. Exact same-input stage reuse with bounded lifecycle and coordinate overlap, tighter certified mode-4 support, direct packed analytic operand writes, GPU integer-copy valid-prefix selection, and compact menu highlight storage.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.prior"
+    },
+    {
+      "path": "web/gpu-batch.mjs",
+      "gitBlob": "88118cfe3f03569d2dc490f428637587635fe7c4",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-gpu-batch.mjs.reviewed",
+      "line": 5,
+      "anchor": "export function createBatchExecutor",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-gpu-batch.mjs.prior"
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "gitBlob": "6b536d34b3d6e862f134c0cf74776bdf579e9716",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.reviewed",
+      "line": 6,
+      "anchor": "export async function createNativeAppearanceEvaluator",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.prior"
+    },
+    {
+      "path": "web/shell-native-material.mjs",
+      "gitBlob": "b9b508ab6c2ac6f7e2d5d62cde8fbf6c29c0a440",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-shell-native-material.mjs.reviewed",
+      "line": 52,
+      "anchor": "export function shellSourceFromScene",
+      "classification": "lossless-optimization",
+      "scope": "Hoist exact repeated sparse source mip axis terms; retain binary64 box rectangle integration and original per-channel accumulation order.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-shell-native-material.mjs.prior"
+    },
+    {
+      "path": "web/air-mip-source.mjs",
+      "gitBlob": "24e5493756a0b8d9ddde8b9982000924e2f1d9f0",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-mip-source.mjs.reviewed",
+      "line": 12,
+      "anchor": "export class AirMipSource",
+      "classification": "lossless-optimization",
+      "scope": "Prepare exact level-zero continuous source interpolation axis operands, preserving immutable texels and original binary64 mix order; native source sampling and public methods unchanged.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "68a5b02601277088584644ab9257c8f5f5d18cec",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-mip-source.mjs.prior"
+    }
+  ],
+  "additions": [
+    {
+      "path": "web/control-execution.mjs",
+      "gitBlob": "b6ef0df0afb05727ccaf7fa1b4991b174a402a5c",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-execution.mjs.reviewed",
+      "line": 145,
+      "anchor": "export function createControlExecution",
+      "classification": "portable",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Share immutable AIR source GPU allocation within a UI context; reference-counted retirement and failure isolation. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Bounded binary64 zero-blend simplification and conservative optical lattice support, exact shadow saturation, integer-copy compact transport, independent packed menu quadrature and valid-prefix GPU stage replay. Prepared binary64 geometry and source axes, distance-only shadow evaluation, larger coalesced AIR batches, validated RGBA-only readback, shared solid staging, and ordered GPU-resident optical/appearance button composition. Larger bounded optical batches, contiguous exact transport, signed-zero-preserving axis normals, reusable wrapper stage buffers and matrix coverage axes, shared mounted resource leases, packed foreground rows and integer positive-zero output packing. Exact same-input stage reuse with bounded lifecycle and coordinate overlap, tighter certified mode-4 support, direct packed analytic operand writes, GPU integer-copy valid-prefix selection, and compact menu highlight storage.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md"
+    }
+  ]
+}

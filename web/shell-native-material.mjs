@@ -1,7 +1,7 @@
 // Target 25F80/M2 source-bound native material bindings. See evidence/qualification/shell-materials/receipt.json.
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
-import {ContinuousScene} from "./sampling.mjs";
+import {ContinuousScene,axisTerms} from "./sampling.mjs";
 import {vibrantColorMatrix} from "./native-appearance.mjs";
 const CAPTURED=Object.freeze({
  "notification-light": "00002c430000e44100000000000000000000803f00000000000000000000803f000000005ccb483e0000a041000000000000003b0000000000000000000000bb9a9919c2abaaaa3d000000000000807f000080bf000000bf0000803f00000000000000000000807f0000f0415555553d00000000000000c1000000000000807fd13a27b124a47b341faaea392aa47b3421aa26b1123b7b34bb3b4bba14ad333b7cb39d3616ad333b7cb34bba7b3c333bbd3d07b87eaa0000cab0523c83aa0000cbb007b8223e0000000000008fc2f53d003c0000000000000000000000000000003c00000000003c003c000000000000cd34000000000000003c0000003c0000003c000000000000",
@@ -63,10 +63,32 @@ export function shellSourceFromScene(scene){
  while((w>1||h>1)&&levels.length<12){
   w=Math.max(1,Math.floor(w/2));h=Math.max(1,Math.floor(h/2));
   const dx=rect[2]/w,dy=rect[3]/h,values=new Float64Array(w*h*4);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   const c=base.box(rect[0]+(x+.5)*dx,rect[1]+(y+.5)*dy,dx/2,dy/2);
-   // Summation roundoff at an opaque source cannot become invalid alpha.
-   c[3]=Math.max(0,Math.min(1,c[3]));values.set(c,(y*w+x)*4);
+  // Same binary64 box integration; each destination axis repeats across
+  // the other dimension. Hoist only its exact, immutable sparse terms.
+  const ax=dx/2/step[0],ay=dy/2/step[1];
+  if(!Number.isFinite(ax)||!Number.isFinite(ay))throw RangeError("Source lattice coordinates overflow");
+  const terms=(n,count,left,delta,offset,scale,r)=>Array.from({length:count},(_,i)=>{
+   const center=(left+(i+.5)*delta-offset)/scale;
+   if(!Number.isFinite(center))throw RangeError("Source lattice coordinates overflow");
+   return axisTerms(n,center-r,center+r);
+  });
+  if(ax===0&&ay===0){
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const c=base.box(rect[0]+(x+.5)*dx,rect[1]+(y+.5)*dy,dx/2,dy/2);
+    c[3]=Math.max(0,Math.min(1,c[3]));values.set(c,(y*w+x)*4);
+   }
+  }else{
+   const xs=terms(width,w,rect[0],dx,origin[0],step[0],ax),ys=terms(height,h,rect[1],dy,origin[1],step[1],ay);
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const off=(y*w+x)*4;
+    // Identical nested term order, rectangle summation and per-channel
+    // accumulation. Float64Array stores exactly the same Number values.
+    for(const [i,j,wx] of xs[x])for(const [k,l,wy] of ys[y]){
+     const weight=wx*wy;
+     for(let c=0;c<4;c++)values[off+c]+=weight*base.rect(i,j,k,l,c);
+    }
+    values[off+3]=Math.max(0,Math.min(1,values[off+3]));
+   }
   }
   levels.push({width:w,height:h,values});
  }

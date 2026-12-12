@@ -31,10 +31,13 @@ try{
   let adapter=null;
   if(backend==="gpu"){const {createControlSolidEvaluator}=await import("/web/control-gpu.mjs");const g=await createControlSolidEvaluator();adapter=g.adapter;g.dispose();if(native&&(adapter.vendor!=="apple"||adapter.isFallbackAdapter))throw Error("Real Apple GPU required");}
   const scene=new m.ContinuousScene(2,2,[.1,.2,.3,1,.4,.2,.8,.75,.3,.7,.1,1,.8,.5,.1,.5],{origin:[-50,-20],step:[100,100]});
-  let frames=0,words=0;
+  const {controlExecution,createControlExecution}=await import("/web/control-execution.mjs");
+  const session=createControlExecution();let frames=0,words=0;
   async function compare(l,v,options={}){
    const a=await old.renderNativeControlFrame(l,scene,v,{backend,...options}),b=await m.renderNativeControlFrame(l,scene,v,{backend,...options});
-   const x=new Uint32Array(a.buffer),y=new Uint32Array(b.buffer);
+   const warm=await session.frame(()=>m.renderNativeControlFrame(l,scene,v,{backend,...options,[controlExecution]:session}));
+   const x=new Uint32Array(a.buffer),y=new Uint32Array(b.buffer),z=new Uint32Array(warm.buffer);
+   if(y.length!==z.length||y.some((n,j)=>n!==z[j]))throw Error("Mounted resource reuse changed output: "+l.kind);
    if(x.length!==y.length||x.some((n,j)=>n!==y[j]))throw Error("Exact predecessor mismatch: "+l.kind+" "+JSON.stringify(v));
    frames++;words+=y.length;
   }
@@ -50,8 +53,18 @@ try{
    const r=l.regions.menuClip;
    await compare(l,{width:5,height:4,origin:[r[0]+r[2]/2,r[1]+r[3]-2],density:1.25,samples:2});
   }
-  return {backend,native,adapter,frames,words,verification:"exact predecessor float32 words"};
+  // Exercise the foreground/background entry-point transition on a real lifted thumb.
+  const slider=m.advanceNativeControl(m.nativeControlState("slider",{scheme:"dark",value:.5}),"down",0,{position:.5,thumb:true});
+  for(const time of [.05,.1,.205]){
+   const l=m.nativeControlLayout(slider,{rect:[-10,4,90,16],time});
+   if(!l.glass.length)throw Error("Expected lifted optical slider");
+   const v={width:13,height:9,origin:[l.regions.thumb[0],l.regions.thumb[1]],samples:2};
+   const cold=await m.renderNativeControlFrame(l,scene,v,{backend});
+   const warm=await session.frame(()=>m.renderNativeControlFrame(l,scene,v,{backend,[controlExecution]:session}));
+   if(new Uint32Array(cold.buffer).some((n,j)=>n!==new Uint32Array(warm.buffer)[j]))throw Error("Lifted slider reuse parity");
+  }
+  session.dispose();return {backend,native,adapter,frames,words,liftedSliderFrames:3,verification:"exact predecessor float32 words"};
  },{backend,native});
- assert.equal(result.frames,11);assert.equal(result.words,880);
+ assert.equal(result.frames,11);assert.equal(result.words,880);assert.equal(result.liftedSliderFrames,3);
  console.log(JSON.stringify(result));
 }finally{await browser?.close();server.close();}

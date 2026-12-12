@@ -1,0 +1,929 @@
+{
+  "predecessor": "64bdd4b79728cb9d2a1cabc4b804442d2f45b1ae",
+  "scope": "Physical Apple Metal 3, matched alternating warm mounted-resource rendering, full extents, 2x2 supersampling, exact Float32 output comparison. Identical-stage reuse is included; new highlight and changed-source costs are measured separately. Renderer-only timings; not live-site or universal worst-case qualification.",
+  "density1": {
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "sourceSize": [
+      512,
+      288
+    ],
+    "results": [
+      {
+        "kind": "button",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 43200,
+        "priorMS": 14.600000023841858,
+        "candidateMS": 13.900000095367432,
+        "priorMax": 19.600000023841858,
+        "candidateMax": 15.600000023841858,
+        "timings": [
+          [
+            19.600000023841858,
+            13,
+            8.900000095367432,
+            14.600000023841858,
+            14.600000023841858
+          ],
+          [
+            13.900000095367432,
+            15.600000023841858,
+            8.5,
+            12.200000047683716,
+            14.600000023841858
+          ]
+        ]
+      },
+      {
+        "kind": "slider",
+        "phase": "rest",
+        "density": 1,
+        "frames": 5,
+        "words": 537600,
+        "priorMS": 13.699999928474426,
+        "candidateMS": 1,
+        "priorMax": 18.200000047683716,
+        "candidateMax": 1.1999999284744263,
+        "timings": [
+          [
+            18.200000047683716,
+            13,
+            14.700000047683716,
+            13.699999928474426,
+            9.200000047683716
+          ],
+          [
+            1.1999999284744263,
+            1,
+            1,
+            1,
+            0.8999999761581421
+          ]
+        ]
+      },
+      {
+        "kind": "slider",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 621120,
+        "priorMS": 34.59999990463257,
+        "candidateMS": 14.300000071525574,
+        "priorMax": 37.199999928474426,
+        "candidateMax": 28,
+        "timings": [
+          [
+            36,
+            30.5,
+            37.199999928474426,
+            31.799999952316284,
+            34.59999990463257
+          ],
+          [
+            11.600000023841858,
+            13.299999952316284,
+            28,
+            14.300000071525574,
+            16.200000047683716
+          ]
+        ]
+      },
+      {
+        "kind": "segmented",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 57600,
+        "priorMS": 4.799999952316284,
+        "candidateMS": 0.20000004768371582,
+        "priorMax": 10.800000071525574,
+        "candidateMax": 0.2999999523162842,
+        "timings": [
+          [
+            3.8000000715255737,
+            4.5,
+            4.799999952316284,
+            10.300000071525574,
+            10.800000071525574
+          ],
+          [
+            0.2999999523162842,
+            0.2999999523162842,
+            0.20000004768371582,
+            0.10000002384185791,
+            0.19999992847442627
+          ]
+        ]
+      },
+      {
+        "kind": "glass-segmented",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 57600,
+        "priorMS": 22.100000023841858,
+        "candidateMS": 11.399999976158142,
+        "priorMax": 26.700000047683716,
+        "candidateMax": 13.600000023841858,
+        "timings": [
+          [
+            22.100000023841858,
+            15.800000071525574,
+            26.700000047683716,
+            18.299999952316284,
+            25.899999976158142
+          ],
+          [
+            13.600000023841858,
+            8.199999928474426,
+            5.700000047683716,
+            11.399999976158142,
+            13.100000023841858
+          ]
+        ]
+      },
+      {
+        "kind": "toolbar-segmented",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 86400,
+        "priorMS": 24.59999990463257,
+        "candidateMS": 7.5,
+        "priorMax": 25.100000023841858,
+        "candidateMax": 11.100000023841858,
+        "timings": [
+          [
+            24.59999990463257,
+            24.600000023841858,
+            22.600000023841858,
+            25.100000023841858,
+            21.5
+          ],
+          [
+            6.700000047683716,
+            9.899999976158142,
+            11.100000023841858,
+            7.5,
+            7.5
+          ]
+        ]
+      },
+      {
+        "kind": "toggle",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 92984,
+        "priorMS": 15.300000071525574,
+        "candidateMS": 14.5,
+        "priorMax": 19.899999976158142,
+        "candidateMax": 18.399999976158142,
+        "timings": [
+          [
+            13.100000023841858,
+            19.899999976158142,
+            17.200000047683716,
+            12.100000023841858,
+            15.300000071525574
+          ],
+          [
+            12.899999976158142,
+            13.200000047683716,
+            16.299999952316284,
+            18.399999976158142,
+            14.5
+          ]
+        ]
+      },
+      {
+        "kind": "glass-toggle",
+        "phase": "pressed",
+        "density": 1,
+        "frames": 5,
+        "words": 92984,
+        "priorMS": 31.399999976158142,
+        "candidateMS": 27.300000071525574,
+        "priorMax": 41.10000002384186,
+        "candidateMax": 36.199999928474426,
+        "timings": [
+          [
+            24.200000047683716,
+            30.700000047683716,
+            34.09999990463257,
+            31.399999976158142,
+            41.10000002384186
+          ],
+          [
+            15.600000023841858,
+            18.799999952316284,
+            27.300000071525574,
+            27.700000047683716,
+            36.199999928474426
+          ]
+        ]
+      },
+      {
+        "kind": "dropdown",
+        "phase": "rest",
+        "density": 1,
+        "frames": 5,
+        "words": 43200,
+        "priorMS": 9.399999976158142,
+        "candidateMS": 0.10000002384185791,
+        "priorMax": 11.200000047683716,
+        "candidateMax": 0.20000004768371582,
+        "timings": [
+          [
+            11.200000047683716,
+            4.699999928474426,
+            5.700000047683716,
+            9.399999976158142,
+            10.600000023841858
+          ],
+          [
+            0.09999990463256836,
+            0.20000004768371582,
+            0.10000002384185791,
+            0.10000002384185791,
+            0.10000002384185791
+          ]
+        ]
+      },
+      {
+        "kind": "dropdown",
+        "phase": "open",
+        "density": 1,
+        "frames": 5,
+        "words": 198000,
+        "priorMS": 42.5,
+        "candidateMS": 3.299999952316284,
+        "priorMax": 57.800000071525574,
+        "candidateMax": 4.199999928474426,
+        "timings": [
+          [
+            42.5,
+            57.800000071525574,
+            39.699999928474426,
+            38,
+            43.5
+          ],
+          [
+            4,
+            3.299999952316284,
+            3.100000023841858,
+            3.0999999046325684,
+            4.199999928474426
+          ]
+        ]
+      },
+      {
+        "kind": "command-menu",
+        "phase": "rest",
+        "density": 1,
+        "frames": 5,
+        "words": 43200,
+        "priorMS": 10.700000047683716,
+        "candidateMS": 0.10000002384185791,
+        "priorMax": 11,
+        "candidateMax": 0.19999992847442627,
+        "timings": [
+          [
+            11,
+            10.700000047683716,
+            10.799999952316284,
+            10.700000047683716,
+            8.399999976158142
+          ],
+          [
+            0.10000002384185791,
+            0.19999992847442627,
+            0.10000002384185791,
+            0.09999990463256836,
+            0.19999992847442627
+          ]
+        ]
+      },
+      {
+        "kind": "command-menu",
+        "phase": "open",
+        "density": 1,
+        "frames": 5,
+        "words": 198000,
+        "priorMS": 39.10000002384186,
+        "candidateMS": 3.5999999046325684,
+        "priorMax": 40.10000002384186,
+        "candidateMax": 4.300000071525574,
+        "timings": [
+          [
+            39.89999997615814,
+            39.10000002384186,
+            36.300000071525574,
+            40.10000002384186,
+            35.5
+          ],
+          [
+            4.300000071525574,
+            3.5999999046325684,
+            1.9000000953674316,
+            1.7999999523162842,
+            4.200000047683716
+          ]
+        ]
+      }
+    ]
+  },
+  "density2": {
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "sourceSize": [
+      512,
+      288
+    ],
+    "results": [
+      {
+        "kind": "button",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 103680,
+        "priorMS": 27.699999928474426,
+        "candidateMS": 25.100000023841858,
+        "priorMax": 33.59999990463257,
+        "candidateMax": 29.600000023841858,
+        "timings": [
+          [
+            27.699999928474426,
+            33.59999990463257,
+            20.600000023841858
+          ],
+          [
+            29.600000023841858,
+            25.100000023841858,
+            18.100000023841858
+          ]
+        ]
+      },
+      {
+        "kind": "slider",
+        "phase": "rest",
+        "density": 2,
+        "frames": 3,
+        "words": 1290240,
+        "priorMS": 26.899999976158142,
+        "candidateMS": 3.399999976158142,
+        "priorMax": 28.399999976158142,
+        "candidateMax": 3.8000000715255737,
+        "timings": [
+          [
+            26.899999976158142,
+            28.399999976158142,
+            25.700000047683716
+          ],
+          [
+            3.8000000715255737,
+            3.399999976158142,
+            3.399999976158142
+          ]
+        ]
+      },
+      {
+        "kind": "slider",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 1420800,
+        "priorMS": 97.39999997615814,
+        "candidateMS": 47.199999928474426,
+        "priorMax": 107.80000007152557,
+        "candidateMax": 48.5,
+        "timings": [
+          [
+            97.39999997615814,
+            107.80000007152557,
+            97.10000002384186
+          ],
+          [
+            47.199999928474426,
+            48.5,
+            45
+          ]
+        ]
+      },
+      {
+        "kind": "segmented",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 138240,
+        "priorMS": 9,
+        "candidateMS": 0.5,
+        "priorMax": 12,
+        "candidateMax": 0.5,
+        "timings": [
+          [
+            9,
+            12,
+            5
+          ],
+          [
+            0.5,
+            0.40000009536743164,
+            0.5
+          ]
+        ]
+      },
+      {
+        "kind": "glass-segmented",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 138240,
+        "priorMS": 30.09999990463257,
+        "candidateMS": 14.299999952316284,
+        "priorMax": 33.700000047683716,
+        "candidateMax": 26,
+        "timings": [
+          [
+            30.09999990463257,
+            23.399999976158142,
+            33.700000047683716
+          ],
+          [
+            26,
+            11.399999976158142,
+            14.299999952316284
+          ]
+        ]
+      },
+      {
+        "kind": "toolbar-segmented",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 207360,
+        "priorMS": 30.299999952316284,
+        "candidateMS": 10.600000023841858,
+        "priorMax": 36.10000002384186,
+        "candidateMax": 11,
+        "timings": [
+          [
+            36.10000002384186,
+            28.59999990463257,
+            30.299999952316284
+          ],
+          [
+            11,
+            8.200000047683716,
+            10.600000023841858
+          ]
+        ]
+      },
+      {
+        "kind": "toggle",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 187216,
+        "priorMS": 31.899999976158142,
+        "candidateMS": 32.5,
+        "priorMax": 34.699999928474426,
+        "candidateMax": 32.699999928474426,
+        "timings": [
+          [
+            27.600000023841858,
+            34.699999928474426,
+            31.899999976158142
+          ],
+          [
+            32.699999928474426,
+            31.5,
+            32.5
+          ]
+        ]
+      },
+      {
+        "kind": "glass-toggle",
+        "phase": "pressed",
+        "density": 2,
+        "frames": 3,
+        "words": 187216,
+        "priorMS": 63.5,
+        "candidateMS": 48.199999928474426,
+        "priorMax": 66.89999997615814,
+        "candidateMax": 52,
+        "timings": [
+          [
+            63.5,
+            57.89999997615814,
+            66.89999997615814
+          ],
+          [
+            52,
+            42.300000071525574,
+            48.199999928474426
+          ]
+        ]
+      },
+      {
+        "kind": "dropdown",
+        "phase": "rest",
+        "density": 2,
+        "frames": 3,
+        "words": 103680,
+        "priorMS": 11.5,
+        "candidateMS": 0.2999999523162842,
+        "priorMax": 11.5,
+        "candidateMax": 0.30000007152557373,
+        "timings": [
+          [
+            10.699999928474426,
+            11.5,
+            11.5
+          ],
+          [
+            0.30000007152557373,
+            0.2999999523162842,
+            0.2999999523162842
+          ]
+        ]
+      },
+      {
+        "kind": "dropdown",
+        "phase": "open",
+        "density": 2,
+        "frames": 3,
+        "words": 475200,
+        "priorMS": 159.09999990463257,
+        "candidateMS": 11.399999976158142,
+        "priorMax": 173.10000002384186,
+        "candidateMax": 12.200000047683716,
+        "timings": [
+          [
+            159.09999990463257,
+            158.39999997615814,
+            173.10000002384186
+          ],
+          [
+            12.200000047683716,
+            9.799999952316284,
+            11.399999976158142
+          ]
+        ]
+      },
+      {
+        "kind": "command-menu",
+        "phase": "rest",
+        "density": 2,
+        "frames": 3,
+        "words": 103680,
+        "priorMS": 8.699999928474426,
+        "candidateMS": 0.3999999761581421,
+        "priorMax": 11.799999952316284,
+        "candidateMax": 0.3999999761581421,
+        "timings": [
+          [
+            5.600000023841858,
+            11.799999952316284,
+            8.699999928474426
+          ],
+          [
+            0.3999999761581421,
+            0.3999999761581421,
+            0.3999999761581421
+          ]
+        ]
+      },
+      {
+        "kind": "command-menu",
+        "phase": "open",
+        "density": 2,
+        "frames": 3,
+        "words": 475200,
+        "priorMS": 151.40000009536743,
+        "candidateMS": 11.900000095367432,
+        "priorMax": 156.5,
+        "candidateMax": 13,
+        "timings": [
+          [
+            148.89999997615814,
+            151.40000009536743,
+            156.5
+          ],
+          [
+            11,
+            11.900000095367432,
+            13
+          ]
+        ]
+      }
+    ]
+  },
+  "retinaTransitions": {
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "sourceSize": [
+      512,
+      288
+    ],
+    "results": [
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 0,
+        "label": "new-highlight",
+        "words": 158400,
+        "candidateMS": 13.600000023841858
+      },
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 1,
+        "label": "new-highlight",
+        "words": 158400,
+        "candidateMS": 123
+      },
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 2,
+        "label": "new-highlight",
+        "words": 158400,
+        "candidateMS": 139.89999997615814
+      },
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 3,
+        "label": "revisited-highlight",
+        "words": 158400,
+        "candidateMS": 8.699999928474426
+      },
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 4,
+        "label": "revisited-highlight",
+        "words": 158400,
+        "candidateMS": 7
+      },
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 5,
+        "label": "changed-source",
+        "words": 158400,
+        "candidateMS": 191.79999995231628
+      },
+      {
+        "kind": "dropdown",
+        "density": 2,
+        "step": 6,
+        "label": "restored-source",
+        "words": 158400,
+        "candidateMS": 197.70000004768372
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 0,
+        "label": "new-highlight",
+        "words": 158400,
+        "candidateMS": 9.5
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 1,
+        "label": "new-highlight",
+        "words": 158400,
+        "candidateMS": 159.5
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 2,
+        "label": "new-highlight",
+        "words": 158400,
+        "candidateMS": 107.70000004768372
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 3,
+        "label": "revisited-highlight",
+        "words": 158400,
+        "candidateMS": 12.899999976158142
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 4,
+        "label": "revisited-highlight",
+        "words": 158400,
+        "candidateMS": 9.399999976158142
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 5,
+        "label": "changed-source",
+        "words": 158400,
+        "candidateMS": 225.60000002384186
+      },
+      {
+        "kind": "command-menu",
+        "density": 2,
+        "step": 6,
+        "label": "restored-source",
+        "words": 158400,
+        "candidateMS": 163.60000002384186
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 0,
+        "label": "changing-pose",
+        "words": 58088,
+        "candidateMS": 51.299999952316284
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 1,
+        "label": "changing-pose",
+        "words": 61160,
+        "candidateMS": 55.5
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 2,
+        "label": "changing-pose",
+        "words": 67968,
+        "candidateMS": 52.5
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 3,
+        "label": "changing-pose",
+        "words": 80896,
+        "candidateMS": 61.39999997615814
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 4,
+        "label": "changing-pose",
+        "words": 97440,
+        "candidateMS": 126.60000002384186
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 5,
+        "label": "changed-source",
+        "words": 113088,
+        "candidateMS": 117.20000004768372
+      },
+      {
+        "kind": "glass-toggle",
+        "density": 2,
+        "step": 6,
+        "label": "restored-source",
+        "words": 123872,
+        "candidateMS": 157.5
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 0,
+        "label": "changing-pose",
+        "words": 445440,
+        "candidateMS": 81.40000009536743
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 1,
+        "label": "changing-pose",
+        "words": 474240,
+        "candidateMS": 65
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 2,
+        "label": "changing-pose",
+        "words": 501120,
+        "candidateMS": 56.60000002384186
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 3,
+        "label": "changing-pose",
+        "words": 522240,
+        "candidateMS": 63.199999928474426
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 4,
+        "label": "changing-pose",
+        "words": 531840,
+        "candidateMS": 73.39999997615814
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 5,
+        "label": "changed-source",
+        "words": 539520,
+        "candidateMS": 85.29999995231628
+      },
+      {
+        "kind": "slider",
+        "density": 2,
+        "step": 6,
+        "label": "restored-source",
+        "words": 539520,
+        "candidateMS": 85.70000004768372
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 0,
+        "label": "changing-pose",
+        "words": 34560,
+        "candidateMS": 25.600000023841858
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 1,
+        "label": "changing-pose",
+        "words": 34560,
+        "candidateMS": 25.299999952316284
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 2,
+        "label": "changing-pose",
+        "words": 34560,
+        "candidateMS": 25.299999952316284
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 3,
+        "label": "changing-pose",
+        "words": 34560,
+        "candidateMS": 26.5
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 4,
+        "label": "changing-pose",
+        "words": 34560,
+        "candidateMS": 20.699999928474426
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 5,
+        "label": "changed-source",
+        "words": 34560,
+        "candidateMS": 43.5
+      },
+      {
+        "kind": "button",
+        "density": 2,
+        "step": 6,
+        "label": "restored-source",
+        "words": 34560,
+        "candidateMS": 42.60000002384186
+      }
+    ]
+  },
+  "mountedUI": {
+    "frames": 137,
+    "channels": 1139636,
+    "exact": true
+  },
+  "executionUnitTests": 19
+}

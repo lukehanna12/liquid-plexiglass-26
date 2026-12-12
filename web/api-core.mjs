@@ -22,6 +22,7 @@ export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 export {evaluateAirForeground,validateAirForeground,decodeAirForegroundUniforms} from "./air-foreground.mjs";
 export {AirMipSource};
 import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
+import {controlExecution,controlOpticalField,controlAirRows,controlAirSidecar,controlAirDiscardScale,controlOpticalOutside,controlOpticalGrid,controlOpticalDistance,prepareControlOpticalAxes,controlAirPaintRows,controlAirPaintPlan,controlExactKey,controlAirMemo} from "./control-execution.mjs";
 export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
@@ -1222,7 +1223,7 @@ export function renderAirFrame(surface,source,uniforms,viewport,options){
  }
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null,[controlExecution]:execution=null,[controlAirSidecar]:sidecar=null,[controlAirPaintPlan]:paint=null,[controlAirMemo]:memoAllowed=false}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
@@ -1250,9 +1251,11 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  if(backend==="gpu"&&!useGPU)throw new WebGPUUnavailableError();
  const out=new Float32Array(width*height*4),count=samples*samples;
  let gpu=null;
- if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+ if(useGPU)try{gpu=await (execution?execution.get("air",source,()=>createAirOpticsEvaluator(source,{reuse:true})):createAirOpticsEvaluator(source));}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
 
- const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
+ const sidecarJob=sidecar&&execution?Promise.resolve().then(()=>sidecar(gpu)).then(value=>({value}),error=>({error})):null;
+ const sidecarResult=async()=>{if(!sidecarJob)return {};const r=await sidecarJob;if("error" in r)throw r.error;return {sidecar:r.value};};
+ const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?execution&&!group[0].path?controlOpticalField(group[0],x,y,field):field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
  const appearance=(c,p,x,y)=>{
   if(!p.coverage||!tintLayers.length)return c;
   for(const t of tintLayers)c=projectContainerTint(c,unionField(t.members,x,y,spacing,plan.budget).distance,t.matrix);
@@ -1262,6 +1265,71 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
  const flush=async()=>{if(!batch.length)return;const results=rawBinding===null?await gpu.evaluate(batch,uniforms,bleed):await gpu.evaluateBinding(batch,rawBinding.bytes,rawBinding.route);results.forEach((r,i)=>accumulate(indices[i],appearance(r.rgba,batch[i],...positions[i])));batch=[];indices=[];positions=[];};
  try{
+  // Mounted generated controls consume only normalized RGBA. The canonical
+  // coordinates and binary64 field are unchanged; pack point lanes directly.
+  if(execution&&gpu&&typeof gpu[controlAirRows]==="function"&&group.length===1&&!group[0].path&&!mapping&&!tintLayers.length&&rawBinding===null&&samples===1){
+   const size=width*height,surface=group[0];
+   if(paint&&typeof gpu[controlAirPaintRows]==="function"&&size<=16384){
+    const rows=new Float32Array(size*20),xs=Float64Array.from({length:width},(_,i)=>origin[0]+(i+.5)/rate),ys=Float64Array.from({length:height},(_,i)=>origin[1]+(i+.5)/rate);
+    const axes=prepareControlOpticalAxes(surface,xs,ys,field),offsetAxes=shadowOffset[0]===0&&shadowOffset[1]===0?axes:prepareControlOpticalAxes(surface,xs.map(x=>x+shadowOffset[0]),ys.map(y=>y+shadowOffset[1]),field);
+    const fill=paint.prepare(xs,ys);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+     const i=y*width+x,px=xs[x],py=ys[y],off=i*20;
+     let d;
+     if(axes)d=axes.write(x,y,rows,off+2);
+     else{const g=geometry(px,py),normal=g.opticalNormal??g.gradient??[0,0];d=g.distance;rows[off+2]=normal[0];rows[off+3]=normal[1];}
+     const sd=shadowOffset[0]===0&&shadowOffset[1]===0?d:offsetAxes?offsetAxes.distance(x,y):controlOpticalDistance(surface,px+shadowOffset[0],py+shadowOffset[1],field);
+     rows[off]=(px-left)/w;rows[off+1]=(py-top)/h;rows[off+4]=d;rows[off+5]=sd;rows[off+6]=Number(d<=0);rows[off+7]=1;
+     fill(i,x,y,px,py,rows,off+8);
+    }
+    const rgba=await gpu[controlAirPaintRows](rows,uniforms,bleed,paint.templates);
+    return {rgba,backend:"gpu",precision:plan,painted:true,...await sidecarResult()};
+   }
+   const computePlane=async(overlap=null)=>{
+   const discardScale=gpu[controlAirDiscardScale]?.(uniforms,bleed)??0;
+   const threshold=discardScale?2.25/discardScale:Infinity;
+   const face=discardScale?controlOpticalGrid(surface,view):null,shadow=discardScale?controlOpticalGrid(surface,view,threshold,shadowOffset):null;
+   // Both coordinate axes are monotone, so finite Float32 endpoint UVs
+   // admit every intermediate coordinate, including omitted positive zeros.
+   for(const u of [(origin[0]+.5/rate-left)/w,(origin[0]+(width-.5)/rate-left)/w,(origin[1]+.5/rate-top)/h,(origin[1]+(height-.5)/rate-top)/h])if(!Number.isFinite(Math.fround(u)))throw RangeError("AIR f32 transport domain");
+   const capacity=Math.min(size,32768),rows=new Float32Array(capacity*8),indices=new Uint32Array(capacity);
+   let used=0;
+   const flushPacked=async()=>{
+    if(!used)return;
+    const rgba=await gpu[controlAirRows](rows.subarray(0,used*8),uniforms,bleed);
+    for(let j=0;j<used;j++)for(let c=0;c<4;c++)out[indices[j]*4+c]+=rgba[j*4+c];
+    used=0;
+   };
+   const bounded=face&&shadow;
+   const xs=Float64Array.from({length:width},(_,i)=>origin[0]+(i+.5)/rate),ys=Float64Array.from({length:height},(_,i)=>origin[1]+(i+.5)/rate);
+   const axes=prepareControlOpticalAxes(surface,xs,ys,field);
+   const offsetAxes=shadowOffset[0]===0&&shadowOffset[1]===0?axes:prepareControlOpticalAxes(surface,xs.map(x=>x+shadowOffset[0]),ys.map(y=>y+shadowOffset[1]),field);
+   const y0=bounded?Math.min(face[1],shadow[1]):0,y1=bounded?Math.max(face[3],shadow[3]):height;
+   for(let y=y0;y<y1;y++){
+    const fy=bounded&&y>=face[1]&&y<face[3],sy=bounded&&y>=shadow[1]&&y<shadow[3];
+    if(bounded&&!fy&&!sy)continue;
+    const x0=bounded?Math.min(fy?face[0]:width,sy?shadow[0]:width):0,x1=bounded?Math.max(fy?face[2]:0,sy?shadow[2]:0):width;
+    const py=ys[y],v=(py-top)/h;
+    for(let x=x0;x<x1;x++){
+     if(overlap&&y>=overlap[1]&&y<overlap[3]&&x>=overlap[0]&&x<overlap[2])continue;
+     if(bounded&&!(fy&&x>=face[0]&&x<face[2])&&!(sy&&x>=shadow[0]&&x<shadow[2]))continue;
+     const i=y*width+x,px=xs[x],u=(px-left)/w;
+     if(!bounded&&discardScale&&controlOpticalOutside(surface,px,py)&&controlOpticalOutside(surface,px+shadowOffset[0],py+shadowOffset[1],threshold))continue;
+     const off=used*8;let d;
+     if(axes)d=axes.write(x,y,rows,off+2);
+     else{const g=geometry(px,py),normal=g.opticalNormal??g.gradient??[0,0];d=g.distance;rows[off+2]=normal[0];rows[off+3]=normal[1];}
+     const sd=shadowOffset[0]===0&&shadowOffset[1]===0?d:offsetAxes?offsetAxes.distance(x,y):controlOpticalDistance(surface,px+shadowOffset[0],py+shadowOffset[1],field);
+     rows[off]=u;rows[off+1]=v;rows[off+4]=d;rows[off+5]=sd;rows[off+6]=Number(d<=0);rows[off+7]=1;indices[used++]=i;
+     if(used===capacity)await flushPacked();
+    }
+   }
+   await flushPacked();
+   return out;
+   };
+   const key=memoAllowed&&surface.geometry.nativeMode===4&&surface.geometry.renderMode!==6?controlExactKey([surface.rect,surface.geometry,sourceRect,shadowOffset,uniforms,bleed]):null;
+   const rgba=key===null?await computePlane():await execution.memoOpticalPlane(gpu,key,view,out,computePlane);
+   return {rgba,backend:"gpu",precision:plan,...await sidecarResult()};
+  }
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
    const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,uv=[(px-left)/w,(py-top)/h];
    let p;
@@ -1277,8 +1345,8 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
    else accumulate(i,appearance(evaluateAirBackground(p,uniforms,(uv,lod)=>source.sample(uv,lod),bleed).rgba,p,px,py));
   }
   if(gpu)await flush();
-  return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};
- }finally{gpu?.dispose();}
+  return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan,...await sidecarResult()};
+ }finally{if(sidecarJob)await sidecarJob;if(!execution)gpu?.dispose();}
 }
 
 /** Portable source-over composition at each final subsample, not native z-order inference. */
