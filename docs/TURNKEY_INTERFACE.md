@@ -80,13 +80,21 @@ The wrapper does not change native evidence or research closure.
 
 Run npm run check:types, npm run check:package, node --test
 tests/turnkey-interface.test.mjs tests/presentation.test.mjs, and
-node scripts/check-ui-browser.mjs (Playwright Chromium installed).
+node scripts/check-ui-browser.mjs and LP_UI_BACKEND=gpu node\nscripts/check-ui-browser.mjs (Playwright Chromium installed). Both browser\nroutes are mandatory in the portable CI lane.
 The inventory test fails when NativeControlKind changes without corresponding
 adapter coverage. Existing source-review baselines remain intact and the
 additive successor binds exact changed and added files. Future new component
 families require explicit adapter admission and tests; improvements to
 existing canonical operations need no duplicated implementation.
 
-The browser test covers the CPU presentation route, keyboard interactions,
-identical-scene invalidation, byte-exact button canvas comparison, and
-disposal. It is not a native visual comparison or full GPU qualification.
+The browser test covers CPU and WebGPU presentation, keyboard interactions,
+identical-scene invalidation, disposal, and exact same-backend canvas
+comparisons across controls, shell routes, unions, containers, transitions,
+window activation, generic frames, and host-resolved clock glyphs. Run
+LP_NATIVE=1 LP_UI_BACKEND=gpu node scripts/check-ui-browser.mjs on Apple
+silicon for a hardware-only run. The retained Apple Metal 3 witness compares
+24 tiles / 410,400 RGBA channel bytes across 22 mounted cases. These are
+same-backend presentation comparisons, not native framebuffer equivalence.
+Timings in evidence/qualification/turnkey-interface/apple-metal3.json are
+observed single-run end-to-end milliseconds, not latency guarantees or
+proof that all routes achieve display-refresh throughput.

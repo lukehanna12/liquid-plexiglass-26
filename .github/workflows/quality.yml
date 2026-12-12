@@ -21,6 +21,9 @@ jobs:
       - run: npm run check:types
       - run: npm test
       - run: python3 scripts/check-ci-coverage.py
+      - run: npx playwright install chromium
+      - run: node scripts/check-ui-browser.mjs
+      - run: LP_UI_BACKEND=gpu node scripts/check-ui-browser.mjs
 
   portable-evidence-geometry:
     runs-on: ubuntu-24.04
@@ -528,7 +531,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare webgpu (feedback-container-transfer)
@@ -567,7 +570,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare background-webgpu (spatial, 0, 3)
@@ -606,7 +609,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare background-webgpu (constant, 0, 2, --constant)
@@ -645,7 +648,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare background-webgpu (spatial, 1, 3)
@@ -684,7 +687,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare background-webgpu (spatial, 2, 3)
@@ -723,7 +726,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare webgpu (geometry-specialization)
@@ -778,7 +781,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare background-webgpu (constant, 1, 2, --constant)
@@ -817,7 +820,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (4)
@@ -899,7 +902,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (0)
@@ -992,7 +995,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 0)
@@ -1064,7 +1067,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (5)
@@ -1160,7 +1163,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 3)
@@ -1270,7 +1273,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (6)
@@ -1381,7 +1384,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (1)
@@ -1486,7 +1489,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 4)
@@ -1598,7 +1601,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 1)
@@ -1705,7 +1708,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 6)
@@ -1814,7 +1817,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (2)
@@ -1914,7 +1917,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (7)
@@ -1998,7 +2001,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 5)
@@ -2111,7 +2114,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 2)
@@ -2230,7 +2233,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 6)
@@ -2353,7 +2356,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 7)
@@ -2425,7 +2428,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 0)
@@ -2530,7 +2533,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 2)
@@ -2607,7 +2610,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 1)
@@ -2679,7 +2682,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare spatial-frame-webgpu (3)
@@ -2783,7 +2786,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 3)
@@ -2855,7 +2858,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (baseline, 4)
@@ -2927,7 +2930,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         id: shared_ready
       - name: Prepare temporal-integration-webgpu (strengthening, 5)

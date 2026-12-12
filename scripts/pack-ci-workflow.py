@@ -191,7 +191,7 @@ def build():
                 out.extend(["    env:",'      LP_CI_GPU_SESSION: "1"'])
             out.extend(["    steps:","      - uses: actions/checkout@v4"])
             if kind == "gpu":
-                out.extend(["      - uses: actions/setup-node@v4","        with:","          node-version: 22","      - run: npm ci --ignore-scripts","      - run: npx playwright install --with-deps chromium"])
+                out.extend(["      - uses: actions/setup-node@v4","        with:","          node-version: 22","      - run: npm ci --ignore-scripts","      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium"])
             out.extend(["      - run: test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"","        id: shared_ready"])
             for n, task in enumerate(lane):
                 out.extend(task_steps(task,n))

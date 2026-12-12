@@ -1,0 +1,166 @@
+{
+  "browser": "passed",
+  "backend": "gpu",
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "components": [
+    "button",
+    "segmented",
+    "glass-segmented",
+    "toolbar-segmented",
+    "slider",
+    "dropdown",
+    "toggle",
+    "glass-toggle",
+    "command-menu",
+    "glass",
+    "glass",
+    "glass",
+    "glass",
+    "widget",
+    "dock",
+    "window",
+    "notification",
+    "apps",
+    "shell",
+    "frame",
+    "clock",
+    "clock"
+  ],
+  "timings": [
+    {
+      "kind": "button",
+      "initialMS": 354,
+      "interactionMS": 2.100000023841858,
+      "directMS": 47.699999928474426
+    },
+    {
+      "kind": "segmented",
+      "initialMS": 35.10000002384186,
+      "interactionMS": 33,
+      "directMS": 18.100000023841858
+    },
+    {
+      "kind": "glass-segmented",
+      "initialMS": 146.70000004768372,
+      "interactionMS": 116.69999992847443,
+      "directMS": 109.80000007152557
+    },
+    {
+      "kind": "toolbar-segmented",
+      "initialMS": 57.699999928474426,
+      "interactionMS": 66.80000007152557,
+      "directMS": 51.09999990463257
+    },
+    {
+      "kind": "slider",
+      "initialMS": 33.699999928474426,
+      "interactionMS": 31.40000009536743,
+      "directMS": 18.5
+    },
+    {
+      "kind": "dropdown",
+      "initialMS": 48,
+      "interactionMS": 0.6000000238418579,
+      "directMS": 25.5
+    },
+    {
+      "kind": "toggle",
+      "initialMS": 23.699999928474426,
+      "interactionMS": 34.200000047683716,
+      "directMS": 17.200000047683716
+    },
+    {
+      "kind": "glass-toggle",
+      "initialMS": 139.30000007152557,
+      "interactionMS": 116.69999992847443,
+      "directMS": 102.70000004768372
+    },
+    {
+      "kind": "command-menu",
+      "initialMS": 21.899999976158142,
+      "interactionMS": 0.6000000238418579,
+      "directMS": 17.199999928474426
+    },
+    {
+      "kind": "glass",
+      "initialMS": 42.199999928474426,
+      "directMS": 16.600000023841858
+    },
+    {
+      "kind": "glass",
+      "initialMS": 24.100000023841858,
+      "directMS": 20.399999976158142
+    },
+    {
+      "kind": "glass",
+      "initialMS": 29.899999976158142,
+      "directMS": 16.600000023841858
+    },
+    {
+      "kind": "glass",
+      "initialMS": 32.10000002384186,
+      "directMS": 17.5
+    },
+    {
+      "kind": "widget",
+      "initialMS": 42.199999928474426,
+      "directMS": 26.399999976158142
+    },
+    {
+      "kind": "dock",
+      "initialMS": 65,
+      "directMS": 26
+    },
+    {
+      "kind": "window",
+      "initialMS": 48.39999997615814,
+      "directMS": 25.600000023841858
+    },
+    {
+      "kind": "notification",
+      "initialMS": 332,
+      "directMS": 44.200000047683716
+    },
+    {
+      "kind": "apps",
+      "initialMS": 921.2999999523163,
+      "directMS": 638.5
+    },
+    {
+      "kind": "shell",
+      "initialMS": 36.39999997615814,
+      "directMS": 27
+    },
+    {
+      "kind": "frame",
+      "initialMS": 48.799999952316284,
+      "directMS": 25.300000071525574
+    },
+    {
+      "kind": "clock",
+      "initialMS": 7.600000023841858,
+      "directMS": 1.2000000476837158
+    },
+    {
+      "kind": "clock",
+      "initialMS": 56.199999928474426,
+      "directMS": 26.300000071525574
+    }
+  ],
+  "comparison": {
+    "frames": 24,
+    "channels": 410400
+  },
+  "pixels": "byte-exact versus same backend canonical renderer",
+  "sameScene": "no redraw",
+  "disposal": "passed",
+  "runtimeCommit": "9d21926abc9761802f75c9415421a23ee1bebd7c",
+  "testSHA256": "ad19e83fafb70db743a86a2c25be16506c838ae94dfd163109b6372685db8586",
+  "scope": "Mounted browser presentation versus canonical renderer using identical backend, scene and destination samples; not native compositor equivalence or a throughput threshold.",
+  "platform": "26.5.1"
+}

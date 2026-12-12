@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const liveRead=p=>readFile(new URL(p,root));
+const actualRead=p=>readFile(new URL(p,root));
+const turnkey=JSON.parse(await actualRead("evidence/turnkey-interface-successor.json"));
+const turnkeyChanges=new Map(turnkey.changes.map(r=>[r.path,r]));
+const liveRead=p=>actualRead(turnkeyChanges.get(p)?.baselineSource??p);
 const portableHost=JSON.parse(await liveRead("evidence/portable-host-successor.json"));
 const hostChanges=new Map(portableHost.changes.map(r=>[r.path,r]));
 const rawRead=p=>liveRead(hostChanges.get(p)?.baselineSource??p);
@@ -26,6 +29,25 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("turnkey successor covers exactly the new host modules and reviewed updates",async()=>{
+ assert.equal(turnkey.parent,"aa9499d1301a39f6a9083a826bb95616905337e2");
+ assert.equal(turnkey.previousReview,"evidence/portable-host-successor.json");
+ assert.equal(turnkeyChanges.size,turnkey.changes.length);
+ assert.deepEqual([...turnkeyChanges.keys()].sort(),["package.json","types/index.d.mts","web/index.mjs","web/native-controls.mjs","web/presentation.mjs"]);
+ assert.deepEqual(turnkey.additions.map(r=>r.path).sort(),["types/ui.d.mts","web/ui.mjs"]);
+ const previous=await json("evidence/source-provenance.json");
+ const history=[...previous.modules,...(await json("evidence/control-successor.json")).additions,...portableHost.additions];
+ for(const r of [...turnkey.changes,...turnkey.additions]){
+  const bytes=await actualRead(r.path),lines=bytes.toString("utf8").split("\n");
+  assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await actualRead(r.reviewedSource),r.path);
+  assert.ok(r.anchor&&lines[r.line-1].includes(r.anchor),r.path);
+  assert.ok(r.scope.length>40,r.path);await access(new URL(r.evidence,root));
+  assert.equal(r.classification,r.baselineSource?"maintenance":"portable");
+  assert.equal(history.some(m=>m.path===r.path),!!r.baselineSource,r.path);
+  if(r.baselineSource)assert.equal(blob(await actualRead(r.baselineSource)),r.priorGitBlob,r.path);
+ }
+});
 test("portable host successor admits exact reviewed additive API and preserves preceding reviews",async()=>{
  assert.equal(portableHost.parent,"e079e8544be1dd94803c40686a2be7308331edef");
  assert.equal(portableHost.previousReview,"evidence/control-menu-successor.json");
@@ -117,7 +139,7 @@ test("all runtime modules and typed entrypoints have exact source-bound assumpti
  for(const r of changes.values())assert.ok(p.modules.some(m=>m.path===r.path),r.path);
  for(const r of added.values())assert.ok(!p.modules.some(m=>m.path===r.path),r.path);
  const expected=["Cargo.toml","Cargo.lock","package.json","extensions.json",...await runtimeFiles(fileURLToPath(root),["web","rust","demo","types"])];
- assert.deepEqual([...p.modules,...successor.additions,...portableHost.additions].map(x=>x.path).sort(),expected.sort());
+ assert.deepEqual([...p.modules,...successor.additions,...portableHost.additions,...turnkey.additions].map(x=>x.path).sort(),expected.sort());
  for(const m of p.modules){
   const bytes=await read(changes.get(m.path)?.baselineSource??m.path),lines=bytes.toString("utf8").split("\n");
   assert.equal(blob(bytes),m.gitBlob,m.path);
