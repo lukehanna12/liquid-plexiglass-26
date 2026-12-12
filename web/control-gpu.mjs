@@ -32,11 +32,11 @@ export async function createControlSolidEvaluator({reuse=false}={}){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
  const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./control-solids.wgsl",import.meta.url));if(!response.ok)throw Error("Control shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,idle=null;
+ const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,idle=[];
  const listener=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",listener);device.lost.then(()=>lost=true);
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Control GPU unavailable");};
  const release=s=>{if(s)for(const b of s.buffers)b.destroy();};
- const dispose=()=>{if(!disposed){disposed=true;release(idle);idle=null;device.removeEventListener("uncapturederror",listener);device.destroy();}};
+ const dispose=()=>{if(!disposed){disposed=true;idle.forEach(release);idle=[];device.removeEventListener("uncapturederror",listener);device.destroy();}};
  try{
   const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
@@ -46,28 +46,28 @@ export async function createControlSolidEvaluator({reuse=false}={}){
     if(!layers.length)return plane;
     const data=new Float32Array(layers.length*12);
     layers.forEach((l,i)=>data.set([l.rect[0]-origin[0],l.rect[1]-origin[1],l.rect[2],l.rect[3],...l.color,l.radius,l.opacity,l.shadowSigma??0,0],i*12));
-    const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize);
+    const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize),combined=reuse&&size+size/4<=device.limits.maxBufferSize;
     if(!data.every(Number.isFinite)||size>limit||data.byteLength>limit||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)throw RangeError("Control GPU transport exhausted");
     const head=new ArrayBuffer(16),dv=new DataView(head);dv.setUint32(0,width,true);dv.setUint32(4,height,true);dv.setUint32(8,layers.length,true);dv.setFloat32(12,1/rate,true);
-    let scratch=idle,ok=false;idle=null;
-    if(scratch&&(scratch.size!==size||scratch.dataSize!==data.byteLength)){release(scratch);scratch=null;}
+    const index=idle.findIndex(s=>s.size===size&&s.dataSize===data.byteLength&&s.combined===combined);
+    let scratch=index<0?null:idle.splice(index,1)[0],ok=false;
     try{
      if(scratch){
       device.queue.writeBuffer(scratch.src,0,plane);device.queue.writeBuffer(scratch.ls,0,data);device.queue.writeBuffer(scratch.h,0,head);
      }else{
-      const buffers=[];scratch={buffers,size,dataSize:data.byteLength};
+      const buffers=[];scratch={buffers,size,dataSize:data.byteLength,combined};
       const make=(bytes,usage)=>{const b=device.createBuffer({size:bytes.byteLength,usage:usage|(reuse?GPUBufferUsage.COPY_DST:0),mappedAtCreation:true});buffers.push(b);new Uint8Array(b.getMappedRange()).set(new Uint8Array(bytes.buffer??bytes,bytes.byteOffset??0,bytes.byteLength));b.unmap();return b;};
       const alloc=(size,usage)=>{const b=device.createBuffer({size,usage});buffers.push(b);return b;};
       const src=make(plane,GPUBufferUsage.STORAGE),ls=make(data,GPUBufferUsage.STORAGE),h=make(head,GPUBufferUsage.UNIFORM);
-      const out=alloc(size,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),read=alloc(size,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
-      const flags=alloc(size/4,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),flagRead=alloc(size/4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+      const out=alloc(size,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),read=alloc(combined?size+size/4:size,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+      const flags=alloc(size/4,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),flagRead=combined?read:alloc(size/4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
       const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[src,ls,h,out,flags].map((buffer,binding)=>({binding,resource:{buffer}}))});
       Object.assign(scratch,{src,ls,h,out,read,flags,flagRead,bind});
      }
      const {out,read,flags,flagRead,bind}=scratch;
-     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,0,size/4);device.queue.submit([enc.finish()]);
-     await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
-     const result=new Float32Array(read.getMappedRange()).slice(),uncertain=new Uint32Array(flagRead.getMappedRange());
+     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,combined?size:0,size/4);device.queue.submit([enc.finish()]);
+     if(combined)await read.mapAsync(GPUMapMode.READ);else await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
+     const mapped=read.getMappedRange(),result=new Float32Array(mapped,0,size/4).slice(),uncertain=new Uint32Array(combined?mapped:flagRead.getMappedRange(),combined?size:0,size/16);
      // Resolve only f32-near-boundary samples in logical f64, preserving exact
      // source-over order. No cached raster, no approximate coverage threshold.
      for(let i=0;i<uncertain.length;i++)if(uncertain[i]){
@@ -76,8 +76,8 @@ export async function createControlSolidEvaluator({reuse=false}={}){
       for(const l of layers){const p=controlSolidSample(l,x,y);c=c.map((d,k)=>p[k]+d*(1-p[3]));}
       result.set(c,i*4);
      }
-     read.unmap();flagRead.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");ok=true;return result;
-    }finally{if(reuse&&ok&&!disposed&&!idle&&size*3.5+data.byteLength+16<=16*1024*1024)idle=scratch;else release(scratch);}
+     read.unmap();if(!combined)flagRead.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");ok=true;return result;
+    }finally{if(reuse&&ok&&!disposed&&size*3.5+data.byteLength+16<=16*1024*1024){idle.push(scratch);while(idle.length>4||idle.reduce((n,s)=>n+s.size*3.5+s.dataSize+16,0)>16*1024*1024)release(idle.shift());}else release(scratch);}
    }
   });
  }catch(e){dispose();throw e;}

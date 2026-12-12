@@ -6,7 +6,7 @@ import {contourField} from "./vector-field.mjs";
 import {controlSolidBounds} from "./control-gpu.mjs";
 import {validateViewport} from "./precision.mjs";
 import {createFramePresenter} from "./presentation.mjs";
-import {controlExecution,createControlExecution} from "./control-execution.mjs";
+import {controlExecution,createControlExecution,markControlCoverage} from "./control-execution.mjs";
 import {nativeControlState,nativeControlPose,nativeButtonRadius,advanceNativeControl,advanceNativeFocusedControlKey,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,nativeAppKitMenuPlacement,renderNativeControlFrame} from "./native-controls.mjs";
 import {SHELL_EVIDENCE,desktopWidget,nativeSquareWidgetHost,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,nativeNotificationIntrinsic} from "./shell-notifications.mjs";
@@ -148,7 +148,7 @@ function buttonForeground(doc,config,layout,viewport){
   ctx.textBaseline="alphabetic";ctx.fillText(text,w/2,(h+ascent-descent)/2);
  }
  const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data,stride=canvas.width;
- return (_x,_y,i,sx,sy)=>rgba[((Math.floor(i/v.width)*S+sy)*stride+(i%v.width)*S+sx)*4+3]/255;
+ return markControlCoverage((_x,_y,i,sx,sy)=>rgba[((Math.floor(i/v.width)*S+sy)*stride+(i%v.width)*S+sx)*4+3]/255);
 }
 function titleAdvances(kind,c,doc){
  if(c.labelWidths!==undefined)return [...c.labelWidths];

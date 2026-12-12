@@ -1,5 +1,5 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
-import {controlExecution} from "./control-execution.mjs";
+import {controlExecution,isControlCoverage} from "./control-execution.mjs";
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
 import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
@@ -851,11 +851,22 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      plane[j]=r;plane[j+1]=g;plane[j+2]=b;plane[j+3]=a;
     }
    };
-   await solids(below);
-   if(optical){
+   const opticalFrame=async()=>{
     const b=bindings[optical.id]??(stableOptical?(preparedOpticalBinding??=makeBinding()):makeBinding());
     const surface=stableOptical?(preparedOpticalSurface??=makeSurface()):makeSurface();
     const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed,[controlExecution]:execution});
+    return {b,surface,f};
+   };
+   let opticalResult;
+   // The explicit optical source does not read the solid trigger plane.
+   // Both branches can finish independently; preserve source-over ordering.
+   if(parallel&&optical&&below.length&&stableOptical){
+    const results=await Promise.allSettled([solids(below),opticalFrame()]);
+    for(const r of results)if(r.status==="rejected")throw r.reason;
+    opticalResult=results[1].value;
+   }else await solids(below);
+   if(optical){
+    const {b,surface,f}=opticalResult??await opticalFrame();
     // Optical output is premultiplied. Group opacity is applied once.
     const trigger=plane;plane=f.rgba;
     if(optical.profile==="slider-thumb"&&b.foreground){
@@ -887,7 +898,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
   const accumulate=plane=>{for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;};
   // Independent exact subsamples; preserve original Float32 accumulation order.
   // Bound total in-flight raster memory; host callbacks stay strictly serial.
-  const parallel=execution&&gpu&&stablePaint&&Object.isFrozen(layout)&&foregroundCoverage===undefined&&n*16*count<=16*1024*1024;
+  const parallel=execution&&gpu&&stablePaint&&Object.isFrozen(layout)&&(foregroundCoverage===undefined||isControlCoverage(foregroundCoverage))&&n*16*count<=16*1024*1024;
   if(parallel){
    for(let start=0;start<count;start+=4){
     const jobs=Array.from({length:Math.min(4,count-start)},(_,j)=>{const i=start+j;return renderSample(i%v.samples,Math.floor(i/v.samples));});

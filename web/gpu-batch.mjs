@@ -105,19 +105,23 @@ export function startGpuExecutionSession({coldAcquisitions=2}={}){
  };
  return Object.freeze({close});
 }
-export async function acquireGpuExecutionDevice(key,unavailable,onAdapter){
+export async function acquireGpuExecutionDevice(key,unavailable,onAdapter,{storageBytes=0}={}){
  if(!sessionKeys.has(key))throw RangeError("Unknown GPU execution device kind");
  const create=async(beforeDevice)=>{
   const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
   if(!adapter)throw unavailable();
   beforeDevice?.();
-  const device=await adapter.requestDevice();
+  // Request only the exact admitted larger source binding when the adapter
+  // supports it. Default limits and diagnostic acquisition stay unchanged.
+  const limits=adapter.limits;
+  const requiredLimits=storageBytes>128*1024*1024&&storageBytes<=limits.maxStorageBufferBindingSize&&storageBytes<=limits.maxBufferSize?{maxStorageBufferBindingSize:storageBytes,maxBufferSize:Math.max(256*1024*1024,storageBytes)}:undefined;
+  const device=await (requiredLimits?adapter.requestDevice({requiredLimits}):adapter.requestDevice());
   return {adapter,device};
  };
  const s=diagnosticSession;
  // Explicit lifecycle witnesses retain two cold acquisitions. Qualification
  // corpora can opt into pooling from first use; the normal API stays cold.
- if(!s||(s.seen.get(key)??0)<s.coldAcquisitions){
+ if(!s||storageBytes>128*1024*1024||(s.seen.get(key)??0)<s.coldAcquisitions){
   if(s)s.seen.set(key,(s.seen.get(key)??0)+1);
   const {adapter,device}=await create(onAdapter);
   return {adapter,device,check:()=>{},release:()=>device.destroy(),

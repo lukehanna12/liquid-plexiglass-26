@@ -1,5 +1,9 @@
 // Internal serial mounted-control resource lifetime. No rendered sample cache.
 export const controlExecution=Symbol("mounted control execution");
+// Only package-generated immutable glyph coverage may run out of serial order.
+const pureCoverage=new WeakSet();
+export const markControlCoverage=fn=>(pureCoverage.add(fn),fn);
+export const isControlCoverage=fn=>pureCoverage.has(fn);
 // Combine independent row batches issued in the same microtask turn.
 // Keep argument identity, row order and each caller's exact result slice.
 function coalesceRows(evaluator,method){

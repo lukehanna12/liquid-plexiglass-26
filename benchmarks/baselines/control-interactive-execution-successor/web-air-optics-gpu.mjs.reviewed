@@ -21,7 +21,7 @@ export function packAirQuery(p,u){
 export async function createAirOpticsEvaluator(source,{reuse=false}={}){
  if(!(source instanceof AirMipSource))throw TypeError("Explicit AirMipSource required");
  let shaderSource;
- const acquisition=acquireGpuExecutionDevice("air",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});});
+ const acquisition=acquireGpuExecutionDevice("air",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});},{storageBytes:reuse?source.texels*16:0});
  const lease=await acquisition,{adapter,device}=lease,owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map(),retained=new Map();let batchEntry=null;
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});

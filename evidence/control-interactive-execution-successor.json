@@ -4,36 +4,36 @@
   "changes": [
     {
       "path": "web/native-controls.mjs",
-      "gitBlob": "c537639a050753a3de17c0bf41bbab8200c600bd",
+      "gitBlob": "fb73f1fb8b58e8ce8d0a2ddf65483126549b1b36",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-controls.mjs.reviewed",
       "line": 767,
       "anchor": "export async function renderNativeControlFrame",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
       "baselineSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed"
     },
     {
       "path": "web/ui.mjs",
-      "gitBlob": "1307140ac63f709e6a45f43e1ee2c3bf00bbc5c8",
+      "gitBlob": "42bb2831ce19b6e6c6da8cfed757de573d4b4847",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-ui.mjs.reviewed",
       "line": 188,
       "anchor": "function mountControl",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "e2eec0b4681e3774fdb1345a51fdcdc7e778d5de",
       "baselineSource": "benchmarks/baselines/control-solid-menu-successor/web-ui.mjs.reviewed"
     },
     {
       "path": "web/control-gpu.mjs",
-      "gitBlob": "c95a3730b0b32f7f2379f4b35979ef9c8f63629c",
+      "gitBlob": "d70dd67b917f49528b11d985c98f685f1d0037a1",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-gpu.mjs.reviewed",
       "line": 31,
       "anchor": "export async function createControlSolidEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "ede15bc5e00eb2f5315b36c63a256b73832a7d1b",
       "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed"
@@ -64,24 +64,24 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "742c6aca01ddfe2bac0903dc3013bfe9b82664b7",
+      "gitBlob": "f9c912553ac240dedb45ef04586a843fbe441fb7",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.reviewed",
       "line": 21,
       "anchor": "export async function createAirOpticsEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.prior"
     },
     {
       "path": "web/gpu-batch.mjs",
-      "gitBlob": "c076cd77e6c0bfafabdf0dec0bcfa4b1a69177a5",
+      "gitBlob": "88118cfe3f03569d2dc490f428637587635fe7c4",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-gpu-batch.mjs.reviewed",
       "line": 5,
       "anchor": "export function createBatchExecutor",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-gpu-batch.mjs.prior"
@@ -102,12 +102,12 @@
   "additions": [
     {
       "path": "web/control-execution.mjs",
-      "gitBlob": "4ec478042b52d5a1472d98c2308dfea77d8a94bb",
+      "gitBlob": "c532d7ab1c8139c4217e175a3510eea7e1becd96",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-execution.mjs.reviewed",
-      "line": 37,
+      "line": 41,
       "anchor": "export function createControlExecution",
       "classification": "portable",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md"
     }
   ]
