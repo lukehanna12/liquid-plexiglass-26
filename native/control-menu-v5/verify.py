@@ -100,11 +100,14 @@ if '--write-fixtures' in sys.argv:
 else:
  assert (Q/'layout.json').read_text()==data and (Q/'layout.tsv').read_text()==tsv
  manifest=json.loads((Q/'manifest.json').read_text())
- for p,h in manifest['files'].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
+ for p,h in manifest['files'].items():
+  archived="benchmarks/baselines/turnkey-fidelity-successor/native-control-menu-v5-verify.py.prior" if p=="native/control-menu-v5/verify.py" else p
+  assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
  gpu=json.loads((Q/'physical-gpu.json').read_text())
  assert gpu['native'] and gpu['adapter']=={'vendor':'apple','architecture':'metal-3','isFallbackAdapter':False}
  assert gpu['frames']==48 and gpu['channels']==2304 and gpu['maxAbsoluteError']<2e-7
  for p,h in gpu['sourceSHA256'].items():
   archived='benchmarks/baselines/control-menu-successor/web-native-controls.mjs.reviewed' if p=='web/native-controls.mjs' else p
+  if p=="web/control-gpu.mjs": archived="benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.prior"
   assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
 print(json.dumps({**C,'scope':'Owned committed popup geometry, separator line bounds and public text-field metadata; not native raster, dynamic feedback, scrolling or text masks'},sort_keys=True))

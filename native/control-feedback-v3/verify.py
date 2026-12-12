@@ -151,11 +151,14 @@ if "--write-fixtures" in sys.argv:(Q/"appearance.tsv").write_text(tsv)
 else:
     assert (Q/"appearance.tsv").read_text()==tsv
     manifest=json.loads((Q/"manifest.json").read_text())
-    for p,h in manifest["files"].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
+    for p,h in manifest["files"].items():
+        archived="benchmarks/baselines/turnkey-fidelity-successor/native-control-feedback-v3-verify.py.prior" if p=="native/control-feedback-v3/verify.py" else p
+        assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
     gpu=json.loads((Q/"physical-gpu.json").read_text())
     assert gpu["native"] and gpu["adapter"]=={"vendor":"apple","architecture":"metal-3","isFallbackAdapter":False}
     assert gpu["frames"]==24 and gpu["channels"]==1152 and gpu["maxAbsoluteError"]<2e-7
     for p,h in gpu["sourceSHA256"].items():
         archived="benchmarks/baselines/control-feedback-successor/web-native-controls.mjs.reviewed" if p=="web/native-controls.mjs" else p
+        if p=="web/control-gpu.mjs": archived="benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.prior"
         assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
 print(json.dumps({**metrics,"settledCases":len(fixtures),"graphScalarFieldsPerCase":len(KEYS),"scope":"Observed notification/observer/descriptor joins and independent size holdouts; no native framebuffer or dynamic feedback clock qualification"},sort_keys=True))

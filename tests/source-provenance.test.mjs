@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const latestRead=p=>readFile(new URL(p,root));
+const fidelityRead=p=>readFile(new URL(p,root));
+const fidelityUI=JSON.parse(await fidelityRead("evidence/turnkey-fidelity-successor.json"));
+const fidelityChanges=new Map(fidelityUI.changes.map(r=>[r.path,r]));
+const latestRead=p=>fidelityRead(fidelityChanges.get(p)?.baselineSource??p);
 const zoomUI=JSON.parse(await latestRead("evidence/turnkey-zoom-successor.json"));
 const zoomChanges=new Map(zoomUI.changes.map(r=>[r.path,r]));
 const currentRead=p=>latestRead(zoomChanges.get(p)?.baselineSource??p);
@@ -35,6 +38,22 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("mounted native-fidelity successor preserves all previous reviews",async()=>{
+ assert.equal(fidelityUI.parent,"6318d62f09230792920f602ca777130517fe20d5");
+ assert.equal(fidelityUI.previousReview,"evidence/turnkey-zoom-successor.json");
+ assert.deepEqual([...fidelityChanges.keys()].sort(),["types/index.d.mts","types/ui.d.mts","web/control-gpu.mjs","web/native-controls.mjs","web/ui.mjs"]);
+ assert.equal(fidelityUI.changes.length,fidelityChanges.size);
+ for(const r of fidelityUI.changes){
+  const prior=[...zoomUI.changes,...publicUI.changes,...turnkey.changes,...turnkey.additions].find(x=>x.path===r.path);
+  if(prior){assert.equal(r.priorGitBlob,prior.gitBlob);assert.equal(r.baselineSource,prior.reviewedSource);}
+  else{assert.equal(r.path,"web/control-gpu.mjs");assert.equal(r.priorGitBlob,"fd50e08ec2c56a650f1ed24621d17c57f57494be");}
+  assert.equal(blob(await fidelityRead(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await fidelityRead(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await fidelityRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.equal(r.classification,"maintenance");assert.ok((await fidelityRead(r.evidence)).length>0);
+ }
+});
 test("mounted zoom successor preserves the earlier reviewed interfaces",async()=>{
  assert.equal(zoomUI.parent,"4e7dfd22f2392f1d354ec92aa52d705d931af2d3");
  assert.equal(zoomUI.previousReview,"evidence/turnkey-public-successor.json");

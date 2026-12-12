@@ -19,7 +19,8 @@ try{
  const page=await browser.newPage({viewport:{width:1000,height:800},deviceScaleFactor:1});
  page.on("pageerror",e=>console.error("PAGE",e));page.on("response",r=>{if(r.status()>=400)console.error("HTTP",r.status(),r.url());});page.on("console",m=>{if(m.type()==="error")console.error("BROWSER",m.text());});
  await page.goto("http://127.0.0.1:"+server.address().port);
- const result=await page.evaluate(async({backend,native})=>{
+ const intrinsicWitnesses=JSON.parse(await readFile(resolve(root,"evidence/qualification/native-control-integration-v1/fixtures.json"),"utf8"));
+ const result=await page.evaluate(async({backend,native,intrinsicWitnesses})=>{
   const m=await import("/web/index.mjs"),scene=new m.ContinuousScene(1,1,[.2,.4,.6,1]);
   let adapter=null;
   if(backend==="gpu"){const {createControlSolidEvaluator}=await import("/web/control-gpu.mjs");const evaluator=await createControlSolidEvaluator();adapter=evaluator.adapter;evaluator.dispose();if(native&&(adapter.vendor!=="apple"||adapter.isFallbackAdapter))throw Error("Real Apple WebGPU required: "+JSON.stringify(adapter));}
@@ -43,7 +44,7 @@ try{
    return performance.now()-start;
   }
   for(const kind of m.LP26_CONTROL_KINDS){
-   const start=performance.now(),actions=[],changes=[],c=ui.control(host,{kind,label:"Test",items:["One","Two","Three"],origin:[0,0],size:[80,24],reduceMotion:true,onAction:v=>actions.push(v),onChange:v=>changes.push(v)});
+   const start=performance.now(),actions=[],changes=[],c=ui.control(host,{kind,foreground:"dom",label:"Test",items:["One","Two","Three"],origin:[0,0],size:[80,24],reduceMotion:true,onAction:v=>actions.push(v),onChange:v=>changes.push(v)});
    await c.whenIdle();
    const initialMS=performance.now()-start;
    const canvas=c.element.querySelector("canvas");
@@ -134,9 +135,9 @@ try{
   let invoked=0;
   const explicit=m.Glass.clear.tint([.2,.4,.6,.5]);
   await mounted("glassButton",{glass:explicit,onAction:()=>invoked++},rd(m.defaultGlassEffect({rect,glass:m.glassButtonStyle(explicit)})),async view=>{view.element.querySelector("button").click();check(invoked===1,"public glass button action");view.update({enabled:false});view.element.querySelector("button").click();check(invoked===1,"disabled glass button action");await view.whenIdle();});
-  await mounted("glassProminentButton",{},rd(m.defaultGlassEffect({rect,glass:m.glassProminentButtonStyle()})));
+  await mounted("glassProminentButton",{appearance:"descriptor"},rd(m.defaultGlassEffect({rect,glass:m.glassProminentButtonStyle()})));
   const radii=[6,6,6,6];
-  await mounted("appKitGlassButton",{radii},rd(m.appKitGlassButtonEffect({rect,radii})));
+  await mounted("appKitGlassButton",{radii,appearance:"descriptor"},rd(m.appKitGlassButtonEffect({rect,radii})));
   const entries=[
    {kind:"item",id:"a",group:"g",eligible:true,automaticVisible:true},
    m.sharedBackgroundVisibility({kind:"item",id:"b",group:"g",eligible:true,automaticVisible:false},"visible"),
@@ -190,13 +191,174 @@ try{
   animation.finish();const animatedPlan=await zoomView.whenIdle();
   check(animatedPlan.rate===16,"transform animation destination refresh");
   await exact(zoomView,v=>m.render(zoomSurface,varied,{...v,origin:[v.origin[0]+8,v.origin[1]+6]},undefined,{backend:"auto"}),"animated zoom");
-  zoomUI.dispose();iframe.remove();results.push("mountedZoom");
+  zoomView.dispose();animation.cancel();
+  const glyphPath=m.prepareVectorPath([[[[2.02,2],[9,2]],[[9,2],[9,8]],[[9,8],[2.02,8]],[[2.02,8],[2.02,2]]]]);
+  const zoomButton=zoomUI.button(anchor,{label:"Vector",size:[32,24],foregroundVector:glyphPath,backend:"auto",reduceMotion:true});
+  for(const z of [1,8,1000]){
+   coordinateRoot.style.transform="translate("+(-10*z)+"px,"+(-8*z)+"px) scale("+z+")";
+   const plan=await zoomButton.whenIdle();check(plan.rate===z,"button foreground destination zoom");
+   const layout=m.nativeControlLayout(zoomButton.state,{rect:[8,6,32,24]});
+   await exact(zoomButton,v=>m.renderNativeControlFrame(layout,varied,{...v,origin:[v.origin[0]+8,v.origin[1]+6]},{backend:"auto",foregroundCoverage:(x,y)=>Number(x>=10.02&&x<=17&&y>=8&&y<=14)}),"original glyph at zoom "+z);
+  }
+  zoomUI.dispose();iframe.remove();results.push("mountedZoom");results.push("mountedVectorForegroundZoom");
   // The analytic destination planner itself is not bounded by CSS layout.
   const million=m.planPresentation({rect:[-10e6,-5e6,20e6,15e6],clip:[0,0,16,12],logicalWidth:20,pixelRatio:2,tileSize:7});
   check(million.rate===2e6&&million.pixels===32*24,"million-fold analytical lattice");
-  ui.dispose();return {adapter,components:results,timings,comparison,zooms,analyticZoom:1e6};
- },{backend,native});
- assert.equal(result.components.length,46);
+  // Compare complete mounted button optical + glyph output, not merely
+  // the background canvas. Explicit host coverage is an independent operand.
+  for(const scheme of ["light","dark"])for(const style of ["regular","clear","prominent"]){
+   const coverage=(x,y)=>Number(x>=23&&x<45&&y>=9&&y<15),config={kind:"button",style,scheme,label:"Done",size:[68.5,24],origin:[0,0],foregroundCoverage:coverage,reduceMotion:true};
+   const c=ui.control(host,config);await c.whenIdle();
+   check(c.element.querySelector("span").style.color==="transparent","no duplicate DOM button glyph");
+   await exact(c,v=>m.renderNativeControlFrame(c.layout,scene,v,{backend,foregroundCoverage:coverage}),style+" "+scheme+" full control");
+   const v={width:69,height:24,origin:[0,0],density:1,samples:1},base=await m.renderNativeControlFrame(c.layout,scene,v,{backend}),full=await m.renderNativeControlFrame(c.layout,scene,v,{backend,foregroundCoverage:coverage});
+   check(full.some((x,i)=>Math.abs(x-base[i])>1e-5),"foreground changes full frame");
+   c.setEnabled(false);await c.whenIdle();await exact(c,v=>m.renderNativeControlFrame(c.layout,scene,v,{backend,foregroundCoverage:coverage}),style+" "+scheme+" disabled");
+   c.dispose();results.push("button-foreground-"+scheme+"-"+style);
+  }
+  const defaultButton=ui.glassProminentButton(host,{label:"Done",size:[68.5,24],origin:[0,0]});
+  await defaultButton.whenIdle();check(defaultButton.state?.style==="prominent","public button uses native state");
+  defaultButton.update({appearance:"descriptor"});await defaultButton.whenIdle();check(defaultButton.state===undefined,"descriptor override remains available");
+  defaultButton.update({appearance:"native-control"});await defaultButton.whenIdle();check(defaultButton.state?.style==="prominent","native route restored");
+  defaultButton.dispose();results.push("native-public-button");
+  const kitButton=ui.appKitGlassButton(host,{label:"Done",size:[68.5,24],radii:[6,6,6,6],origin:[0,0]});
+  await kitButton.whenIdle();check(kitButton.state?.kind==="button","matching AppKit bezel uses native-control state");
+  kitButton.dispose();results.push("native-appkit-button");
+  const textButton=ui.button(host,{label:"Done",size:[68.5,24],origin:[0,0]});
+  await textButton.whenIdle();
+  const actual=textButton.element.querySelector("canvas").getContext("2d").getImageData(0,0,69,24).data;
+  const textBase=await m.renderNativeControlFrame(textButton.layout,scene,{width:69,height:24,origin:[0,0],density:1,samples:1},{backend});
+  check(actual.some((x,i)=>x!==m.presentationRGBA8(textBase,69,24)[i]),"browser glyph coverage composed");
+  textButton.dispose();results.push("mounted-browser-glyph");
+  // Actual witness proportions and intrinsically sized control geometry.
+  const witnessSlider=ui.slider(host,{origin:[0,0],sliderWidth:240,value:.137,reduceMotion:true});
+  await witnessSlider.whenIdle();const sliderLayout=m.nativeControlIntrinsicLayout(witnessSlider.state,{controlSize:"regular",sliderWidth:240});
+  check(JSON.stringify(witnessSlider.layout.regions)===JSON.stringify(sliderLayout.regions),"measured resting slider");
+  const sliderPlan=await witnessSlider.whenIdle();
+  check(sliderPlan.tiles.some(t=>t.viewport.origin[0]<0)&&sliderPlan.tiles.some(t=>t.viewport.origin[1]<0)||sliderPlan.pixels>240*16,"full finite shadow support");
+  await exact(witnessSlider,v=>m.renderNativeControlFrame(sliderLayout,scene,v,{backend}),"native slider extent");
+  witnessSlider.dispose();results.push("native-resting-slider");
+  const witnessToggle=ui.toggle(host,{origin:[0,0],value:true,reduceMotion:true});
+  await witnessToggle.whenIdle();check(JSON.stringify(witnessToggle.layout.rect)==="[0,0,54,24]","native toggle dimensions");
+  await exact(witnessToggle,v=>m.renderNativeControlFrame(witnessToggle.layout,scene,v,{backend}),"native toggle");
+  witnessToggle.dispose();results.push("native-toggle");
+  const witnessToolbar=ui.toolbarSegmented(host,{origin:[0,0],items:["One","Two","Three"],reduceMotion:true});
+  await witnessToolbar.whenIdle();check(JSON.stringify(witnessToolbar.layout.rect)==="[0,0,184.5,36]","native toolbar witness dimensions");
+  await exact(witnessToolbar,v=>m.renderNativeControlFrame(witnessToolbar.layout,scene,v,{backend}),"native toolbar");
+  witnessToolbar.dispose();results.push("native-toolbar");
+  // A host may resolve native outline coverage directly. Exercise the
+  // exact original vector controls independently of browser font rasterization.
+  const foregroundVector=m.prepareVectorPath([[[[18,7],[45,7]],[[45,7],[45,17]],[[45,17],[18,17]],[[18,17],[18,7]]]]);
+  const vectorButton=ui.button(host,{label:"Vector",size:[68.5,24],origin:[0,0],foregroundVector});
+  await vectorButton.whenIdle();
+  await exact(vectorButton,v=>m.renderNativeControlFrame(vectorButton.layout,scene,v,{backend,foregroundCoverage:(x,y)=>Number(x>=18&&x<=45&&y>=7&&y<=17)}),"original vector foreground");
+  vectorButton.dispose();results.push("vector-button-foreground");
+  const widget=ui.widget(host,{origin:[0,0],nativeHost:{onscreen:true,subdued:true,radius:24}});
+  await widget.whenIdle();check(widget.layout.geometry==="bounded-native-square-host","native widget host");
+  await exact(widget,v=>m.renderShellFrame(m.nativeSquareWidgetHost({host:[-8,-8,180,180],onscreen:true,subdued:true,radius:24}),scene,v,{backend}),"native widget host");
+  widget.update({nativeHost:{onscreen:false,subdued:true,radius:24}});await exact(widget,v=>new Float32Array(v.width*v.height*4),"hidden widget");
+  widget.dispose();results.push("native-widget-host");
+  const nativeMetrics={titleLines:1,bodyLines:2,bodyPrefixHardBreaks:0};
+  const banner=ui.notification(host,{origin:[0,0],nativeMetrics,title:"Title",body:"Body"});
+  await banner.whenIdle();const intrinsicMetrics=m.nativeNotificationIntrinsic(nativeMetrics);
+  check(parseFloat(banner.element.style.width)===intrinsicMetrics.width&&parseFloat(banner.element.style.height)===intrinsicMetrics.height,"native banner dimensions");
+  await exact(banner,v=>m.renderShellFrame(m.applyNotificationPose(m.notificationLayout(banner.state,{screen:[0,0,intrinsicMetrics.width,intrinsicMetrics.height+8],width:intrinsicMetrics.width,height:intrinsicMetrics.height,margin:0,top:0,gap:8,scheme:"dark"}),m.notificationPose(banner.state,1,intrinsicMetrics.width,intrinsicMetrics.height)),scene,v,{backend}),"native banner intrinsic");
+  banner.dispose();results.push("native-banner");
+  // Synthetic resolved binding tests the clock composition route; it does
+  // not pretend that a clock-specific native background binding was recovered.
+  {
+  const clockSource=m.shellSourceFromScene(scene);
+  const clockBinding=m.nativeControlOptics("regular","dark",{sourceRect:clockSource.sourceRect,size:[32,24]});
+  const bg={source:clockSource.source,sourceRect:clockSource.sourceRect,uniforms:clockBinding.uniforms,bleed:clockBinding.bleed};
+  const clockAppearance={background:bg,vibrancy:({layer,x,y})=>x>=2&&x<8&&y>=10&&y<17?{sourceAlpha:layer==="gradient"?.25:.5,sampled:[.2,.4,.6,1],preserveHue:false,clampLimit:1}:null};
+  const resolvedClock=ui.clock(host,{...clockConfig,origin:[0,0],backend:"auto",nativeAppearance:clockAppearance});
+  await resolvedClock.ready;await resolvedClock.whenIdle();
+  const clockSurface=m.glassEffect({rect:[0,0,32,24],shape:"path",path:m.clockGlassUnionPath(run,20,[-14,8]),glass:m.Glass.regular});
+  const plan=await resolvedClock.whenIdle();check(plan.tiles.length>0&&resolvedClock.element.querySelector("svg").style.visibility==="hidden","resolved clock layer");
+  const tile=plan.tiles[0],v=tile.viewport,frame=await m.renderAirFrame(clockSurface,bg.source,bg.uniforms,v,{sourceRect:bg.sourceRect,bleed:bg.bleed,backend:"auto"});
+  const expected=frame.rgba,plain=expected.slice(),queries=[],indices=[];
+  for(const layer of ["gradient","highlight"]){
+   queries.length=indices.length=0;
+   for(let y=0;y<v.height;y++)for(let x=0;x<v.width;x++){
+    const px=v.origin[0]+(x+.5)/v.density,py=v.origin[1]+(y+.5)/v.density,i=(y*v.width+x)*4,destination=Array.from(expected.subarray(i,i+4));
+    const o=clockAppearance.vibrancy({layer,x:px,y:py});if(!o)continue;queries.push(m.nativeClockGlassVibrancyQuery("settled",layer,{...o,destination}));indices.push(i);
+   }
+   let evaluator=null;
+   try{if(frame.backend==="gpu")evaluator=await m.createNativeAppearanceEvaluator();
+    const values=evaluator?await evaluator.evaluate(queries):queries.map(q=>({rgba:m.vibrantColorMatrix(q)}));
+    values.forEach((q,i)=>expected.set(q.rgba,indices[i]));
+   }finally{evaluator?.dispose();}
+  }
+  check(expected.some((x,i)=>x!==plain[i]),"clock native matrices are actually consumed");
+  await exact(resolvedClock,()=>expected,"clock resolved matrices");
+  resolvedClock.dispose();results.push("resolved-clock-foreground");
+  }
+  // These expected rectangles are the retained native measurements,
+  // independently observed in AppKit (not generated by the LP26 renderer).
+  let nativeGeometryWitnesses=0;
+  for(const x of intrinsicWitnesses.filter(x=>x.case==="intrinsic")){
+   const kind=x.kind==="dropdown"&&x.pulls?"command-menu":x.kind;
+   const c=ui.control(host,{kind,scheme:x.scheme,rtl:x.rtl,controlSize:x.size,label:"Title",items:x.labels.map((_,i)=>"Item "+i),labelWidths:x.labels,origin:[0,0],foreground:"dom",reduceMotion:true});
+   check(JSON.stringify(c.layout.rect)===JSON.stringify([0,0,...x.frame]),"native intrinsic witness "+JSON.stringify(x));
+   if(x.kind==="segmented"){
+    check(JSON.stringify(c.layout.regions.items)===JSON.stringify(x.items),"native item witness "+JSON.stringify(x));
+    const domItems=[...c.element.querySelectorAll('[role="radio"]')];
+    for(let i=0;i<domItems.length;i++){
+     const r=x.items[i],style=domItems[i].style;check(["left","top","width","height"].every((k,j)=>parseFloat(style[k])===r[j]),"mounted native segment DOM extent");
+    }
+   }
+   c.dispose();nativeGeometryWitnesses++;
+  }
+  check(nativeGeometryWitnesses===512,"complete native intrinsic inventory");
+  // Recreate the retained native visible-screen coordinate system using
+  // an isolated browser viewport. AppKit Y coordinates are bottom-up.
+  let nativePlacementWitnesses=0,nativeKeyWitnesses=0;
+  const placeFrame=document.createElement("iframe");placeFrame.style.cssText="position:fixed;left:0;top:0;border:0;";
+  document.body.append(placeFrame);
+  const placeDoc=placeFrame.contentDocument;placeDoc.body.style.cssText="margin:0;overflow:hidden";
+  for(const x of intrinsicWitnesses.filter(x=>x.case==="placement")){
+   const [sx,sy,sw,sh]=x.screen,[bx,by,bw,bh]=x.button,[mx,my,mw,mh]=x.frame;
+   placeFrame.style.width=sw+"px";placeFrame.style.height=sh+"px";
+   const anchor=placeDoc.createElement("div");anchor.style.cssText="position:absolute;left:"+(bx-sx)+"px;top:"+(sy+sh-by-bh)+"px;";
+   placeDoc.body.append(anchor);
+   const placeUI=m.createLP26UI({scene,backend});
+   const c=placeUI.dropdown(anchor,{size:[bw,bh],origin:[0,0],rtl:x.rtl,items:Array.from({length:(mh-10)/24},(_,i)=>"Item "+i),layout:{menuWidth:mw},reduceMotion:true});
+   c.element.querySelector("button").dispatchEvent(new placeDoc.defaultView.KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}));
+   check(JSON.stringify(c.layout.regions.popup)===JSON.stringify([mx-bx,by+bh-my-mh,mw,mh]),"native popup placement "+JSON.stringify(x)+" "+JSON.stringify(c.layout.regions.popup));
+   placeUI.dispose();anchor.remove();nativePlacementWitnesses++;
+  }
+  placeFrame.remove();check(nativePlacementWitnesses===88,"native popup placement inventory");
+  const keyboardNames={left:"ArrowLeft",right:"ArrowRight",home:"Home",end:"End",space:" ",enter:"Enter"};
+  for(const x of intrinsicWitnesses.filter(x=>x.case==="key")){
+   const isSegment=x.kind.includes("segmented"),c=ui.control(host,{kind:x.kind,scheme:x.scheme,rtl:x.rtl,enabled:x.enabled,items:Array.from({length:x.count??1},(_,i)=>"Item "+i),...(isSegment?{selected:x.before}:{value:x.before}),keyboardPolicy:"native-focused",reduceMotion:true,foreground:"dom"});
+   if(x.focused)c.focus();
+   const target=c.element.querySelector('[role="slider"],[role="switch"],[aria-checked="true"],button');
+   target.dispatchEvent(new KeyboardEvent("keydown",{key:keyboardNames[x.key],bubbles:true,cancelable:true}));
+   check(Math.abs((isSegment?c.state.selected:c.state.value)-x.after)<1e-15,"native focused key "+JSON.stringify(x));
+   c.dispose();nativeKeyWitnesses++;
+  }
+  check(nativeKeyWitnesses===92,"native focused key inventory");
+  let nativeButtonActionWitnesses=0;
+  for(const x of intrinsicWitnesses.filter(x=>x.case==="button")){
+   let actions=0;
+   const c=ui.button(host,{style:x.kind.slice(7),scheme:x.scheme,rtl:x.rtl,size:[68.5,24],origin:[0,0],foreground:"dom",reduceMotion:true,onAction:()=>actions++});
+   const b=c.element.getBoundingClientRect(),inside=[b.left+20,b.top+12],outside=[b.left-2,b.top+12];
+   const pointer=(type,p)=>c.element.dispatchEvent(new PointerEvent(type,{pointerId:11,pointerType:"mouse",button:0,buttons:type==="pointerup"?0:1,clientX:p[0],clientY:p[1],bubbles:true,cancelable:true}));
+   for(const phase of ["down-settled","exit-settled","reenter-settled","up-settled","disabled-click"]){
+    if(phase==="down-settled")pointer("pointerdown",inside);
+    else if(phase==="exit-settled")pointer("pointermove",outside);
+    else if(phase==="reenter-settled")pointer("pointermove",inside);
+    else if(phase==="up-settled")pointer("pointerup",inside);
+    else {c.setEnabled(false);pointer("pointerdown",inside);pointer("pointerup",inside);}
+    if(phase===x.phase){check(actions===x.actions,"native button action "+JSON.stringify(x));break;}
+   }
+   c.dispose();nativeButtonActionWitnesses++;
+  }
+  check(nativeButtonActionWitnesses===60,"native button action inventory");
+
+  ui.dispose();return {adapter,components:results,timings,comparison,zooms,analyticZoom:1e6,nativeGeometryWitnesses,nativePlacementWitnesses,nativeKeyWitnesses,nativeButtonActionWitnesses};
+ },{backend,native,intrinsicWitnesses});
+ assert.equal(result.components.length,63);
  assert.ok(result.comparison.frames>=45&&result.comparison.channels>1000);
  const report={browser:"passed",backend,native,...result,pixels:"byte-exact versus same backend canonical renderer",sameScene:"no redraw",disposal:"passed"};
  if(process.env.LP_UI_RECEIPT){await mkdir(resolve(process.env.LP_UI_RECEIPT,".."),{recursive:true});await writeFile(process.env.LP_UI_RECEIPT,JSON.stringify(report,null,2)+"\n");}

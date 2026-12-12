@@ -166,3 +166,78 @@ is made. Arbitrary rotated, skewed or nonuniform CSS transforms are outside
 the axis-aligned uniform destination contract. Host-resolved native glyphs,
 color operands, toolbar geometry and explicit captured bindings remain
 necessary where the repository has not recovered their producers.
+
+## Native-evidence integration audit
+
+The initial mounted presentation comparisons were not tests of the complete
+composed native controls. The adapters originally used CSS text colors,
+a single approximate symbol, generic button material routes, portable menu
+placement, and clipped finite thumb shadow support. The successor admits
+the following existing recovered knowledge without changing its scope:
+
+- Standard Regular, Clear and Prominent native button declarations select
+  the dedicated native-control renderer, including matching AppKit bezel
+  radii. Explicit custom Glass, tint, shape and interaction descriptors
+  retain the prior descriptor route. appearance="descriptor" selects
+  it explicitly; crossing routes during an update remounts the view
+  (its element getter returns the current element).
+- Button foreground is composed inside the existing per-subsample renderer
+  using the recovered text matrices, including disabled and pressed state.
+  The source is the same explicit host backdrop used by the existing
+  optical layer, not a claimed recovery of the private native glyph sample
+  resource. Browser system text supplies final-tile coverage by default;
+  original host-resolved PreparedPath contours (foregroundVector),
+  explicit SVG paths (foregroundPath), or coverage functions can replace
+  that text producer. The original renderer remains unchanged when no
+  foregroundCoverage is supplied; foreground="dom" preserves the prior
+  mounted text path. No fixed-size glyph atlas, optical raster scaling or
+  distributed system font is used. Browser text shaping and rasterization
+  remain host-dependent. The measured size-specific AppKit button font
+  sizes are used for the default text declaration.
+- Canonical intrinsic segmented geometry applies to intrinsic browser title
+  measurements or supplied native title advances. The bounded native resting
+  slider geometry uses the recorded 2x logical endpoint, not destination
+  rounding. All finite shadow support from the canonical evaluator is included
+  in the mounted destination extent. The same support constant is used by
+  the CPU evaluator and its bound; the WGSL support is unchanged.
+- Native popup placement is automatically selected when the integral
+  screen, button and popup domain is admitted (bottom-up native to
+  top-down DOM conversion); other inputs retain the documented portable
+  placement. The menu indicator is an authored scalable vector, not a
+  recovered native SF Symbol. The focused native key route is selectable
+  with keyboardPolicy="native-focused"; accessible browser navigation
+  remains the default because a browser's DOM focus is not macOS's
+  private dispatcher.
+- Native notification intrinsic line metrics and the square widget host
+  observation can be supplied directly. The measured title/body placement
+  and native square content layout are then consumed rather than approximated
+  by a generic card. Full native glyph shaping, symbols, actual native
+  notification scheduling and automatic widget state selection remain open.
+- The clock's recovered gradient and highlight matrices can be consumed
+  automatically by the mounted composition when nativeAppearance supplies
+  the unresolved background binding and vibrancy sample/mask/clamp operands.
+  The prior generic glass-field route is still available. The clock's
+  private producer, mask geometry and compositor source selection cannot be
+  inferred from its retained graph scalars alone.
+
+The expanded browser gate covers 63 mounted cases and 137 tile comparisons
+(1,139,636 RGBA channel bytes). It independently replays 512 actual native
+intrinsic geometry records, 88 native popup placements, 92 native focused
+key endpoints and 60 button-action checkpoints through mounted DOM adapters.
+The exact retained fixture, test and current runtime hashes are in
+evidence/qualification/turnkey-interface/apple-metal3-fidelity.json.
+The new button vector-foreground route is exercised at actual 1x, 8x and
+1000x destination zoom, as well as the existing glass zoom cases and
+1,000,000x analytic destination plan. The native control text coverage
+test independently evaluates the retained matrix over a known original
+source and destination and checks zero-coverage compatibility.
+
+The native measurements are geometry/action comparisons, not complete
+native framebuffer comparisons. The tile comparisons are same-backend
+canonical presentation comparisons. The clock resolved test deliberately
+uses a synthetic supplied binding and mask operands; it qualifies dispatch,
+not native clock pixels. No new native proof is claimed. The original
+Pass 35 non-certification, all captured adverse evidence, and the six
+release gates remain intact. Host-resolved native glyphs, actual source
+resources, unknown mask and dynamic material producers, true presentation
+timing and display-output lineage remain substantive boundaries.

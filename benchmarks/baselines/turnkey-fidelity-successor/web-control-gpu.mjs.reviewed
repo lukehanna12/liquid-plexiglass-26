@@ -1,0 +1,76 @@
+// Continuous rounded-rectangle control layers, final-sample GPU evaluation.
+import {shellSolidSample} from "./shell-layout.mjs";
+import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
+import {startShaderLoad} from "./gpu-batch.mjs";
+// Gaussian integral over a logical rounded capsule. A&S normal-CDF and
+// fixed 24-node midpoint quadrature are authored numerical choices, not CA kernels.
+function normalCdf(x){
+ const a=Math.abs(x),t=1/(1+.2316419*a);
+ const tail=.3989422804014327*Math.exp(-.5*a*a)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+ return x>=0?1-tail:tail;
+}
+// Exact finite support of the existing CPU/WGSL shadow evaluator.
+const shadowSupportSigma=8;
+export function controlSolidBounds(layer){
+ const [x,y,w,h]=layer.rect,d=layer.shadowSigma?shadowSupportSigma*layer.shadowSigma:0;
+ return [x-d,y-d,w+2*d,h+2*d];
+}
+export function controlShadowMask(rect,sigma,x,y){
+ const w=rect[2],h=rect[3],r=Math.min(w,h)/2,dx=x-rect[0]-w/2,dy=y-rect[1]-h/2,step=w/24;
+ if(Math.abs(dx)>w/2+shadowSupportSigma*sigma||Math.abs(dy)>h/2+shadowSupportSigma*sigma)return 0;
+ let a=0;
+ for(let i=0;i<24;i++){const u=-w/2+(i+.5)*step,v=Math.max(0,Math.abs(u)-(w/2-r)),half=h/2-r+Math.sqrt(Math.max(0,r*r-v*v));
+  a+=Math.exp(-.5*((dx-u)/sigma)**2)/sigma*.3989422804014327*step*(normalCdf((half-dy)/sigma)-normalCdf((-half-dy)/sigma));}
+ return Math.max(0,Math.min(1,a));
+}
+export function controlSolidSample(l,x,y){
+ if(!l.shadowSigma)return shellSolidSample(l,x,y);
+ const a=controlShadowMask(l.rect,l.shadowSigma,x,y)*l.color[3]*l.opacity;
+ return [l.color[0]*a,l.color[1]*a,l.color[2]*a,a];
+}
+export async function createControlSolidEvaluator(){
+ const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
+ if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
+ const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./control-solids.wgsl",import.meta.url));if(!response.ok)throw Error("Control shader unavailable");return response.text();});
+ const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false;
+ const listener=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",listener);device.lost.then(()=>lost=true);
+ const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Control GPU unavailable");};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",listener);device.destroy();}};
+ try{
+  const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
+  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
+  return Object.freeze({dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+   async evaluate(layers,plane,view){
+    check();const {width,height,origin,rate}=view,size=plane.byteLength;
+    if(!layers.length)return plane;
+    const data=new Float32Array(layers.length*12);
+    layers.forEach((l,i)=>data.set([l.rect[0]-origin[0],l.rect[1]-origin[1],l.rect[2],l.rect[3],...l.color,l.radius,l.opacity,l.shadowSigma??0,0],i*12));
+    const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize);
+    if(!data.every(Number.isFinite)||size>limit||data.byteLength>limit||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)throw RangeError("Control GPU transport exhausted");
+    const head=new ArrayBuffer(16),dv=new DataView(head);dv.setUint32(0,width,true);dv.setUint32(4,height,true);dv.setUint32(8,layers.length,true);dv.setFloat32(12,1/rate,true);
+    const buffers=[];
+    const make=(bytes,usage)=>{const b=device.createBuffer({size:bytes.byteLength,usage,mappedAtCreation:true});buffers.push(b);new Uint8Array(b.getMappedRange()).set(new Uint8Array(bytes.buffer??bytes,bytes.byteOffset??0,bytes.byteLength));b.unmap();return b;};
+    try{
+     const src=make(plane,GPUBufferUsage.STORAGE),ls=make(data,GPUBufferUsage.STORAGE),h=make(head,GPUBufferUsage.UNIFORM);
+     const out=device.createBuffer({size,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});buffers.push(out);
+     const read=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});buffers.push(read);
+     const flags=device.createBuffer({size:size/4,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});buffers.push(flags);
+     const flagRead=device.createBuffer({size:size/4,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});buffers.push(flagRead);
+     const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[src,ls,h,out,flags].map((buffer,binding)=>({binding,resource:{buffer}}))});
+     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,0,size/4);device.queue.submit([enc.finish()]);
+     await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
+     const result=new Float32Array(read.getMappedRange()).slice(),uncertain=new Uint32Array(flagRead.getMappedRange());
+     // Resolve only f32-near-boundary samples in logical f64, preserving exact
+     // source-over order. No cached raster, no approximate coverage threshold.
+     for(let i=0;i<uncertain.length;i++)if(uncertain[i]){
+      const x=origin[0]+(i%width+.5)/rate,y=origin[1]+(Math.floor(i/width)+.5)/rate;
+      let c=Array.from(plane.subarray(i*4,i*4+4));
+      for(const l of layers){const p=controlSolidSample(l,x,y);c=c.map((d,k)=>p[k]+d*(1-p[3]));}
+      result.set(c,i*4);
+     }
+     read.unmap();flagRead.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");return result;
+    }finally{for(const b of buffers)b.destroy();}
+   }
+  });
+ }catch(e){dispose();throw e;}
+}

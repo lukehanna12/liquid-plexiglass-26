@@ -1,0 +1,66 @@
+{
+  "parent": "6318d62f09230792920f602ca777130517fe20d5",
+  "previousReview": "evidence/turnkey-zoom-successor.json",
+  "changes": [
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "e0989991d1b92aed00686cade566fdf145405b1d",
+      "priorGitBlob": "288241f1956f79c364c508a3d41ff61ea622f573",
+      "baselineSource": "benchmarks/baselines/turnkey-zoom-successor/types-index.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-fidelity-successor/types-index.d.mts.reviewed",
+      "line": 520,
+      "anchor": "foregroundCoverage?:",
+      "scope": "Mounted native knowledge admission: existing matrix evaluation with host glyph masks, complete finite shadow support, measured intrinsic/placement/focused geometry, resolved clock operands; no new private producer or native framebuffer equivalence claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "types/ui.d.mts",
+      "gitBlob": "86f3c8e2215795642dad575967c9c90f1911208e",
+      "priorGitBlob": "7a3a74cbd1e705333f2dbf880538738781ef28d5",
+      "baselineSource": "benchmarks/baselines/turnkey-zoom-successor/types-ui.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-fidelity-successor/types-ui.d.mts.reviewed",
+      "line": 28,
+      "anchor": "export interface LP26ClockNativeAppearance",
+      "scope": "Mounted native knowledge admission: existing matrix evaluation with host glyph masks, complete finite shadow support, measured intrinsic/placement/focused geometry, resolved clock operands; no new private producer or native framebuffer equivalence claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "web/control-gpu.mjs",
+      "gitBlob": "ede15bc5e00eb2f5315b36c63a256b73832a7d1b",
+      "priorGitBlob": "fd50e08ec2c56a650f1ed24621d17c57f57494be",
+      "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed",
+      "line": 14,
+      "anchor": "export function controlSolidBounds",
+      "scope": "Mounted native knowledge admission: existing matrix evaluation with host glyph masks, complete finite shadow support, measured intrinsic/placement/focused geometry, resolved clock operands; no new private producer or native framebuffer equivalence claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "5f26f85f5e054040bdb2266dea3b86141103c39d",
+      "priorGitBlob": "f1f980640edc7b419ea66ca8b9a140a114a74d36",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-fidelity-successor/web-native-controls.mjs.reviewed",
+      "line": 681,
+      "anchor": "foregroundCoverage}={})",
+      "scope": "Mounted native knowledge admission: existing matrix evaluation with host glyph masks, complete finite shadow support, measured intrinsic/placement/focused geometry, resolved clock operands; no new private producer or native framebuffer equivalence claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "f940005ea3210c7385b078dd17a63be12ab5ac97",
+      "priorGitBlob": "d47019aa49170fa10f08ede25083a260f7cd2284",
+      "baselineSource": "benchmarks/baselines/turnkey-zoom-successor/web-ui.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-fidelity-successor/web-ui.mjs.reviewed",
+      "line": 124,
+      "anchor": "function buttonForeground",
+      "scope": "Mounted native knowledge admission: existing matrix evaluation with host glyph masks, complete finite shadow support, measured intrinsic/placement/focused geometry, resolved clock operands; no new private producer or native framebuffer equivalence claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    }
+  ]
+}

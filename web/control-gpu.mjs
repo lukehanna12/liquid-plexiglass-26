@@ -9,9 +9,15 @@ function normalCdf(x){
  const tail=.3989422804014327*Math.exp(-.5*a*a)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
  return x>=0?1-tail:tail;
 }
+// Exact finite support of the existing CPU/WGSL shadow evaluator.
+const shadowSupportSigma=8;
+export function controlSolidBounds(layer){
+ const [x,y,w,h]=layer.rect,d=layer.shadowSigma?shadowSupportSigma*layer.shadowSigma:0;
+ return [x-d,y-d,w+2*d,h+2*d];
+}
 export function controlShadowMask(rect,sigma,x,y){
  const w=rect[2],h=rect[3],r=Math.min(w,h)/2,dx=x-rect[0]-w/2,dy=y-rect[1]-h/2,step=w/24;
- if(Math.abs(dx)>w/2+8*sigma||Math.abs(dy)>h/2+8*sigma)return 0;
+ if(Math.abs(dx)>w/2+shadowSupportSigma*sigma||Math.abs(dy)>h/2+shadowSupportSigma*sigma)return 0;
  let a=0;
  for(let i=0;i<24;i++){const u=-w/2+(i+.5)*step,v=Math.max(0,Math.abs(u)-(w/2-r)),half=h/2-r+Math.sqrt(Math.max(0,r*r-v*v));
   a+=Math.exp(-.5*((dx-u)/sigma)**2)/sigma*.3989422804014327*step*(normalCdf((half-dy)/sigma)-normalCdf((-half-dy)/sigma));}
