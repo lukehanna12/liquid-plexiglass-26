@@ -1,0 +1,29 @@
+{
+  "scope": "Interleaved warm CPU setup only; no frame-time or native fidelity claim",
+  "baseline": "60556486f619d625b5ddecb30f2be6add7c27aa8",
+  "device": "Apple M2",
+  "node": "v24.20.0",
+  "measurements": [
+    {
+      "route": "binding",
+      "cases": 448,
+      "oldMS": 321.1868340000001,
+      "newMS": 127.05979200000002,
+      "paired": 6
+    },
+    {
+      "route": "matrix",
+      "cases": 12,
+      "oldMS": 275.76891700000033,
+      "newMS": 49.570332999999664,
+      "paired": 6
+    }
+  ],
+  "sourceSHA256": {
+    "tests/control-package-performance.test.mjs": "2cb318c9cf9958c3c964f9c66b0d3d810a3b8d8e198a3b2e240489a594a128f2",
+    "web/native-controls.mjs": "22a72cdd43f0bf3b20dcb97299453541e6f65ded1a2fdbe3ce1dba878c5350c7",
+    "rust/native_controls.rs": "3a9fa42bc3d54f9ca8d55888d936ff2b49d2374bea37290eaa28800ae18219ee",
+    "benchmarks/baselines/control-active-feedback-binding-successor/web-native-controls.mjs.reviewed": "a78c6e0d9123ee47e80511f62fd5815b7ecffcfeb51224abf85d8c51b44dcc63"
+  },
+  "heldOutFaceContexts": 4096
+}

@@ -2427,6 +2427,25 @@ fn decode_hex(h: &str) -> Result<Vec<u8>> {
         .map(|i| u8::from_str_radix(&h[i..i + 2], 16).map_err(|_| Error("invalid control capture")))
         .collect()
 }
+// Lossless preparation of the finite source-owned capture catalogs. Each
+// invocation gets owned bytes; no mutable optical inputs or results are cached.
+fn capture_template(hex: &'static str, menu: bool) -> Result<Vec<u8>> {
+    type Catalog = Vec<(&'static str, Result<Vec<u8>>)>;
+    static BUTTONS: std::sync::OnceLock<Catalog> = std::sync::OnceLock::new();
+    static MENUS: std::sync::OnceLock<Catalog> = std::sync::OnceLock::new();
+    let (cache, table) = if menu {
+        (&MENUS, evidence::MENU_REPLAY_TEMPLATES)
+    } else {
+        (&BUTTONS, evidence::BUTTON_CAPTURES)
+    };
+    cache
+        .get_or_init(|| table.iter().map(|(_, h)| (*h, decode_hex(h))).collect())
+        .iter()
+        .find(|(h, _)| *h == hex)
+        .ok_or(Error("missing control capture template"))?
+        .1
+        .clone()
+}
 /// Native menu scalar family and independently captured same-input replay packing.
 /// Only finite measured endpoints establish native provenance. The general-size
 /// continuation and selected source scale are explicit bounded assumptions.
@@ -2499,7 +2518,7 @@ pub fn menu_replay_bytes(
         .find(|(s, _)| *s == scheme_name(scheme))
         .ok_or(Error("missing menu replay"))?
         .1;
-    let mut bytes = decode_hex(hex)?;
+    let mut bytes = capture_template(hex, true)?;
     let f = |b: &mut [u8], i: usize, x: f32| b[48 + i..52 + i].copy_from_slice(&x.to_le_bytes());
     let h = |b: &mut [u8], i: usize, x: f32| {
         b[48 + i..50 + i]
@@ -2864,9 +2883,10 @@ fn control_appearance_rows(face: native_filter::Matrix) -> Result<[[f64; 4]; 3]>
             (1024. + m) * 2_f64.powi(e - 25)
         }
     };
+    let scale = 1. - fill[3];
     Ok(std::array::from_fn(|i| {
         std::array::from_fn(|j| {
-            let v = matrix[i * 5 + [0, 1, 2, 4][j]] * (1. - fill[3]);
+            let v = matrix[i * 5 + [0, 1, 2, 4][j]] * scale;
             half(if j == 3 { v + fill[i] } else { v })
         })
     }))
@@ -2972,7 +2992,7 @@ pub fn optics(
         .iter()
         .find(|(k, _)| *k == capture)
     {
-        let mut bytes = decode_hex(hex)?;
+        let mut bytes = capture_template(hex, false)?;
         let o = 48;
         for (h, f, v) in [(180, 52, 1_f32), (190, 76, 0_f32)] {
             if u16::from_le_bytes(bytes[o + h..o + h + 2].try_into().unwrap()) == 0
@@ -3761,5 +3781,55 @@ mod adaptive_button_face_tests {
             invalid
         )
         .is_err());
+    }
+    #[test]
+    fn prepared_capture_catalog_preserves_bytes_and_ownership() {
+        for (menu, table) in [
+            (false, evidence::BUTTON_CAPTURES),
+            (true, evidence::MENU_REPLAY_TEMPLATES),
+        ] {
+            for (_, hex) in table {
+                let expected = decode_hex(hex).unwrap();
+                let mut a = capture_template(hex, menu).unwrap();
+                assert_eq!(a, expected);
+                a.fill(0);
+                assert_eq!(capture_template(hex, menu).unwrap(), expected);
+            }
+        }
+        for style in [Style::Regular, Style::Clear, Style::Prominent] {
+            for scheme in [Scheme::Light, Scheme::Dark] {
+                for pressed in [false, true] {
+                    let key = format!("{}-{}-{pressed}", style.name(), scheme_name(scheme));
+                    let hex = evidence::BUTTON_CAPTURES
+                        .iter()
+                        .find(|(k, _)| *k == key)
+                        .unwrap()
+                        .1;
+                    let mut bytes = decode_hex(hex).unwrap();
+                    let o = 48;
+                    for (h, f, v) in [(180, 52, 1_f32), (190, 76, 0_f32)] {
+                        if u16::from_le_bytes(bytes[o + h..o + h + 2].try_into().unwrap()) == 0
+                            && !f32::from_le_bytes(bytes[o + f..o + f + 4].try_into().unwrap())
+                                .is_finite()
+                        {
+                            bytes[o + f..o + f + 4].copy_from_slice(&v.to_le_bytes());
+                        }
+                    }
+                    for edr in [-0., 0., 1., 2.25, f64::MAX] {
+                        let sr = [-16., -16., 320., 160.];
+                        let expected =
+                            native_filter::decode(&bytes, native_filter::Layout::Sdf264, edr).map(
+                                |mut b| {
+                                    b.uniforms.displacement_matrix =
+                                        [1. / sr[2], 0., 0., -1. / sr[3]];
+                                    (b, true)
+                                },
+                            );
+                        let actual = optics(style, scheme, pressed, sr, edr);
+                        assert_eq!(format!("{actual:?}"), format!("{expected:?}"));
+                    }
+                }
+            }
+        }
     }
 }

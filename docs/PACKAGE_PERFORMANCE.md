@@ -107,3 +107,31 @@ in tests. No new persistent sample or output cache was introduced.
 ## Prepared vector topology
 
 The ordinary JavaScript prepared-path constructor owns a deeply frozen copy of the original controls. Its topology classification is retained in a weakly keyed internal record and reused by every field consumer with the matching fill rule. The public raw-contour path still validates and classifies mutable input on each call. Neither nearest points nor optical samples are cached. Union render setup also calculates its footprint budget once per frame. These changes preserve the same classification and query arithmetic; cached and uncached field results are compared exactly in the ordinary test suite. Stationary-root seeding and tangent-derived normals are separate numerical accuracy changes, not claimed as byte-identical optimizations of the earlier solver.
+
+## Source-owned native control preparation
+
+The finite native capture catalogs are now decoded once on first use. The
+ordinary JS and Rust control routes clone the unmodified captured byte
+template before per-call sanitization and patching. JS also prepares the
+finite static color-matrix records once, returning a distinct owned array
+to every caller (including disabled and adaptive edits). Native face rows
+are constructed directly as half words when the destination is an ABI
+binding, avoiding the previously redundant decode/re-encode round trip.
+The same float32 arithmetic, half rounding and renderer validation remain.
+
+The cache is limited to immutable source-owned records; it cannot retain
+user-provided faces, geometry, source images, sampled values, frames or
+mutable outputs. Future additions to the capture catalog automatically
+inherit template preparation. No viewport-specific or site-owned behavior
+is introduced. Exact predecessor comparisons, source review chaining,
+native feedback replays and the existing complete CI gates remain mandatory.
+
+The M2 warm setup benchmark compares six interleaved pairs on the exact
+reviewed source: 11,200 binding calls per measurement take 321.187 ms
+versus 127.060 ms; 36,000 static matrix queries take 275.769 ms versus
+49.570 ms. These are CPU setup improvements, not whole-frame timing
+claims. See the source-bound receipt at
+`evidence/optimization/control-package-performance/receipt.json`.
+The hosted cold browser job retains its original commands and gets a
+30-minute budget after the ten-minute runner limit cancelled the full
+SwiftShader check on Quality run 382.

@@ -1,5 +1,12 @@
 # Changelog
 
+### Qualified native control fidelity and preparation
+
+- Integrate the recovered continuous slider endpoint blend and native face/shadow appearance transport into the ordinary JS and Rust paths. Preserve the bounded status of the unresolved upstream adaptive notification producer.
+- Qualify actual native graph-to-binding appearance and scalar words, resource writer identities, source-scale blur, and rounding discriminators.
+- Prepare immutable source-owned capture templates and static matrix records once, preserving owned copies, every resolved input, and half-word transport. No sample, frame, or viewport-dependent cache.
+- Preserve the full cold mounted-browser regression and all release gates; allow a sufficient runner time budget for the software-WebGPU route.
+
 ### Continuous-resolution strengthening
 
 - Require original analytic geometry and stable smooth-curve normals throughout continuous rendering; separate finite native and diagnostic routes.

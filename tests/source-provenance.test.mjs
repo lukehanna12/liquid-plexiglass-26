@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const bindingRead=p=>readFile(new URL(p,root));
+const performanceRead=p=>readFile(new URL(p,root));
+const performanceReview=JSON.parse(await performanceRead("evidence/control-package-performance-successor.json"));
+const performanceChanges=new Map(performanceReview.changes.map(r=>[r.path,r]));
+const bindingRead=p=>performanceRead(performanceChanges.get(p)?.baselineSource??p);
 const bindingReview=JSON.parse(await bindingRead("evidence/control-active-feedback-binding-successor.json"));
 const bindingChanges=new Map(bindingReview.changes.map(r=>[r.path,r]));
 const frontierRead=p=>bindingRead(bindingChanges.get(p)?.baselineSource??p);
@@ -44,6 +47,22 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("control preparation optimization preserves all preceding reviewed sources",async()=>{
+ assert.equal(performanceReview.parent,"60556486f619d625b5ddecb30f2be6add7c27aa8");
+ assert.equal(performanceReview.previousReview,"evidence/control-active-feedback-binding-successor.json");
+ assert.deepEqual([...performanceChanges.keys()].sort(),["rust/native_controls.rs","web/native-controls.mjs"]);
+ assert.equal(performanceReview.changes.length,performanceChanges.size);
+ for(const r of performanceReview.changes){
+  const prior=bindingReview.changes.find(x=>x.path===r.path);
+  assert.equal(r.priorGitBlob,prior.gitBlob);assert.equal(r.baselineSource,prior.reviewedSource);
+  assert.equal(blob(await performanceRead(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await performanceRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await performanceRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));
+  assert.equal(r.classification,"lossless-optimization");assert.ok(r.scope.length>40);
+  assert.ok((await performanceRead(r.evidence)).length>0);
+ }
+});
 test("active feedback binding preserves all preceding reviewed sources",async()=>{
  assert.equal(bindingReview.parent,"1a22493c52f1a10463dc24c5f94b32664c56ac28");
  assert.equal(bindingReview.previousReview,"evidence/control-frontier-successor.json");

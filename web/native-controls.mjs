@@ -22,6 +22,24 @@ const vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
 const rect=r=>vec(r,4)&&r[2]>0&&r[3]>0&&Number.isFinite(r[0]+r[2])&&Number.isFinite(r[1]+r[3]);
 const integer=(x,n)=>Number.isSafeInteger(x)&&x>=0&&x<n;
 const freeze=x=>{if(x&&typeof x==="object"&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
+// Lossless preparation of finite, source-owned capture catalogs. Never cache
+// user operands, a patched binding, a layout, or any sampled optical output.
+const captureTemplates=new Map();
+function captureBytes(hex){
+ let bytes=captureTemplates.get(hex);
+ if(bytes===undefined){bytes=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16));captureTemplates.set(hex,bytes);}
+ return bytes.slice(); // Every consumer owns its patchable copy.
+}
+const matrixTemplates=new Map();
+function captureMatrix(hex){
+ let matrix=matrixTemplates.get(hex);
+ if(matrix===undefined){
+  const bytes=captureBytes(hex),d=new DataView(bytes.buffer);
+  matrix=Object.freeze(Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)));
+  matrixTemplates.set(hex,matrix);
+ }
+ return matrix.slice(); // Button disabled/adaptive paths edit their own copy.
+}
 const kinds=["button","segmented","slider","dropdown","glass-segmented","toolbar-segmented","toggle","glass-toggle"],styles=["regular","clear","prominent"];
 const isSegment=k=>k==="segmented"||k==="glass-segmented"||k==="toolbar-segmented",isToggle=k=>k==="toggle"||k==="glass-toggle",hasWrapper=k=>k==="glass-segmented"||k==="glass-toggle"||k==="toolbar-segmented";
 const events=["down","move","up","cancel","open","choose","dismiss","key","set","enable","focus","tick"];
@@ -455,7 +473,7 @@ export function nativeControlHitTest(layout,point){
 // Actual active control fragment bindings qualify the extended-white affine
 // path and linear-premultiplied fill transport. Retain the bounded prior
 // projection only outside the observed extended-white domain.
-function rows(m){
+function rowWords(m){
  const {white,black,saturation,fill}=m,f=Math.fround;
  const b=Math.min(1,white),qualified=white<=f(1.15),a=qualified?nativeWindowAffineMatrix(f(white),f(black),f(saturation)):nativeAffineMatrix(b,black,saturation).slice();
  if(!qualified){
@@ -463,8 +481,15 @@ function rows(m){
   for(let i=0;i<3;i++)for(let j=0;j<3;j++)a[i*5+j]=f(a[i*5+j]+f(extra*luma[j]));
  }
  const scale=f(1-f(fill[3]));
- return [0,1,2].flatMap(i=>[0,1,2,4].map(j=>decodeBinary16(binary16Bits(j===4?f(f(a[i*5+j]*scale)+f(fill[i])):f(a[i*5+j]*scale)))));
+ const out=new Array(12);
+ for(let i=0;i<3;i++){
+  const j=i*5,k=i*4;
+  out[k]=binary16Bits(f(a[j]*scale));out[k+1]=binary16Bits(f(a[j+1]*scale));out[k+2]=binary16Bits(f(a[j+2]*scale));
+  out[k+3]=binary16Bits(f(f(a[j+4]*scale)+f(fill[i])));
+ }
+ return out;
 }
+function rows(m){return rowWords(m).map(decodeBinary16);}
 function filterMatrix(q,k){
  const p="input"+k+"ColorMatrix",c=q[p+"FillColor"]?.components??[0,0,0,0],f=Math.fround;
  const a=k==="Shadow"?f(c[3]+q.inputSDRShadowOpacity):f(c[3]);
@@ -488,7 +513,7 @@ export function menuFilterScalars(scheme,size){
 export function menuReplayBytes(scheme,size,selectedSurfaceScale=.25){
  const q=menuFilterScalars(scheme,size),f=Math.fround;
  if(!Number.isFinite(selectedSurfaceScale)||selectedSurfaceScale<=0||selectedSurfaceScale>1)throw RangeError("Invalid menu source scale");
- const bytes=Uint8Array.from(MENU_REPLAY_TEMPLATES[scheme+"-3"].match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
+ const bytes=captureBytes(MENU_REPLAY_TEMPLATES[scheme+"-3"]),d=new DataView(bytes.buffer,48);
  const put=(i,x)=>d.setFloat32(i,x,true),halfPut=(i,x)=>d.setUint16(i,binary16Bits(f(x)),true);
  const factor=f(f(selectedSurfaceScale)*f(1.6)),aux=(r,o)=>o===0?0:f(f(f(r)*.5)*factor);
  put(16,q.innerAmount);put(20,1/q.innerHeight);put(24,q.outerAmount);put(28,1/q.outerHeight);
@@ -568,22 +593,22 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   const menuSize=size??p.size,bytes=menuReplayBytes(scheme,menuSize,selectedSurfaceScale??.25);
   if(face!==null){
    if(!vec(face.fill,4)||!face.fill.every(unit)||face.fill.slice(0,3).some(x=>x>face.fill[3])||!Number.isFinite(face.white)||face.white<0||face.white>1.2||!unit(face.black)||!Number.isFinite(face.saturation)||face.saturation<0||face.saturation>2)throw RangeError("Invalid resolved control face");
-   const f=rows(face);
-   const d=new DataView(bytes.buffer);f.forEach((x,i)=>d.setUint16(128+2*i,binary16Bits(Math.fround(x)),true));
+   const words=rowWords(face);
+   const d=new DataView(bytes.buffer);words.forEach((x,i)=>d.setUint16(128+2*i,x,true));
   }
   const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
   return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Menu scalar family and owned same-input native shader replays; explicit logical source remap, offscreen context and general-size extension",captured:false});
  }
 
  if(captured&&hex&&selectedSurfaceScale===null&&(face===null||Number.isFinite(face.white)&&face.white<=Math.fround(1.15))){
-  const bytes=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
+  const bytes=captureBytes(hex),d=new DataView(bytes.buffer,48);
   if(d.getUint16(180,true)===0&&!Number.isFinite(d.getFloat32(52,true)))d.setFloat32(52,1,true);
   if(d.getUint16(190,true)===0&&!Number.isFinite(d.getFloat32(76,true)))d.setFloat32(76,0,true);
   // A host-resolved adaptive face patches only its twelve half words.
   // All other captured optical operands remain authoritative.
   if(face!==null){
    if(!vec(face.fill,4)||!face.fill.every(unit)||face.fill.slice(0,3).some(x=>x>face.fill[3])||face.white<0||!unit(face.black)||!Number.isFinite(face.saturation)||face.saturation<0||face.saturation>2)throw RangeError("Invalid resolved control face");
-   rows(face).forEach((x,i)=>d.setUint16(80+2*i,binary16Bits(x),true));
+   rowWords(face).forEach((x,i)=>d.setUint16(80+2*i,x,true));
   }
   const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
   const u={...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed={...b.bleed};
@@ -616,12 +641,11 @@ export function nativeControlMatrix(profile,scheme,index){
  if(profile==="toggle-thumb")profile="slider-thumb";
  if(profile==="slider-thumb"){const hex=sliderMatrixWords[scheme]?.[index];if(!hex||!Number.isInteger(index))throw RangeError("Unknown slider lift matrix");const m=matrixInput({inputColorMatrix:hex,inputClamp:1});return freeze({...m,backdropAware:null});}
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme];if(!p||!integer(index,p.matrices.length))throw RangeError("Unknown control matrix");
- const bytes=Uint8Array.from(p.matrices[index].inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);
- return freeze({matrix:Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)),backdropAware:p.matrices[index].inputBackdropAware,clampLimit:p.matrices[index].inputClamp});
+ return freeze({matrix:captureMatrix(p.matrices[index].inputColorMatrix),backdropAware:p.matrices[index].inputBackdropAware,clampLimit:p.matrices[index].inputClamp});
 }
 // Foreground labels, glyphs and symbol masks are resolved by the host. Same
 // measured matrix can be evaluated by the CPU or existing WebGPU appearance evaluator.
-function matrixInput(x){if(!x)return null;const bytes=Uint8Array.from(x.inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);return {matrix:Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)),clampLimit:x.inputClamp??0};}
+function matrixInput(x){if(!x)return null;return {matrix:captureMatrix(x.inputColorMatrix),clampLimit:x.inputClamp??0};}
 function buttonAppearance(style,scheme,pressed,enabled,resolved){
  const m=BUTTON_MATRICES[(!enabled&&style==="prominent"?"regular":style)+"-"+scheme+"-"+pressed],text=matrixInput(m.text),overlay=matrixInput(m.overlay);
  if(!enabled)text.matrix[18]=Math.fround(scheme==="dark"?.28:.3);
