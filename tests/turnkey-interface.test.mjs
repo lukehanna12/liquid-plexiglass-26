@@ -44,7 +44,11 @@ test("the original manifest entrypoints and root declarations are preserved addi
  for(const [name,entry] of Object.entries(before.exports))assert.deepEqual(after.exports[name],entry,name);
  const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;trackGeometry?:boolean;","maxPixels?:number;").replace("invalidate():void;whenIdle():Promise<PresentationPlan|null>;dispose():void}","invalidate():void;dispose():void}").replace("foregroundCoverage?:(x:number,y:number,index:number,sampleX:number,sampleY:number)=>number;","");
  const v6=JSON.parse(get("evidence/control-solid-menu-successor.json"));
- for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(v6.changes.find(r=>r.path===path)?.baselineSource??path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
+ const lens=JSON.parse(get("evidence/control-segment-lens-v1-successor.json"));
+ for(const path of ["web/index.mjs","types/index.d.mts"]){
+  const historical=v6.changes.find(r=>r.path===path)?.baselineSource??lens.changes.find(r=>r.path===path)?.baselineSource??path;
+  assert.equal(strip(get(historical)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
+ }
  // Replay the exact mounted predecessor. The additive frontier review
  // separately checks current bytes and links them to this archived source.
  const frontier=JSON.parse(get("evidence/control-frontier-successor.json"));
