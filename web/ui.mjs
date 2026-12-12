@@ -6,6 +6,7 @@ import {contourField} from "./vector-field.mjs";
 import {controlSolidBounds} from "./control-gpu.mjs";
 import {validateViewport} from "./precision.mjs";
 import {createFramePresenter} from "./presentation.mjs";
+import {controlExecution,createControlExecution} from "./control-execution.mjs";
 import {nativeControlState,nativeControlPose,nativeButtonRadius,advanceNativeControl,advanceNativeFocusedControlKey,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,nativeAppKitMenuPlacement,renderNativeControlFrame} from "./native-controls.mjs";
 import {SHELL_EVIDENCE,desktopWidget,nativeSquareWidgetHost,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,nativeNotificationIntrinsic} from "./shell-notifications.mjs";
@@ -292,7 +293,9 @@ function mountControl(host,context,initial){
    while((i+=dir)>=0&&i<state.count)if(!state.disabledItems.includes(i)){dispatch("move",{index:i});break;}
   }
  }
+ const execution=createControlExecution();
  const mounted=mountView(host,context,config,{
+  dispose(){execution.dispose();},
   mount(env){
    ui=env;serial++;
    const {root,on}=env;root.style.touchAction="none";root.setAttribute("data-lp26-control",kind);
@@ -380,10 +383,10 @@ function mountControl(host,context,initial){
    const captured=state,l=layout([0,0],Math.max(state.time,time),captured),frameSize=size.slice(),frameConfig={...config,layout:{...config.layout}};
    sync(l);
    const rect=localRect(size),extent=extentOf(rect,[l.regions.popup,l.regions.thumb,...l.solid.map(a=>a.id==="menu-highlight"&&l.regions.menuClip?l.regions.menuClip:controlSolidBounds(a)),...l.glass.map(x=>x.rect)],config.outset??0);
-   const backend=config.backend??context.backend,options={...config.renderOptions,backend};
+   const backend=config.backend??context.backend,options={...config.renderOptions,backend,[controlExecution]:execution};
    return {rect,extent,key:{layout:l,label:kind==="button"?config.label:null,font:controlFont(config),foreground:config.foreground,foregroundPath:config.foregroundPath,foregroundVector:config.foregroundVector,coverage:config.foregroundCoverage},animate:kind!=="command-menu"&&nativeControlAnimationPending(state,Math.max(state.time,time)),make:(origin,scene)=>{
     const world=resolveLayout(captured,origin,Math.max(captured.time,time),frameSize,frameConfig);
-    return v=>renderNativeControlFrame(world,scene,v,kind==="button"&&frameConfig.foreground!=="dom"?{...options,foregroundCoverage:buttonForeground(doc,frameConfig,world,v)}:options);
+    return v=>execution.frame(()=>renderNativeControlFrame(world,scene,v,kind==="button"&&frameConfig.foreground!=="dom"?{...options,foregroundCoverage:buttonForeground(doc,frameConfig,world,v)}:options));
    }};
   }
  });

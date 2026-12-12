@@ -54,7 +54,7 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
  if(!win||win.getComputedStyle(host).position==="static")throw TypeError("Presentation host must establish a positioned containing block");
  const layer=doc.createElement("div");layer.style.cssText="position:absolute;inset:0;overflow:hidden;pointer-events:none";
  host.append(layer);
- let options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null,committedGeometry=null,committedView=null,geometryRAF=0,lastError=null;
+ let spare=[],options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null,committedGeometry=null,committedView=null,geometryRAF=0,lastError=null;
  function snapshot(){
   const b=layer.getBoundingClientRect(),vv=win.visualViewport;
   return {rect:[b.left,b.top,b.width,b.height],clip:vv?[vv.offsetLeft,vv.offsetTop,vv.width,vv.height]:[0,0,win.innerWidth,win.innerHeight],pixelRatio:win.devicePixelRatio*(vv?.scale??1)};
@@ -82,7 +82,9 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
     const {viewport:v,bounds}=tile;
     const frame=await provider(v,{revision:generation,isCurrent:()=>!disposed&&generation===revision});
     if(disposed||generation!==revision)return;
-    const c=doc.createElement("canvas");c.width=v.width;c.height=v.height;
+    const index=spare.findIndex(c=>c.width===v.width&&c.height===v.height);
+    const c=index<0?doc.createElement("canvas"):spare.splice(index,1)[0];
+    if(c.width!==v.width)c.width=v.width;if(c.height!==v.height)c.height=v.height;
     c.style.cssText="position:absolute;display:block;margin:0;padding:0;border:0;max-width:none;max-height:none;left:"+bounds[0]*100+"%;top:"+bounds[1]*100+"%;width:"+bounds[2]*100+"%;height:"+bounds[3]*100+"%";
     const ctx=c.getContext("2d");if(!ctx)throw Error("Presentation canvas unavailable");
     ctx.putImageData(new win.ImageData(presentationRGBA8(frame,v.width,v.height),v.width,v.height),0,0);
@@ -90,7 +92,9 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
    }
    if(disposed||generation!==revision)return;
    if(!same(geometry,snapshot())){invalidate();return;}
-   layer.replaceChildren(fragment);committedGeometry=geometry;committedView=view;layer.style.visibility="visible";lastPlan=plan;settle(null,plan);
+   const previous=Array.from(layer.children);layer.replaceChildren(fragment);
+   // Reuse only detached exact-size scratch canvases; never modify a visible frame.
+   spare=previous.length<=64&&previous.reduce((n,c)=>n+c.width*c.height,0)<=4194304?previous:[];committedGeometry=geometry;committedView=view;layer.style.visibility="visible";lastPlan=plan;settle(null,plan);
   }catch(error){if(!disposed&&generation===revision){layer.replaceChildren();committedGeometry=null;committedView=null;lastError=error;settle(error);onError(error);}}
   finally{running=false;if(pending&&!disposed&&!raf)raf=win.requestAnimationFrame(()=>{raf=0;void run();});}
  }
@@ -117,6 +121,6 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
   whenIdle(){if(disposed)return Promise.reject(Error("Presenter disposed"));geometryChanged();if(!running&&!pending&&!raf)return lastError?Promise.reject(lastError):Promise.resolve(lastPlan);return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
   dispose(){if(disposed)return;disposed=true;revision++;pending=false;win.cancelAnimationFrame(raf);win.cancelAnimationFrame(geometryRAF);observer.disconnect();mutations.disconnect();query?.removeEventListener("change",watchDPR);
    for(const event of ["resize","scroll"])win.removeEventListener(event,geometryChanged,true);
-   win.visualViewport?.removeEventListener("resize",geometryChanged);win.visualViewport?.removeEventListener("scroll",geometryChanged);layer.remove();lastPlan=null;settle(Error("Presenter disposed"));}
+   win.visualViewport?.removeEventListener("resize",geometryChanged);win.visualViewport?.removeEventListener("scroll",geometryChanged);spare=[];layer.remove();lastPlan=null;settle(Error("Presenter disposed"));}
  });
 }

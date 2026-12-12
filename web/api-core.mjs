@@ -22,6 +22,7 @@ export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 export {evaluateAirForeground,validateAirForeground,decodeAirForegroundUniforms} from "./air-foreground.mjs";
 export {AirMipSource};
 import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
+import {controlExecution} from "./control-execution.mjs";
 export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
@@ -1222,7 +1223,7 @@ export function renderAirFrame(surface,source,uniforms,viewport,options){
  }
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null,[controlExecution]:execution=null}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
@@ -1250,7 +1251,7 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  if(backend==="gpu"&&!useGPU)throw new WebGPUUnavailableError();
  const out=new Float32Array(width*height*4),count=samples*samples;
  let gpu=null;
- if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+ if(useGPU)try{gpu=await (execution?execution.get("air",source,()=>createAirOpticsEvaluator(source)):createAirOpticsEvaluator(source));}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
 
  const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
  const appearance=(c,p,x,y)=>{
@@ -1278,7 +1279,7 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
   }
   if(gpu)await flush();
   return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};
- }finally{gpu?.dispose();}
+ }finally{if(!execution)gpu?.dispose();}
 }
 
 /** Portable source-over composition at each final subsample, not native z-order inference. */

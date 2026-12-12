@@ -1,4 +1,5 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
+import {controlExecution} from "./control-execution.mjs";
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
 import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
@@ -763,7 +764,7 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width)
 }
 // Evaluate each layer at final logical subsamples. Source textures are immutable
 // input mips; no pre-rendered optical or animation raster is rescaled.
-export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={},foregroundCoverage}={}){
+export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={},foregroundCoverage,[controlExecution]:execution=null}={}){
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
  for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
  if(foregroundCoverage!==undefined&&(layout.kind!=="button"||typeof foregroundCoverage!=="function"))throw TypeError("Button foreground requires a host coverage function");
@@ -799,20 +800,23 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  const makeSurface=()=>glassEffect({rect:optical.rect,shape:"rounded-rectangle",radii:[optical.radius,optical.radius,optical.radius,optical.radius],glass:new Glass({style:optical.profile==="clear"?"clear":"regular",scheme:layout.scheme})});
  const preparedMatrices=stablePaint&&Object.isFrozen(layout)?new Map():null;
  let gpu=null,appearance=null,rowGpu=null;
+ const solidEvaluator=()=>execution?execution.get("solid",null,()=>createControlSolidEvaluator({reuse:true})):createControlSolidEvaluator();
+ const appearanceEvaluator=()=>execution?execution.get("appearance",null,createNativeAppearanceEvaluator):createNativeAppearanceEvaluator();
+ const airEvaluator=()=>execution?execution.get("air",src.source,()=>createAirOpticsEvaluator(src.source)):createAirOpticsEvaluator(src.source);
  try{
   const localScale=Math.max(v.width/v.rate,v.height/v.rate,...[...layout.solid,...layout.glass,...(backdrop?[backdrop]:[])].flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
   const gpuPrecision=localScale*2**-23*16<=v.pixel/16;
   if(backend==="gpu"&&!gpuPrecision)throw RangeError("Control GPU coordinate precision exhausted");
   if(backend!=="cpu"&&gpuPrecision){
-   try{gpu=await createControlSolidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
-   if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint||foregroundCoverage!==undefined)&&gpu)appearance=await createNativeAppearanceEvaluator();
+   try{gpu=await solidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
+   if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint||foregroundCoverage!==undefined)&&gpu)appearance=await appearanceEvaluator();
   }
   for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++){
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
    let plane=new Float32Array(n*4);
    if(backdrop){
     const b=wrapperBinding;
-    const f=await renderAirFrame(wrapperSurface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
+    const f=await renderAirFrame(wrapperSurface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed,[controlExecution]:execution});
     plane=backdrop.opacity===1?f.rgba:f.rgba.map(v=>v*backdrop.opacity);
    }
    const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
@@ -832,7 +836,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
       if(!m){if(gpu)plane=await gpu.evaluate([l],plane,view);else for(let i=0;i<n;i++){const [x,y]=point(i);overPlaneAt(plane,i*4,controlSolidSample(l,x,y),0);}continue;}
       let qs=[],indices=[];
       const flush=async()=>{if(!qs.length)return;const a=appearance?await appearance.evaluate(qs):qs.map(q=>({rgba:vibrantColorMatrix(q)}));a.forEach((r,j)=>plane.set(r.rgba,indices[j]*4));qs=[];indices=[];};
-      if(gpu&&!appearance)appearance=await createNativeAppearanceEvaluator();
+      if(gpu&&!appearance)appearance=await appearanceEvaluator();
       for(let i=0;i<n;i++){const [x,y]=point(i),mask=controlSolidSample(l,x,y)[3];if(!mask)continue;const dest=Array.from(plane.subarray(i*4,i*4+4));qs.push({kind:"vibrant",sourceAlpha:l.opacity,sampled:dest,destination:dest,matrix:m.matrix,clampLimit:m.clampLimit});indices.push(i);if(qs.length===4096)await flush();}
       await flush();
      }return;
@@ -851,11 +855,11 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    if(optical){
     const b=bindings[optical.id]??(stableOptical?(preparedOpticalBinding??=makeBinding()):makeBinding());
     const surface=stableOptical?(preparedOpticalSurface??=makeSurface()):makeSurface();
-    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
+    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed,[controlExecution]:execution});
     // Optical output is premultiplied. Group opacity is applied once.
     const trigger=plane;plane=f.rgba;
     if(optical.profile==="slider-thumb"&&b.foreground){
-     if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
+     if(f.backend==="gpu"&&!rowGpu)rowGpu=await airEvaluator();
      const sr=b.sourceRect??src.sourceRect;
      let qs=[],indices=[];
      const flush=async()=>{if(!qs.length)return;const result=rowGpu?await rowGpu.evaluateForeground(qs,b.foreground):qs.map(q=>evaluateAirForeground(q,b.foreground,(uv,lod)=>src.source.sample(uv,lod)));
@@ -872,7 +876,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      for(let i=0;i<n;i++){const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;const sourceAlpha=role==="text"?foregroundCoverage(x,y,i,sx,sy):1;if(!unit(sourceAlpha))throw RangeError("Invalid host foreground coverage");if(sourceAlpha===0)continue;const [rx,ry,rw,rh]=src.sourceRect,q=nativeControlForegroundQuery(layout,role,{sourceAlpha,sampled:src.source.sample([(x-rx)/rw,(y-ry)/rh],0),destination:Array.from(plane.subarray(i*4,i*4+4))});qs.push(q);indices.push(i);if(qs.length===4096)await flush();}await flush();
     }
     if(optical.profile==="menu"&&above.length){
-     if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
+     if(f.backend==="gpu"&&!rowGpu)rowGpu=await airEvaluator();
      for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip,v.width);else await solids([l]);}
     }else await solids(above);
     for(let i=0;i<n;i++)overPlaneAt(trigger,i*4,plane,i*4,optical.opacity);
@@ -881,7 +885,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;
   }
   return out;
- }finally{rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}
+ }finally{if(!execution){rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}}
 }
 import {createControlSolidEvaluator,controlSolidSample} from "./control-gpu.mjs";
 export {CONTROL_EVIDENCE};
