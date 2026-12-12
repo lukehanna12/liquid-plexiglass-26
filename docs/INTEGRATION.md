@@ -20,7 +20,7 @@ prepareVectorPath accepts simple, closed, mutually disjoint or nested line/quadr
 4. On the target Mac, run native/qualify.py with the pinned Oracle checkout and isolated Playwright browser. Inspect the machine-readable report and the native source witness identities.
 5. Review the source-bound provenance and native witness scope; the independent competitor study is not a release requirement.
 
-The most important interview distinction is that continuous geometry and optical evaluation preserve their mathematical model under magnification. That does not increase the information in a fixed raster backdrop, establish arbitrary-precision arithmetic or prove the full proprietary native compositor.
+The most important distinction is that continuous geometry and optical evaluation preserve their mathematical model under magnification. That does not increase the information in a fixed raster backdrop, establish arbitrary-precision arithmetic or prove the full proprietary native compositor.
 
 ## Large-world coordinates
 
