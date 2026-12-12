@@ -122,3 +122,19 @@ export function segmentLensWarpSampleV1({source,field,sourceUV,fieldUV,uniforms,
  const z=[0,1].map(i=>Math.min(f(u.clamp[i]),f(f(sourceUV[i])+f(delta[i]*f(u.matrix[i*3])))));
  return Object.freeze([0,1,2,3].map(k=>h(source.sample(...z,k)*a[2])));
 }
+
+// Selector 65: explicit half SDF field and caller-supplied derivative width.
+// Qualified for the captured backdrop profile; the separate geometry and
+// field allocation producer is not implied by this function.
+export function segmentLensDisplacementProfileV1({geometry,fwidth,parameters}){
+ const lanes=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(x=>Number.isFinite(x)&&decodeBinary16(binary16Bits(x))===x);
+ if(!lanes(geometry,4)||!lanes(parameters,8)||!Number.isFinite(fwidth)||fwidth<0||parameters[0]<=0||parameters[1]<0||parameters[1]>1)throw RangeError("Invalid explicit lens displacement profile");
+ const f=Math.fround,h=x=>decodeBinary16(binary16Bits(x)),sat=x=>Math.max(0,Math.min(1,x));
+ const [d,nx,ny,a]=geometry,[height,curvature,offset,edgeOffset,cos,sin]=parameters;
+ const depth=-h(d+offset),edge=f(depth-edgeOffset),fw=Math.max(f(.0001),f(fwidth));
+ const t=sat(f(depth/height)),base=f(1-(t<1?f(.292900002):0)),circle=f(Math.sqrt(f(1-f(f(1-t)*f(1-t)))));
+ const mag=h(1-f(base+f((circle-base)*curvature))),coverage=h(sat(f(f((height-depth)/fw)+.5)));
+ const out=[h(h(mag*h(nx*cos-ny*sin))*coverage),h(h(mag*h(nx*sin+ny*cos))*coverage),h(edge< -5?0:f(sat(f(f(edge/fw)+.5))*a)),1];
+ if(!out.every(Number.isFinite))throw RangeError("Lens displacement profile overflow");
+ return Object.freeze(out);
+}

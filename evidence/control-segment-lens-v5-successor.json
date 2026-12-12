@@ -1,0 +1,91 @@
+{
+  "parent": "761855d9cb9f17c738703fa19a75552419343633",
+  "previousReview": "evidence/control-segment-lens-v4-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "5734b56140c68bd970bd676f43a9e4d1a107e46f",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/rust-lib.rs.reviewed",
+      "priorGitBlob": "c0acd1a37f4b5e5c519269b81479ccdc62e878d3",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/rust-lib.rs.prior",
+      "line": 2046,
+      "anchor": "segment_lens_displacement_profile_v1, segment_lens_spring_v1, segment_lens_target_v1,",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "894807e54b2dcc1cffe5a27b00f3f1be8a5144c2",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "0d9a6085dc2f20f5cf18994a6a4172d4291f2893",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/rust-segment_lens_v1.rs.prior",
+      "line": 639,
+      "anchor": "pub fn segment_lens_displacement_profile_v1(",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "811bed50e440c85d233f313dc2d6c43c384627cc",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "53edf2d96cb9a14266036cf96ebe460a5dab63aa",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "cd369d5fbeb92a4dbb4448f02efefe84f82081d1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/types-index.d.mts.reviewed",
+      "priorGitBlob": "c483896b96a1ffc76ec5c389719aadc5077110b0",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/types-index.d.mts.prior",
+      "line": 837,
+      "anchor": "export function segmentLensDisplacementProfileV1(input:{geometry:readonly [number,number,number,number];fwidth:number;parameters:readonly number[]}):readonly number[];",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "7c4eed86a0a60eddc949b56694817fa6347c249b",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "8cddd6d36cc27e9307c769cd67ad1e46681da5ff",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "e6cb6c9d80d8b46748f1267f6f322777ab053d80",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/web-index.mjs.reviewed",
+      "priorGitBlob": "9a12798ccdfe66ade8ae05517d111ce80488f2a1",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "9b05596e3879818425032a8be37f7f87226b9dec",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v5/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "f865fbbc041c041a1f43c0f53f4cc47aa4e5a775",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v5/web-segment-lens-v1.mjs.prior",
+      "line": 129,
+      "anchor": "export function segmentLensDisplacementProfileV1({geometry,fwidth,parameters}){",
+      "classification": "bounded-native",
+      "scope": "Explicit selector 65 displacement profile with native geometry operands; automatic geometry and other composition unqualified.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V5.md"
+    }
+  ],
+  "additions": []
+}

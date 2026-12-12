@@ -37,4 +37,4 @@ export {linkPortableFragmentKernels} from "./portable-fragment.mjs";
 export {specializePortableFragmentSources,sharePortableFragmentOutputs} from "./portable-fragment-host.mjs";
 
 export * from "./ui.mjs";
-export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1} from "./segment-lens-v1.mjs";
+export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1} from "./segment-lens-v1.mjs";

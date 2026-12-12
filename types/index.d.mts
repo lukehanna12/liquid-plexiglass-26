@@ -833,3 +833,5 @@ export function advanceSegmentLensModelV1(state:SegmentLensModelV1,event:Segment
 export interface SegmentLensWarpUniformsV1 {readonly matrix:readonly [number,number,number,number];readonly clamp:Vec2;readonly offset:Vec2}
 export function segmentLensWarpUniformsV1(input:{sourceSize:Vec2;validSize:Vec2;amount:9|-14|-17.5}):Readonly<SegmentLensWarpUniformsV1>;
 export function segmentLensWarpSampleV1(input:{source:NativeHalfTexture;field:NativeHalfTexture;sourceUV:Vec2;fieldUV:Vec2;uniforms:SegmentLensWarpUniformsV1;edr?:1}):readonly number[];
+/** Explicit selector-65 displacement profile with native half SDF geometry and derivative width. */
+export function segmentLensDisplacementProfileV1(input:{geometry:readonly [number,number,number,number];fwidth:number;parameters:readonly number[]}):readonly number[];

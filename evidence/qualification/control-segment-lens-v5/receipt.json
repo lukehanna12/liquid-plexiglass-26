@@ -1,0 +1,22 @@
+{
+  "scope": "Explicit SDF geometry operands and fwidth, not automatic field geometry, allocation or native composition closure",
+  "sourceSHA256": "be3b7bc91e49ffb981c6201f26706d25ea93f91677137059dafee042fef58461",
+  "profileConstant": 0.2928999960422516,
+  "cases": [
+    {
+      "encoder": 42,
+      "geometryWords": 25984,
+      "analyticGeometryExactWords": 24642,
+      "nativeDirectReplayExactWords": 25984,
+      "portableProfileExactWords": 25984
+    },
+    {
+      "encoder": 54,
+      "geometryWords": 24128,
+      "nativeDirectReplayExactWords": 20931,
+      "portableProfileAgainstDirectExactWords": 24052,
+      "maxResidual": 1.52587890625e-05,
+      "status": "negative composition/precision witness"
+    }
+  ]
+}

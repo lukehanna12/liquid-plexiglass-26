@@ -633,3 +633,84 @@ mod warp_tests {
         }
     }
 }
+
+/// Explicit selector-65 displacement profile: supplied native half geometry
+/// and derivative width, not automatic geometry or field allocation.
+pub fn segment_lens_displacement_profile_v1(
+    geometry: [u16; 4],
+    fwidth: f32,
+    parameters: [u16; 8],
+) -> Result<[u16; 4]> {
+    if geometry
+        .iter()
+        .chain(parameters.iter())
+        .any(|x| x & 0x7c00 == 0x7c00)
+        || !fwidth.is_finite()
+        || fwidth < 0.
+    {
+        return Err(Error("invalid explicit lens displacement profile"));
+    }
+    let [d, nx, ny, a] = geometry.map(lens_half);
+    let [height, curvature, offset, edge_offset, cos, sin, _, _] = parameters.map(lens_half);
+    if height <= 0. || !(0. ..=1.).contains(&curvature) {
+        return Err(Error("invalid lens displacement height/curvature"));
+    }
+    let h = |x| lens_half(crate::output_color::half_bits(x));
+    let depth = -h(d + offset) as f32;
+    let edge = depth - edge_offset as f32;
+    let fw = fwidth.max(0.0001);
+    let t = (depth / height as f32).clamp(0., 1.);
+    let base = 1. - if t < 1. { 0.292900002f32 } else { 0. };
+    let circle = (1. - (1. - t) * (1. - t)).sqrt();
+    let mag = h((1. - (base + (circle - base) * curvature as f32)) as f64);
+    let coverage = h((((height as f32 - depth) / fw + 0.5).clamp(0., 1.)) as f64);
+    let out = [
+        h(mag * h(nx * cos - ny * sin)) * coverage,
+        h(mag * h(nx * sin + ny * cos)) * coverage,
+        if edge < -5. {
+            0.
+        } else {
+            ((edge / fw + 0.5).clamp(0., 1.) * a as f32) as f64
+        },
+        1.,
+    ];
+    if out.iter().any(|x| !x.is_finite()) {
+        return Err(Error("lens displacement profile overflow"));
+    }
+    Ok(out.map(crate::output_color::half_bits))
+}
+#[cfg(test)]
+mod profile_tests {
+    use super::*;
+    #[test]
+    fn explicit_backdrop_profile_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v5");
+        if !dir.exists() {
+            return;
+        }
+        let words = |p: &str| {
+            std::fs::read(dir.join(p))
+                .unwrap()
+                .chunks_exact(2)
+                .map(|v| u16::from_le_bytes([v[0], v[1]]))
+                .collect::<Vec<_>>()
+        };
+        let g = words("42-geometry.bin");
+        let exp = words("42-expected.bin");
+        let p = [0x5080, 0x3c00, 0, 0, 0x3c00, 0, 0, 0];
+        let d = |x: usize, y: usize| -lens_half(g[(y * 128 + x) * 4]) as f32;
+        for y in 0..56 {
+            for x in 0..116 {
+                let i = (y * 128 + x) * 4;
+                let fw = (d(x | 1, y) - d(x & !1, y)).abs() + (d(x, y | 1) - d(x, y & !1)).abs();
+                assert_eq!(
+                    segment_lens_displacement_profile_v1(g[i..i + 4].try_into().unwrap(), fw, p)
+                        .unwrap(),
+                    exp[i..i + 4],
+                    "{x},{y}"
+                );
+            }
+        }
+    }
+}
