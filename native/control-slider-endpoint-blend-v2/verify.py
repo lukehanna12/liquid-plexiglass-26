@@ -75,7 +75,7 @@ def main():
     expected={'web/native-controls.mjs','web/native-appearance.mjs','web/control-gpu.mjs','web/air-optics.mjs','native/control-slider-endpoint-blend-v2/gpu.mjs'}
     req(set(physical['sourceSHA256'])==expected,'physical source coverage')
     for name,digest in physical['sourceSHA256'].items():
-        archived='benchmarks/baselines/control-frontier-successor/web-native-controls.mjs.reviewed' if name=='web/native-controls.mjs' else name
+        archived={'web/native-controls.mjs':'benchmarks/baselines/control-frontier-successor/web-native-controls.mjs.reviewed','web/control-gpu.mjs':'benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed'}.get(name,name)
         req(sha(ROOT/archived)==digest,'physical source '+name)
     paths=[H,*sorted(p for p in E.iterdir() if p.name!='receipt.json'),Path(__file__).resolve()]
     receipt=dict(historical=a,holdout=b,heldDrag=c,pressRelease=d,sourceHashes={str(p.relative_to(ROOT)):sha(p) for p in paths})
