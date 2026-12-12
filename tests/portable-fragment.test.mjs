@@ -45,3 +45,39 @@ test("explicit opaque RGB and row-packed variants do not change existing contrac
  assert.throws(()=>linkPortableFragmentKernels(a.replace("abs(x)<vec3<f32>(EPS)","abs(x)<=vec3<f32>(EPS)"),b,{optimize:true,opaqueRgbSource:true}),/requalification/);
  assert.deepEqual(linkPortableFragmentKernels(a,b,{optimize:true,opaqueOnly:true}),old);
 });
+
+import {specializePortableFragmentSources,sharePortableFragmentOutputs} from "../web/portable-fragment-host.mjs";
+test("source specialization inherits the current linked evaluator, retaining original arithmetic and diagnostics",()=>{
+ const {air}=linkPortableFragmentKernels(source("air-optics"),source("native-appearance"),{optimize:true,opaqueRgbSource:true});
+ const opts=[{name:"sourceOne",sampler:"sampleOne"},{name:"sourceTwo",sampler:"sampleTwo"}];
+ const contract={sourceContract:"opaque-rgb-texture"};
+ assert.throws(()=>specializePortableFragmentSources(air,opts),/requires an admitted/);
+ const code=specializePortableFragmentSources(air,opts,contract);
+ assert.ok(code.includes("fn sourceOne(q:lpAir_Query,bias:f32)"));
+ assert.ok(code.includes("fn sourceTwo(q:lpAir_Query,bias:f32)"));
+ const original=air.slice(air.indexOf("fn lpAir_evaluateOpaqueRgbSource(")).trim();
+ assert.ok(code.includes(original));
+ assert.match(code,/sampleOne\(uv0,z0\+bias\)/);
+ assert.match(code,/sampleTwo\(q.point.xy\+n\*s,lpAir_lod\(q.bleedParameters.z\)\+bias\)/);
+ // Synthetic future evaluator changes in a non-source operation are inherited,
+ // never replaced by a historical copy or fitted constants.
+ const changed=air.replace("let rgb=src;","let rgb=src+vec3<f32>(0.0);");
+ assert.notEqual(changed,air);
+ assert.ok(specializePortableFragmentSources(changed,opts,contract).split("let rgb=src+vec3<f32>(0.0);").length>=4);
+ const inOpaque=(a,b)=>air.slice(0,air.indexOf("fn lpAir_evaluateOpaqueRgbSource("))+original.replace(a,b);
+ const complex=inOpaque("lpAir_sampleAir(uv0,z0,q.flags.y)","lpAir_sampleAir(uv0,z0*2.0+1.0,q.flags.y)");
+ assert.match(specializePortableFragmentSources(complex,opts,contract),/sampleOne\(uv0,\(z0\*2.0\+1.0\)\+bias\)/);
+ assert.throws(()=>specializePortableFragmentSources(air,[opts[0],opts[0]],contract),/Duplicate/);
+ assert.throws(()=>specializePortableFragmentSources(air,[{name:"bad()",sampler:"sampleOne"}],contract),/identifier/);
+ assert.throws(()=>specializePortableFragmentSources(inOpaque("lpAir_sampleAir(uv0,z0,q.flags.y)","lpAir_sampleAir(uv0,z0,0.0)"),opts,contract),/ABI changed/);
+});
+test("shared fragment output code preserves the original entry and computes each invocation only once",()=>{
+ const base="@fragment\nfn draw(in:Input)->@location(0) vec4<f32>{return in.color;}";
+ const opts={outputType:"Pair",outputs:["display","linear"],fragments:[{entry:"draw",input:"in",inputType:"Input",color:"colorAt",shared:"drawBoth"}]};
+ const code=sharePortableFragmentOutputs(base,opts);
+ assert.match(code,/fn colorAt\(in:Input\)->vec4<f32>\{return in.color;\}/);
+ assert.match(code,/fn draw\(in:Input\)->@location\(0\) vec4<f32>\{return colorAt\(in\);\}/);
+ assert.match(code,/fn drawBoth\(in:Input\)->Pair\{let c=colorAt\(in\);return Pair\(c,c\);\}/);
+ assert.throws(()=>sharePortableFragmentOutputs(base,{...opts,outputs:["display","display"]}),/Duplicate/);
+ assert.throws(()=>sharePortableFragmentOutputs(code,opts),/collision/);
+});

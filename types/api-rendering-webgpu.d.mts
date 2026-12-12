@@ -13,4 +13,4 @@ export type {CanvasOptions} from "./index.mjs";
 export type {Evaluator} from "./index.mjs";
 export type {QueryOptions} from "./webgpu.mjs";
 
-export {linkPortableFragmentKernels} from "./index.mjs";
+export {linkPortableFragmentKernels,specializePortableFragmentSources,sharePortableFragmentOutputs} from "./index.mjs";

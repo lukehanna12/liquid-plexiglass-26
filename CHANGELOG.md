@@ -76,3 +76,11 @@ Competitor qualification is maintained independently on the `comparison-matrix` 
 ## Control supplements (rc.6)
 
 - Add native-evidence button, segmented, dropdown and slider controls with shared timing knots, captured button bindings, logical geometry and independent Rust/WebGPU qualification. See docs/NATIVE_CONTROLS.md.
+
+### Portable host integration
+
+- Add package-owned, source-generated opaque texture specialization and
+  shared fragment output entrypoints, with an explicit source contract and
+  current-revision GPU parity checks. Preserve native optical arithmetic
+  and independent hardware attachment formats. Ship a standalone browser
+  helper for consumers that do not need the full runtime.

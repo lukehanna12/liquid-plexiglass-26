@@ -12,3 +12,14 @@ No extension feature exists until a real feature is requested.
 Native research objective: complete render-state equivalence across space, time and interaction, excluding deliberately authored extensions. Read docs/NATIVE_RENDER_STATE.md before native recovery. Preserve the immutable operation baseline, classify and link new evidence, prioritize shared upstream mechanisms, and count closures only when the specified uncertainty is eliminated. Native internal evidence precedes visual comparisons. The six release gates remain independent of research closure.
 
 Mandatory continuous-resolution standard: read docs/EVIDENCE_POLICY.md before changing geometry, optical evaluation, presentation, or integration APIs. Every new continuous route must preserve original analytic controls and normals, evaluate the same logical field at every magnification, integrate only at the final output footprint, and reject unsupported precision rather than rasterize or reuse a scaled frame. Keep native finite compatibility routes separate. Add independent curved-rim and 1x/10x/100x/1000x regression tests. Shared lossless optimizations must preserve exact inputs, ownership, invalidation and ordinary package paths. Do not claim strict resolution independence for bounded approximations or unverified host integrations.
+
+Portable host-integration optimization standard: keep concrete-source
+specialization and shared fragment output generation in
+`web/portable-fragment-host.mjs`, generated from the current linked
+canonical evaluator rather than copied historical shaders. Preserve explicit
+source/attachment contracts and generic fallback. Run the independent
+`scripts/opaque-rgb-gpu-check.mjs` parity gate on all future revisions;
+never widen admission or bypass a failed exact comparison. See
+`docs/PORTABLE_FRAGMENT_OPTIMIZATION.md`. Do not move application-specific
+layout, lifecycle, retained display pixels, or route ownership into native
+optical operations.

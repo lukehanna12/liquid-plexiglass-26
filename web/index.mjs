@@ -34,3 +34,4 @@ export {nativeSquareWidgetHost} from "./shell-layout.mjs";
 export {nativeNotificationObservation} from "./shell-notifications.mjs";
 
 export {linkPortableFragmentKernels} from "./portable-fragment.mjs";
+export {specializePortableFragmentSources,sharePortableFragmentOutputs} from "./portable-fragment-host.mjs";

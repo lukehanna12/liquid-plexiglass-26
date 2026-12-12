@@ -35,6 +35,7 @@ assert sum(p.endswith(".tgz") for p in entries) == 1
 assert sum(p.endswith(".crate") for p in entries) == 1
 assert "browser/index.mjs" in entries
 assert "browser/portable-fragment-kernels.mjs" in entries
+assert "browser/portable-fragment-host.mjs" in entries
 catalog = json.loads((root / "extensions.json").read_text())
 assert ("browser-extensions/extensions.mjs" in entries) == any("web" in item["targets"] for item in catalog["features"])
 gates = json.loads((root / "evidence/release-scope.json").read_text())["gates"]

@@ -119,6 +119,11 @@ jobs:
           assert.deepEqual(compact.opaque,library.linkPortableFragmentKernels(...shaders,{optimize:true,opaqueOnly:true}));
           assert.deepEqual(compact.opaqueRgb,library.linkPortableFragmentKernels(...shaders,{optimize:true,opaqueOnly:true,opaqueRgbSource:true,packedAppearance:true}));
           assert.deepEqual(compact.clockProfile,library.nativeClockGlassProfile("settled"));
+          const host=await import("./node_modules/@lukehanna12/liquid-plexiglass-26/browser/portable-fragment-host.mjs");
+          assert.deepEqual(readFileSync(root+"browser/portable-fragment-host.mjs"),readFileSync(root+"web/portable-fragment-host.mjs"));
+          const options=[{name:"textureRoute",sampler:"sourceTexture"}],contract={sourceContract:"opaque-rgb-texture"};
+          assert.equal(host.specializePortableFragmentSources(compact.opaqueRgb.air,options,contract),library.specializePortableFragmentSources(compact.opaqueRgb.air,options,contract));
+          assert.equal(typeof browser.sharePortableFragmentOutputs,"function");
           for(const [file,hash] of Object.entries(compact.sourceSHA256))assert.equal(createHash("sha256").update(readFileSync(root+"web/"+file)).digest("hex"),hash,file);
           for(const entry of proof.manifest.files.filter(f=>f.path.startsWith("browser/"))){
             const b=readFileSync(root+entry.path);assert.equal(b.length,entry.bytes);assert.equal(createHash("sha256").update(b).digest("hex"),entry.sha256);

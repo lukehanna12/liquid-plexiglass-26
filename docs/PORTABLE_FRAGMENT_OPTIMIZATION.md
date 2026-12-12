@@ -98,3 +98,60 @@ three sizes, but margins are narrow and the first desktop run lost.
 The mobile viewport is desktop Apple GPU emulation, not a physical phone.
 The integration measurement is not a claim of universal GPU performance
 or native render-state equivalence.
+
+## Source specialization and shared render targets
+
+Two previously downstream-only host integration optimizations are now
+provided through the ordinary root and rendering/webgpu entry points, and
+as a small standalone, source-bound browser module
+`portable-fragment-host.mjs`.
+
+* `specializePortableFragmentSources(linked, routes, {sourceContract:
+  "opaque-rgb-texture"})` emits named concrete-source evaluator functions
+  directly from the **current** linked `evaluateOpaqueRgbSource` body.
+  Only source calls are replaced. Each named sampler takes the unchanged
+  UV and the original LOD plus the explicit bias, preserving addition
+  ordering. The original generic evaluator remains available. The caller
+  selects a concrete sampler only when the full-coverage bounded opaque RGB
+  contract and source routing equivalence are established. The sampler must
+  be texture-backed, pure for the invocation, and parity-qualified for the
+  actual producer and backend. Host-specific texture ownership, exposure,
+  density, coordinates, source selection, fallback and transitions are not
+  absorbed into LP26. Unsupported bridge/argument signatures fail closed.
+* `sharePortableFragmentOutputs(linked, {outputType, outputs, fragments})`
+  factors each existing vec4 fragment entry into one color computation and
+  emits both the original single-output entry and a shared multiple-render-
+  target entry. Each target receives the same pre-format color. Use only for
+  identical rasterization, coverage, draw order, input resources, and
+  independently preserved hardware blend/quantization. The caller owns
+  pipeline attachment configuration and device limits; no target may sample
+  the output of the other target in the shared pass.
+
+These transformations contain no site names, fixed optical constants,
+renderer-specific material tags, geometry, cached images, or duplicated
+native evaluator equations. Ordinary builds distribute them from current
+source, and the shell GPU qualification exercises newly generated variants
+on every release. Native developments therefore flow through the current
+canonical evaluator automatically; changed source ABIs, exact output
+differences, or distribution-integrity failures require requalification.
+The source and browser APIs remain equivalent. General fallback paths remain
+unchanged. No generic assumption about performance or native equivalence
+is introduced.
+
+The expanded check retains the original analytic opaque-RGB/appearance
+comparison (65,536 queries, 1,310,720 words). It adds two independently
+generated opaque mipmapped textures with varied source selection and LOD
+bias (65,536 queries, 2,621,440 compared words) and a separate two-pass vs
+shared-pass actual render attachment check (10,496 BGRA8 bytes and 20,992
+RGBA16F bytes), exercising discard, independent hardware blending and the
+current optical evaluator. Apple Metal 3 and SwiftShader local runs passed
+all comparisons: 7,864,320 words and 62,976 attachment bytes in total.
+An additional exploratory analytic source with varying bias found 640
+differing 32-bit color words on Metal; that domain is explicitly excluded
+from concrete-source admission. Mathematical equivalence alone is not
+sufficient to certify backend rounding. The current DoFinances integration
+must separately reproduce its admitted shaders byte for byte and retain
+the site-level reference tests.
+
+No change was made to the finite native sampling arithmetic, resolution
+policy, analytic geometry, temporal state, or optical fidelity rules.
