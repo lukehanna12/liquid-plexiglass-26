@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const lensV3Read=p=>readFile(new URL(p,root));
+const lensV4Read=p=>readFile(new URL(p,root));
+const lensV4Review=JSON.parse(await lensV4Read("evidence/control-segment-lens-v4-successor.json"));
+const lensV4Changes=new Map(lensV4Review.changes.map(r=>[r.path,r]));
+const lensV3Read=p=>lensV4Read(lensV4Changes.get(p)?.baselineSource??p);
 const lensV3Review=JSON.parse(await lensV3Read("evidence/control-segment-lens-v3-successor.json"));
 const lensV3Changes=new Map(lensV3Review.changes.map(r=>[r.path,r]));
 const lensV2Read=p=>lensV3Read(lensV3Changes.get(p)?.baselineSource??p);
@@ -452,5 +455,18 @@ test("UIKit lens V3 binds the explicit-hit model lifecycle successor",async()=>{
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
   assert.equal(blob(await lensV2Read(r.path)),r.priorGitBlob,r.path);
   assert.equal(r.classification,"bounded-native");assert.ok((await lensV3Read(r.evidence)).length>0);
+ }
+});
+
+test("UIKit lens V4 binds explicit native displacement warp successor",async()=>{
+ assert.equal(lensV4Review.parent,"de2a93f017689f95c118577694b6ff22d2b0a8de");
+ assert.equal(lensV4Review.previousReview,"evidence/control-segment-lens-v3-successor.json");
+ assert.deepEqual([...lensV4Changes.keys()].sort(),["rust/lib.rs", "rust/segment_lens_v1.rs", "types/api-components-controls.d.mts", "types/index.d.mts", "web/api-components-controls.mjs", "web/index.mjs", "web/segment-lens-v1.mjs"]);
+ for(const r of lensV4Review.changes){
+  const bytes=await lensV4Read(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await lensV4Read(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(blob(await lensV3Read(r.path)),r.priorGitBlob,r.path);
+  assert.equal(r.classification,"bounded-native");assert.ok((await lensV4Read(r.evidence)).length>0);
  }
 });

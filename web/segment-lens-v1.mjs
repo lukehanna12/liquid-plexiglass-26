@@ -100,3 +100,25 @@ export function advanceSegmentLensModelV1(previous,event,time,{index=null,positi
  }
  return modelFreeze(s);
 }
+
+// Explicit native displacement-map consumer, with supplied finite half textures.
+// No inference of the SDF displacement field or compositor layer scheduling.
+import {NativeHalfTexture} from "./half-sampler.mjs";
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
+export function segmentLensWarpUniformsV1({sourceSize,validSize,amount}){
+ const dims=v=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096);
+ if(!dims(sourceSize)||!dims(validSize)||validSize.some((n,i)=>n>sourceSize[i])||![9,-14,-17.5].includes(amount))throw RangeError("Unqualified lens displacement uniform operands");
+ const f=Math.fround;
+ return Object.freeze({matrix:Object.freeze([f(amount/sourceSize[0]),0,0,f(amount/sourceSize[1])]),clamp:Object.freeze(validSize.map((n,i)=>f((n-.5)/sourceSize[i]))),offset:Object.freeze([0,0])});
+}
+export function segmentLensWarpSampleV1({source,field,sourceUV,fieldUV,uniforms,edr=1}){
+ const lanes=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(x=>Number.isFinite(x)&&Number.isFinite(Math.fround(x)));
+ if(!(source instanceof NativeHalfTexture)||!(field instanceof NativeHalfTexture)||!lanes(sourceUV,2)||!lanes(fieldUV,2)||
+ !uniforms||!lanes(uniforms.matrix,4)||!lanes(uniforms.clamp,2)||!lanes(uniforms.offset,2)||edr!==1)throw RangeError("Unqualified lens displacement sample operands");
+ const f=Math.fround,h=x=>decodeBinary16(binary16Bits(x)),u=uniforms;
+ const a=[0,1,2].map(k=>field.sample(...fieldUV,k)),delta=[f(a[0]-f(u.offset[0])),f(a[1]-f(u.offset[1]))];
+ // Captured axis-aligned transforms only; arbitrary matrix contraction is not qualified.
+ if(u.matrix[1]!==0||u.matrix[2]!==0)throw RangeError("Unqualified non-diagonal lens displacement");
+ const z=[0,1].map(i=>Math.min(f(u.clamp[i]),f(f(sourceUV[i])+f(delta[i]*f(u.matrix[i*3])))));
+ return Object.freeze([0,1,2,3].map(k=>h(source.sample(...z,k)*a[2])));
+}

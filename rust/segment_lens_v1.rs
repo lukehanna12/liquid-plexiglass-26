@@ -493,3 +493,143 @@ mod lifecycle_tests {
         assert_eq!(actions, 9);
     }
 }
+
+/// Explicit native displacement uniform operands. Only observed lens amounts.
+#[derive(Clone, Copy, Debug)]
+pub struct SegmentLensWarpUniformsV1 {
+    pub matrix: [f32; 4],
+    pub clamp: [f32; 2],
+    pub offset: [f32; 2],
+}
+pub fn segment_lens_warp_uniforms_v1(
+    source: [usize; 2],
+    valid: [usize; 2],
+    amount: f64,
+) -> Result<SegmentLensWarpUniformsV1> {
+    if source.iter().any(|&n| n == 0 || n > 4096)
+        || valid.iter().zip(source).any(|(&n, s)| n == 0 || n > s)
+        || ![9., -14., -17.5].contains(&amount)
+    {
+        return Err(Error("unqualified lens displacement uniform operands"));
+    }
+    Ok(SegmentLensWarpUniformsV1 {
+        matrix: [
+            (amount / source[0] as f64) as f32,
+            0.,
+            0.,
+            (amount / source[1] as f64) as f32,
+        ],
+        clamp: [
+            ((valid[0] as f64 - 0.5) / source[0] as f64) as f32,
+            ((valid[1] as f64 - 0.5) / source[1] as f64) as f32,
+        ],
+        offset: [0.; 2],
+    })
+}
+fn lens_half(w: u16) -> f64 {
+    let s = if w & 0x8000 == 0 { 1. } else { -1. };
+    let e = (w >> 10) & 31;
+    let m = (w & 1023) as f64;
+    if e == 0 {
+        s * m * 2f64.powi(-24)
+    } else {
+        s * (1024. + m) * 2f64.powi(e as i32 - 25)
+    }
+}
+/// Explicit finite half-texture consumer, axis aligned and EDR=1.
+pub fn segment_lens_warp_sample_v1(
+    source: &crate::half_sampler::Texture,
+    field: &crate::half_sampler::Texture,
+    source_uv: [f32; 2],
+    field_uv: [f32; 2],
+    u: SegmentLensWarpUniformsV1,
+) -> Result<[u16; 4]> {
+    if source_uv
+        .iter()
+        .chain(field_uv.iter())
+        .chain(u.matrix.iter())
+        .chain(u.clamp.iter())
+        .chain(u.offset.iter())
+        .any(|v| !v.is_finite())
+        || u.matrix[1] != 0.
+        || u.matrix[2] != 0.
+    {
+        return Err(Error("unqualified lens displacement sample operands"));
+    }
+    let mut a = [0.; 3];
+    for (k, v) in a.iter_mut().enumerate() {
+        *v = lens_half(field.sample_bits(field_uv[0] as f64, field_uv[1] as f64, k)?);
+    }
+    let z: [f32; 2] = std::array::from_fn(|i| {
+        u.clamp[i].min(source_uv[i] + (a[i] as f32 - u.offset[i]) * u.matrix[i * 3])
+    });
+    let mut out = [0; 4];
+    for (k, v) in out.iter_mut().enumerate() {
+        *v = crate::output_color::half_bits(
+            lens_half(source.sample_bits(z[0] as f64, z[1] as f64, k)?) * a[2],
+        );
+    }
+    Ok(out)
+}
+#[cfg(test)]
+mod warp_tests {
+    use super::*;
+    #[test]
+    fn native_warp_passes() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v4");
+        if !dir.exists() {
+            return;
+        }
+        for line in std::fs::read_to_string(dir.join("uniforms.tsv"))
+            .unwrap()
+            .lines()
+        {
+            let a: Vec<_> = line.split('\t').collect();
+            let nums: Vec<usize> = a[..4].iter().map(|n| n.parse().unwrap()).collect();
+            let u = segment_lens_warp_uniforms_v1(
+                [nums[0], nums[1]],
+                [nums[2], nums[3]],
+                a[4].parse().unwrap(),
+            )
+            .unwrap();
+            let hex = u
+                .matrix
+                .iter()
+                .chain(u.clamp.iter())
+                .chain(u.offset.iter())
+                .flat_map(|x| x.to_le_bytes())
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>();
+            assert_eq!(hex, a[5]);
+        }
+        let words = |p: &str| {
+            std::fs::read(dir.join(p))
+                .unwrap()
+                .chunks_exact(2)
+                .map(|v| u16::from_le_bytes([v[0], v[1]]))
+                .collect::<Vec<_>>()
+        };
+        let u = segment_lens_warp_uniforms_v1([128, 64], [116, 56], 9.).unwrap();
+        for enc in [45, 79] {
+            let src =
+                crate::half_sampler::Texture::new(128, 64, words(&format!("{enc}-source.bin")))
+                    .unwrap();
+            let field =
+                crate::half_sampler::Texture::new(128, 64, words(&format!("{enc}-field.bin")))
+                    .unwrap();
+            let exp = words(&format!("{enc}-expected.bin"));
+            for y in 0..56 {
+                for x in 0..116 {
+                    let uv = [(x as f32 + 0.5) / 128., (y as f32 + 0.5) / 64.];
+                    let got = segment_lens_warp_sample_v1(&src, &field, uv, uv, u).unwrap();
+                    assert_eq!(
+                        &got,
+                        &exp[(y * 128 + x) * 4..(y * 128 + x + 1) * 4],
+                        "{enc}: {x},{y}"
+                    );
+                }
+            }
+        }
+    }
+}

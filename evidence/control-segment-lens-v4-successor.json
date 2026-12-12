@@ -1,0 +1,91 @@
+{
+  "parent": "de2a93f017689f95c118577694b6ff22d2b0a8de",
+  "previousReview": "evidence/control-segment-lens-v3-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "c0acd1a37f4b5e5c519269b81479ccdc62e878d3",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/rust-lib.rs.reviewed",
+      "priorGitBlob": "908a19c8e299f635429a062b62a038b249ae281d",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/rust-lib.rs.prior",
+      "line": 2046,
+      "anchor": "segment_lens_spring_v1, segment_lens_target_v1, segment_lens_warp_sample_v1,",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "0d9a6085dc2f20f5cf18994a6a4172d4291f2893",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "f861f338095c2ae3d4682d61dc499e5e57febb95",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/rust-segment_lens_v1.rs.prior",
+      "line": 499,
+      "anchor": "pub struct SegmentLensWarpUniformsV1 {",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "53edf2d96cb9a14266036cf96ebe460a5dab63aa",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "bad60c3ebc0ce88744c85885421d8d9062eeab0a",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "c483896b96a1ffc76ec5c389719aadc5077110b0",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/types-index.d.mts.reviewed",
+      "priorGitBlob": "57215c00b19bc9c5d677e9603bc5eff54c50ddec",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/types-index.d.mts.prior",
+      "line": 833,
+      "anchor": "export interface SegmentLensWarpUniformsV1 {readonly matrix:readonly [number,number,number,number];readonly clamp:Vec2;readonly offset:Vec2}",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "8cddd6d36cc27e9307c769cd67ad1e46681da5ff",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "fca18522ad7bd54a056f071a28768ccdb3266d97",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "9a12798ccdfe66ade8ae05517d111ce80488f2a1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/web-index.mjs.reviewed",
+      "priorGitBlob": "6e617dd2b6fdd272deaf0a9b0ad06866a250d553",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "f865fbbc041c041a1f43c0f53f4cc47aa4e5a775",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v4/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "e3f25ac4ef763ba34dda3ce6d339fa39bd1bcb4f",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v4/web-segment-lens-v1.mjs.prior",
+      "line": 108,
+      "anchor": "export function segmentLensWarpUniformsV1({sourceSize,validSize,amount}){",
+      "classification": "bounded-native",
+      "scope": "Explicit finite axis-aligned lens displacement warp consumer; exact native fixture replays, no field producer or integrated lens closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V4.md"
+    }
+  ],
+  "additions": []
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "enc": 45,
+    "width": 128,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      128,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      0,
+      0,
+      116,
+      56
+    ],
+    "source": {
+      "file": "45-source.bin",
+      "width": 128,
+      "height": 64
+    },
+    "field": {
+      "file": "45-field.bin",
+      "width": 128,
+      "height": 64
+    },
+    "expected": "45-expected.bin",
+    "vertex/1": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAGNQY1ZTUAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAGNQY1ZTUAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIGNQY1ZTUAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIGNQY1ZTUAPAAAAAAAAPA/",
+    "vertex/2": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+    "vertex/3": "AAAAPAAAgDwAAAAAAAAAAAAAADwAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AACQPQAAAAAAAAAAAAAQPgAAZz8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "nativeSHA256": "4ad0166e66658c353f8821443ac864d7084d4e8398a854f1e191d5af8685fd5d",
+    "authoredSHA256": "4ad0166e66658c353f8821443ac864d7084d4e8398a854f1e191d5af8685fd5d"
+  },
+  {
+    "enc": 79,
+    "width": 128,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      128,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      0,
+      0,
+      116,
+      56
+    ],
+    "source": {
+      "file": "79-source.bin",
+      "width": 128,
+      "height": 64
+    },
+    "field": {
+      "file": "79-field.bin",
+      "width": 128,
+      "height": 64
+    },
+    "expected": "79-expected.bin",
+    "vertex/1": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIAPAA8ADwAPAAAAAAAAPA/AABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+    "vertex/3": "AAAAPAAAgDwAAAAAAAAAAAAAADwAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AACQPQAAAAAAAAAAAAAQPgAAZz8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "nativeSHA256": "794295cf6bb5afd868bbbd45061632b65462e701c62f30abc60b6802d6a94b91",
+    "authoredSHA256": "794295cf6bb5afd868bbbd45061632b65462e701c62f30abc60b6802d6a94b91"
+  }
+]

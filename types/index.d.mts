@@ -830,3 +830,6 @@ export type SegmentLensEventV1="down"|"move"|"up"|"cancel"|"tick"|"set";
 export interface SegmentLensInputV1 {index?:number|null;position?:number|null;inside?:boolean}
 export function segmentLensModelStateV1(input:{centers:readonly number[];widths:readonly number[];selected?:number;time?:number}):SegmentLensModelV1;
 export function advanceSegmentLensModelV1(state:SegmentLensModelV1,event:SegmentLensEventV1,time:number,input?:SegmentLensInputV1):SegmentLensModelV1;
+export interface SegmentLensWarpUniformsV1 {readonly matrix:readonly [number,number,number,number];readonly clamp:Vec2;readonly offset:Vec2}
+export function segmentLensWarpUniformsV1(input:{sourceSize:Vec2;validSize:Vec2;amount:9|-14|-17.5}):Readonly<SegmentLensWarpUniformsV1>;
+export function segmentLensWarpSampleV1(input:{source:NativeHalfTexture;field:NativeHalfTexture;sourceUV:Vec2;fieldUV:Vec2;uniforms:SegmentLensWarpUniformsV1;edr?:1}):readonly number[];
