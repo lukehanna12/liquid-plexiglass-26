@@ -138,3 +138,69 @@ export function segmentLensDisplacementProfileV1({geometry,fwidth,parameters}){
  if(!out.every(Number.isFinite))throw RangeError("Lens displacement profile overflow");
  return Object.freeze(out);
 }
+
+// Native pointMostlyInside and closestSegmentIndexAtPoint. Containment
+// precedes Float32 nearest-rectangle distance in logical segment order.
+export function segmentLensHitTestV1({widths,rtl=false,point}){
+ if(!Array.isArray(widths)||widths.length<2||!widths.every(w=>Number.isFinite(w)&&w>8)||typeof rtl!=="boolean"||!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw RangeError("Invalid UIKit lens hit operands");
+ const total=widths.reduce((a,b)=>a+b,0),[x,y]=point;
+ if(!Number.isFinite(total))throw RangeError("Lens hit size overflow");
+ let left=rtl?total:0,closest=null,minimum=Infinity;
+ for(let i=0;i<widths.length;i++){
+  const w=widths[i],p=rtl?left-w:left;left+=rtl?-w:w;
+  if(x>=p&&x<p+w&&y>=0&&y<48){closest=i;break;}
+  const dist=Math.fround(Math.hypot(Math.max(p-x,0,x-p-w),Math.max(-y,0,y-48)));
+  if(closest===null||dist<minimum){minimum=dist;closest=i;}
+ }
+ return Object.freeze({index:closest,inside:x>=-70&&x<total+70&&y>=-70&&y<118,position:x});
+}
+
+// Host presentation adapter, not exact native display-clock qualification.
+// Every spring uses the admitted scalar flow; the finite host cutoff is
+// explicit. Retarget at current presentation state, never reset velocity.
+const lensHostStates=new WeakSet();
+const hostFreeze=s=>{const v=Object.freeze(s);lensHostStates.add(v);return v;};
+const track=(value,time)=>Object.freeze({position:value,velocity:0,target:value,start:time,response:.25,dampingRatio:1});
+function trackPose(t,time,reduce=false){
+ if(reduce||t.position===t.target&&t.velocity===0)return {position:t.target,velocity:0};
+ const v=segmentLensSpringV1({...t,elapsed:time-t.start});
+ // Host-only termination criterion, not a native C2 snap threshold.
+ return Math.abs(v.position-t.target)<1e-5&&Math.abs(v.velocity)<1e-4?{position:t.target,velocity:0}:v;
+}
+const hostKeys=["center","width","height","progress"];
+export function segmentLensHostStateV1({widths,rtl=false,selected=0,time=0,reduceMotion=false}){
+ const total=widths.reduce((a,b)=>a+b,0);let cursor=rtl?total:0;
+ const centers=widths.map(w=>{const c=cursor+(rtl?-w/2:w/2);cursor+=rtl?-w:w;return c;});
+ const model=segmentLensModelStateV1({centers,widths,selected,time});
+ return hostFreeze({model,rtl,reduceMotion,tracks:Object.freeze(Object.fromEntries(hostKeys.map(k=>[k,track(k==="progress"?0:model[k],time)])))});
+}
+export function segmentLensHostPoseV1(s,time=s.model.time){
+ if(!lensHostStates.has(s)||!Number.isFinite(time)||time<s.model.time)throw RangeError("Invalid lens presentation clock");
+ return Object.freeze(Object.fromEntries(hostKeys.map(k=>[k,trackPose(s.tracks[k],time,s.reduceMotion).position])));
+}
+export function segmentLensHostPendingV1(s,time=s.model.time){
+ if(!lensHostStates.has(s)||!Number.isFinite(time)||time<s.model.time)throw RangeError("Invalid lens presentation clock");
+ return s.model.unliftAt!==null||hostKeys.some(k=>{const t=s.tracks[k],v=trackPose(t,time,s.reduceMotion);return v.position!==t.target||v.velocity!==0;});
+}
+export function advanceSegmentLensHostV1(s,event,time,input={}){
+ if(!lensHostStates.has(s))throw RangeError("Invalid lens host state");
+ // Process a due logical timer at its own deadline, not the next
+ // browser frame. Native run-loop delivery remains a separate boundary.
+ if(s.model.unliftAt!==null&&s.model.unliftAt<time){
+  s=advanceSegmentLensHostV1(s,"tick",s.model.unliftAt);
+ }
+ const model=advanceSegmentLensModelV1(s.model,event,time,input),tracks={...s.tracks};
+ for(const k of hostKeys){
+  const target=k==="progress"?Number(model.lifted):model[k],prior=tracks[k];
+  if(target===prior.target)continue;
+  const p=trackPose(prior,time,s.reduceMotion);
+  const changingLift=model.lifted!==s.model.lifted;
+  // Native block receipts: center tracking .2, settling .4; lift
+  // dimensions/progress .25 critical. Unequal-width model updates outside
+  // lift are direct target assignments, not claimed native presentation.
+  if(k==="width"&&!changingLift){tracks[k]=track(target,time);continue;}
+  const response=k==="center"?(event==="move"?.2:.4):.25,dampingRatio=k==="center"?.85:1;
+  tracks[k]=Object.freeze({...p,target,start:time,response,dampingRatio});
+ }
+ return hostFreeze({...s,model,tracks:Object.freeze(tracks)});
+}

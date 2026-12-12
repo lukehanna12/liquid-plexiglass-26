@@ -1,0 +1,115 @@
+{
+  "parent": "90bc7971d1cc2fc728c6632cf4072a2ede877735",
+  "previousReview": "evidence/control-segment-lens-v5-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "c87911dd7338ea3c62f4cdff9185b078095281c8",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/rust-lib.rs.reviewed",
+      "priorGitBlob": "5734b56140c68bd970bd676f43a9e4d1a107e46f",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/rust-lib.rs.prior",
+      "line": 2046,
+      "anchor": "segment_lens_displacement_profile_v1, segment_lens_hit_test_v1, segment_lens_spring_v1,",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "c73541e14a3c4e964873a101736d40e8cc9efd1a",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "894807e54b2dcc1cffe5a27b00f3f1be8a5144c2",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/rust-segment_lens_v1.rs.prior",
+      "line": 719,
+      "anchor": "pub fn segment_lens_hit_test_v1(",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "d5c2d91b38fbd987543a66e2335b687e2a684166",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "811bed50e440c85d233f313dc2d6c43c384627cc",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "3e1a46335dc57734a81432947412be30f0cdbe26",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/types-index.d.mts.reviewed",
+      "priorGitBlob": "cd369d5fbeb92a4dbb4448f02efefe84f82081d1",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/types-index.d.mts.prior",
+      "line": 838,
+      "anchor": "export function segmentLensHitTestV1(input:{widths:readonly number[];rtl?:boolean;point:Vec2}):Readonly<{index:number;inside:boolean;position:number}>;",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "types/ui.d.mts",
+      "gitBlob": "b4f870a3544d454798f5a6742fc32731d309a9b7",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/types-ui.d.mts.reviewed",
+      "priorGitBlob": "86f3c8e2215795642dad575967c9c90f1911208e",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/types-ui.d.mts.prior",
+      "line": 9,
+      "anchor": "export interface LP26ControlOptions extends LP26ViewOptions,Omit<NativeControlOptions,\"count\"|\"value\"|\"time\"> {kind?:LP26ControlKind;value?:number|boolean;label?:string;ariaLabel?:string;items?:readonly string[];controlSize?:IntrinsicControlSize;labelWidths?:readonly number[];font?:string;foreground?:\"native-matrix\"|\"dom\";foregroundPath?:string;foregroundVector?:PreparedPath;foregroundCoverage?:(x:number,y:number,index:number,sampleX:number,sampleY:number)=>number;menuPlacement?:\"auto\"|\"portable\";keyboardPolicy?:\"portable\"|\"native-focused\";nativeRestingGeometry?:boolean;/** Opt-in enabled 48pt UIKit motion preview; AppKit paint remains a placeholder. */segmentLensProfile?:\"uikit-motion-preview\";segmentWidths?:readonly number[];sliderWidth?:number;layout?:Omit<Parameters<typeof nativeControlLayout>[1],\"rect\"|\"time\">;renderOptions?:Omit<NonNullable<Parameters<typeof renderNativeControlFrame>[3]>,\"backend\"|\"foregroundCoverage\">;onChange?:(value:number|boolean,state:NativeControlState)=>void;onAction?:(value:number|boolean|undefined,state:NativeControlState|NativeCommandMenuState)=>void}",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "67cd61724e1e52d97c7e7d30c04e467254081023",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "7c4eed86a0a60eddc949b56694817fa6347c249b",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "feea6da30e164a27fd88f82a6bf1a05dceb565e2",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/web-index.mjs.reviewed",
+      "priorGitBlob": "e6cb6c9d80d8b46748f1267f6f322777ab053d80",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "caf171e798cc1daf166f15632a62d7f8a04aecd0",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "9b05596e3879818425032a8be37f7f87226b9dec",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/web-segment-lens-v1.mjs.prior",
+      "line": 144,
+      "anchor": "export function segmentLensHitTestV1({widths,rtl=false,point}){",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "1a97d74d229a67f33406bb339d7ed8a6a4022ea1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v6/web-ui.mjs.reviewed",
+      "priorGitBlob": "3c3be7abf3c69e66e77339d67bc924325d94e098",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v6/web-ui.mjs.prior",
+      "line": 11,
+      "anchor": "import {segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Explicit native hit policy; opt-in host motion preview with admitted spring flow, not native display-clock or optical closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V6.md"
+    }
+  ],
+  "additions": []
+}

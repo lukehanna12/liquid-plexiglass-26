@@ -19,7 +19,7 @@ test('stable interface relocation preserves implementation bytes and legacy expo
  recovered.push(...["sampledSdfCoverageWordV1", "explicitSdfFieldWordV1", "explicitSdfGradientWordV1", "evaluateSampledSdfBackgroundV1", "evaluateSampledSdfForegroundV1", "planSampledControlAssemblyV1", "resolveSampledControlBackgroundBindingV1", "planHiddenControlMaterialV1", "constructResolvedSampledBackgroundV1", "constructHiddenSampledControlBindingV1", "planSampledControlAssemblyV2", "planSampledControlMeshV1", "createSampledControlMeshEvaluatorV1", "createExplicitSdfImageEvaluatorV1", "explicitHalfStorageTruncationV1", "tryConstantHalfStorageBlockV1"]);
  const portableHost=["specializePortableFragmentSources","sharePortableFragmentOutputs"];
  const turnkey=["createLP26UI","LP26_CONTROL_KINDS"];
- const lens=["segmentLensTargetV1","segmentLensSpringV1","segmentLensModelStateV1","advanceSegmentLensModelV1","segmentLensWarpUniformsV1","segmentLensWarpSampleV1","segmentLensDisplacementProfileV1"];
+ const lens=["segmentLensTargetV1","segmentLensSpringV1","segmentLensModelStateV1","advanceSegmentLensModelV1","segmentLensWarpUniformsV1","segmentLensWarpSampleV1","segmentLensDisplacementProfileV1","segmentLensHitTestV1","segmentLensHostStateV1","segmentLensHostPoseV1","segmentLensHostPendingV1","advanceSegmentLensHostV1"];
  for(const name of lens)assert.equal(typeof root[name],"function",name);
  assert.ok(Object.isFrozen(root.segmentLensV1Parameters));
  assert.equal(Object.keys(root).length,220+recovered.length+portableHost.length+turnkey.length+lens.length+1);assert.equal(Object.keys(expected).length,233+recovered.length+portableHost.length+turnkey.length+lens.length+1);

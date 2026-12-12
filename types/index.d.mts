@@ -835,3 +835,10 @@ export function segmentLensWarpUniformsV1(input:{sourceSize:Vec2;validSize:Vec2;
 export function segmentLensWarpSampleV1(input:{source:NativeHalfTexture;field:NativeHalfTexture;sourceUV:Vec2;fieldUV:Vec2;uniforms:SegmentLensWarpUniformsV1;edr?:1}):readonly number[];
 /** Explicit selector-65 displacement profile with native half SDF geometry and derivative width. */
 export function segmentLensDisplacementProfileV1(input:{geometry:readonly [number,number,number,number];fwidth:number;parameters:readonly number[]}):readonly number[];
+export function segmentLensHitTestV1(input:{widths:readonly number[];rtl?:boolean;point:Vec2}):Readonly<{index:number;inside:boolean;position:number}>;
+export interface SegmentLensHostV1 {readonly model:SegmentLensModelV1;readonly rtl:boolean;readonly reduceMotion:boolean;readonly tracks:Readonly<Record<string,Readonly<{position:number;velocity:number;target:number;start:number;response:number;dampingRatio:number}>>>}
+export interface SegmentLensHostPoseV1 {readonly center:number;readonly width:number;readonly height:number;readonly progress:number}
+export function segmentLensHostStateV1(input:{widths:readonly number[];rtl?:boolean;selected?:number;time?:number;reduceMotion?:boolean}):SegmentLensHostV1;
+export function segmentLensHostPoseV1(state:SegmentLensHostV1,time?:number):SegmentLensHostPoseV1;
+export function segmentLensHostPendingV1(state:SegmentLensHostV1,time?:number):boolean;
+export function advanceSegmentLensHostV1(state:SegmentLensHostV1,event:SegmentLensEventV1,time:number,input?:SegmentLensInputV1):SegmentLensHostV1;

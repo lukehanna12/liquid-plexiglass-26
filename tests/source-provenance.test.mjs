@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const lensV5Read=p=>readFile(new URL(p,root));
+const lensV6Read=p=>readFile(new URL(p,root));
+const lensV6Review=JSON.parse(await lensV6Read("evidence/control-segment-lens-v6-successor.json"));
+const lensV6Changes=new Map(lensV6Review.changes.map(r=>[r.path,r]));
+const lensV5Read=p=>lensV6Read(lensV6Changes.get(p)?.baselineSource??p);
 const lensV5Review=JSON.parse(await lensV5Read("evidence/control-segment-lens-v5-successor.json"));
 const lensV5Changes=new Map(lensV5Review.changes.map(r=>[r.path,r]));
 const lensV4Read=p=>lensV5Read(lensV5Changes.get(p)?.baselineSource??p);
@@ -484,5 +487,18 @@ test("UIKit lens V5 binds explicit native displacement profile successor",async(
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
   assert.equal(blob(await lensV4Read(r.path)),r.priorGitBlob,r.path);
   assert.equal(r.classification,"bounded-native");assert.ok((await lensV5Read(r.evidence)).length>0);
+ }
+});
+
+test("UIKit lens V6 binds native hit and explicit host motion preview successor",async()=>{
+ assert.equal(lensV6Review.parent,"90bc7971d1cc2fc728c6632cf4072a2ede877735");
+ assert.equal(lensV6Review.previousReview,"evidence/control-segment-lens-v5-successor.json");
+ assert.deepEqual([...lensV6Changes.keys()].sort(),["rust/lib.rs", "rust/segment_lens_v1.rs", "types/api-components-controls.d.mts", "types/index.d.mts", "types/ui.d.mts", "web/api-components-controls.mjs", "web/index.mjs", "web/segment-lens-v1.mjs", "web/ui.mjs"]);
+ for(const r of lensV6Review.changes){
+  const bytes=await lensV6Read(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await lensV6Read(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(blob(await lensV5Read(r.path)),r.priorGitBlob,r.path);
+  assert.equal(r.classification,"bounded-native");assert.ok((await lensV6Read(r.evidence)).length>0);
  }
 });

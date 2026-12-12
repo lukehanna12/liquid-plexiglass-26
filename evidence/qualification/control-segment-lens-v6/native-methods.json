@@ -1,0 +1,246 @@
+[
+  {
+    "class": "UISegmentedControlDefaultStyleProvider",
+    "kind": "provider-policy",
+    "values": {
+      "animateSlidingSelectionByDefault": true,
+      "mostlyInsideMargin": 70
+    }
+  },
+  {
+    "class": "UISegmentedControlGlassStyleProvider",
+    "kind": "provider-policy",
+    "values": {
+      "allowFreeSelectionSliding": true,
+      "alwaysUseConcentricCornerRadius": true,
+      "animateSlidingSelectionByDefault": true,
+      "mostlyInsideMargin": 70,
+      "useC2Animation": true,
+      "useLensView": true
+    }
+  },
+  {
+    "class": "UISegmentedControlMacGlassStyleProvider",
+    "kind": "provider-policy",
+    "values": {
+      "allowFreeSelectionSliding": false,
+      "alwaysUseConcentricCornerRadius": true,
+      "animateSlidingSelectionByDefault": true,
+      "mostlyInsideMargin": 70,
+      "useC2Animation": true,
+      "useLensView": true
+    }
+  },
+  {
+    "class": "UISegmentedControlTabStyleProvider",
+    "kind": "provider-policy",
+    "values": {
+      "animateSlidingSelectionByDefault": true,
+      "mostlyInsideMargin": 70
+    }
+  },
+  {
+    "branches": [
+      {
+        "instruction": "943418fd",
+        "offset": 40,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882012,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "945a4a8b",
+        "offset": 52,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36894240,
+        "targetSymbol": "objc_msgSend$traitCollection"
+      },
+      {
+        "instruction": "94341968",
+        "offset": 60,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882460,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "945a7ec7",
+        "offset": 68,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36947744,
+        "targetSymbol": "objc_msgSend$userInterfaceIdiom"
+      },
+      {
+        "instruction": "97ffaddf",
+        "offset": 80,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 13140876,
+        "targetSymbol": "UISegmentedControlStyleProviderForIdiom"
+      },
+      {
+        "instruction": "94341961",
+        "offset": 88,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882460,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "9434191f",
+        "offset": 96,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882204,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "94580a1e",
+        "offset": 104,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36304032,
+        "targetSymbol": "objc_msgSend$mostlyInsideMargin"
+      },
+      {
+        "instruction": "94564c23",
+        "offset": 116,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 35847360,
+        "targetSymbol": "objc_msgSend$bounds"
+      },
+      {
+        "instruction": "94340c17",
+        "offset": 128,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26868892,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "94340be0",
+        "offset": 140,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26868684,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "9434190e",
+        "offset": 148,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882188,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "94569b50",
+        "offset": 224,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 35928544,
+        "targetSymbol": "objc_msgSend$count"
+      },
+      {
+        "instruction": "94581f73",
+        "offset": 244,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36326016,
+        "targetSymbol": "objc_msgSend$objectAtIndexedSubscript:"
+      },
+      {
+        "instruction": "94341938",
+        "offset": 252,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882460,
+        "targetSymbol": ""
+      }
+    ],
+    "class": "UISegmentedControl",
+    "image": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+    "imageOffset": 13224896,
+    "kind": "code",
+    "literals": [],
+    "selector": "pointMostlyInside:withEvent:",
+    "words": "fyMD1esru23pIwFt9lcCqfRPA6n9ewSp/QMBkSgcoU4JHKBO8wMAqv0YNJT0AwCq4AMTqotKWpT9Ax2qaBk0lPUDAKrHflqU4QMAquADFKrfrf+X/QMdqmEZNJT0AwCqHxk0lOADFKoeCliUChygTuADE6ojTFaUREFhHoUcpE4XDDSUJB2pTgUdqE7gCzSU8wMAqg4ZNJTgAxOq/XtEqfRPQ6n2V0Kp6SNBbesrxWz/D1/WggL4N38jA9X2V72p9E8Bqf17Aqn9gwCR8wMCqvQDAKoIgRnQFdGNuQBodfhQm1aUH0Az64kBAFSAanX44gMTKnMfWJT9Ax2qOBk0lA=="
+  },
+  {
+    "branches": [
+      {
+        "instruction": "94569b2b",
+        "offset": 56,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 35928544,
+        "targetSymbol": "objc_msgSend$count"
+      },
+      {
+        "instruction": "94581f42",
+        "offset": 92,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36325984,
+        "targetSymbol": "objc_msgSend$objectAtIndex:"
+      },
+      {
+        "instruction": "9434190f",
+        "offset": 100,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882460,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "945722de",
+        "offset": 108,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36067552,
+        "targetSymbol": "objc_msgSend$frame"
+      },
+      {
+        "instruction": "94340b96",
+        "offset": 120,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26868684,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "945722d8",
+        "offset": 132,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 36067552,
+        "targetSymbol": "objc_msgSend$frame"
+      },
+      {
+        "instruction": "940a941c",
+        "offset": 176,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 15998492,
+        "targetSymbol": "UIDistanceBetweenPointAndRect"
+      },
+      {
+        "instruction": "943418bb",
+        "offset": 196,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882220,
+        "targetSymbol": ""
+      },
+      {
+        "instruction": "14000005",
+        "offset": 212,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 13225444,
+        "targetSymbol": "-[UISegmentedControl _closestSegmentIndexAtPoint:]"
+      },
+      {
+        "instruction": "14000003",
+        "offset": 220,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 13225444,
+        "targetSymbol": "-[UISegmentedControl _closestSegmentIndexAtPoint:]"
+      },
+      {
+        "instruction": "943418b4",
+        "offset": 224,
+        "targetImage": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+        "targetOffset": 26882220,
+        "targetSymbol": ""
+      }
+    ],
+    "class": "UISegmentedControl",
+    "image": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+    "imageOffset": 13225212,
+    "kind": "code",
+    "literals": [],
+    "selector": "_closestSegmentIndexAtPoint:",
+    "words": "fyMD1esrum3pIwFt+F8CqfZXA6n0TwSp/XsFqf1DAZEoHKFOCRygTvMDAKoIgRnQF9GNuQBod/grm1aU+AMAKtgEALQUAIDSFQCAEoh2ALAKlUK9YGp3+OIDFKpCH1iU/QMdqg8ZNJT2AwCq3iJXlCQdqU4FHahOlgs0lCADADXgAxaq2CJXlAQcoE4lHKFORhyiTmcco04gHalOAR2oToIcpE6jHKVOxBymTuUcp04clAqUAEBiHkAhIB4KzCoelcKVGrsYNJSUBgCRHwMU6yH8/1QFAAAUFQCAEgMAABS0GDSU9QMUquADFar9e0Wp9E9EqfZXQ6n4X0Kp6SNBbesrxmz/D1/W"
+  }
+]

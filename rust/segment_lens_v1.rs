@@ -714,3 +714,73 @@ mod profile_tests {
         }
     }
 }
+
+/// Native rectangular hit route for the enabled 48-point UIKit lens.
+pub fn segment_lens_hit_test_v1(
+    widths: &[f64],
+    rtl: bool,
+    point: [f64; 2],
+) -> Result<SegmentLensInputV1> {
+    if widths.len() < 2
+        || widths.iter().any(|w| !w.is_finite() || *w <= 8.)
+        || point.iter().any(|x| !x.is_finite())
+    {
+        return Err(Error("invalid UIKit lens hit operands"));
+    }
+    let total: f64 = widths.iter().sum();
+    if !total.is_finite() {
+        return Err(Error("lens hit size overflow"));
+    }
+    let [x, y] = point;
+    let mut left = if rtl { total } else { 0. };
+    let mut closest = None;
+    let mut minimum = f32::INFINITY;
+    for (i, &w) in widths.iter().enumerate() {
+        let p = if rtl { left - w } else { left };
+        left += if rtl { -w } else { w };
+        if x >= p && x < p + w && y >= 0. && y < 48. {
+            closest = Some(i);
+            break;
+        }
+        let distance = (p - x)
+            .max(0.)
+            .max(x - p - w)
+            .hypot((-y).max(0.).max(y - 48.)) as f32;
+        if closest.is_none() || distance < minimum {
+            minimum = distance;
+            closest = Some(i);
+        }
+    }
+    Ok(SegmentLensInputV1 {
+        index: closest,
+        inside: x >= -70. && x < total + 70. && y >= -70. && y < 118.,
+        position: Some(x),
+    })
+}
+#[cfg(test)]
+mod hit_tests {
+    use super::*;
+    #[test]
+    fn native_hit_grid() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v6/hits.tsv");
+        if !path.exists() {
+            return;
+        }
+        let text = std::fs::read_to_string(path).unwrap();
+        let mut n = 0;
+        for line in text.lines() {
+            let a: Vec<_> = line.split('\t').collect();
+            let r = segment_lens_hit_test_v1(
+                &[76., 132., 92.],
+                a[0] == "1",
+                [a[1].parse().unwrap(), a[2].parse().unwrap()],
+            )
+            .unwrap();
+            assert_eq!(r.index, Some(a[3].parse().unwrap()), "{line}");
+            assert_eq!(r.inside, a[4] == "1", "{line}");
+            n += 1;
+        }
+        assert_eq!(n, 2098);
+    }
+}

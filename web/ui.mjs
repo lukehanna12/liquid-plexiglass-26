@@ -8,6 +8,7 @@ import {validateViewport} from "./precision.mjs";
 import {createFramePresenter} from "./presentation.mjs";
 import {controlExecution,createControlExecution,createControlSourcePool,markControlCoverage} from "./control-execution.mjs";
 import {nativeControlState,nativeControlPose,nativeButtonRadius,advanceNativeControl,advanceNativeFocusedControlKey,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,nativeAppKitMenuPlacement,renderNativeControlFrame} from "./native-controls.mjs";
+import {segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1} from "./segment-lens-v1.mjs";
 import {SHELL_EVIDENCE,desktopWidget,nativeSquareWidgetHost,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,nativeNotificationIntrinsic} from "./shell-notifications.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
@@ -185,7 +186,129 @@ function controlSize(kind,config,doc){
 function stateOptions(config,now){
  return {scheme:config.scheme,style:config.style,count:Math.max(1,config.items?.length??0),selected:config.selected??0,value:typeof config.value==="boolean"?Number(config.value):config.value,steps:config.steps,increment:config.increment,enabled:config.enabled,reduceMotion:config.reduceMotion,rtl:config.rtl,continuous:config.continuous,disabledItems:config.disabledItems,time:now};
 }
+// Explicit opt-in motion preview. The native UIKit geometry and motion
+// are exercised through the existing package renderer. The stationary
+// AppKit paint stack is intentionally retained as a labeled placeholder;
+// no equivalence to the UIKit optical composition is asserted.
+function mountUIKitLensMotionPreview(host,context,initial){
+ const config=opts(initial,{kind:"glass-segmented",items:[],enabled:true,scheme:context.scheme});
+ if(config.kind!=="glass-segmented"||config.disabledItems?.length||config.layout?.appKitGeometry!==undefined)throw RangeError("UIKit lens motion preview requires enabled segments and no AppKit geometry override");
+ const doc=checkHost(host),win=doc.defaultView;
+ config.reduceMotion??=win.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches??false;
+ function geometry(c){
+  if(!Array.isArray(c.items)||c.items.length<2||!c.items.every(v=>typeof v==="string"))throw RangeError("UIKit lens requires at least two labels");
+  if(c.size!==undefined&&(!Array.isArray(c.size)||c.size.length!==2||c.size[1]!==48))throw RangeError("UIKit lens motion preview requires 48pt height");
+  const widths=c.segmentWidths?[...c.segmentWidths]:Array(c.items.length).fill((c.size?.[0]??100*c.items.length)/c.items.length);
+  const total=widths.reduce((a,b)=>a+b,0);
+  if(widths.length!==c.items.length||!widths.every(w=>val(w)&&w>8)||!val(total)||c.size&&Math.abs(total-c.size[0])>1e-9)throw RangeError("Invalid UIKit lens segment widths");
+  return {widths,size:[total,48]};
+ }
+ let geom=geometry(config),lens=segmentLensHostStateV1({widths:geom.widths,rtl:!!config.rtl,selected:config.selected??0,reduceMotion:config.reduceMotion});
+ let env,items=[],pointer=null,lastLayout=null,focused=false;
+ function nativeState(){
+  const m=lens.model,s=nativeControlState("glass-segmented",{scheme:config.scheme,style:config.style,count:geom.widths.length,selected:m.selected,enabled:config.enabled,rtl:!!config.rtl,reduceMotion:config.reduceMotion,time:m.time});
+  return Object.freeze({...s,highlight:m.highlight,tracking:m.tracking,pressed:m.tracking,phase:m.tracking?"tracking":"idle",focused,changed:m.changed,activate:m.activate});
+ }
+ function makeLayout(origin,time,captured=lens,c=config,g=geom){
+  const m=captured.model,p=segmentLensHostPoseV1(captured,time);
+  const s=nativeControlState("glass-segmented",{scheme:c.scheme,style:c.style,count:g.widths.length,selected:m.selected,enabled:c.enabled,rtl:captured.rtl,time:m.time});
+  const base=nativeControlLayout(s,{...c.layout,rect:[...origin,...g.size],time});
+  const [x,y]=origin,selection=Object.freeze([x+p.center-p.width/2,y+24-p.height/2,p.width,p.height]);
+  const regions=Object.freeze({...base.regions,thumb:selection,items:Object.freeze(m.centers.map((cx,i)=>Object.freeze([x+cx-g.widths[i]/2,y,g.widths[i],48])))});
+  const solid=Object.freeze(base.solid.filter(l=>!l.id.startsWith("divider-")&&!l.id.startsWith("press")).map(l=>l.id.startsWith("selected-")?Object.freeze({...l,rect:selection,radius:Math.min(p.width,p.height)/2}):l));
+  return Object.freeze({...base,regions,solid,lensPreview:true});
+ }
+ function sync(l){
+  if(!env)return;
+  lastLayout=l;const {root}=env;
+  root.style.width=geom.size[0]+"px";root.style.height="48px";root.style.color=config.scheme==="dark"?"#fff":"#111";root.style.font=controlFont(config);
+  root.style.cursor=config.enabled?"pointer":"default";
+  root.setAttribute("aria-disabled",String(!config.enabled));
+  for(let i=0;i<items.length;i++){
+   const n=items[i];n.textContent=config.items[i];n.setAttribute("aria-checked",String(lens.model.selected===i));n.setAttribute("aria-disabled",String(!config.enabled));n.tabIndex=config.enabled&&lens.model.selected===i?0:-1;
+   setBox(n,l.regions.items[i]);
+  }
+ }
+ function rebuild(){
+  for(const n of items)n.remove();items=[];
+  for(let i=0;i<config.items.length;i++){
+   const n=element(doc,"button",labelStyle);n.type="button";n.dataset.index=String(i);n.setAttribute("role","radio");env.root.append(n);items.push(n);
+  }
+ }
+ function dispatch(event,input={},silent=false){
+  const now=Math.max(lens.model.time,env.clock());
+  lens=advanceSegmentLensHostV1(lens,event,now,input);
+  const state=nativeState();sync(makeLayout([0,0],now));env.invalidate();
+  if(!silent&&state.changed)config.onChange?.(state.selected,state);
+  if(!silent&&state.activate)config.onAction?.(state.selected,state);
+ }
+ function cancel(){if(lens.model.tracking)dispatch("cancel");const old=pointer;pointer=null;if(old!==null&&env.root.hasPointerCapture?.(old))env.root.releasePointerCapture(old);}
+ function selectFromHost(i){
+  if(!config.enabled||lens.model.tracking||!Number.isInteger(i)||i<0||i>=geom.widths.length)return;
+  const h={index:i,position:lens.model.centers[i],inside:true};
+  dispatch("down",h);dispatch("up",h);items[i]?.focus({preventScroll:true});
+ }
+ const execution=createControlExecution(context.controlSources);
+ const mounted=mountView(host,context,config,{
+  immediateDraw:true,atomicPresentation:true,dispose(){execution.dispose();},
+  mount(e){
+   env=e;const {root,on}=e;root.style.touchAction="none";root.dataset.lp26Control="glass-segmented";root.dataset.lp26Profile="uikit-motion-preview";root.setAttribute("role","radiogroup");root.setAttribute("aria-label",config.ariaLabel||config.label||"Options");
+   rebuild();
+   function hit(ev){const b=root.getBoundingClientRect();return segmentLensHitTestV1({widths:geom.widths,rtl:lens.rtl,point:[(ev.clientX-b.left)*geom.size[0]/b.width,(ev.clientY-b.top)*48/b.height]});}
+   on(root,"pointerdown",ev=>{
+    if(ev.button!==0||!config.enabled||pointer!==null)return;const h=hit(ev);if(!h.inside)return;
+    ev.preventDefault();items[h.index]?.focus({preventScroll:true});pointer=ev.pointerId;try{root.setPointerCapture(pointer);}catch{}
+    dispatch("down",h);
+   });
+   on(root,"pointermove",ev=>{if(pointer===ev.pointerId)dispatch("move",hit(ev));});
+   on(root,"pointerup",ev=>{if(pointer!==ev.pointerId)return;const h=hit(ev);pointer=null;dispatch("up",h);if(root.hasPointerCapture?.(ev.pointerId))root.releasePointerCapture(ev.pointerId);});
+   for(const type of ["pointercancel","lostpointercapture"])on(root,type,ev=>{if(pointer===ev.pointerId)cancel();});
+   on(root,"focusin",()=>{focused=true;});on(root,"focusout",ev=>{if(!root.contains(ev.relatedTarget)){focused=false;cancel();}});
+   on(root,"keydown",ev=>{
+    if(!config.enabled||!keyMap[ev.key])return;
+    const k=keyMap[ev.key];ev.preventDefault();if(k==="escape"){cancel();return;}
+    if(ev.repeat&&["enter","space"].includes(k))return;
+    let i=lens.model.selected;
+    if(k==="left"||k==="right")i+=((k==="right")!==lens.rtl?1:-1);
+    else if(k==="home")i=0;else if(k==="end")i=items.length-1;
+    else if(k==="space"||k==="enter")i=Number(ev.target?.dataset?.index??i);else return;
+    selectFromHost(Math.max(0,Math.min(items.length-1,i)));
+   });
+   on(root,"click",ev=>{if(ev.detail===0&&ev.target?.dataset?.index!==undefined){ev.preventDefault();selectFromHost(Number(ev.target.dataset.index));}});
+   sync(makeLayout([0,0],0));
+  },
+  sample(time){
+   time=Math.max(time,lens.model.time);lens=advanceSegmentLensHostV1(lens,"tick",time);
+   const captured=lens,c={...config,layout:{...config.layout}},g={widths:geom.widths.slice(),size:geom.size.slice()},l=makeLayout([0,0],time,captured,c,g);sync(l);
+   // Only the enclosing presentation allocation is rounded outward.
+   // Lens positions, dimensions and the scene sampling lattice are unchanged.
+   const raw=extentOf(l.rect,[l.regions.thumb,...l.solid.map(controlSolidBounds)],config.outset??0);
+   const left=Math.floor(raw[0]),top=Math.floor(raw[1]),extent=[left,top,Math.ceil(raw[0]+raw[2])-left,Math.ceil(raw[1]+raw[3])-top];
+   return {rect:l.rect,extent,key:l,animate:segmentLensHostPendingV1(captured,time),make:(origin,scene)=>{
+    const world=makeLayout(origin,time,captured,c,g);
+    return v=>execution.frame(()=>renderNativeControlFrame(world,scene,v,{...c.renderOptions,backend:c.backend??context.backend,[controlExecution]:execution}));
+   }};
+  }
+ });
+ Object.defineProperties(mounted,{state:{get:nativeState},layout:{get:()=>lastLayout},lensState:{get:()=>lens.model},lensPose:{get:()=>segmentLensHostPoseV1(lens,Math.max(lens.model.time,env.clock()))}});
+ mounted.setValue=()=>{throw TypeError("Not a value control");};
+ mounted.setSelected=i=>dispatch("set",{index:i},true);
+ mounted.setEnabled=enabled=>{if(typeof enabled!=="boolean")throw TypeError("Invalid enabled state");if(!enabled)cancel();config.enabled=enabled;sync(makeLayout([0,0],Math.max(lens.model.time,env.clock())));env.invalidate();};
+ mounted.focus=()=>items[lens.model.selected]?.focus({preventScroll:true});
+ mounted.update=patch=>{
+  if(mounted.disposed)throw Error("LP26 view disposed");
+  if(patch.kind!==undefined&&patch.kind!==config.kind||patch.segmentLensProfile!==undefined&&patch.segmentLensProfile!==config.segmentLensProfile||patch.disabledItems?.length||patch.layout?.appKitGeometry!==undefined)throw RangeError("Unqualified UIKit lens preview update");
+  const c={...config,...patch},g=geometry(c),structural=["items","segmentWidths","size","rtl","reduceMotion"].some(k=>Object.hasOwn(patch,k)&&!same(c[k],config[k]));
+  if(structural){cancel();const selected=Math.min(c.items.length-1,patch.selected??lens.model.selected);lens=segmentLensHostStateV1({widths:g.widths,rtl:!!c.rtl,selected,reduceMotion:c.reduceMotion,time:Math.max(lens.model.time,env.clock())});}
+  Object.assign(config,c);geom=g;if(structural)rebuild();
+  if(!structural&&Object.hasOwn(patch,"selected"))mounted.setSelected(patch.selected);
+  if(Object.hasOwn(patch,"enabled")&&!patch.enabled)cancel();
+  sync(makeLayout([0,0],Math.max(lens.model.time,env.clock())));env.invalidate(true);
+ };
+ return mounted;
+}
 function mountControl(host,context,initial){
+ if(initial?.segmentLensProfile==="uikit-motion-preview")return mountUIKitLensMotionPreview(host,context,initial);
  const config=opts(initial,{kind:"button",label:"",items:[],enabled:true,scheme:context.scheme});
  const kind=config.kind;
  if(!LP26_CONTROL_KINDS.includes(kind))throw RangeError("Unknown LP26 control kind");
