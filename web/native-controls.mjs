@@ -608,8 +608,13 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
  }
  if(profile==="toolbar-wrapper"){
   const b=nativeControlOptics("control-wrapper","dark",{sourceRect,edr,selectedSurfaceScale,size:size??[184.5,36],face:face??{white:Math.fround(.5676470398902893),black:Math.fround(.1),saturation:Math.fround(1.3),fill:[0,0,0,0]}});
-  const uniforms={...b.uniforms,blurWord:observedBlurWord(2/3,1,selectedSurfaceScale??.25),shadowRows:rows({white:.5,black:0,saturation:1,fill:[0,0,0,0]})};
-  return freeze({...b,uniforms,scope:"Native toolbar platter graph at 36pt; adaptive face and other sizes are bounded",captured:false});
+  const dimensions=size??[184.5,36];
+  // Active toolbar encoder witnesses at three distinct intrinsic widths:
+  // the half-scale selection and SDR shadow fill survive scheme/press changes.
+  // Preserve the explicit scale/face paths and the unqualified geometry route.
+  const admitted=windowActive===true&&face===null&&dimensions[1]===36&&[184.5,280.5,318].includes(dimensions[0]);
+  const uniforms={...b.uniforms,blurWord:observedBlurWord(2/3,1,selectedSurfaceScale??(admitted?.5:.25)),shadowRows:admitted?b.uniforms.shadowRows:rows({white:.5,black:0,saturation:1,fill:[0,0,0,0]}),shadowCoverageScale:admitted?Math.fround(1/24):b.uniforms.shadowCoverageScale};
+  return freeze({...b,uniforms,scope:admitted?"Observed active toolbar platter binding at intrinsic 36pt geometry; logical source mapping remains bounded":"Native toolbar platter graph at 36pt; adaptive face and other sizes are bounded",captured:false});
  }
  if(profile==="control-wrapper"){
   const dark=scheme==="dark";
@@ -822,7 +827,64 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width,
 }
 // Evaluate each layer at final logical subsamples. Source textures are immutable
 // input mips; no pre-rendered optical or animation raster is rescaled.
-export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={},foregroundCoverage,[controlExecution]:execution=null}={}){
+// LiftPortal V2: the native foreground source is a separate, post-background
+// capture. The producer is admitted only on the observed settled half-point
+// geometry; the host precomposition and allocation selection remain bounded.
+const liftSourceStage=Symbol("internal LiftPortal background-only stage");
+function liftSourcePlan(layout,optical,bindings){
+ if(!optical||optical.profile!=="slider-thumb"||!optical.pressed||optical.opacity!==1||layout.windowActive!==true||Reflect.ownKeys(bindings).length)return null;
+ const r=optical.rect,[x,y,w,h]=r;
+ if(!r.every(v=>Number.isSafeInteger(2*v))||Math.max(Math.abs(x),Math.abs(y))>2**20)return null;
+ if(!(layout.kind==="slider"&&[[22.5,17.5],[25,20],[30,25]].some(a=>a[0]===w&&a[1]===h)||layout.kind==="glass-toggle"&&w===50&&h===31))return null;
+ const ox=Math.floor(x),oy=Math.floor(y);
+ const local=[x-ox,y-oy,w,h],direct=local.every(Number.isInteger);
+ // The direct branch has been observed for regular sliders only.
+ if(direct&&(layout.kind!=="slider"||w!==25||h!==20))return null;
+ // The masked route reuses the earlier fill (or empty track) allocation,
+ // in 64-texel increments, or the wrapped switch's 128x64 allocation.
+ const prior=layout.solid.find(l=>l.id==="fill-0"&&l.opacity>0)??layout.solid.find(l=>l.id==="track");
+ const width=direct?64:layout.kind==="glass-toggle"?128:prior?64*Math.ceil(prior.rect[2]/64):0;
+ if(![64,128,192].includes(width))return null;
+ const height=64,guard=direct?4:0;
+ return {rect:local,sourceRect:[ox,oy,width,height],captureSize:[Math.ceil(local[0]+w)+guard,Math.ceil(local[1]+h)+guard]};
+}
+// Exact observed finite half-word crop/mask operation. Capture starts at the
+// floor of the shape origin. Unwritten allocation padding is never read.
+export function liftForegroundWords(rect,width,height,words){
+ if(!vec(rect,4)||!rect.every(v=>Number.isSafeInteger(2*v))||rect[0]<0||rect[0]>=1||rect[1]<0||rect[1]>=1||rect[2]<1||rect[3]<1||!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width>4096||height>4096||width<Math.ceil(rect[0]+rect[2])||height<Math.ceil(rect[1]+rect[3])||!(words instanceof Uint16Array)||words.length!==width*height*4)throw RangeError("Invalid LiftPortal capture");
+ if(!words.every((w,i)=>(w&0x7c00)!==0x7c00&&(i%4!==3||w<=0x3c00||w===0x8000)))throw RangeError("Invalid LiftPortal capture words");
+ const [x,y,w,h]=rect;
+ if(rect.every(Number.isInteger))return words.slice();
+ const out=new Uint16Array(words.length),mx=Math.floor(w)-1,my=Math.floor(h)-1;
+ for(let j=0;j<Math.ceil(y+h);j++)for(let i=0;i<Math.ceil(x+w);i++){
+  const a=Math.max(0,Math.min(i+1,x+w)-Math.max(i,x))*Math.max(0,Math.min(j+1,y+h)-Math.max(j,y));
+  const from=(Math.min(j,my)*width+Math.min(i,mx))*4,to=(j*width+i)*4;
+  for(let k=0;k<4;k++)out[to+k]=binary16Bits(decodeBinary16(words[from+k])*a);
+ }
+ return out;
+}
+async function prepareLiftForeground(layout,scene,src,plan){
+ const sr=plan.sourceRect,[ox,oy,width,height]=sr,[cw,ch]=plan.captureSize;
+ // Upstream host scene/control composition is not a claim of native pixel
+ // equality. Use the same portable background renderer without foreground.
+ const layer=await renderNativeControlFrame(layout,scene,{origin:[ox,oy],width:cw,height:ch,density:1,magnification:1,samples:1},{backend:"cpu",source:src,[liftSourceStage]:true});
+ const words=new Uint16Array(width*height*4),r=src.sourceRect;
+ for(let i=0;i<cw*ch;i++){
+  const x=i%cw,y=Math.floor(i/cw),j=(y*width+x)*4;
+  const c=src.source.sample([(ox+x+.5-r[0])/r[2],(oy+y+.5-r[1])/r[3]],0),a=layer[i*4+3];
+  for(let k=0;k<4;k++){
+   const v=layer[i*4+k]+c[k]*(1-a),word=binary16Bits(v);
+   if(!Number.isFinite(v)||Math.abs(v)>65504||(word&0x7c00)===0x7c00||k===3&&word>0x3c00&&word!==0x8000)return null;
+   words[j+k]=word;
+  }
+ }
+ const masked=liftForegroundWords(plan.rect,width,height,words);
+ // The retained crop is half-word exact. Interpolation stays on the
+ // portable continuous sampler until the actual foreground sampler state
+ // and full native source addressing are qualified.
+ return {source:new AirMipSource([{width,height,values:Float64Array.from(masked,decodeBinary16)}]),sourceRect:sr};
+}
+export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={},foregroundCoverage,[controlExecution]:execution=null,[liftSourceStage]:backgroundOnly=false}={}){
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
  for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
  if(foregroundCoverage!==undefined&&(layout.kind!=="button"||typeof foregroundCoverage!=="function"))throw TypeError("Button foreground requires a host coverage function");
@@ -836,11 +898,13 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  const paintLayers=layout.kind==="slider"?layout.solid.map(sliderTrackPaint):layout.solid;if(layout.wrapperFeedback!==undefined&&(!["glass-toggle","glass-segmented"].includes(layout.kind)||backdrop?.profile!=="control-wrapper"))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
  const src=optical||backdrop?(source??shellSourceFromScene(scene)):null;
  if((optical||backdrop)&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
+ const liftPlan=backgroundOnly?null:liftSourcePlan(layout,optical,bindings);
+ const liftSource=liftPlan?await prepareLiftForeground(layout,scene,src,liftPlan):null;
  // Resolve once per logical frame, not once per output subsample.
  let wrapperBinding=null,wrapperSurface=null;
  if(backdrop){
   const feedback=layout.wrapperFeedback;
-  wrapperBinding=bindings[backdrop.id]??nativeControlOptics(backdrop.profile,layout.scheme,{sourceRect:src.sourceRect,edr:src.edr??1,size:backdrop.rect.slice(2),...(feedback===undefined?{}:{wrapperFeedback:feedback,windowActive:layout.windowActive,sourceDimensions:[src.source.width,src.source.height]})});
+  wrapperBinding=bindings[backdrop.id]??nativeControlOptics(backdrop.profile,layout.scheme,{sourceRect:src.sourceRect,edr:src.edr??1,size:backdrop.rect.slice(2),windowActive:layout.windowActive,...(feedback===undefined?{}:{wrapperFeedback:feedback,sourceDimensions:[src.source.width,src.source.height]})});
   wrapperSurface=glassEffect({rect:backdrop.rect,shape:"rounded-rectangle",radii:[backdrop.radius,backdrop.radius,backdrop.radius,backdrop.radius],glass:new Glass({scheme:layout.scheme})});
   if(!bindings[backdrop.id]&&feedback===undefined&&backdrop.profile==="control-wrapper"&&layout.windowActive===false){
    const u=inactiveWindowUniforms(wrapperSurface,{sourceRect:src.sourceRect,active:wrapperBinding.uniforms,edr:src.edr??1});
@@ -864,7 +928,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
   vibrantColorMatrix({sourceAlpha:1,sampled:[0,0,0,0],destination:[0,0,0,0],matrix:m.matrix,clampLimit:limit});
   t[2]=limit;t.set(m.matrix,12);return t;
  }):null;
- let gpu=null,appearance=null,rowGpu=null;
+ let gpu=null,appearance=null,rowGpu=null,liftGpu=null;
  const solidEvaluator=()=>execution?execution.get("solid",null,()=>createControlSolidEvaluator({reuse:true})):createControlSolidEvaluator();
  const appearanceEvaluator=()=>execution?execution.get("appearance",null,()=>createNativeAppearanceEvaluator({reuse:true})):createNativeAppearanceEvaluator();
  const airEvaluator=()=>execution?execution.get("air",src.source,()=>createAirOpticsEvaluator(src.source,{reuse:true})):createAirOpticsEvaluator(src.source);
@@ -875,6 +939,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
   if(backend!=="cpu"&&gpuPrecision){
    try{gpu=await solidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
    if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint||foregroundCoverage!==undefined)&&gpu)appearance=await appearanceEvaluator();
+   if(liftSource&&gpu)liftGpu=await createAirOpticsEvaluator(liftSource.source);
   }
   const renderSample=async(sx,sy)=>{
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
@@ -883,9 +948,9 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    const opticalFrame=async()=>{
     const b=bindings[optical.id]??(stableOptical?(preparedOpticalBinding??=makeBinding()):makeBinding());
     const surface=stableOptical?(preparedOpticalSurface??=makeSurface()):makeSurface();
-    // Foreground refraction reads the same immutable source, not the
-    // background result. Schedule its original points independently.
-    const sidecar=parallel&&optical.profile==="slider-thumb"&&b.foreground?async evaluator=>{
+    // Non-admitted states retain the old explicit source. The admitted
+    // post-background source is prepared once outside this sample loop.
+    const sidecar=!backgroundOnly&&!liftSource&&parallel&&optical.profile==="slider-thumb"&&b.foreground?async evaluator=>{
      const sr=b.sourceRect??src.sourceRect,indices=[],colors=[];
      if(evaluator&&typeof evaluator[controlAirForegroundRows]==="function"&&!b.foreground.nativeFiniteForeground){
       const grid=controlOpticalGrid(surface,view),[x0,y0,x1,y1]=grid??[0,0,v.width,v.height],chunks=[];
@@ -1074,15 +1139,17 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     const {b,surface,f}=opticalResult??await opticalFrame();
     // Optical output is premultiplied. Group opacity is applied once.
     const trigger=plane;plane=f.rgba;
-    if(optical.profile==="slider-thumb"&&b.foreground){
+    if(!backgroundOnly&&optical.profile==="slider-thumb"&&b.foreground){
      if(f.sidecar){
       if(f.sidecar.chunks){let j=0;for(const chunk of f.sidecar.chunks)for(let k=0;k<chunk.length;k+=4)overPlaneAt(plane,f.sidecar.indices[j++]*4,chunk,k);}
       else f.sidecar.colors.forEach((c,j)=>overPlaneAt(plane,f.sidecar.indices[j]*4,c,0));
      }else{
-     if(f.backend==="gpu"&&!rowGpu)rowGpu=await airEvaluator();
-     const sr=b.sourceRect??src.sourceRect;
+     if(f.backend==="gpu"&&!liftSource&&!rowGpu)rowGpu=await airEvaluator();
+     const sr=liftSource?.sourceRect??b.sourceRect??src.sourceRect;
+     const fg=liftSource?{...b.foreground,displacementMatrix:[1/sr[2],0,0,-1/sr[3]]}:b.foreground;
+     const evaluator=liftSource?liftGpu:rowGpu,texture=liftSource?.source??src.source;
      let qs=[],indices=[];
-     const flush=async()=>{if(!qs.length)return;const result=rowGpu?await rowGpu.evaluateForeground(qs,b.foreground):qs.map(q=>evaluateAirForeground(q,b.foreground,(uv,lod)=>src.source.sample(uv,lod)));
+     const flush=async()=>{if(!qs.length)return;const result=evaluator?await evaluator.evaluateForeground(qs,fg):qs.map(q=>evaluateAirForeground(q,fg,(uv,lod)=>texture.sample(uv,lod)));
       result.forEach((c,j)=>overPlaneAt(plane,indices[j]*4,c,0));qs=[];indices=[];};
      for(let i=0;i<n;i++){const [x,y]=point(i),g=execution?controlOpticalField(surface,x,y,field):field(surface,x,y);if(g.distance>0||g.distance<b.foreground.edgeStart)continue;
       qs.push({uv:[(x-sr[0])/sr[2],(y-sr[1])/sr[3]],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,fwidth:0,fieldOpacity:1});indices.push(i);if(qs.length===4096)await flush();}
@@ -1156,7 +1223,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    }
   }else for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++)accumulate(await renderSample(sx,sy));
   return out;
- }finally{if(!execution){rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}}
+ }finally{liftGpu?.dispose();if(!execution){rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}}
 }
 import {createControlSolidEvaluator,controlSolidSample,controlMatrixCoverage} from "./control-gpu.mjs";
 export {CONTROL_EVIDENCE};

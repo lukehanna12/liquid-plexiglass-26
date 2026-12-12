@@ -1,0 +1,1682 @@
+{
+  "scope": "Active native toolbar background binding and key/fill graph descriptors; not native final composition",
+  "cases": [
+    {
+      "name": "toolbar-light-press-v4",
+      "appearance": "NSAppearanceNameAqua",
+      "frames": [
+        "0b10b844fc22942ba0f9f15588aaec525fdeee29f114ba4560fbf8e4f6b33992",
+        "83662da1d3c90dc9ad100560d100c3d042eaafad1893e42012977569d58d54cc",
+        "2415dec91d32acfe5d4d4cb83c6a3b6bce8aec12ba079b760481e5b9e6c83c73"
+      ],
+      "eventsSHA256": "e5fdd787d1b4f1906f3f4bb6d2a787c19cf1f992d9e75d47543818a75a29a59d",
+      "framesSHA256": "a43efb2da57949829ca1a7872def06deac9f884e93d4bb7e2d03eb1d677e6f2b",
+      "bindings": [
+        {
+          "seq": 168,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "c22bb967cb37b6d0d150c4c8853a69ad1b880160763c0404b2c13d6e0dd9147c"
+        },
+        {
+          "seq": 173,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "9c09b000503ecf9704950ddbd9d216381233e1fda8411594890b827090e17566"
+        },
+        {
+          "seq": 178,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "c88b63eea9aeef8a66c14ced199da316a92b771bba49f96173f67fdf52d9f22b"
+        },
+        {
+          "seq": 491,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d50e5ed55c35e841abab7c0c89e07fdec3c491f840a1c9a049dbb811842f711d"
+        },
+        {
+          "seq": 496,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "3c9b143c2450cdeb49907cb4e1b701e4c7f400e5568fd87c9d853ef3d3302dc8"
+        },
+        {
+          "seq": 501,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d8d1f1f765789ed3eb28e87cbb78cdccded752b132e87ff86809d9e4d220c147"
+        },
+        {
+          "seq": 684,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d50e5ed55c35e841abab7c0c89e07fdec3c491f840a1c9a049dbb811842f711d"
+        },
+        {
+          "seq": 689,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "3c9b143c2450cdeb49907cb4e1b701e4c7f400e5568fd87c9d853ef3d3302dc8"
+        },
+        {
+          "seq": 694,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d8d1f1f765789ed3eb28e87cbb78cdccded752b132e87ff86809d9e4d220c147"
+        }
+      ],
+      "graph": [
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/0",
+          "bounds": [
+            184.5,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {
+                "inputFaceColorMatrixFillColor": {
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "space": "kCGColorSpaceExtendedSRGB"
+                }
+              },
+              "matrixWords": {},
+              "scalars": {
+                "inputBleedAmount": 12.6,
+                "inputBleedBlurRadius": 0,
+                "inputBleedColorMatrixBlack": 0,
+                "inputBleedColorMatrixSaturation": 1,
+                "inputBleedColorMatrixWhite": 0.5,
+                "inputBleedDarkenBlend": 0,
+                "inputBleedDistance0": 1,
+                "inputBleedDistance1": 0,
+                "inputBleedHeight": 12.6,
+                "inputBleedOpacity": 0,
+                "inputBlurDistance0": -18,
+                "inputBlurDistance1": -1,
+                "inputBlurDistance2": 0,
+                "inputBlurDistance3": 0,
+                "inputBlurDistance4": 7.2,
+                "inputBlurOpacity0": 1,
+                "inputBlurOpacity1": 0.5,
+                "inputBlurOpacity2": 0.5,
+                "inputBlurOpacity3": 1,
+                "inputBlurOpacity4": 1,
+                "inputBlurRadius": 0.6666666666666666,
+                "inputClamp": 1,
+                "inputClampPreserveHue": 0,
+                "inputFaceColorMatrixBlack": 0.10000000149011612,
+                "inputFaceColorMatrixSaturation": 1.2999999523162842,
+                "inputFaceColorMatrixWhite": 0.5676470398902893,
+                "inputFaceOpacity": 1,
+                "inputInnerRefractionAmount": -28.8,
+                "inputInnerRefractionHeight": 9,
+                "inputMaxHeadroom": 9999,
+                "inputOuterRefractionAmount": 7.2,
+                "inputOuterRefractionHeight": 4.5,
+                "inputRefractionDistance0": -1,
+                "inputRefractionDistance1": -0.5,
+                "inputRefractionOpacity": 0.30000001192092896,
+                "inputSDRGradientDistance0": -1,
+                "inputSDRGradientDistance1": -0.5,
+                "inputSDRHoldingToneEnabled": 1,
+                "inputSDRHoldingToneWhite": 0.9700000286102295,
+                "inputSDRShadowOpacity": 0.07999999821186066,
+                "inputShadowAmount": 22.5,
+                "inputShadowBlurRadius": 0,
+                "inputShadowColorMatrixBlack": 0,
+                "inputShadowColorMatrixSaturation": 1,
+                "inputShadowColorMatrixWhite": 0.5,
+                "inputShadowDistanceOffset": 0,
+                "inputShadowHeight": 14.4,
+                "inputShadowOpacity": 0.4000000059604645,
+                "inputShadowRadius": 24,
+                "inputShadowVibrancyContribution": 0
+              },
+              "type": "glassBackground"
+            }
+          ],
+          "effect": {}
+        },
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/2",
+          "bounds": [
+            184.5,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {},
+              "matrixWords": {
+                "inputColorMatrix": [
+                  1076464766,
+                  3214349330,
+                  3186852311,
+                  0,
+                  1041865113,
+                  3199438579,
+                  1072231035,
+                  3186892577,
+                  0,
+                  1041865113,
+                  3199445290,
+                  3214345974,
+                  1077436586,
+                  0,
+                  1041865113,
+                  0,
+                  0,
+                  0,
+                  1065353216,
+                  0
+                ]
+              },
+              "scalars": {
+                "inputClamp": 1
+              },
+              "type": "vibrantColorMatrix"
+            }
+          ],
+          "effect": {
+            "class": "CASDFKeyFillHighlightEffect",
+            "methods": [
+              {
+                "name": "configureLayer:transaction:",
+                "type": "v32@0:8^v16^v24"
+              },
+              {
+                "name": "copyWithZone:",
+                "type": "@24@0:8^{_NSZone=}16"
+              },
+              {
+                "name": "curvature",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "dealloc",
+                "type": "v16@0:8"
+              },
+              {
+                "name": "fillAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "fillHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "global",
+                "type": "B16@0:8"
+              },
+              {
+                "name": "keyAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "keyHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "setCurvature:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setFillHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setGlobal:",
+                "type": "v20@0:8B16"
+              },
+              {
+                "name": "setKeyAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setKeyHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadScale:",
+                "type": "v24@0:8d16"
+              }
+            ],
+            "values": {
+              "curvature": 0.7,
+              "fillAmount": 0.5,
+              "fillAngle": 2.356194490192345,
+              "fillHeight": 1,
+              "fillHeightOffset": 0,
+              "fillHeightScale": 1,
+              "fillSpread": 1.5707963267948966,
+              "fillSpreadOffset": 0,
+              "fillSpreadScale": 1,
+              "global": false,
+              "keyAmount": 0.5,
+              "keyAngle": -0.7853981633974483,
+              "keyHeight": 1,
+              "keyHeightOffset": 0,
+              "keyHeightScale": 1,
+              "keySpread": 1.5707963267948966,
+              "keySpreadOffset": 0,
+              "keySpreadScale": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "toolbar-dark-press-v4",
+      "appearance": "NSAppearanceNameDarkAqua",
+      "frames": [
+        "ed1c8f4368d72f8273c925623bc1d9a51d741767edb67c99b25e1ed13de48bcb",
+        "42520890d91257d9b5d26473e3dcd1b35c588a4a16d584771b6dbaa58a623f16",
+        "c3da9682d947047236f2a18a558034da2d2ef2839f3941d3d919057dc7b4c469"
+      ],
+      "eventsSHA256": "c2e6000042d6862f564c21d81cadaad479462d742b05fcdfae50f277b4d3364b",
+      "framesSHA256": "e2307977d76e53ab54fa317ccb68543ff335aa3ae0e481b7396f7dd964c397e7",
+      "bindings": [
+        {
+          "seq": 168,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "c22bb967cb37b6d0d150c4c8853a69ad1b880160763c0404b2c13d6e0dd9147c"
+        },
+        {
+          "seq": 173,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "9c09b000503ecf9704950ddbd9d216381233e1fda8411594890b827090e17566"
+        },
+        {
+          "seq": 178,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "c88b63eea9aeef8a66c14ced199da316a92b771bba49f96173f67fdf52d9f22b"
+        },
+        {
+          "seq": 467,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d50e5ed55c35e841abab7c0c89e07fdec3c491f840a1c9a049dbb811842f711d"
+        },
+        {
+          "seq": 472,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "3c9b143c2450cdeb49907cb4e1b701e4c7f400e5568fd87c9d853ef3d3302dc8"
+        },
+        {
+          "seq": 477,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d8d1f1f765789ed3eb28e87cbb78cdccded752b132e87ff86809d9e4d220c147"
+        },
+        {
+          "seq": 660,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d50e5ed55c35e841abab7c0c89e07fdec3c491f840a1c9a049dbb811842f711d"
+        },
+        {
+          "seq": 665,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "3c9b143c2450cdeb49907cb4e1b701e4c7f400e5568fd87c9d853ef3d3302dc8"
+        },
+        {
+          "seq": 670,
+          "texture": 38,
+          "dimensions": [
+            128,
+            64
+          ],
+          "levels": 2,
+          "sha256": "d8d1f1f765789ed3eb28e87cbb78cdccded752b132e87ff86809d9e4d220c147"
+        }
+      ],
+      "graph": [
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/0",
+          "bounds": [
+            184.5,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {
+                "inputFaceColorMatrixFillColor": {
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "space": "kCGColorSpaceExtendedSRGB"
+                }
+              },
+              "matrixWords": {},
+              "scalars": {
+                "inputBleedAmount": 12.6,
+                "inputBleedBlurRadius": 0,
+                "inputBleedColorMatrixBlack": 0,
+                "inputBleedColorMatrixSaturation": 1,
+                "inputBleedColorMatrixWhite": 0.5,
+                "inputBleedDarkenBlend": 0,
+                "inputBleedDistance0": 1,
+                "inputBleedDistance1": 0,
+                "inputBleedHeight": 12.6,
+                "inputBleedOpacity": 0,
+                "inputBlurDistance0": -18,
+                "inputBlurDistance1": -1,
+                "inputBlurDistance2": 0,
+                "inputBlurDistance3": 0,
+                "inputBlurDistance4": 7.2,
+                "inputBlurOpacity0": 1,
+                "inputBlurOpacity1": 0.5,
+                "inputBlurOpacity2": 0.5,
+                "inputBlurOpacity3": 1,
+                "inputBlurOpacity4": 1,
+                "inputBlurRadius": 0.6666666666666666,
+                "inputClamp": 1,
+                "inputClampPreserveHue": 0,
+                "inputFaceColorMatrixBlack": 0.10000000149011612,
+                "inputFaceColorMatrixSaturation": 1.2999999523162842,
+                "inputFaceColorMatrixWhite": 0.5676470398902893,
+                "inputFaceOpacity": 1,
+                "inputInnerRefractionAmount": -28.8,
+                "inputInnerRefractionHeight": 9,
+                "inputMaxHeadroom": 9999,
+                "inputOuterRefractionAmount": 7.2,
+                "inputOuterRefractionHeight": 4.5,
+                "inputRefractionDistance0": -1,
+                "inputRefractionDistance1": -0.5,
+                "inputRefractionOpacity": 0.30000001192092896,
+                "inputSDRGradientDistance0": -1,
+                "inputSDRGradientDistance1": -0.5,
+                "inputSDRHoldingToneEnabled": 1,
+                "inputSDRHoldingToneWhite": 0.9700000286102295,
+                "inputSDRShadowOpacity": 0.07999999821186066,
+                "inputShadowAmount": 22.5,
+                "inputShadowBlurRadius": 0,
+                "inputShadowColorMatrixBlack": 0,
+                "inputShadowColorMatrixSaturation": 1,
+                "inputShadowColorMatrixWhite": 0.5,
+                "inputShadowDistanceOffset": 0,
+                "inputShadowHeight": 14.4,
+                "inputShadowOpacity": 0.4000000059604645,
+                "inputShadowRadius": 24,
+                "inputShadowVibrancyContribution": 0
+              },
+              "type": "glassBackground"
+            }
+          ],
+          "effect": {}
+        },
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/2",
+          "bounds": [
+            184.5,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {},
+              "matrixWords": {
+                "inputColorMatrix": [
+                  1076464766,
+                  3214349330,
+                  3186852311,
+                  0,
+                  1041865113,
+                  3199438579,
+                  1072231035,
+                  3186892577,
+                  0,
+                  1041865113,
+                  3199445290,
+                  3214345974,
+                  1077436586,
+                  0,
+                  1041865113,
+                  0,
+                  0,
+                  0,
+                  1065353216,
+                  0
+                ]
+              },
+              "scalars": {
+                "inputClamp": 1
+              },
+              "type": "vibrantColorMatrix"
+            }
+          ],
+          "effect": {
+            "class": "CASDFKeyFillHighlightEffect",
+            "methods": [
+              {
+                "name": "configureLayer:transaction:",
+                "type": "v32@0:8^v16^v24"
+              },
+              {
+                "name": "copyWithZone:",
+                "type": "@24@0:8^{_NSZone=}16"
+              },
+              {
+                "name": "curvature",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "dealloc",
+                "type": "v16@0:8"
+              },
+              {
+                "name": "fillAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "fillHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "global",
+                "type": "B16@0:8"
+              },
+              {
+                "name": "keyAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "keyHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "setCurvature:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setFillHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setGlobal:",
+                "type": "v20@0:8B16"
+              },
+              {
+                "name": "setKeyAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setKeyHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadScale:",
+                "type": "v24@0:8d16"
+              }
+            ],
+            "values": {
+              "curvature": 0.7,
+              "fillAmount": 0.5,
+              "fillAngle": 2.356194490192345,
+              "fillHeight": 1,
+              "fillHeightOffset": 0,
+              "fillHeightScale": 1,
+              "fillSpread": 1.5707963267948966,
+              "fillSpreadOffset": 0,
+              "fillSpreadScale": 1,
+              "global": false,
+              "keyAmount": 0.5,
+              "keyAngle": -0.7853981633974483,
+              "keyHeight": 1,
+              "keyHeightOffset": 0,
+              "keyHeightScale": 1,
+              "keySpread": 1.5707963267948966,
+              "keySpreadOffset": 0,
+              "keySpreadScale": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "toolbar-dark-held-rest-v4",
+      "appearance": "NSAppearanceNameDarkAqua",
+      "frames": [
+        "3121d39648f1477d59793ef1a174347b73c5ce22fcf27c282150c74796da606c",
+        "a0818a6e0ef72baf85f13fd1d64cb57f557c0221c4530194ad48875750dcb38f",
+        "8b9452319936fdc179f724eb3ef169690c3d2965f48088eff264d323237c4a22"
+      ],
+      "eventsSHA256": "40806672eeda409c2c9f9706d92c84f8e23bb8b58c13e2f853bb355fe554b135",
+      "framesSHA256": "c6fb39641d9d6e270081dca988549a8c5e15d855766e18558e4148d0e5813bb7",
+      "bindings": [
+        {
+          "seq": 168,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "5edc29612cb311ebcfffbec641be5f983183ce433cfdc5651c68d2e55c73aa8b"
+        },
+        {
+          "seq": 173,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "3bbd1f1a14f24b0b86c8f155d3eabb3f421db40ff690a6ee7dcca337a6272b7d"
+        },
+        {
+          "seq": 178,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "74206bb72d9fc7a0f2594ad536915993f8cc7118943843d81ca9b8641d6bc0dc"
+        },
+        {
+          "seq": 462,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "55c2c8a5f64ec4c5df11ee199a894c8fa2a86d85681281cd6395176b00ca0eef"
+        },
+        {
+          "seq": 467,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "8c5acf8192abd0cb6b3563c8db37acadb9b287cc95b9918dc2f28bd8d95d844e"
+        },
+        {
+          "seq": 472,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "c8ffb94ca402247a59fdafe65ff47f1e5716d7ed9bb87a7daa36190440728d93"
+        },
+        {
+          "seq": 649,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "55c2c8a5f64ec4c5df11ee199a894c8fa2a86d85681281cd6395176b00ca0eef"
+        },
+        {
+          "seq": 654,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "8c5acf8192abd0cb6b3563c8db37acadb9b287cc95b9918dc2f28bd8d95d844e"
+        },
+        {
+          "seq": 659,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "c8ffb94ca402247a59fdafe65ff47f1e5716d7ed9bb87a7daa36190440728d93"
+        }
+      ],
+      "graph": [
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/0",
+          "bounds": [
+            280.5,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {
+                "inputFaceColorMatrixFillColor": {
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "space": "kCGColorSpaceExtendedSRGB"
+                }
+              },
+              "matrixWords": {},
+              "scalars": {
+                "inputBleedAmount": 12.6,
+                "inputBleedBlurRadius": 0,
+                "inputBleedColorMatrixBlack": 0,
+                "inputBleedColorMatrixSaturation": 1,
+                "inputBleedColorMatrixWhite": 0.5,
+                "inputBleedDarkenBlend": 0,
+                "inputBleedDistance0": 1,
+                "inputBleedDistance1": 0,
+                "inputBleedHeight": 12.6,
+                "inputBleedOpacity": 0,
+                "inputBlurDistance0": -18,
+                "inputBlurDistance1": -1,
+                "inputBlurDistance2": 0,
+                "inputBlurDistance3": 0,
+                "inputBlurDistance4": 7.2,
+                "inputBlurOpacity0": 1,
+                "inputBlurOpacity1": 0.5,
+                "inputBlurOpacity2": 0.5,
+                "inputBlurOpacity3": 1,
+                "inputBlurOpacity4": 1,
+                "inputBlurRadius": 0.6666666666666666,
+                "inputClamp": 1,
+                "inputClampPreserveHue": 0,
+                "inputFaceColorMatrixBlack": 0.10000000149011612,
+                "inputFaceColorMatrixSaturation": 1.2999999523162842,
+                "inputFaceColorMatrixWhite": 0.5676470398902893,
+                "inputFaceOpacity": 1,
+                "inputInnerRefractionAmount": -28.8,
+                "inputInnerRefractionHeight": 9,
+                "inputMaxHeadroom": 9999,
+                "inputOuterRefractionAmount": 7.2,
+                "inputOuterRefractionHeight": 4.5,
+                "inputRefractionDistance0": -1,
+                "inputRefractionDistance1": -0.5,
+                "inputRefractionOpacity": 0.30000001192092896,
+                "inputSDRGradientDistance0": -1,
+                "inputSDRGradientDistance1": -0.5,
+                "inputSDRHoldingToneEnabled": 1,
+                "inputSDRHoldingToneWhite": 0.9700000286102295,
+                "inputSDRShadowOpacity": 0.07999999821186066,
+                "inputShadowAmount": 22.5,
+                "inputShadowBlurRadius": 0,
+                "inputShadowColorMatrixBlack": 0,
+                "inputShadowColorMatrixSaturation": 1,
+                "inputShadowColorMatrixWhite": 0.5,
+                "inputShadowDistanceOffset": 0,
+                "inputShadowHeight": 14.4,
+                "inputShadowOpacity": 0.4000000059604645,
+                "inputShadowRadius": 24,
+                "inputShadowVibrancyContribution": 0
+              },
+              "type": "glassBackground"
+            }
+          ],
+          "effect": {}
+        },
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/2",
+          "bounds": [
+            280.5,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {},
+              "matrixWords": {
+                "inputColorMatrix": [
+                  1076464766,
+                  3214349330,
+                  3186852311,
+                  0,
+                  1041865113,
+                  3199438579,
+                  1072231035,
+                  3186892577,
+                  0,
+                  1041865113,
+                  3199445290,
+                  3214345974,
+                  1077436586,
+                  0,
+                  1041865113,
+                  0,
+                  0,
+                  0,
+                  1065353216,
+                  0
+                ]
+              },
+              "scalars": {
+                "inputClamp": 1
+              },
+              "type": "vibrantColorMatrix"
+            }
+          ],
+          "effect": {
+            "class": "CASDFKeyFillHighlightEffect",
+            "methods": [
+              {
+                "name": "configureLayer:transaction:",
+                "type": "v32@0:8^v16^v24"
+              },
+              {
+                "name": "copyWithZone:",
+                "type": "@24@0:8^{_NSZone=}16"
+              },
+              {
+                "name": "curvature",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "dealloc",
+                "type": "v16@0:8"
+              },
+              {
+                "name": "fillAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "fillHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "global",
+                "type": "B16@0:8"
+              },
+              {
+                "name": "keyAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "keyHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "setCurvature:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setFillHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setGlobal:",
+                "type": "v20@0:8B16"
+              },
+              {
+                "name": "setKeyAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setKeyHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadScale:",
+                "type": "v24@0:8d16"
+              }
+            ],
+            "values": {
+              "curvature": 0.7,
+              "fillAmount": 0.5,
+              "fillAngle": 2.356194490192345,
+              "fillHeight": 1,
+              "fillHeightOffset": 0,
+              "fillHeightScale": 1,
+              "fillSpread": 1.5707963267948966,
+              "fillSpreadOffset": 0,
+              "fillSpreadScale": 1,
+              "global": false,
+              "keyAmount": 0.5,
+              "keyAngle": -0.7853981633974483,
+              "keyHeight": 1,
+              "keyHeightOffset": 0,
+              "keyHeightScale": 1,
+              "keySpread": 1.5707963267948966,
+              "keySpreadOffset": 0,
+              "keySpreadScale": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "toolbar-midwidth-rest-v5",
+      "appearance": "NSAppearanceNameAqua",
+      "frames": [
+        "837b691bdd45491c02d70588b517a156fb61efc9d93cb299a6407ccedd4acffb",
+        "42bb9ccfd3a300a7406707288a5bf09693a3f49e0ffc387fa01b70670172028f",
+        "d663498360915426d142b9ea29782362c93dede3012964e162ea485b6f6d049e"
+      ],
+      "eventsSHA256": "556055aa026282e0bdc28de73096fd0fa8c2be5c73840248f3735296967c0269",
+      "framesSHA256": "6fadfb47223aaaa8aaca00d70d6deb71009ab1035ca48bf997d424ba35b6ee99",
+      "bindings": [
+        {
+          "seq": 168,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "bcafc0695b8abe323c9c805ad440b49eb82f12a0da338d0b37488055f1f284e5"
+        },
+        {
+          "seq": 173,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "a0511807399697d60aa1a2d62b9ed15bff38d4b482699ccd7f7f2b3555a32564"
+        },
+        {
+          "seq": 178,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "7c008b2a121986ae2ba6699eefe24fa2d38b8ab2492702cfab8a7f2e5fb3c47a"
+        },
+        {
+          "seq": 481,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "feae2ed1facb7e7bf096dcd06ce5174dc0a17c30e2663acb3d502161830b351c"
+        },
+        {
+          "seq": 486,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "a424de3514cec460798c93638b460063c86d3043c43b14dbe82e4aa2de3f4630"
+        },
+        {
+          "seq": 491,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "dce7536e4cad2e8636406ccbc817310220d43d79970648a191b978133328bc31"
+        },
+        {
+          "seq": 666,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "feae2ed1facb7e7bf096dcd06ce5174dc0a17c30e2663acb3d502161830b351c"
+        },
+        {
+          "seq": 671,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "a424de3514cec460798c93638b460063c86d3043c43b14dbe82e4aa2de3f4630"
+        },
+        {
+          "seq": 676,
+          "texture": 38,
+          "dimensions": [
+            192,
+            64
+          ],
+          "levels": 2,
+          "sha256": "dce7536e4cad2e8636406ccbc817310220d43d79970648a191b978133328bc31"
+        }
+      ],
+      "graph": [
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/0",
+          "bounds": [
+            318,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {
+                "inputFaceColorMatrixFillColor": {
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "space": "kCGColorSpaceExtendedSRGB"
+                }
+              },
+              "matrixWords": {},
+              "scalars": {
+                "inputBleedAmount": 12.6,
+                "inputBleedBlurRadius": 0,
+                "inputBleedColorMatrixBlack": 0,
+                "inputBleedColorMatrixSaturation": 1,
+                "inputBleedColorMatrixWhite": 0.5,
+                "inputBleedDarkenBlend": 0,
+                "inputBleedDistance0": 1,
+                "inputBleedDistance1": 0,
+                "inputBleedHeight": 12.6,
+                "inputBleedOpacity": 0,
+                "inputBlurDistance0": -18,
+                "inputBlurDistance1": -1,
+                "inputBlurDistance2": 0,
+                "inputBlurDistance3": 0,
+                "inputBlurDistance4": 7.2,
+                "inputBlurOpacity0": 1,
+                "inputBlurOpacity1": 0.5,
+                "inputBlurOpacity2": 0.5,
+                "inputBlurOpacity3": 1,
+                "inputBlurOpacity4": 1,
+                "inputBlurRadius": 0.6666666666666666,
+                "inputClamp": 1,
+                "inputClampPreserveHue": 0,
+                "inputFaceColorMatrixBlack": 0.10000000149011612,
+                "inputFaceColorMatrixSaturation": 1.2999999523162842,
+                "inputFaceColorMatrixWhite": 0.5676470398902893,
+                "inputFaceOpacity": 1,
+                "inputInnerRefractionAmount": -28.8,
+                "inputInnerRefractionHeight": 9,
+                "inputMaxHeadroom": 9999,
+                "inputOuterRefractionAmount": 7.2,
+                "inputOuterRefractionHeight": 4.5,
+                "inputRefractionDistance0": -1,
+                "inputRefractionDistance1": -0.5,
+                "inputRefractionOpacity": 0.30000001192092896,
+                "inputSDRGradientDistance0": -1,
+                "inputSDRGradientDistance1": -0.5,
+                "inputSDRHoldingToneEnabled": 1,
+                "inputSDRHoldingToneWhite": 0.9700000286102295,
+                "inputSDRShadowOpacity": 0.07999999821186066,
+                "inputShadowAmount": 22.5,
+                "inputShadowBlurRadius": 0,
+                "inputShadowColorMatrixBlack": 0,
+                "inputShadowColorMatrixSaturation": 1,
+                "inputShadowColorMatrixWhite": 0.5,
+                "inputShadowDistanceOffset": 0,
+                "inputShadowHeight": 14.4,
+                "inputShadowOpacity": 0.4000000059604645,
+                "inputShadowRadius": 24,
+                "inputShadowVibrancyContribution": 0
+              },
+              "type": "glassBackground"
+            }
+          ],
+          "effect": {}
+        },
+        {
+          "path": "0/1/0/4/0/2/0/1/0/1/2",
+          "bounds": [
+            318,
+            36
+          ],
+          "filters": [
+            {
+              "colors": {},
+              "matrixWords": {
+                "inputColorMatrix": [
+                  1076464766,
+                  3214349330,
+                  3186852311,
+                  0,
+                  1041865113,
+                  3199438579,
+                  1072231035,
+                  3186892577,
+                  0,
+                  1041865113,
+                  3199445290,
+                  3214345974,
+                  1077436586,
+                  0,
+                  1041865113,
+                  0,
+                  0,
+                  0,
+                  1065353216,
+                  0
+                ]
+              },
+              "scalars": {
+                "inputClamp": 1
+              },
+              "type": "vibrantColorMatrix"
+            }
+          ],
+          "effect": {
+            "class": "CASDFKeyFillHighlightEffect",
+            "methods": [
+              {
+                "name": "configureLayer:transaction:",
+                "type": "v32@0:8^v16^v24"
+              },
+              {
+                "name": "copyWithZone:",
+                "type": "@24@0:8^{_NSZone=}16"
+              },
+              {
+                "name": "curvature",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "dealloc",
+                "type": "v16@0:8"
+              },
+              {
+                "name": "fillAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "fillHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "fillSpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "global",
+                "type": "B16@0:8"
+              },
+              {
+                "name": "keyAmount",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyAngle",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyColor",
+                "type": "^{CGColor=}16@0:8"
+              },
+              {
+                "name": "keyHeight",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keyHeightScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpread",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadOffset",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "keySpreadScale",
+                "type": "d16@0:8"
+              },
+              {
+                "name": "setCurvature:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setFillHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setFillSpreadScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setGlobal:",
+                "type": "v20@0:8B16"
+              },
+              {
+                "name": "setKeyAmount:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyAngle:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyColor:",
+                "type": "v24@0:8^{CGColor=}16"
+              },
+              {
+                "name": "setKeyHeight:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeyHeightScale:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpread:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadOffset:",
+                "type": "v24@0:8d16"
+              },
+              {
+                "name": "setKeySpreadScale:",
+                "type": "v24@0:8d16"
+              }
+            ],
+            "values": {
+              "curvature": 0.7,
+              "fillAmount": 0.5,
+              "fillAngle": 2.356194490192345,
+              "fillHeight": 1,
+              "fillHeightOffset": 0,
+              "fillHeightScale": 1,
+              "fillSpread": 1.5707963267948966,
+              "fillSpreadOffset": 0,
+              "fillSpreadScale": 1,
+              "global": false,
+              "keyAmount": 0.5,
+              "keyAngle": -0.7853981633974483,
+              "keyHeight": 1,
+              "keyHeightOffset": 0,
+              "keyHeightScale": 1,
+              "keySpread": 1.5707963267948966,
+              "keySpreadOffset": 0,
+              "keySpreadScale": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "wordsSHA256": "ba8c393ec0a05efd9ca332b25bc9e39d60ccd1c2c68e81fa7aedc723182efa8f"
+}

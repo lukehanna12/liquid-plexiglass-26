@@ -1,0 +1,31 @@
+{
+  "parent": "189a459d3f65b27a251a2d2d82a4f0352929ad6e",
+  "previousReview": "evidence/control-lift-portal-v1-successor.json",
+  "changes": [
+    {
+      "path": "rust/native_controls.rs",
+      "priorGitBlob": "0208ea161cb6a85cf57d1ce9da5090b5ab9b81dc",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v2-successor/rust-native_controls.rs.prior",
+      "gitBlob": "23fab9a5b693712a219f6a246b4ec4c788b01c7f",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v2-successor/rust-native_controls.rs.reviewed",
+      "line": 3533,
+      "anchor": "fn lift_source_plan",
+      "classification": "bounded-native",
+      "scope": "Native exact copy and masked crop, bounded portable post-background capture and atlas selection; active intrinsic toolbar complete background uniforms; whole-control equivalence unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V2.md"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "priorGitBlob": "d76e79eabb9934d3ba2546aebb31124f89465ce9",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v2-successor/web-native-controls.mjs.prior",
+      "gitBlob": "e8fc26a3393f1648cde31785287a3342d887f224",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v2-successor/web-native-controls.mjs.reviewed",
+      "line": 834,
+      "anchor": "function liftSourcePlan",
+      "classification": "bounded-native",
+      "scope": "Native exact copy and masked crop, bounded portable post-background capture and atlas selection; active intrinsic toolbar complete background uniforms; whole-control equivalence unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V2.md"
+    }
+  ],
+  "additions": []
+}

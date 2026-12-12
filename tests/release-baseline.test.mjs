@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const liftRead=p=>readFile(new URL(p,root));
+const liftV2Read=p=>readFile(new URL(p,root));
+const liftV2Review=JSON.parse(await liftV2Read("evidence/control-lift-portal-v2-successor.json"));
+const liftV2Changes=new Map(liftV2Review.changes.map(r=>[r.path,r]));
+const liftRead=p=>liftV2Read(liftV2Changes.get(p)?.baselineSource??p);
 const liftReview=JSON.parse(await liftRead("evidence/control-lift-portal-v1-successor.json"));
 const liftChanges=new Map(liftReview.changes.map(r=>[r.path,r]));
 const interactiveRead=p=>liftRead(liftChanges.get(p)?.baselineSource??p);
@@ -1038,5 +1041,20 @@ test("LiftPortal bounded-native successor binds preserved predecessor and exact 
   assert.equal(r.classification,"bounded-native");
   assert.ok(r.scope.length>40);
   assert.ok((await liftRead(r.evidence)).length>0);
+ }
+});
+
+test("LiftPortal V2 retains predecessor and binds exact research successor",async()=>{
+ assert.equal(liftV2Review.parent,"189a459d3f65b27a251a2d2d82a4f0352929ad6e");
+ assert.equal(liftV2Review.previousReview,"evidence/control-lift-portal-v1-successor.json");
+ assert.deepEqual([...liftV2Changes.keys()].sort(),["rust/native_controls.rs","web/native-controls.mjs"]);
+ for(const r of liftV2Review.changes){
+  const old=await liftRead(r.path),candidate=await liftV2Read(r.path);
+  assert.equal(blob(old),r.priorGitBlob,r.path);
+  assert.equal(blob(candidate),r.gitBlob,r.path);
+  assert.deepEqual(candidate,await liftV2Read(r.reviewedSource),r.path);
+  assert.ok(candidate.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(r.classification,"bounded-native");
+  assert.ok((await liftV2Read(r.evidence)).length>0);
  }
 });

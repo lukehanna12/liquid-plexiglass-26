@@ -3054,13 +3054,26 @@ pub fn control_wrapper_optics(scheme: Scheme, size: Vec2, sr: Rect, edr: f64) ->
 }
 /// Native toolbar platter witness at 36pt; general dimensions and adaptive face are bounded.
 pub fn toolbar_wrapper_optics(size: Vec2, sr: Rect, edr: f64) -> Result<Binding> {
+    toolbar_wrapper_optics_activity(size, sr, edr, true)
+}
+fn toolbar_wrapper_optics_activity(
+    size: Vec2,
+    sr: Rect,
+    edr: f64,
+    active: bool,
+) -> Result<Binding> {
     let mut b = control_wrapper_optics(Scheme::Dark, size, sr, edr)?;
-    b.uniforms.shadow_rows = control_appearance_rows(native_filter::Matrix {
-        white: 0.5,
-        black: 0.,
-        saturation: 1.,
-        premultiplied_fill: [0.; 4],
-    })?;
+    let admitted = active && size[1] == 36. && [184.5, 280.5, 318.].contains(&size[0]);
+    if admitted {
+        b.uniforms.shadow_coverage_scale = f64::from(1_f32 / 24.);
+    } else {
+        b.uniforms.shadow_rows = control_appearance_rows(native_filter::Matrix {
+            white: 0.5,
+            black: 0.,
+            saturation: 1.,
+            premultiplied_fill: [0.; 4],
+        })?;
+    }
     let words = crate::public::native_face_words(0.5676470398902893, 0.1, 1.3, [0.; 4])?;
     let half = |w: u16| {
         let sign = if w & 0x8000 != 0 { -1. } else { 1. };
@@ -3073,7 +3086,11 @@ pub fn toolbar_wrapper_optics(size: Vec2, sr: Rect, edr: f64) -> Result<Binding>
         }
     };
     b.uniforms.face_rows = words.map(|r| r.map(half));
-    b.uniforms.blur_word = f64::from(crate::observed_blur_word(2. / 3., 1., 0.25)?);
+    b.uniforms.blur_word = f64::from(crate::observed_blur_word(
+        2. / 3.,
+        1.,
+        if admitted { 0.5 } else { 0.25 },
+    )?);
     Ok(b)
 }
 pub fn optics(
@@ -3511,6 +3528,155 @@ pub fn render_frame_with_button_appearance(
     render_frame_impl(l, source, source_rect, view, binding, Some(a))
 }
 
+// Native foreground capture V2. Exact observed word operation; the upstream
+// portable composition and compact guard allocation remain bounded.
+fn lift_source_plan(l: &ControlLayout) -> Option<(Rect, Rect, [usize; 2])> {
+    let g = l.glass.as_ref()?;
+    let [x, y, w, h] = g.rect;
+    if g.profile != Style::SliderThumb
+        || !g.pressed
+        || g.opacity != 1.
+        || !l.window_active
+        || !g
+            .rect
+            .iter()
+            .all(|v| v.is_finite() && (2. * v).fract() == 0.)
+        || x.abs().max(y.abs()) > 1048576.
+        || !(l.kind == Kind::Slider && [[22.5, 17.5], [25., 20.], [30., 25.]].contains(&[w, h])
+            || l.kind == Kind::GlassToggle && w == 50. && h == 31.)
+    {
+        return None;
+    }
+    let (ox, oy) = (x.floor(), y.floor());
+    let r = [x - ox, y - oy, w, h];
+    let direct = r.iter().all(|v| v.fract() == 0.);
+    if direct && (l.kind != Kind::Slider || w != 25. || h != 20.) {
+        return None;
+    }
+    let prior = l
+        .solid
+        .iter()
+        .find(|a| a.id == "fill-0" && a.opacity > 0.)
+        .or_else(|| l.solid.iter().find(|a| a.id == "track"));
+    let width = if direct {
+        64.
+    } else if l.kind == Kind::GlassToggle {
+        128.
+    } else {
+        64. * (prior?.rect[2] / 64.).ceil()
+    };
+    if ![64., 128., 192.].contains(&width) {
+        return None;
+    }
+    let guard = if direct { 4 } else { 0 };
+    Some((
+        r,
+        [ox, oy, width, 64.],
+        [
+            (r[0] + w).ceil() as usize + guard,
+            (r[1] + h).ceil() as usize + guard,
+        ],
+    ))
+}
+fn lift_half(w: u16) -> f64 {
+    let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+    let exponent = ((w >> 10) & 31) as i32;
+    let mantissa = (w & 1023) as f64;
+    if exponent == 0 {
+        sign * mantissa * 2f64.powi(-24)
+    } else {
+        sign * (1024. + mantissa) * 2f64.powi(exponent - 25)
+    }
+}
+fn lift_foreground_words(r: Rect, width: usize, height: usize, words: &[u16]) -> Result<Vec<u16>> {
+    let [x, y, w, h] = r;
+    if !r.iter().all(|v| v.is_finite() && (v * 2.).fract() == 0.)
+        || !(0. ..1.).contains(&x)
+        || !(0. ..1.).contains(&y)
+        || w < 1.
+        || h < 1.
+        || width > 4096
+        || height > 4096
+        || (x + w).ceil() > width as f64
+        || (y + h).ceil() > height as f64
+        || words.len() != width * height * 4
+        || words
+            .iter()
+            .enumerate()
+            .any(|(i, &v)| v & 0x7c00 == 0x7c00 || i % 4 == 3 && v > 0x3c00 && v != 0x8000)
+    {
+        return Err(Error("invalid LiftPortal capture"));
+    }
+    if r.iter().all(|v| v.fract() == 0.) {
+        return Ok(words.to_vec());
+    }
+    let mut out = vec![0; words.len()];
+    let (mx, my) = (w.floor() as usize - 1, h.floor() as usize - 1);
+    for j in 0..(y + h).ceil() as usize {
+        for i in 0..(x + w).ceil() as usize {
+            let a = ((i as f64 + 1.).min(x + w) - (i as f64).max(x)).max(0.)
+                * ((j as f64 + 1.).min(y + h) - (j as f64).max(y)).max(0.);
+            let from = (j.min(my) * width + i.min(mx)) * 4;
+            let to = (j * width + i) * 4;
+            for k in 0..4 {
+                out[to + k] = crate::output_color::half_bits(lift_half(words[from + k]) * a);
+            }
+        }
+    }
+    Ok(out)
+}
+fn prepare_lift_foreground(
+    l: &ControlLayout,
+    source: &MipSource,
+    sr: Rect,
+    plan: (Rect, Rect, [usize; 2]),
+) -> Result<Option<(MipSource, Rect)>> {
+    let (r, source_rect, [cw, ch]) = plan;
+    let [ox, oy, w, h] = source_rect;
+    let (width, height) = (w as usize, h as usize);
+    let view = Viewport {
+        width: cw,
+        height: ch,
+        origin: [ox, oy],
+        density: 1.,
+        magnification: 1.,
+        samples: 1,
+    };
+    let layer = render_frame_stage(l, source, sr, &view, None, None, true)?;
+    let mut words = vec![0; width * height * 4];
+    for (i, c) in layer.iter().enumerate() {
+        let c = c.map(|v| v as f32 as f64);
+        let (x, y) = (i % cw, i / cw);
+        let b = source.sample(
+            [
+                (ox + x as f64 + 0.5 - sr[0]) / sr[2],
+                (oy + y as f64 + 0.5 - sr[1]) / sr[3],
+            ],
+            0.,
+        )?;
+        for k in 0..4 {
+            let v = c[k] + b[k] * (1. - c[3]);
+            let word = crate::output_color::half_bits(v);
+            if !v.is_finite()
+                || v.abs() > 65504.
+                || word & 0x7c00 == 0x7c00
+                || k == 3 && word > 0x3c00 && word != 0x8000
+            {
+                return Ok(None);
+            }
+            words[(y * width + x) * 4 + k] = word;
+        }
+    }
+    let words = lift_foreground_words(r, width, height, &words)?;
+    let values = words
+        .chunks_exact(4)
+        .map(|c| std::array::from_fn(|k| lift_half(c[k])))
+        .collect();
+    Ok(Some((
+        MipSource::new(vec![(width, height, values)])?,
+        source_rect,
+    )))
+}
 fn render_frame_impl(
     l: &ControlLayout,
     source: &MipSource,
@@ -3518,6 +3684,25 @@ fn render_frame_impl(
     view: &Viewport,
     binding: Option<&Binding>,
     resolved_button: Option<ButtonAppearance>,
+) -> Result<Vec<Color>> {
+    render_frame_stage(
+        l,
+        source,
+        source_rect,
+        view,
+        binding,
+        resolved_button,
+        false,
+    )
+}
+fn render_frame_stage(
+    l: &ControlLayout,
+    source: &MipSource,
+    source_rect: Rect,
+    view: &Viewport,
+    binding: Option<&Binding>,
+    resolved_button: Option<ButtonAppearance>,
+    background_only: bool,
 ) -> Result<Vec<Color>> {
     let rate = view.density * view.magnification;
     let n = view
@@ -3634,6 +3819,17 @@ fn render_frame_impl(
         None
     };
     let b = binding.or(owned.as_ref());
+    let lift_source = if !background_only && binding.is_none() {
+        if let Some(plan) = lift_source_plan(l) {
+            prepare_lift_foreground(l, source, source_rect, plan)?
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+    let foreground_rect = lift_source.as_ref().map_or(source_rect, |(_, r)| *r);
+    let foreground_source = lift_source.as_ref().map_or(source, |(s, _)| s);
     let thumb_foreground = l
         .glass
         .as_ref()
@@ -3641,7 +3837,7 @@ fn render_frame_impl(
         .map(|g| {
             slider_thumb_foreground(
                 [g.rect[2], g.rect[3]],
-                source_rect,
+                foreground_rect,
                 b.map_or(1., |x| x.uniforms.composite.edr),
             )
         });
@@ -3689,7 +3885,12 @@ fn render_frame_impl(
             )?
             .0
         } else if g.profile == Style::ToolbarWrapper {
-            toolbar_wrapper_optics([g.rect[2], g.rect[3]], source_rect, 1.)?
+            toolbar_wrapper_optics_activity(
+                [g.rect[2], g.rect[3]],
+                source_rect,
+                1.,
+                l.window_active,
+            )?
         } else {
             let mut b = control_wrapper_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?;
             if !l.window_active {
@@ -3819,18 +4020,18 @@ fn render_frame_impl(
                 }
                 if let (Some(g), Some(f)) = (&l.glass, &optical) {
                     let mut q = f[i];
-                    if g.profile == Style::SliderThumb {
+                    if !background_only && g.profile == Style::SliderThumb {
                         let s = menu_surface.as_ref().unwrap();
                         let f = s
                             .shape
                             .field([p[0] - s.center[0], p[1] - s.center[1]], s.size)?;
                         let u = thumb_foreground.as_ref().unwrap();
                         if f.distance <= 0. && f.distance >= u.edge_start {
-                            let fg = source.evaluate_foreground(
+                            let fg = foreground_source.evaluate_foreground(
                                 crate::air_foreground::Point {
                                     uv: [
-                                        (p[0] - source_rect[0]) / source_rect[2],
-                                        (p[1] - source_rect[1]) / source_rect[3],
+                                        (p[0] - foreground_rect[0]) / foreground_rect[2],
+                                        (p[1] - foreground_rect[1]) / foreground_rect[3],
                                     ],
                                     normal: f.normal,
                                     distance: f.distance,
@@ -3886,6 +4087,201 @@ fn render_frame_impl(
         }
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod lift_foreground_source_tests {
+    use super::*;
+    #[test]
+    fn retained_native_direct_and_masked_crop_words() {
+        let data = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/evidence/qualification/control-lift-portal-v2/crops.tsv"
+        ))
+        .unwrap();
+        fn words(s: &str) -> Vec<u16> {
+            s.as_bytes()
+                .chunks_exact(4)
+                .map(|c| {
+                    let lo = u8::from_str_radix(std::str::from_utf8(&c[..2]).unwrap(), 16).unwrap();
+                    let hi = u8::from_str_radix(std::str::from_utf8(&c[2..]).unwrap(), 16).unwrap();
+                    u16::from_le_bytes([lo, hi])
+                })
+                .collect()
+        }
+        let (mut total, mut masked, mut n, mut direct) = (0, 0, 0, 0);
+        for line in data.lines() {
+            let c = line.split('\t').collect::<Vec<_>>();
+            let r = std::array::from_fn(|i| c[i + 1].parse::<f64>().unwrap());
+            let w = c[5].parse::<usize>().unwrap();
+            let h = c[6].parse::<usize>().unwrap();
+            let input = words(c[7]);
+            let expected = words(c[8]);
+            assert_eq!(
+                lift_foreground_words(r, w, h, &input).unwrap(),
+                expected,
+                "{}",
+                c[0]
+            );
+            total += input.len();
+            n += 1;
+            if r.iter().all(|v| v.fract() == 0.) {
+                direct += 1;
+            } else {
+                masked += input.len();
+            }
+        }
+        assert_eq!((n, total, masked, direct), (19, 48216, 42216, 3));
+        assert!(lift_foreground_words([0.25, 0., 2., 2.], 2, 2, &[0; 16]).is_err());
+        let mut bad = [0; 16];
+        bad[0] = 0x7c00;
+        assert!(lift_foreground_words([0., 0., 2., 2.], 2, 2, &bad).is_err());
+    }
+    #[test]
+    fn native_toolbar_complete_background_descriptor() {
+        let data = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/evidence/qualification/control-lift-portal-v2/toolbar.tsv"
+        ))
+        .unwrap();
+        let mut count = 0;
+        for line in data.lines() {
+            let a = line.split('\t').collect::<Vec<_>>();
+            let size = [a[1].parse::<f64>().unwrap(), a[2].parse::<f64>().unwrap()];
+            let sr = [
+                0.,
+                0.,
+                2. * a[3].parse::<f64>().unwrap(),
+                2. * a[4].parse::<f64>().unwrap(),
+            ];
+            let raw = a[5]
+                .as_bytes()
+                .chunks_exact(2)
+                .map(|x| u8::from_str_radix(std::str::from_utf8(x).unwrap(), 16).unwrap())
+                .collect::<Vec<_>>();
+            let native = native_filter::decode(&raw, native_filter::Layout::Sdf264, 1.).unwrap();
+            let candidate = toolbar_wrapper_optics(size, sr, 1.).unwrap();
+            let (x, y) = (native.uniforms, candidate.uniforms);
+            macro_rules! eq {($($field:ident),*)=>{$(assert_eq!(x.$field,y.$field,"{}: {}",a[0],stringify!($field));)*}}
+            eq!(
+                face_rows,
+                shadow_rows,
+                blur_weights,
+                blur_distances,
+                inner_amount,
+                inner_height,
+                outer_amount,
+                outer_height,
+                blur_word,
+                shadow_amount,
+                shadow_height,
+                shadow_distance_offset,
+                shadow_coverage_scale,
+                shadow_blur_word,
+                face_opacity,
+                shadow_opacity,
+                shadow_face_opacity,
+                shadow_base_alpha,
+                outer_opacity,
+                outer_start,
+                outer_end,
+                complex
+            );
+            assert_eq!(
+                x.displacement_matrix,
+                y.displacement_matrix.map(|v| v as f32 as f64)
+            );
+            assert_eq!(format!("{:?}", x.composite), format!("{:?}", y.composite));
+            assert_eq!(native.shadow_offset, candidate.shadow_offset);
+            let inactive = toolbar_wrapper_optics_activity(size, sr, 1., false).unwrap();
+            assert_eq!(
+                inactive.uniforms.blur_word,
+                f64::from(0.2666666805744171_f32)
+            );
+            assert_ne!(inactive.uniforms.shadow_rows, y.shadow_rows);
+            count += 1;
+        }
+        assert!(count >= 36);
+    }
+    #[test]
+    fn default_recapture_differs_from_explicit_source_and_is_view_independent() {
+        let source = MipSource::new(vec![(
+            2,
+            2,
+            vec![
+                [0.1, 0.2, 0.3, 1.],
+                [0.8, 0.4, 0.1, 1.],
+                [0.3, 0.6, 0.2, 1.],
+                [0.6, 0.2, 0.7, 1.],
+            ],
+        )])
+        .unwrap();
+        let sr = [0., 0., 240., 80.];
+        for scheme in [Scheme::Light, Scheme::Dark] {
+            let mut s = State::new(Kind::Slider);
+            s.scheme = scheme;
+            s.value = 0.5;
+            s.from = 0.5;
+            s.target = 0.5;
+            s.reduce_motion = true;
+            let s = s
+                .advance(
+                    Event::Down,
+                    0.,
+                    Input {
+                        position: Some(0.5),
+                        thumb: true,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            let l = layout_with_window_activity(
+                &s,
+                0.5,
+                LayoutOptions::new([0., 30., 180., 16.]),
+                None,
+                true,
+            )
+            .unwrap();
+            let g = l.glass.as_ref().unwrap();
+            assert_eq!(g.rect, [77.5, 28., 25., 20.]);
+            assert!(lift_source_plan(&l).is_some());
+            let b = slider_thumb_optics(scheme, [25., 20.], sr, 1.).unwrap();
+            let v = Viewport {
+                width: 26,
+                height: 20,
+                origin: [77., 28.],
+                density: 1.,
+                magnification: 1.,
+                samples: 1,
+            };
+            let a = render_frame(&l, &source, sr, &v, None).unwrap();
+            let old = render_frame(&l, &source, sr, &v, Some(&b)).unwrap();
+            assert!(a
+                .iter()
+                .zip(&old)
+                .any(|(a, b)| a.iter().zip(b).any(|(x, y)| (x - y).abs() > 1e-4)));
+            let z = render_frame(
+                &l,
+                &source,
+                sr,
+                &Viewport {
+                    width: 1,
+                    height: 1,
+                    origin: [78.5 - 0.5e-6, 36.5 - 0.5e-6],
+                    density: 1.,
+                    magnification: 1e6,
+                    samples: 1,
+                },
+                None,
+            )
+            .unwrap();
+            assert!(a[8 * 26 + 1]
+                .iter()
+                .zip(z[0])
+                .all(|(x, y)| (x - y).abs() < 1e-6));
+        }
+    }
 }
 
 #[cfg(test)]

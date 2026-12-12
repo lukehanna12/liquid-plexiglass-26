@@ -1,0 +1,1084 @@
+{
+  "scope": "First foreground draw, exact active finite RGBA16Float crop words only; not whole framebuffer equality",
+  "cases": [
+    {
+      "name": "slider-aligned-mid-trace",
+      "rect": [
+        0.0,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 25,
+      "height": 20,
+      "direct": true,
+      "worldOrigin": [
+        108,
+        46
+      ],
+      "clamp": null,
+      "copyChannels": 2000,
+      "maskChannels": 0,
+      "eventsSHA256": "832b2379587e3565bb1b5b8bdd0aa06f75e69c0f3f500daad4ac85dc44a3aad9",
+      "targetSHA256": "cb9b457591d77570fbb68f9032d91bc4c3dd3af070155019c97fe500021cc481",
+      "captureSHA256": "aaea3c5ca9bcbfb1c9c85d73ade8a6f8b88086ec4dbe48db44035a31b3985ca3",
+      "foregroundSHA256": "aaea3c5ca9bcbfb1c9c85d73ade8a6f8b88086ec4dbe48db44035a31b3985ca3",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 485,
+      "firstReuseScissor": [
+        0,
+        0,
+        42,
+        37
+      ],
+      "firstProducerWidth": null,
+      "guardMatches": 784,
+      "guardChannels": 1696,
+      "reachableGuardChannels": 576,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": null,
+      "sourceSeq": 484,
+      "captureSeq": 499,
+      "intermediateSeq": 499,
+      "foregroundSeq": 513,
+      "inputWordsSHA256": "c8c0790adb5d84fa8ab93077ecbc0f1c42f92ceb8e0e921ee0eac803dcc51b9d",
+      "outputWordsSHA256": "c8c0790adb5d84fa8ab93077ecbc0f1c42f92ceb8e0e921ee0eac803dcc51b9d"
+    },
+    {
+      "name": "slider-aligned-zero-trace",
+      "rect": [
+        0.0,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 25,
+      "height": 20,
+      "direct": true,
+      "worldOrigin": [
+        28,
+        46
+      ],
+      "clamp": null,
+      "copyChannels": 2000,
+      "maskChannels": 0,
+      "eventsSHA256": "6a30b4c658d31ef5dbf0f406ac6ca2695d6f2dda73968ebad97a65e1e8a82a21",
+      "targetSHA256": "14d0ccbd55fa4bf43e702307a1e4ec217f2521cda5bc1c14659184e2aa81d248",
+      "captureSHA256": "e37b44b0866ef1a45474ecb978483ba77e8657c6e7e1dced49f0e5fcd939daac",
+      "foregroundSHA256": "e37b44b0866ef1a45474ecb978483ba77e8657c6e7e1dced49f0e5fcd939daac",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 507,
+      "firstReuseScissor": [
+        0,
+        0,
+        42,
+        37
+      ],
+      "firstProducerWidth": null,
+      "guardMatches": 784,
+      "guardChannels": 1696,
+      "reachableGuardChannels": 576,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": null,
+      "sourceSeq": 506,
+      "captureSeq": 521,
+      "intermediateSeq": 521,
+      "foregroundSeq": 535,
+      "inputWordsSHA256": "f0e0a493c72ed216b4a4f1cdad6d496b3a8a24c26a43e1eaeb3e192e8c19ab19",
+      "outputWordsSHA256": "f0e0a493c72ed216b4a4f1cdad6d496b3a8a24c26a43e1eaeb3e192e8c19ab19"
+    },
+    {
+      "name": "slider-atlas-127-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        144,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "40da8c7c9d794ea9b27f6128ab1c9a8ce84e09ba0265ac5be644276499579daa",
+      "targetSHA256": "dc4f677cc7639eb38e8e15d8541091114e7a37be1e408f2aea25f5838b7d8a7d",
+      "captureSHA256": "014d9c3279a9a81a9a56fe7f4641f693da3d8f98f288db69652c610c5273c243",
+      "foregroundSHA256": "82858312afd92c6b91416a6d34ab2ad1678bb1e2d3fbb1ce4f27369a57c47648",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        127,
+        6
+      ],
+      "firstProducerWidth": 127,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 560,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 477,
+      "captureSeq": 492,
+      "intermediateSeq": 529,
+      "foregroundSeq": 543,
+      "inputWordsSHA256": "11b2fc9e5a7b2b1a29323d648f3bad9cbfa23d3e6b04717a13ceaa977cbfc43e",
+      "outputWordsSHA256": "b14c0e33b45a2c298b253b06fb8bd2c9cb0f5d4fd8612e1d3f32b57704449c3a"
+    },
+    {
+      "name": "slider-atlas-128-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        145,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "b44275b4f0ca7ee468d12cab3e368a0666a21a62ef37f3e437637b833588309b",
+      "targetSHA256": "32aa65add9d1e1d0795ba4dabf806751bc8f581399784c5a98731136d1acd18e",
+      "captureSHA256": "939634e74c867e96ff216845d1a3591f7c5baae91d180693aae6dd8f97ead947",
+      "foregroundSHA256": "0d5ae4390760642b671e1e8db14b23b334a53574b16be17c7abacf3756722fa8",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        128,
+        6
+      ],
+      "firstProducerWidth": 128,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 560,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 482,
+      "captureSeq": 497,
+      "intermediateSeq": 534,
+      "foregroundSeq": 548,
+      "inputWordsSHA256": "a885fb3f76a1a09643e255761f152e01732b758db255a63191ef8ebfd0289d69",
+      "outputWordsSHA256": "8a9e31b38b38704d77935df66f595904fd15c9b90b7e5dddf29f9c1149c1beb2"
+    },
+    {
+      "name": "slider-atlas-129-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        146,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "3ee500af113c928473e49700d333942ad08c83509e5fb5581c8ab73b57418d70",
+      "targetSHA256": "a26fd5b0a3d8998dd99f4fe476bb13493e1703ad0853691f0bcdfa96717e2df6",
+      "captureSHA256": "b08c7bcf7813247b54548b5fdcbca0aae992b752de079c691f85c885c59f868e",
+      "foregroundSHA256": "e05bcb319308c41285dfd712f95be6a140de0efa83589baa329d4e2877cd4ca9",
+      "atlas": [
+        192,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        129,
+        6
+      ],
+      "firstProducerWidth": 129,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 648,
+      "foregroundMatrix": [
+        0.0052083334885537624,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 488,
+      "captureSeq": 503,
+      "intermediateSeq": 540,
+      "foregroundSeq": 554,
+      "inputWordsSHA256": "c0d3dc4e98f88c201d6dcff8c5f181edce24d4395abfc05ff159721c76277c0c",
+      "outputWordsSHA256": "286c5dc7962073eb843adae1f1e8927b48aed948abd9a50f489129ea9700a864"
+    },
+    {
+      "name": "slider-atlas-63-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        80,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "cc70e81dd02de08b3e189982600ae9eb04d64918051be9c287ded1b5ef2afb48",
+      "targetSHA256": "8a04dfc08700af737f149621899935324059ba8324be9c5d46f937c64f0279f8",
+      "captureSHA256": "147c849707693b5d2e10c2c68904668893715bff0e7ae90c868bf2137eca9285",
+      "foregroundSHA256": "61efe698372a20181e943562bd2d4883139039e70d79ac5d36a8ae0de08a457d",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        63,
+        6
+      ],
+      "firstProducerWidth": 63,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 588,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 511,
+      "captureSeq": 526,
+      "intermediateSeq": 563,
+      "foregroundSeq": 577,
+      "inputWordsSHA256": "6cd7ca7a6977d89f2983a3564db4466130a8bde3a79d68916abebe9ecb87955c",
+      "outputWordsSHA256": "991e9a7ff2587545f480d509942d2fd969d98994be50f25bfe63086728cb536b"
+    },
+    {
+      "name": "slider-atlas-64-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        81,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "7f932e86b68b868ac1bf53c10da4eedc3ef7ebfac300e1eafb5836077091b96f",
+      "targetSHA256": "80d88b621e974d780e110d54b2f25c3319b3adae6b0510b0bf7c247ab6200631",
+      "captureSHA256": "c570fbdd20abb0fc99711af6b642bb4e335152d01e399b93a2eb2aaa98c7befe",
+      "foregroundSHA256": "45b0cdfd845e3dc3726b5b26ea80e35803a4675694ceb0ce41f1ec8285e8e579",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        64,
+        6
+      ],
+      "firstProducerWidth": 64,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 588,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 482,
+      "captureSeq": 497,
+      "intermediateSeq": 534,
+      "foregroundSeq": 548,
+      "inputWordsSHA256": "e026aefc23d2506e03e65837b55a91af701bde6294d41c35d339e3e68f2ddc51",
+      "outputWordsSHA256": "535f48459483b04da13925c873db41e070ed9e5e66c60c0f0d4d955a790045bf"
+    },
+    {
+      "name": "slider-atlas-65-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        82,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "1f80365f52db527332d5f2901a85dd59ab8334d9a174e429fa3c8b0ecd07cd12",
+      "targetSHA256": "6d10fd735d9e3dc956bdf2f303c8bb149a5cdb0987b2516c2b22ed1bcd373871",
+      "captureSHA256": "ae620c79b196c8cf2a32a950acc86ba2c0838dfb57cb080aeaf38717bbac68a7",
+      "foregroundSHA256": "af2678b6fba9945b94657a3556856224c1bff73ead040d749dcfd34f12423588",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        65,
+        6
+      ],
+      "firstProducerWidth": 65,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 560,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 503,
+      "captureSeq": 518,
+      "intermediateSeq": 555,
+      "foregroundSeq": 569,
+      "inputWordsSHA256": "07187f2f27325e4fd86d88095524d1f2956940a13c64893d610a483ac6bde056",
+      "outputWordsSHA256": "334a9bfae433a37a3b32d5905ff6b12540503e1b2b02548b2535808aaa19aad1"
+    },
+    {
+      "name": "slider-large-trace",
+      "rect": [
+        0.5,
+        0.5,
+        30.0,
+        25.0
+      ],
+      "width": 31,
+      "height": 26,
+      "direct": false,
+      "worldOrigin": [
+        148,
+        43
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        29.5,
+        24.5
+      ],
+      "copyChannels": 3224,
+      "maskChannels": 3224,
+      "eventsSHA256": "2e020aff30d8598f9953ac15353036110d844ec987a40612234873bd89c1693d",
+      "targetSHA256": "0f04cceb95c2c330cec1077fb283df79e161641c7fe52b2dee3d287a54488a7d",
+      "captureSHA256": "985bf0ebb1f8dca21a5cd0e94c88d2b483394e1b9c92dd0a7c10d9162e42c5dc",
+      "foregroundSHA256": "45f21c496e968517f56d26eac31d678d06a8407353c239f057ca791918aaccba",
+      "atlas": [
+        192,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        134,
+        6
+      ],
+      "firstProducerWidth": 133.5,
+      "guardMatches": 1846,
+      "guardChannels": 2080,
+      "reachableGuardChannels": 808,
+      "foregroundMatrix": [
+        0.0052083334885537624,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 495,
+      "captureSeq": 510,
+      "intermediateSeq": 547,
+      "foregroundSeq": 561,
+      "inputWordsSHA256": "e651d866eb56357f5a895887dfd27ed9d4cc4fe45624a7e51b27de7ec791a0c0",
+      "outputWordsSHA256": "ed442e47d74ac6c7d383f4704c35c72f7ae209a2768475f61276cf5460f483cb"
+    },
+    {
+      "name": "slider-pattern-trace",
+      "rect": [
+        0.0,
+        0.0,
+        22.5,
+        17.5
+      ],
+      "width": 23,
+      "height": 18,
+      "direct": false,
+      "worldOrigin": [
+        49,
+        47
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        21.5,
+        16.5
+      ],
+      "copyChannels": 1656,
+      "maskChannels": 1656,
+      "eventsSHA256": "7489edd24e96936996dd2ed63efaa930efb7827430e9d930e535823f780a94fc",
+      "targetSHA256": "68d912e2f00b2f50e38ee5ebe7037de0e6cba6a48dc0bbb7fbefd994553cf2df",
+      "captureSHA256": "0afc158419cfdb8464ae43e9aea11616e0315dd34895c66d846079b0d7f02543",
+      "foregroundSHA256": "7c86b5d2bc2c796da870595526742cda2a7e982a4a6817fc23094c824b622868",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        30,
+        4
+      ],
+      "firstProducerWidth": 30,
+      "guardMatches": 1568,
+      "guardChannels": 1568,
+      "reachableGuardChannels": 344,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 506,
+      "captureSeq": 521,
+      "intermediateSeq": 558,
+      "foregroundSeq": 572,
+      "inputWordsSHA256": "3922894b8f528ff2043af40dc3c63cd3f97d4de10996be578a9fdb6427421b16",
+      "outputWordsSHA256": "51ccf69e89dc9002197160ba16c8b8840789d3ed578b6fe01022916b68e6440e"
+    },
+    {
+      "name": "slider-plain-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        86,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "704e439b4e44e64fae906fd23c82cc1f6a3499e7f1c4dc28aa8fd3322542f841",
+      "targetSHA256": "6ce770fc11b742a23765216c043d098b514726b2aea1afbf835849a717e457aa",
+      "captureSHA256": "de2d7bc297eac5ed83ab716c50170fa4f34034c5b51dd4fdb1d9da5d17ce37a7",
+      "foregroundSHA256": "67c9d94144d440a0aaa0e94f36fb312bd8580608e8a70c44465dd8ac3ae50530",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        69,
+        6
+      ],
+      "firstProducerWidth": 69,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 560,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 524,
+      "captureSeq": 539,
+      "intermediateSeq": 576,
+      "foregroundSeq": 590,
+      "inputWordsSHA256": "06629524fb2b607d40b8dae36db6a796292407a72aafa918d89c5d9ed4ae7044",
+      "outputWordsSHA256": "f9f32b531ac5f9306ba18890602e3e9540d48dc647c63c7ad30ba7ed0d1d365f"
+    },
+    {
+      "name": "slider-regular-dark-trace",
+      "rect": [
+        0.0,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 25,
+      "height": 20,
+      "direct": true,
+      "worldOrigin": [
+        173,
+        46
+      ],
+      "clamp": null,
+      "copyChannels": 2000,
+      "maskChannels": 0,
+      "eventsSHA256": "517471fe3a078a229fbf5e9763536a9f122bac950b56a208173a849fa2a44b49",
+      "targetSHA256": "f5fee481c38db7c3ceb9d7f115d7415534aeb7f80d9e9fadd369b68fd8a92a1a",
+      "captureSHA256": "c4ba8cb87a97c045deb93f876d0d6dac7aa2c94509fb31af904c81d0b91f82ba",
+      "foregroundSHA256": "c4ba8cb87a97c045deb93f876d0d6dac7aa2c94509fb31af904c81d0b91f82ba",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 513,
+      "firstReuseScissor": [
+        0,
+        0,
+        42,
+        37
+      ],
+      "firstProducerWidth": null,
+      "guardMatches": 784,
+      "guardChannels": 1696,
+      "reachableGuardChannels": 576,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": null,
+      "sourceSeq": 512,
+      "captureSeq": 527,
+      "intermediateSeq": 527,
+      "foregroundSeq": 541,
+      "inputWordsSHA256": "3c37f2553d188d7d13d22d18f01bab925e122ebcec7671f76e9e3bbd2695ee31",
+      "outputWordsSHA256": "3c37f2553d188d7d13d22d18f01bab925e122ebcec7671f76e9e3bbd2695ee31"
+    },
+    {
+      "name": "slider-regular-mid-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        107,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "ea14d1659289c9ab0fe76c104184a732a3e9b40154c552003c8db4a9f702d0a5",
+      "targetSHA256": "cbdceb54a8aeaca0db65f5a3448753018d95dc8d184042c01b1204cdbd940b2f",
+      "captureSHA256": "445bbe86ac1e7dd0f45a8daedcb926cdb256290b1be92f3801d278a1edb08c03",
+      "foregroundSHA256": "a8a9c0a86d21b0266b1b1a70b29e0a5dd6de67dca116297ae9269f632137d9d4",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        90,
+        6
+      ],
+      "firstProducerWidth": 90,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 560,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 479,
+      "captureSeq": 494,
+      "intermediateSeq": 531,
+      "foregroundSeq": 545,
+      "inputWordsSHA256": "7ed58a3307712b48e54987fc4a4a4c7988ba8a548eac72a9cda43b4b68d36ef0",
+      "outputWordsSHA256": "74c59196047c71415b0338b9e5292a34b6e7fc0a3b1133fcf0cda9449bf09393"
+    },
+    {
+      "name": "slider-regular-quarter-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        67,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "eca2720a8b975a313787020cf4f32e5f4159d3ee102eac462ed4c5eb7a1e6bbc",
+      "targetSHA256": "efedf8c6e19ca8d776e9778064158c3dd09ecb4218d48f91a3e655450eab7cb0",
+      "captureSHA256": "3dec4ea1512306acc864fe935d62484db6cccea971ea8b4001edd706b9888ddf",
+      "foregroundSHA256": "2002dc9173603e1d8e4c1b85a26ede3d8a36f6e0cf57a6c9c1dab2483e7991b4",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        50,
+        6
+      ],
+      "firstProducerWidth": 50,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 588,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 506,
+      "captureSeq": 521,
+      "intermediateSeq": 558,
+      "foregroundSeq": 572,
+      "inputWordsSHA256": "fb18440ccbfd9482051ff67f564acb0d9b901c3d1619cb92d449e78b0e5c7b40",
+      "outputWordsSHA256": "0554fa5d37ab8b80817d95fe482bfa0779c2719a202d3f4d33a913dc1022c1ef"
+    },
+    {
+      "name": "slider-regular-zero-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        27,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "633f9c394c524dec636fa4c0ed733565edc0232a47cc6087e72802b89a6320db",
+      "targetSHA256": "706400c19eba3c4f865c2381f9e5623f9aa64ba3c7ffaff7e1b84abbb2e756fb",
+      "captureSHA256": "308a14e8d5625fd0839cd952477764a48185a6df2d2fb19667a4e7144dee659c",
+      "foregroundSHA256": "4212c8a3583dd11f50463d1355dae1a139ced9e0bc8ddba490399ecf7e40f44d",
+      "atlas": [
+        192,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        180,
+        6
+      ],
+      "firstProducerWidth": 180,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 648,
+      "foregroundMatrix": [
+        0.0052083334885537624,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 324,
+      "captureSeq": 339,
+      "intermediateSeq": 376,
+      "foregroundSeq": 390,
+      "inputWordsSHA256": "509bc2cb72382d04a9f39001562aaa64f90e43ec8673dfd4a5559842d8a622e6",
+      "outputWordsSHA256": "a30b0616ed459aac35caf6def7d8db22e5a6d6f2741af6efb3fca1e705ad9ac9"
+    },
+    {
+      "name": "slider-scale2-trace",
+      "rect": [
+        0.5,
+        0.0,
+        25.0,
+        20.0
+      ],
+      "width": 26,
+      "height": 20,
+      "direct": false,
+      "worldOrigin": [
+        72,
+        46
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        24.5,
+        19.5
+      ],
+      "copyChannels": 2080,
+      "maskChannels": 2080,
+      "eventsSHA256": "1e80255d1bf619cd611104e45a92775cef6ea4547f0f777485550dccaad3e9d0",
+      "targetSHA256": "abb31795e35e8e29a5ed9fed5f4e04828f46d886462ed113c2cda723293c6144",
+      "captureSHA256": "7d1ad5dd2281f01baecd70f12a276a55af94005c24a10882dfc4990728f16b6d",
+      "foregroundSHA256": "8ba9b65b910593dc53b878d6d375f2fe3c3d982368b2f8730c76ddb0720355fe",
+      "atlas": [
+        64,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        55,
+        6
+      ],
+      "firstProducerWidth": 55,
+      "guardMatches": 1728,
+      "guardChannels": 1728,
+      "reachableGuardChannels": 588,
+      "foregroundMatrix": [
+        0.015625,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 473,
+      "captureSeq": 488,
+      "intermediateSeq": 525,
+      "foregroundSeq": 539,
+      "inputWordsSHA256": "624fe2bce6a88a8fabc0e62d58233286692705e294b76440010e7152fe653722",
+      "outputWordsSHA256": "bb332461845c2a763aa2a9520ef77a75d4dcdab912e91733f8e5d30892cf4a84"
+    },
+    {
+      "name": "slider-small-mid-trace",
+      "rect": [
+        0.0,
+        0.0,
+        22.5,
+        17.5
+      ],
+      "width": 23,
+      "height": 18,
+      "direct": false,
+      "worldOrigin": [
+        109,
+        47
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        21.5,
+        16.5
+      ],
+      "copyChannels": 1656,
+      "maskChannels": 1656,
+      "eventsSHA256": "3622e6adfc03de1cc5fbcf59f3f1a4795a3c9142ed37bbd2d6d682c277bbf25a",
+      "targetSHA256": "9e12136d2804b042d029023c5f1ec3e559f449d875debfd31ed0e0f4c809615a",
+      "captureSHA256": "55493f96585eb7cce414d582bc8912059eb3a3fdd88e7b4ed0b429ac76baa549",
+      "foregroundSHA256": "1a3279fc372a0f2c28700ac26033cb784a3c54c680fd139784c328c2f1e1d2ee",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 3,
+      "firstReuseScissor": [
+        0,
+        0,
+        90,
+        4
+      ],
+      "firstProducerWidth": 90,
+      "guardMatches": 1568,
+      "guardChannels": 1568,
+      "reachableGuardChannels": 424,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 501,
+      "captureSeq": 516,
+      "intermediateSeq": 553,
+      "foregroundSeq": 567,
+      "inputWordsSHA256": "fbfc0d04f3ff6aab6713b88965ecf7521b922b8a934419ee021257a54b82dbe7",
+      "outputWordsSHA256": "035db426a9d4273b1057290ee444ef8d02be7770a9ef26a5a950f888b272bfa9"
+    },
+    {
+      "name": "slider-toggle-dark-tmua-trace",
+      "rect": [
+        0.0,
+        0.5,
+        50.0,
+        31.0
+      ],
+      "width": 50,
+      "height": 32,
+      "direct": false,
+      "worldOrigin": [
+        86,
+        40
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        49.5,
+        30.5
+      ],
+      "copyChannels": 6400,
+      "maskChannels": 6400,
+      "eventsSHA256": "70006fb344482cd07a3ed3d5d1c42ae7b89996d9b4528f13bf83e02f3dda9bca",
+      "targetSHA256": "066feb6705287242a082e6a7e7cc167f1cc7a39dcf7bb598834f4fe83c0e52d3",
+      "captureSHA256": "64e773a1ebb3797bea291cd880a542e88f95f102f46486a8788acd0384137cb9",
+      "foregroundSHA256": "a7931b49c37500044a9501f9573c2c7af77550206e86953ca4e94ea94d750e46",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 360,
+      "firstReuseScissor": [
+        8,
+        8,
+        50,
+        32
+      ],
+      "firstProducerWidth": null,
+      "guardMatches": 2880,
+      "guardChannels": 2880,
+      "reachableGuardChannels": 1080,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "TmuaA2Xhfcu_IsrcCcl_Isqr",
+      "sourceSeq": 517,
+      "captureSeq": 532,
+      "intermediateSeq": 547,
+      "foregroundSeq": 561,
+      "inputWordsSHA256": "53a296b842527123328ebfe37b348ab297a1199c9f764248dc133bfb06977374",
+      "outputWordsSHA256": "086e6aba4070f7dd09065f71ce94de0591c0f336f5ac5ce04af40609679c0ea5"
+    },
+    {
+      "name": "slider-toggle-light-trace",
+      "rect": [
+        0.0,
+        0.5,
+        50.0,
+        31.0
+      ],
+      "width": 50,
+      "height": 32,
+      "direct": false,
+      "worldOrigin": [
+        104,
+        40
+      ],
+      "clamp": [
+        0.5,
+        0.5,
+        49.5,
+        30.5
+      ],
+      "copyChannels": 6400,
+      "maskChannels": 6400,
+      "eventsSHA256": "b4052f230c317b9da9c571ddac28fdd89a080e75a4bcbeb2a847feaae0da7977",
+      "targetSHA256": "d47818a011e21ffc7d6dc853a436b978a909acd01112080ea2c04f1e76240861",
+      "captureSHA256": "fba9b2c2ae10af85cb6eaded29e6cb8d779b4e918714c95e79c902da5a423f21",
+      "foregroundSHA256": "90d295f50f43ea224db26b16ea5bef8974c455c893ee4caa65b7ee9bafe039e1",
+      "atlas": [
+        128,
+        64
+      ],
+      "firstReuseRenderSeq": 415,
+      "firstReuseScissor": [
+        8,
+        8,
+        50,
+        32
+      ],
+      "firstProducerWidth": null,
+      "guardMatches": 2880,
+      "guardChannels": 2880,
+      "reachableGuardChannels": 1080,
+      "foregroundMatrix": [
+        0.0078125,
+        0.0,
+        0.0,
+        -0.015625
+      ],
+      "copyWriter": "TimgA2Xhfcu_Isrc",
+      "maskWriter": "A2Xghfc",
+      "sourceSeq": 572,
+      "captureSeq": 587,
+      "intermediateSeq": 624,
+      "foregroundSeq": 638,
+      "inputWordsSHA256": "62689d1b536a8b48e6ccd8bd1adcf0be49f80ce81bd92ec467a50b6652ad867a",
+      "outputWordsSHA256": "9b65316ebfc1fafc36f64709a8822ea450817865c4b1f12fa2bf0ee8d8dc8f25"
+    }
+  ],
+  "adverse": [
+    {
+      "name": "slider-mini-mid-trace",
+      "reason": "mini was not admitted by the probe parser; duplicate regular case"
+    },
+    {
+      "name": "slider-toggle-dark-trace",
+      "reason": "StopIteration"
+    }
+  ],
+  "wordsSHA256": "c81963fff14278ea651d1fd81bdd7e9eadfe200593baff2215a85b094df07792"
+}
