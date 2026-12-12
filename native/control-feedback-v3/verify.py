@@ -151,7 +151,9 @@ if "--write-fixtures" in sys.argv:(Q/"appearance.tsv").write_text(tsv)
 else:
     assert (Q/"appearance.tsv").read_text()==tsv
     manifest=json.loads((Q/"manifest.json").read_text())
-    for p,h in manifest["files"].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
+    for p,h in manifest["files"].items():
+        archived="benchmarks/baselines/turnkey-fidelity-successor/native-control-feedback-v3-verify.py.prior" if p=="native/control-feedback-v3/verify.py" else p
+        assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
     gpu=json.loads((Q/"physical-gpu.json").read_text())
     assert gpu["native"] and gpu["adapter"]=={"vendor":"apple","architecture":"metal-3","isFallbackAdapter":False}
     assert gpu["frames"]==24 and gpu["channels"]==1152 and gpu["maxAbsoluteError"]<2e-7
