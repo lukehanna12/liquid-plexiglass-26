@@ -172,3 +172,324 @@ mod spring_tests {
         assert!(count > 60);
     }
 }
+
+/// Explicit-hit event routing. Hit index and mostly-inside are supplied by
+/// the host; no native disabled-item or hit-testing claim is made.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SegmentLensEventV1 {
+    Down,
+    Move,
+    Up,
+    Cancel,
+    Tick,
+    Set,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct SegmentLensInputV1 {
+    pub index: Option<usize>,
+    pub position: Option<f64>,
+    pub inside: bool,
+}
+impl Default for SegmentLensInputV1 {
+    fn default() -> Self {
+        Self {
+            index: None,
+            position: None,
+            inside: true,
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SegmentLensModelV1 {
+    centers: Vec<f64>,
+    widths: Vec<f64>,
+    pub selected: usize,
+    pub time: f64,
+    pub highlight: Option<usize>,
+    pub drag_origin: Option<usize>,
+    pub tracking: bool,
+    last_x: Option<f64>,
+    offset: f64,
+    pub lifted: bool,
+    pub lift_start: Option<f64>,
+    pub unlift_at: Option<f64>,
+    pub center: f64,
+    pub width: f64,
+    pub height: f64,
+    pub changed: bool,
+    pub activate: bool,
+}
+impl SegmentLensModelV1 {
+    pub fn new(centers: &[f64], widths: &[f64], selected: usize, time: f64) -> Result<Self> {
+        let p = segment_lens_target_v1(centers, widths, selected, selected, 0., false)?;
+        if !time.is_finite() || time < 0. {
+            return Err(Error("invalid lens clock"));
+        }
+        Ok(Self {
+            centers: centers.to_vec(),
+            widths: widths.to_vec(),
+            selected,
+            time,
+            highlight: None,
+            drag_origin: None,
+            tracking: false,
+            last_x: None,
+            offset: 0.,
+            lifted: false,
+            lift_start: None,
+            unlift_at: None,
+            center: p.center[0],
+            width: p.size[0],
+            height: p.size[1],
+            changed: false,
+            activate: false,
+        })
+    }
+    fn rest(&mut self) {
+        self.lifted = false;
+        self.lift_start = None;
+        self.unlift_at = None;
+        self.width = self.widths[self.selected] - 8.;
+        self.height = 40.;
+    }
+    fn lift(&mut self, index: usize) {
+        if !self.lifted {
+            self.lifted = true;
+            self.lift_start = Some(self.time);
+            self.unlift_at = None;
+            self.width = self.widths[index] + 16.;
+            self.height = 56.;
+        }
+    }
+    fn unlift(&mut self) -> Result<()> {
+        if !self.lifted {
+            return Ok(());
+        }
+        let deadline = self
+            .lift_start
+            .ok_or(Error("missing lens lift timestamp"))?
+            + 0.22;
+        if self.time >= deadline {
+            self.rest();
+        } else if self.unlift_at.is_none() {
+            self.unlift_at = Some(deadline);
+        }
+        Ok(())
+    }
+    pub fn advance(
+        &self,
+        event: SegmentLensEventV1,
+        time: f64,
+        input: SegmentLensInputV1,
+    ) -> Result<Self> {
+        if !time.is_finite()
+            || time < self.time
+            || self.selected >= self.centers.len()
+            || input.index.is_some_and(|i| i >= self.centers.len())
+            || input.position.is_some_and(|x| !x.is_finite())
+        {
+            return Err(Error("invalid UIKit lens event"));
+        }
+        let mut s = self.clone();
+        s.time = time;
+        s.changed = false;
+        s.activate = false;
+        if s.unlift_at.is_some_and(|t| time >= t) {
+            s.rest();
+        }
+        match event {
+            SegmentLensEventV1::Tick => {}
+            SegmentLensEventV1::Set => {
+                let i = input.index.ok_or(Error("missing programmatic selection"))?;
+                if s.tracking || s.lifted {
+                    return Err(Error("unqualified programmatic lens selection"));
+                }
+                s.changed = s.selected != i;
+                s.selected = i;
+                s.center = s.centers[i];
+                s.rest();
+            }
+            SegmentLensEventV1::Down => {
+                if s.tracking {
+                    return Err(Error("overlapping UIKit lens touch"));
+                }
+                if let Some(i) = input.index.filter(|_| input.inside) {
+                    s.tracking = true;
+                    s.highlight = Some(i);
+                    if i == s.selected {
+                        s.drag_origin = Some(i);
+                        s.offset = 0.;
+                        s.last_x = Some(input.position.ok_or(Error("missing lens grab position"))?);
+                        s.lift(i);
+                    }
+                }
+            }
+            SegmentLensEventV1::Move if s.tracking => {
+                let i = input
+                    .index
+                    .ok_or(Error("explicit native closest segment required"))?;
+                if let Some(initial) = s.drag_origin {
+                    let x = input
+                        .position
+                        .ok_or(Error("missing lens movement position"))?;
+                    s.offset += x - s.last_x.ok_or(Error("missing prior lens position"))?;
+                    s.last_x = Some(x);
+                    s.highlight = Some(i);
+                    s.lift(i);
+                    let p =
+                        segment_lens_target_v1(&s.centers, &s.widths, initial, i, s.offset, true)?;
+                    s.center = p.center[0];
+                    s.width = p.size[0];
+                    s.height = p.size[1];
+                } else if input.inside {
+                    s.highlight = Some(i);
+                }
+            }
+            SegmentLensEventV1::Up | SegmentLensEventV1::Cancel if s.tracking => {
+                let drag = s.drag_origin.is_some();
+                let chosen = if event == SegmentLensEventV1::Up && (drag || input.inside) {
+                    s.highlight
+                } else {
+                    None
+                };
+                if let Some(i) = chosen.filter(|i| *i != s.selected) {
+                    if i >= s.centers.len() {
+                        return Err(Error("invalid lens highlighted segment"));
+                    }
+                    s.selected = i;
+                    s.changed = true;
+                    s.activate = true;
+                    s.center = s.centers[i];
+                    if !drag {
+                        s.lift(i);
+                    }
+                    if !s.lifted {
+                        s.rest();
+                    }
+                } else if drag {
+                    s.center = s.centers[s.selected];
+                }
+                s.unlift()?;
+                s.highlight = None;
+                s.drag_origin = None;
+                s.tracking = false;
+                s.last_x = None;
+            }
+            _ => {}
+        }
+        Ok(s)
+    }
+}
+#[cfg(test)]
+mod lifecycle_tests {
+    use super::*;
+    #[test]
+    fn native_lifecycle_routes() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v3/lifecycle.tsv");
+        let init =
+            || SegmentLensModelV1::new(&[38., 142., 254.], &[76., 132., 92.], 0, 0.).unwrap();
+        if !path.exists() {
+            let s = init()
+                .advance(
+                    SegmentLensEventV1::Down,
+                    0.1,
+                    SegmentLensInputV1 {
+                        index: Some(0),
+                        position: Some(38.),
+                        inside: true,
+                    },
+                )
+                .unwrap();
+            let s = s
+                .advance(SegmentLensEventV1::Up, 0.15, SegmentLensInputV1::default())
+                .unwrap();
+            assert!(s.lifted);
+            assert!(
+                !s.advance(
+                    SegmentLensEventV1::Tick,
+                    0.35,
+                    SegmentLensInputV1::default()
+                )
+                .unwrap()
+                .lifted
+            );
+            return;
+        }
+        let data = std::fs::read_to_string(path).unwrap();
+        let mut s = init();
+        let mut case = "";
+        let mut count = 0;
+        let mut actions = 0;
+        for line in data.lines().skip(1) {
+            let p: Vec<_> = line.split('\t').collect();
+            if case != p[0] {
+                s = init();
+                case = p[0];
+            }
+            let event = match p[2] {
+                "down" => SegmentLensEventV1::Down,
+                "move" => SegmentLensEventV1::Move,
+                "up" => SegmentLensEventV1::Up,
+                "cancel" => SegmentLensEventV1::Cancel,
+                "set" => SegmentLensEventV1::Set,
+                "tick" => SegmentLensEventV1::Tick,
+                _ => panic!("unknown native event"),
+            };
+            let idx = |x: &str| {
+                if x.is_empty() {
+                    None
+                } else {
+                    Some(x.parse::<usize>().unwrap())
+                }
+            };
+            let pos = |x: &str| {
+                if x.is_empty() {
+                    None
+                } else {
+                    Some(x.parse::<f64>().unwrap())
+                }
+            };
+            s = s
+                .advance(
+                    event,
+                    p[3].parse().unwrap(),
+                    SegmentLensInputV1 {
+                        index: idx(p[6]),
+                        position: pos(p[5]),
+                        inside: p[7] == "1",
+                    },
+                )
+                .unwrap();
+            if s.activate {
+                actions += 1;
+            }
+            s = s
+                .advance(
+                    SegmentLensEventV1::Tick,
+                    p[4].parse().unwrap(),
+                    SegmentLensInputV1::default(),
+                )
+                .unwrap();
+            assert_eq!(s.selected, p[8].parse::<usize>().unwrap(), "{}", line);
+            if !p[11].is_empty() {
+                assert_eq!(s.highlight, idx(p[9]), "{}", line);
+                assert_eq!(s.drag_origin, idx(p[10]), "{}", line);
+                assert_eq!(s.lifted, p[11] == "1", "{}", line);
+                assert_eq!(
+                    s.center.to_bits(),
+                    p[12].parse::<f64>().unwrap().to_bits(),
+                    "{}",
+                    line
+                );
+                assert_eq!(s.width, p[13].parse::<f64>().unwrap());
+                assert_eq!(s.height, p[14].parse::<f64>().unwrap());
+            }
+            count += 1;
+        }
+        assert_eq!(count, 64);
+        assert_eq!(actions, 9);
+    }
+}

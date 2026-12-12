@@ -1,0 +1,91 @@
+{
+  "parent": "991c7fa91d303bfbe5dbbb07cd42b095ebabb17a",
+  "previousReview": "evidence/control-segment-lens-v2-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "908a19c8e299f635429a062b62a038b249ae281d",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/rust-lib.rs.reviewed",
+      "priorGitBlob": "d5850f569adcd5153dec6aed74702ec1bad3cd22",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "SegmentLensModelV1, SegmentLensTargetV1,",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "f861f338095c2ae3d4682d61dc499e5e57febb95",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "c64a10a7009b969297cbfc066942857af7deb9d1",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/rust-segment_lens_v1.rs.prior",
+      "line": 205,
+      "anchor": "pub struct SegmentLensModelV1 {",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "bad60c3ebc0ce88744c85885421d8d9062eeab0a",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "8407acb640b3cd2238c1cc31376ffe8061ed28bc",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "57215c00b19bc9c5d677e9603bc5eff54c50ddec",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/types-index.d.mts.reviewed",
+      "priorGitBlob": "cbcd778e972bf7870f6b65564c92f6288d23c647",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/types-index.d.mts.prior",
+      "line": 823,
+      "anchor": "export interface SegmentLensModelV1 {",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "fca18522ad7bd54a056f071a28768ccdb3266d97",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "269be04cffbcc1205d80b39d06ff67ab5db9fdc1",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "6e617dd2b6fdd272deaf0a9b0ad06866a250d553",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/web-index.mjs.reviewed",
+      "priorGitBlob": "daf609c11f63e65a3400fa528db570a2eb4a918c",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "e3f25ac4ef763ba34dda3ce6d339fa39bd1bcb4f",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v3/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "079feb84b7eaf4a1625169616006efbaaf75db64",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v3/web-segment-lens-v1.mjs.prior",
+      "line": 54,
+      "anchor": "export function segmentLensModelStateV1({centers,widths,selected=0,time=0}){",
+      "classification": "bounded-native",
+      "scope": "Enabled explicit-hit UIKit glass lens model lifecycle, retaining native lift deadlines and release semantics; no altered default AppKit behavior.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V3.md"
+    }
+  ],
+  "additions": []
+}

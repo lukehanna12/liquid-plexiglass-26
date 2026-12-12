@@ -44,3 +44,59 @@ export function segmentLensSpringV1({position,velocity,target,elapsed,response,d
  if(!Number.isFinite(x)||!Number.isFinite(v))throw RangeError("UIKit lens spring overflow");
  return Object.freeze({position:x,velocity:v});
 }
+
+// Explicit-hit native model reducer. Native closest-hit testing and callback
+// scheduling are host inputs, not invented policies. The admitted route is
+// an enabled 48-point UIKit glass control; AppKit and disabled items retain
+// their separate existing paths.
+const lensStates=new WeakSet();
+function modelFreeze(s){const out=Object.freeze(s);lensStates.add(out);return out;}
+export function segmentLensModelStateV1({centers,widths,selected=0,time=0}){
+ const target=segmentLensTargetV1({centers,widths,initial:selected,target:selected,offset:0,lifted:false});
+ if(!Number.isFinite(time)||time<0)throw RangeError("Invalid lens clock");
+ return modelFreeze({centers:Object.freeze(centers.slice()),widths:Object.freeze(widths.slice()),selected,time,
+  highlight:null,dragOrigin:null,tracking:false,lastX:null,offset:0,lifted:false,liftStart:null,unliftAt:null,
+  center:target.center[0],width:target.size[0],height:target.size[1],changed:false,activate:false});
+}
+export function advanceSegmentLensModelV1(previous,event,time,{index=null,position=null,inside=true}={}){
+ if(!lensStates.has(previous)||!Number.isFinite(time)||time<previous.time||
+ !["down","move","up","cancel","tick","set"].includes(event)||typeof inside!=="boolean"||
+ (index!==null&&(!Number.isInteger(index)||index<0||index>=previous.centers.length))||
+ (position!==null&&!Number.isFinite(position)))throw RangeError("Invalid UIKit lens event");
+ const s={...previous,time,changed:false,activate:false};
+ const rest=()=>{s.lifted=false;s.liftStart=null;s.unliftAt=null;s.width=s.widths[s.selected]-8;s.height=40;};
+ const lift=(i)=>{if(!s.lifted){s.lifted=true;s.liftStart=time;s.unliftAt=null;s.width=s.widths[i]+16;s.height=56;}};
+ const unlift=()=>{if(!s.lifted)return;const deadline=s.liftStart+.22;if(time>=deadline)rest();else s.unliftAt??=deadline;};
+ const end=()=>{s.highlight=null;s.dragOrigin=null;s.tracking=false;s.lastX=null;};
+ if(s.unliftAt!==null&&time>=s.unliftAt)rest();
+ if(event==="tick")return modelFreeze(s);
+ if(event==="set"){
+  if(index===null||s.tracking||s.lifted)throw RangeError("Unqualified programmatic lens selection");
+  s.changed=s.selected!==index;s.selected=index;s.center=s.centers[index];rest();return modelFreeze(s);
+ }
+ if(event==="down"){
+  if(s.tracking)throw RangeError("Overlapping UIKit lens touch");
+  if(inside&&index!==null){
+   s.tracking=true;s.highlight=index;
+   if(index===s.selected){if(position===null)throw RangeError("Missing lens grab position");s.dragOrigin=index;s.offset=0;s.lastX=position;lift(index);}
+  }
+ }else if(event==="move"&&s.tracking){
+  if(index===null)throw RangeError("Explicit native closest segment required");
+  if(s.dragOrigin!==null){
+   if(position===null)throw RangeError("Missing lens movement position");
+   s.offset+=position-s.lastX;s.lastX=position;s.highlight=index;lift(index);
+   const p=segmentLensTargetV1({centers:s.centers,widths:s.widths,initial:s.dragOrigin,target:index,offset:s.offset,lifted:true});
+   s.center=p.center[0];s.width=p.size[0];s.height=p.size[1];
+  }else if(inside)s.highlight=index;
+ }else if((event==="up"||event==="cancel")&&s.tracking){
+  const drag=s.dragOrigin!==null,chosen=event==="up"&&(drag||inside)?s.highlight:null;
+  if(chosen!==null&&chosen!==s.selected){
+   s.selected=chosen;s.changed=true;s.activate=true;s.center=s.centers[chosen];
+   if(!drag)lift(chosen);
+   if(!s.lifted)rest();
+  }else if(drag)s.center=s.centers[s.selected];
+  if(s.lifted)unlift();
+  end();
+ }
+ return modelFreeze(s);
+}

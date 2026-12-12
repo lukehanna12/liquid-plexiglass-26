@@ -819,3 +819,14 @@ export function segmentLensTargetV1(input:{centers:readonly number[];widths:read
 export const segmentLensV1Parameters:Readonly<{edgeLimit:12;edgeCoefficient:0.55;restInset:4;liftX:12;liftY:8;controlHeight:48;trackingResponse:0.2;settlingResponse:0.4;selectionDampingRatio:0.85;liftResponse:0.25;liftDampingRatio:1;hangTime:0.22;backdropDisplacement:9;contentDisplacement:-17.5}>;
 /** Native scalar spring flow conditioned on externally provided animation elapsed time. */
 export function segmentLensSpringV1(input:{position:number;velocity:number;target:number;elapsed:number;response:number;dampingRatio:number}):Readonly<{position:number;velocity:number}>;
+/** Explicit-hit model target lifecycle for the enabled 48pt UIKit glass route. */
+export interface SegmentLensModelV1 {
+ readonly centers:readonly number[];readonly widths:readonly number[];readonly selected:number;readonly time:number;
+ readonly highlight:number|null;readonly dragOrigin:number|null;readonly tracking:boolean;readonly lastX:number|null;readonly offset:number;
+ readonly lifted:boolean;readonly liftStart:number|null;readonly unliftAt:number|null;
+ readonly center:number;readonly width:number;readonly height:number;readonly changed:boolean;readonly activate:boolean;
+}
+export type SegmentLensEventV1="down"|"move"|"up"|"cancel"|"tick"|"set";
+export interface SegmentLensInputV1 {index?:number|null;position?:number|null;inside?:boolean}
+export function segmentLensModelStateV1(input:{centers:readonly number[];widths:readonly number[];selected?:number;time?:number}):SegmentLensModelV1;
+export function advanceSegmentLensModelV1(state:SegmentLensModelV1,event:SegmentLensEventV1,time:number,input?:SegmentLensInputV1):SegmentLensModelV1;

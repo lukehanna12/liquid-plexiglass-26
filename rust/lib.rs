@@ -2043,7 +2043,8 @@ pub mod components {
         pub use crate::public_sdk::ToolbarVisibility;
         pub use crate::public_sdk::APPKIT_GLASS_BEZEL_STYLE;
         pub use crate::segment_lens_v1::{
-            segment_lens_spring_v1, segment_lens_target_v1, SegmentLensTargetV1,
+            segment_lens_spring_v1, segment_lens_target_v1, SegmentLensEventV1, SegmentLensInputV1,
+            SegmentLensModelV1, SegmentLensTargetV1,
         };
     }
     pub mod clock {

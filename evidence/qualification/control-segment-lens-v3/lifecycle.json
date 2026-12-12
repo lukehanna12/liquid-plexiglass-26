@@ -1,0 +1,1695 @@
+{
+  "scope": "Enabled native UIKit glass free-sliding model, 48pt control, explicit native hit index and mostlyInside; event target semantics, not exact host scheduling or disabled-item behavior.",
+  "hashes": {
+    "lens-lifecycle.jsonl": "f611e25b336a4a26c6c526de3b6e4b252d5d3882d1e8a2941863081a9692fef7",
+    "lens-route.jsonl": "473da668a621eba8dbc74929e11813d7fe780dae4191049eeda604ca4a051344",
+    "lens-retarget.jsonl": "b3ace6be2dc341d01f78a20e019feef5ec0e270f9f28fccb1187cfb2ff4eb4e3",
+    "lens-timer.jsonl": "8e4b61ca40cee570bd138bc99d9c0fee2bb4955203ce020b55a79e554740dbef",
+    "lens-presentation.jsonl": "d00a511d062ec53da9cf8a6caae3619ae197566733de9169d2b558484b0cf1cf",
+    "lens-progress.jsonl": "af7327f6cfb7dd59f5cdda7e62dc984dd2ecd9f89af1d03aaec2765ba1ab2ef2",
+    "lens-optical-sweep.jsonl": "8118d79a3a469ca2542441431849cfe6f61d4e5130b332cdfcc9da1bf6fba4c8",
+    "lens-disabled.jsonl": "f2c39451602116678fb75dceda9c56469919f62b99cf286b064924b5217b9c9f"
+  },
+  "scenarios": [
+    {
+      "name": "lifecycle",
+      "centers": [
+        38,
+        142,
+        254
+      ],
+      "widths": [
+        76,
+        132,
+        92
+      ],
+      "selected": 0,
+      "initial": {
+        "selected": 0,
+        "highlight": null,
+        "dragOrigin": null,
+        "lifted": false,
+        "center": 38,
+        "width": 68,
+        "height": 40
+      },
+      "rows": [
+        {
+          "stage": "same-down",
+          "event": "down",
+          "time": 0.1077972500352189,
+          "sampleTime": 0.1131141249788925,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 0,
+            "dragOrigin": 0,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "same-up",
+          "event": "up",
+          "time": 0.16473991668317467,
+          "sampleTime": 0.16545208333991468,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.16272592544555664
+        },
+        {
+          "stage": "same-100ms",
+          "event": "tick",
+          "time": 0.2640017917146906,
+          "sampleTime": 0.2640017917146906,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.06416893005371094
+        },
+        {
+          "stage": "same-220ms",
+          "event": "tick",
+          "time": 0.3885337916435674,
+          "sampleTime": 0.3885337916435674,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806371.080199
+        },
+        {
+          "stage": "same-settled",
+          "event": "tick",
+          "time": 0.7322818749817088,
+          "sampleTime": 0.7322818749817088,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806371.423991
+        },
+        {
+          "stage": "other-down",
+          "event": "down",
+          "time": 0.8886371250264347,
+          "sampleTime": 0.8907519166823477,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806371.582464
+        },
+        {
+          "stage": "other-move",
+          "event": "move",
+          "time": 1.1052132083568722,
+          "sampleTime": 1.1073007499799132,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 2,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806371.799042
+        },
+        {
+          "stage": "other-reverse",
+          "event": "move",
+          "time": 1.2552602083887905,
+          "sampleTime": 1.2573534999974072,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806371.949119
+        },
+        {
+          "stage": "other-up",
+          "event": "up",
+          "time": 1.25785829173401,
+          "sampleTime": 1.270026250043884,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.20898497104644775
+        },
+        {
+          "stage": "other-110ms",
+          "event": "tick",
+          "time": 1.389210958383046,
+          "sampleTime": 1.389210958383046,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.08976197242736816
+        },
+        {
+          "stage": "other-300ms",
+          "event": "tick",
+          "time": 1.5808763750828803,
+          "sampleTime": 1.5808763750828803,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 142,
+            "width": 124,
+            "height": 40
+          },
+          "nativeTimer": -818806372.272594
+        },
+        {
+          "stage": "outside-down",
+          "event": "down",
+          "time": 1.9974107916932553,
+          "sampleTime": 2.007290791720152,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 1,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "outside-horizontal",
+          "event": "move",
+          "time": 2.2552467500790954,
+          "sampleTime": 2.258218083414249,
+          "position": 480,
+          "index": 2,
+          "inside": false,
+          "expected": {
+            "selected": 1,
+            "highlight": 2,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 264.94350696991927,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "outside-vertical",
+          "event": "move",
+          "time": 2.415574833401479,
+          "sampleTime": 2.417186833336018,
+          "position": 254,
+          "index": 2,
+          "inside": false,
+          "expected": {
+            "selected": 1,
+            "highlight": 2,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 254,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "outside-return",
+          "event": "move",
+          "time": 2.571927124983631,
+          "sampleTime": 2.5738915000110865,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 2,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 254,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "outside-up",
+          "event": "up",
+          "time": 2.5743057917570695,
+          "sampleTime": 2.582358333398588,
+          "position": 254,
+          "index": 2,
+          "inside": false,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "outside-settled",
+          "event": "tick",
+          "time": 3.1489538750611246,
+          "sampleTime": 3.1489538750611246,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "direct-other-down",
+          "event": "down",
+          "time": 3.3551300417166203,
+          "sampleTime": 3.3651707083918154,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 2,
+            "highlight": 2,
+            "dragOrigin": 2,
+            "lifted": true,
+            "center": 254,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "direct-other-up",
+          "event": "up",
+          "time": 3.3655396250542253,
+          "sampleTime": 3.366287250071764,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 254,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": 0.21020793914794922
+        },
+        {
+          "stage": "direct-other-110ms",
+          "event": "tick",
+          "time": 3.530691166757606,
+          "sampleTime": 3.530691166757606,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 254,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": 0.04574394226074219
+        },
+        {
+          "stage": "direct-other-290ms",
+          "event": "tick",
+          "time": 3.586845666752197,
+          "sampleTime": 3.586845666752197,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": -818806374.278565
+        }
+      ],
+      "actions": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "route",
+      "centers": [
+        38,
+        142,
+        254
+      ],
+      "widths": [
+        76,
+        132,
+        92
+      ],
+      "selected": 0,
+      "initial": {
+        "selected": 0,
+        "highlight": null,
+        "dragOrigin": null,
+        "lifted": false,
+        "center": 38,
+        "width": 68,
+        "height": 40
+      },
+      "rows": [
+        {
+          "stage": "same-down",
+          "event": "down",
+          "time": 0.10401162493508309,
+          "sampleTime": 0.1103378749685362,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 0,
+            "dragOrigin": 0,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "same-cancel",
+          "event": "cancel",
+          "time": 0.18777270836289972,
+          "sampleTime": 0.1883957500103861,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.1360400915145874
+        },
+        {
+          "stage": "same-cancel-70ms",
+          "event": "tick",
+          "time": 0.2632523332722485,
+          "sampleTime": 0.2632523332722485,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.06117904186248779
+        },
+        {
+          "stage": "same-cancel-settled",
+          "event": "tick",
+          "time": 0.4710935832699761,
+          "sampleTime": 0.4710935832699761,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806439.397121
+        },
+        {
+          "stage": "other-down",
+          "event": "down",
+          "time": 0.8378614583052695,
+          "sampleTime": 0.8416476249694824,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806439.767731
+        },
+        {
+          "stage": "other-outside-move",
+          "event": "move",
+          "time": 0.996668208274059,
+          "sampleTime": 0.9990592083195224,
+          "position": 254,
+          "index": 2,
+          "inside": false,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806439.925147
+        },
+        {
+          "stage": "other-outside-up",
+          "event": "up",
+          "time": 1.0966979999793693,
+          "sampleTime": 1.1005533332936466,
+          "position": 254,
+          "index": 2,
+          "inside": false,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806440.026641
+        },
+        {
+          "stage": "other-outside-settled",
+          "event": "tick",
+          "time": 1.4711310416460037,
+          "sampleTime": 1.4711310416460037,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806440.397213
+        },
+        {
+          "stage": "drag-down",
+          "event": "down",
+          "time": 1.7479144999524578,
+          "sampleTime": 1.7587920000078157,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 0,
+            "dragOrigin": 0,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "drag-move",
+          "event": "move",
+          "time": 2.0799595416756347,
+          "sampleTime": 2.083816875005141,
+          "position": 155,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": 0,
+            "lifted": true,
+            "center": 155,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "drag-reverse",
+          "event": "move",
+          "time": 2.084034499945119,
+          "sampleTime": 2.084920624969527,
+          "position": 80,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": 0,
+            "lifted": true,
+            "center": 80,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "drag-up",
+          "event": "up",
+          "time": 2.264888666686602,
+          "sampleTime": 2.2769794582854956,
+          "position": 80,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 142,
+            "width": 124,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "programmatic-set",
+          "event": "set",
+          "time": 2.832826833357103,
+          "sampleTime": 2.832826833357103,
+          "index": 2,
+          "expected": {
+            "selected": 2
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "programmatic-settled",
+          "event": "tick",
+          "time": 3.3045456249965355,
+          "sampleTime": 3.3045456249965355,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": null
+        }
+      ],
+      "actions": [
+        1
+      ]
+    },
+    {
+      "name": "retarget",
+      "centers": [
+        38,
+        142,
+        254
+      ],
+      "widths": [
+        76,
+        132,
+        92
+      ],
+      "selected": 0,
+      "initial": {
+        "selected": 0,
+        "highlight": null,
+        "dragOrigin": null,
+        "lifted": false,
+        "center": 38,
+        "width": 68,
+        "height": 40
+      },
+      "rows": [
+        {
+          "stage": "other-down",
+          "event": "down",
+          "time": 0.10131754167377949,
+          "sampleTime": 0.10175725002773106,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "other-to-selected",
+          "event": "move",
+          "time": 0.1854077916359529,
+          "sampleTime": 0.185673666652292,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 0,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "other-selected-up",
+          "event": "up",
+          "time": 0.23543508327566087,
+          "sampleTime": 0.23575487500056624,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "other-selected-settled",
+          "event": "tick",
+          "time": 0.5766766249435022,
+          "sampleTime": 0.5766766249435022,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "no-move-down",
+          "event": "down",
+          "time": 0.8033489166991785,
+          "sampleTime": 0.8200513332849368,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 0,
+            "dragOrigin": 0,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "no-move-up-far",
+          "event": "up",
+          "time": 0.9433116666041315,
+          "sampleTime": 0.9450954583007842,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.08008015155792236
+        },
+        {
+          "stage": "no-move-settled",
+          "event": "tick",
+          "time": 1.2021549999481067,
+          "sampleTime": 1.2021549999481067,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806544.306685
+        },
+        {
+          "stage": "tap-one-down",
+          "event": "down",
+          "time": 1.4688350833021104,
+          "sampleTime": 1.4705585417104885,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806544.575078
+        },
+        {
+          "stage": "tap-one-up",
+          "event": "up",
+          "time": 1.470883583300747,
+          "sampleTime": 1.4797732499428093,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.21218407154083252
+        },
+        {
+          "stage": "tap-two-down",
+          "event": "down",
+          "time": 1.6175529999891296,
+          "sampleTime": 1.6189267500303686,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 2,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.07304096221923828
+        },
+        {
+          "stage": "tap-two-up",
+          "event": "up",
+          "time": 1.6191604583291337,
+          "sampleTime": 1.6203120416030288,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 254,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.07168793678283691
+        },
+        {
+          "stage": "tap-two-70ms",
+          "event": "tick",
+          "time": 1.701201125048101,
+          "sampleTime": 1.701201125048101,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": -818806544.805722
+        },
+        {
+          "stage": "tap-two-160ms",
+          "event": "tick",
+          "time": 1.7688141249818727,
+          "sampleTime": 1.7688141249818727,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": -818806544.873328
+        },
+        {
+          "stage": "tap-two-270ms",
+          "event": "tick",
+          "time": 1.93704612494912,
+          "sampleTime": 1.93704612494912,
+          "expected": {
+            "selected": 2,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": -818806545.041549
+        },
+        {
+          "stage": "tap-three-down",
+          "event": "down",
+          "time": 2.253771041636355,
+          "sampleTime": 2.256075791665353,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 2,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 254,
+            "width": 84,
+            "height": 40
+          },
+          "nativeTimer": -818806545.360623
+        },
+        {
+          "stage": "tap-three-up",
+          "event": "up",
+          "time": 2.2564902500016615,
+          "sampleTime": 2.265999916708097,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.21196699142456055
+        },
+        {
+          "stage": "held-retarget-down",
+          "event": "down",
+          "time": 2.3933693333528936,
+          "sampleTime": 2.395905416691676,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 1,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.08202195167541504
+        },
+        {
+          "stage": "held-retarget-move",
+          "event": "move",
+          "time": 2.396243291674182,
+          "sampleTime": 2.398186333361082,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 0,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.0798119306564331
+        },
+        {
+          "stage": "held-retarget-up",
+          "event": "up",
+          "time": 2.4899744583526626,
+          "sampleTime": 2.492395416717045,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806545.596875
+        },
+        {
+          "stage": "held-retarget-120ms",
+          "event": "tick",
+          "time": 2.5417410833761096,
+          "sampleTime": 2.5417410833761096,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806545.646227
+        },
+        {
+          "stage": "held-retarget-settled",
+          "event": "tick",
+          "time": 2.887053416692652,
+          "sampleTime": 2.887053416692652,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806545.991587
+        }
+      ],
+      "actions": [
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "timer",
+      "centers": [
+        38,
+        142,
+        254
+      ],
+      "widths": [
+        76,
+        132,
+        92
+      ],
+      "selected": 0,
+      "initial": {
+        "selected": 0,
+        "highlight": null,
+        "dragOrigin": null,
+        "lifted": false,
+        "center": 38,
+        "width": 68,
+        "height": 40
+      },
+      "rows": [
+        {
+          "stage": "tap-down",
+          "event": "down",
+          "time": 0.10429170832503587,
+          "sampleTime": 0.10486420837696642,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": 1,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "tap-up",
+          "event": "up",
+          "time": 0.1569823333993554,
+          "sampleTime": 0.16248225001618266,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.21512699127197266
+        },
+        {
+          "stage": "hold-down",
+          "event": "down",
+          "time": 0.24040104169398546,
+          "sampleTime": 0.2411174583248794,
+          "position": 142,
+          "index": 1,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 1,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 142,
+            "width": 148,
+            "height": 56
+          },
+          "nativeTimer": 0.136491060256958
+        },
+        {
+          "stage": "hold-move",
+          "event": "move",
+          "time": 0.3070477501023561,
+          "sampleTime": 0.3082799167605117,
+          "position": 254,
+          "index": 2,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 2,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 254,
+            "width": 108,
+            "height": 56
+          },
+          "nativeTimer": 0.06931912899017334
+        },
+        {
+          "stage": "held-after-timer",
+          "event": "tick",
+          "time": 0.4825828750617802,
+          "sampleTime": 0.4825828750617802,
+          "expected": {
+            "selected": 1,
+            "highlight": 2,
+            "dragOrigin": 1,
+            "lifted": false,
+            "center": 254,
+            "width": 124,
+            "height": 40
+          },
+          "nativeTimer": -818806616.973671
+        },
+        {
+          "stage": "hold-reverse",
+          "event": "move",
+          "time": 0.5737389583373442,
+          "sampleTime": 0.5824315417557955,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 1,
+            "highlight": 0,
+            "dragOrigin": 1,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": null
+        },
+        {
+          "stage": "hold-up",
+          "event": "up",
+          "time": 0.732568500097841,
+          "sampleTime": 0.7348258333513513,
+          "position": 38,
+          "index": 0,
+          "inside": true,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": true,
+            "center": 38,
+            "width": 92,
+            "height": 56
+          },
+          "nativeTimer": 0.060334205627441406
+        },
+        {
+          "stage": "settled",
+          "event": "tick",
+          "time": 1.0492640833836049,
+          "sampleTime": 1.0492640833836049,
+          "expected": {
+            "selected": 0,
+            "highlight": null,
+            "dragOrigin": null,
+            "lifted": false,
+            "center": 38,
+            "width": 68,
+            "height": 40
+          },
+          "nativeTimer": -818806617.540392
+        }
+      ],
+      "actions": [
+        1,
+        0
+      ]
+    }
+  ],
+  "animationBlocks": [
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          92,
+          56
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          68,
+          40
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 0,
+        "selected": 0
+      },
+      "class": "UIViewSpringAnimationBehaviorSettings",
+      "kind": "animation-block",
+      "parameters": {
+        "__isObservingChildren": 0,
+        "__isObservingProperties": 0,
+        "__observationEnabled": 0,
+        "_behaviorType": 2,
+        "_dampingRatio": 1,
+        "_dampingRatioSmoothing": 0,
+        "_deceleration": 0.998,
+        "_inertialProjectionDeceleration": 0,
+        "_inertialTargetSmoothingRatio": 0,
+        "_response": 0.25,
+        "_responseSmoothing": 0,
+        "_retargetImpulse": 0,
+        "_smoothingAndProjectionEnabled": 0,
+        "_trackingDampingRatio": 0.86,
+        "_trackingDampingRatioSmoothing": 0,
+        "_trackingResponse": 0.15,
+        "_trackingResponseSmoothing": 0,
+        "_trackingRetargetImpulse": 0
+      },
+      "seq": 1,
+      "time": 718003.0118737085,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          68,
+          40
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 0,
+        "selected": 0
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          92,
+          56
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "class": "UIViewSpringAnimationBehaviorSettings",
+      "kind": "animation-block",
+      "parameters": {
+        "__isObservingChildren": 0,
+        "__isObservingProperties": 0,
+        "__observationEnabled": 0,
+        "_behaviorType": 2,
+        "_dampingRatio": 1,
+        "_dampingRatioSmoothing": 0,
+        "_deceleration": 0.998,
+        "_inertialProjectionDeceleration": 0,
+        "_inertialTargetSmoothingRatio": 0,
+        "_response": 0.25,
+        "_responseSmoothing": 0,
+        "_retargetImpulse": 0,
+        "_smoothingAndProjectionEnabled": 0,
+        "_trackingDampingRatio": 0.86,
+        "_trackingDampingRatioSmoothing": 0,
+        "_trackingResponse": 0.15,
+        "_trackingResponseSmoothing": 0,
+        "_trackingRetargetImpulse": 0
+      },
+      "seq": 6,
+      "time": 718003.2297022918,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          92,
+          56
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          68,
+          40
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 0,
+        "selected": 0
+      },
+      "class": "UIViewSpringAnimationBehaviorSettings",
+      "kind": "animation-block",
+      "parameters": {
+        "__isObservingChildren": 0,
+        "__isObservingProperties": 0,
+        "__observationEnabled": 0,
+        "_behaviorType": 2,
+        "_dampingRatio": 1,
+        "_dampingRatioSmoothing": 0,
+        "_deceleration": 0.998,
+        "_inertialProjectionDeceleration": 0,
+        "_inertialTargetSmoothingRatio": 0,
+        "_response": 0.25,
+        "_responseSmoothing": 0,
+        "_retargetImpulse": 0,
+        "_smoothingAndProjectionEnabled": 0,
+        "_trackingDampingRatio": 0.86,
+        "_trackingDampingRatioSmoothing": 0,
+        "_trackingResponse": 0.15,
+        "_trackingResponseSmoothing": 0,
+        "_trackingRetargetImpulse": 0
+      },
+      "seq": 12,
+      "time": 718004.6593691251,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          92,
+          56
+        ],
+        "center": [
+          155,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          92,
+          56
+        ],
+        "center": [
+          38,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "class": "UIViewSpringAnimationBehavior",
+      "kind": "animation-block",
+      "parameters": {
+        "_dampingRatio": 0.85,
+        "_dampingRatioSmoothing": 1,
+        "_inertialProjectionDeceleration": 0.996,
+        "_inertialTargetSmoothing": 0.4,
+        "_response": 0.2,
+        "_responseSmoothing": 1,
+        "_trackingDampingRatio": 1,
+        "_trackingResponse": 0.0015
+      },
+      "seq": 15,
+      "time": 718004.9834072085,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          148,
+          56
+        ],
+        "center": [
+          80,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          148,
+          56
+        ],
+        "center": [
+          155,
+          24
+        ],
+        "lifted": 1,
+        "liftProgress": 1,
+        "selected": 0
+      },
+      "class": "UIViewSpringAnimationBehavior",
+      "kind": "animation-block",
+      "parameters": {
+        "_dampingRatio": 0.85,
+        "_dampingRatioSmoothing": 1,
+        "_inertialProjectionDeceleration": 0.996,
+        "_inertialTargetSmoothing": 0.4,
+        "_response": 0.2,
+        "_responseSmoothing": 1,
+        "_trackingDampingRatio": 1,
+        "_trackingResponse": 0.0015
+      },
+      "seq": 18,
+      "time": 718004.9866015419,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          124,
+          40
+        ],
+        "center": [
+          80,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 0,
+        "selected": 1
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          148,
+          56
+        ],
+        "center": [
+          80,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 1,
+        "selected": 1
+      },
+      "class": "UIViewSpringAnimationBehaviorSettings",
+      "kind": "animation-block",
+      "parameters": {
+        "__isObservingChildren": 0,
+        "__isObservingProperties": 0,
+        "__observationEnabled": 0,
+        "_behaviorType": 2,
+        "_dampingRatio": 1,
+        "_dampingRatioSmoothing": 0,
+        "_deceleration": 0.998,
+        "_inertialProjectionDeceleration": 0,
+        "_inertialTargetSmoothingRatio": 0,
+        "_response": 0.25,
+        "_responseSmoothing": 0,
+        "_retargetImpulse": 0,
+        "_smoothingAndProjectionEnabled": 0,
+        "_trackingDampingRatio": 0.86,
+        "_trackingDampingRatioSmoothing": 0,
+        "_trackingResponse": 0.15,
+        "_trackingResponseSmoothing": 0,
+        "_trackingRetargetImpulse": 0
+      },
+      "seq": 19,
+      "time": 718005.1758827085,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          124,
+          40
+        ],
+        "center": [
+          142,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 0,
+        "selected": 1
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          124,
+          40
+        ],
+        "center": [
+          80,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 0,
+        "selected": 1
+      },
+      "class": "UIViewSpringAnimationBehavior",
+      "kind": "animation-block",
+      "parameters": {
+        "_dampingRatio": 0.85,
+        "_dampingRatioSmoothing": 1,
+        "_inertialProjectionDeceleration": 0.996,
+        "_inertialTargetSmoothing": 0.4,
+        "_response": 0.4,
+        "_responseSmoothing": 1,
+        "_trackingDampingRatio": 1,
+        "_trackingResponse": 0.0015
+      },
+      "seq": 20,
+      "time": 718005.1777437502,
+      "tracking": false
+    },
+    {
+      "after": {
+        "bounds": [
+          0,
+          0,
+          84,
+          40
+        ],
+        "center": [
+          254,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 0,
+        "selected": 2
+      },
+      "before": {
+        "bounds": [
+          0,
+          0,
+          84,
+          40
+        ],
+        "center": [
+          142,
+          24
+        ],
+        "lifted": 0,
+        "liftProgress": 0,
+        "selected": 2
+      },
+      "class": "UIViewSpringAnimationBehavior",
+      "kind": "animation-block",
+      "parameters": {
+        "_dampingRatio": 0.85,
+        "_dampingRatioSmoothing": 1,
+        "_inertialProjectionDeceleration": 0.996,
+        "_inertialTargetSmoothing": 0.4,
+        "_response": 0.4,
+        "_responseSmoothing": 1,
+        "_trackingDampingRatio": 1,
+        "_trackingResponse": 0.0015
+      },
+      "seq": 23,
+      "time": 718005.7377755418,
+      "tracking": false
+    }
+  ]
+}

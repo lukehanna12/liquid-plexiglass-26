@@ -51,4 +51,5 @@ export {createSampledControlMeshEvaluatorV1} from "./index.mjs";
 export {createExplicitSdfImageEvaluatorV1} from "./index.mjs";
 export {explicitHalfStorageTruncationV1} from "./index.mjs";
 export {tryConstantHalfStorageBlockV1} from "./index.mjs";
-export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1} from "./index.mjs";
+export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1} from "./index.mjs";
+export type {SegmentLensModelV1,SegmentLensEventV1,SegmentLensInputV1} from "./index.mjs";

@@ -1,0 +1,102 @@
+// Native UIKit glass style, free-sliding path. Target geometry is admitted
+// independently of C2 presentation animation, optical replay, and hit policy.
+// Preserve the binary64 instruction order of the two native edge branches.
+export const segmentLensV1Parameters=Object.freeze({
+ edgeLimit:12,edgeCoefficient:.55,restInset:4,liftX:12,liftY:8,controlHeight:48,
+ trackingResponse:.2,settlingResponse:.4,selectionDampingRatio:.85,
+ liftResponse:.25,liftDampingRatio:1,hangTime:.22,
+ backdropDisplacement:9,contentDisplacement:-17.5
+});
+export function segmentLensTargetV1({centers,widths,initial,target,offset,lifted}){
+ if(!Array.isArray(centers)||!Array.isArray(widths)||centers.length<2||centers.length!==widths.length||
+ !centers.every(Number.isFinite)||new Set(centers).size!==centers.length||!widths.every(x=>Number.isFinite(x)&&x>8)||
+ !Number.isInteger(initial)||initial<0||initial>=centers.length||!Number.isInteger(target)||target<0||target>=centers.length||
+ !Number.isFinite(offset)||typeof lifted!=="boolean")throw RangeError("Invalid UIKit segment lens target");
+ const raw=centers[initial]+offset,c=centers[target];let x=c;
+ if(lifted){
+  if(c===Math.min(...centers)){const b=Math.max(raw,c);x=b-(1-1/(1+(raw-b)/12*(-.55)))*12;}
+  else if(c===Math.max(...centers)){const b=Math.min(raw,c);x=b+(1-1/(1+(raw-b)/12*.55))*12;}
+  else x=raw;
+ }
+ const width=widths[target]-8+(lifted?24:0),height=40+(lifted?16:0);
+ if(![x,width,height].every(Number.isFinite))throw RangeError("Segment lens coordinate overflow");
+ return Object.freeze({center:Object.freeze([x,24]),size:Object.freeze([width,height]),radius:height/2});
+}
+
+// Closed-form native scalar flow conditioned on actual animation elapsed
+// time. UIKit retargets from its current presentation position and velocity.
+// C2 scheduling and terminal snap are deliberately not approximated here.
+export function segmentLensSpringV1({position,velocity,target,elapsed,response,dampingRatio}){
+ if(![position,velocity,target,elapsed,response,dampingRatio].every(Number.isFinite)||elapsed<0||
+ !((response===.2||response===.4)&&dampingRatio===.85||response===.25&&dampingRatio===1))
+  throw RangeError("Unqualified UIKit lens spring parameters");
+ if(elapsed===0)return Object.freeze({position,velocity});
+ const w=2*Math.PI/response,d=position-target,a=dampingRatio*w,e=Math.exp(-a*elapsed);
+ let x,v;
+ if(dampingRatio===1){
+  const b=velocity+w*d;
+  x=target+e*(d+b*elapsed);v=e*(velocity-w*b*elapsed);
+ }else{
+  const b=w*Math.sqrt(1-dampingRatio*dampingRatio),c=Math.cos(b*elapsed),s=Math.sin(b*elapsed);
+  x=target+e*(d*c+(velocity+a*d)/b*s);
+  v=e*(velocity*c-(w*w*d+a*velocity)/b*s);
+ }
+ if(!Number.isFinite(x)||!Number.isFinite(v))throw RangeError("UIKit lens spring overflow");
+ return Object.freeze({position:x,velocity:v});
+}
+
+// Explicit-hit native model reducer. Native closest-hit testing and callback
+// scheduling are host inputs, not invented policies. The admitted route is
+// an enabled 48-point UIKit glass control; AppKit and disabled items retain
+// their separate existing paths.
+const lensStates=new WeakSet();
+function modelFreeze(s){const out=Object.freeze(s);lensStates.add(out);return out;}
+export function segmentLensModelStateV1({centers,widths,selected=0,time=0}){
+ const target=segmentLensTargetV1({centers,widths,initial:selected,target:selected,offset:0,lifted:false});
+ if(!Number.isFinite(time)||time<0)throw RangeError("Invalid lens clock");
+ return modelFreeze({centers:Object.freeze(centers.slice()),widths:Object.freeze(widths.slice()),selected,time,
+  highlight:null,dragOrigin:null,tracking:false,lastX:null,offset:0,lifted:false,liftStart:null,unliftAt:null,
+  center:target.center[0],width:target.size[0],height:target.size[1],changed:false,activate:false});
+}
+export function advanceSegmentLensModelV1(previous,event,time,{index=null,position=null,inside=true}={}){
+ if(!lensStates.has(previous)||!Number.isFinite(time)||time<previous.time||
+ !["down","move","up","cancel","tick","set"].includes(event)||typeof inside!=="boolean"||
+ (index!==null&&(!Number.isInteger(index)||index<0||index>=previous.centers.length))||
+ (position!==null&&!Number.isFinite(position)))throw RangeError("Invalid UIKit lens event");
+ const s={...previous,time,changed:false,activate:false};
+ const rest=()=>{s.lifted=false;s.liftStart=null;s.unliftAt=null;s.width=s.widths[s.selected]-8;s.height=40;};
+ const lift=(i)=>{if(!s.lifted){s.lifted=true;s.liftStart=time;s.unliftAt=null;s.width=s.widths[i]+16;s.height=56;}};
+ const unlift=()=>{if(!s.lifted)return;const deadline=s.liftStart+.22;if(time>=deadline)rest();else s.unliftAt??=deadline;};
+ const end=()=>{s.highlight=null;s.dragOrigin=null;s.tracking=false;s.lastX=null;};
+ if(s.unliftAt!==null&&time>=s.unliftAt)rest();
+ if(event==="tick")return modelFreeze(s);
+ if(event==="set"){
+  if(index===null||s.tracking||s.lifted)throw RangeError("Unqualified programmatic lens selection");
+  s.changed=s.selected!==index;s.selected=index;s.center=s.centers[index];rest();return modelFreeze(s);
+ }
+ if(event==="down"){
+  if(s.tracking)throw RangeError("Overlapping UIKit lens touch");
+  if(inside&&index!==null){
+   s.tracking=true;s.highlight=index;
+   if(index===s.selected){if(position===null)throw RangeError("Missing lens grab position");s.dragOrigin=index;s.offset=0;s.lastX=position;lift(index);}
+  }
+ }else if(event==="move"&&s.tracking){
+  if(index===null)throw RangeError("Explicit native closest segment required");
+  if(s.dragOrigin!==null){
+   if(position===null)throw RangeError("Missing lens movement position");
+   s.offset+=position-s.lastX;s.lastX=position;s.highlight=index;lift(index);
+   const p=segmentLensTargetV1({centers:s.centers,widths:s.widths,initial:s.dragOrigin,target:index,offset:s.offset,lifted:true});
+   s.center=p.center[0];s.width=p.size[0];s.height=p.size[1];
+  }else if(inside)s.highlight=index;
+ }else if((event==="up"||event==="cancel")&&s.tracking){
+  const drag=s.dragOrigin!==null,chosen=event==="up"&&(drag||inside)?s.highlight:null;
+  if(chosen!==null&&chosen!==s.selected){
+   s.selected=chosen;s.changed=true;s.activate=true;s.center=s.centers[chosen];
+   if(!drag)lift(chosen);
+   if(!s.lifted)rest();
+  }else if(drag)s.center=s.centers[s.selected];
+  if(s.lifted)unlift();
+  end();
+ }
+ return modelFreeze(s);
+}
