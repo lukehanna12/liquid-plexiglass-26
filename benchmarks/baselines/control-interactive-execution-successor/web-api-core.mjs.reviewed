@@ -22,7 +22,7 @@ export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 export {evaluateAirForeground,validateAirForeground,decodeAirForegroundUniforms} from "./air-foreground.mjs";
 export {AirMipSource};
 import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
-import {controlExecution,controlOpticalField,controlAirRows,controlAirSidecar} from "./control-execution.mjs";
+import {controlExecution,controlOpticalField,controlAirRows,controlAirSidecar,controlAirDiscardScale,controlOpticalOutside,controlOpticalGrid} from "./control-execution.mjs";
 export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
@@ -1268,17 +1268,37 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
   // Mounted generated controls consume only normalized RGBA. The canonical
   // coordinates and binary64 field are unchanged; pack point lanes directly.
   if(execution&&gpu&&typeof gpu[controlAirRows]==="function"&&group.length===1&&!group[0].path&&!mapping&&!tintLayers.length&&rawBinding===null&&samples===1){
-   const size=width*height;
-   for(let start=0;start<size;start+=16384){
-    const n=Math.min(16384,size-start),rows=new Float32Array(n*8);
-    for(let j=0;j<n;j++){
-     const i=start+j,x=i%width,y=Math.floor(i/width),px=origin[0]+(x+.5)/rate,py=origin[1]+(y+.5)/rate;
+   const size=width*height,surface=group[0],discardScale=gpu[controlAirDiscardScale]?.(uniforms,bleed)??0;
+   const threshold=discardScale?2.25/discardScale:Infinity;
+   const face=discardScale?controlOpticalGrid(surface,view):null,shadow=discardScale?controlOpticalGrid(surface,view,threshold,shadowOffset):null;
+   // Both coordinate axes are monotone, so finite Float32 endpoint UVs
+   // admit every intermediate coordinate, including omitted positive zeros.
+   for(const u of [(origin[0]+.5/rate-left)/w,(origin[0]+(width-.5)/rate-left)/w,(origin[1]+.5/rate-top)/h,(origin[1]+(height-.5)/rate-top)/h])if(!Number.isFinite(Math.fround(u)))throw RangeError("AIR f32 transport domain");
+   const capacity=Math.min(size,16384),rows=new Float32Array(capacity*8),indices=new Uint32Array(capacity);
+   let used=0;
+   const flushPacked=async()=>{
+    if(!used)return;
+    const rgba=await gpu[controlAirRows](rows.subarray(0,used*8),uniforms,bleed);
+    for(let j=0;j<used;j++)for(let c=0;c<4;c++)out[indices[j]*4+c]+=rgba[j*4+c];
+    used=0;
+   };
+   const bounded=face&&shadow;
+   const y0=bounded?Math.min(face[1],shadow[1]):0,y1=bounded?Math.max(face[3],shadow[3]):height;
+   for(let y=y0;y<y1;y++){
+    const fy=bounded&&y>=face[1]&&y<face[3],sy=bounded&&y>=shadow[1]&&y<shadow[3];
+    if(bounded&&!fy&&!sy)continue;
+    const x0=bounded?Math.min(fy?face[0]:width,sy?shadow[0]:width):0,x1=bounded?Math.max(fy?face[2]:0,sy?shadow[2]:0):width;
+    const py=origin[1]+(y+.5)/rate,v=(py-top)/h;
+    for(let x=x0;x<x1;x++){
+     if(bounded&&!(fy&&x>=face[0]&&x<face[2])&&!(sy&&x>=shadow[0]&&x<shadow[2]))continue;
+     const i=y*width+x,px=origin[0]+(x+.5)/rate,u=(px-left)/w;
+     if(!bounded&&discardScale&&controlOpticalOutside(surface,px,py)&&controlOpticalOutside(surface,px+shadowOffset[0],py+shadowOffset[1],threshold))continue;
      const g=geometry(px,py),sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance,normal=g.opticalNormal??g.gradient??[0,0];
-     const off=j*8;rows[off]=(px-left)/w;rows[off+1]=(py-top)/h;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;
+     const off=used*8;rows[off]=u;rows[off+1]=v;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;indices[used++]=i;
+     if(used===capacity)await flushPacked();
     }
-    const rgba=await gpu[controlAirRows](rows,uniforms,bleed);
-    for(let i=0;i<rgba.length;i++)out[start*4+i]+=rgba[i];
    }
+   await flushPacked();
    return {rgba:out,backend:"gpu",precision:plan,...await sidecarResult()};
   }
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){

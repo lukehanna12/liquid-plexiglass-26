@@ -41,6 +41,18 @@ export async function createControlSolidEvaluator({reuse=false}={}){
  try{
   const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
+  // All independently prepared passes in one microtask share a queue
+  // submission, while retaining separate bindings and staging ownership.
+  let pendingSubmits=[],submitScheduled=false;
+  const submit=commands=>new Promise((resolve,reject)=>{
+   pendingSubmits.push({commands,resolve,reject});
+   if(submitScheduled)return;submitScheduled=true;
+   queueMicrotask(()=>{
+    submitScheduled=false;const jobs=pendingSubmits;pendingSubmits=[];
+    try{check();device.queue.submit(jobs.flatMap(j=>j.commands));for(const j of jobs)j.resolve();}
+    catch(error){for(const j of jobs)j.reject(error);}
+   });
+  });
   let chainPending=null;
   const chainPipelines=()=>chainPending??=(async()=>{
    const response=await fetch(new URL("./native-appearance.wgsl",import.meta.url));
@@ -86,7 +98,7 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
   async function evaluateChain(layers,matrices,plane,view){
    check();
    const {width,height,origin,rate}=view,n=width*height,size=plane.byteLength,groups=Math.ceil(n/64);
-   if(!reuse||!layers.length||layers.length>32||n*160*2+size*4>16*1024*1024)return null;
+   if(!reuse||!layers.length||layers.length>32||n*160*2+size*(layers.length+4)>16*1024*1024)return null;
    const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
    if(n*160>limit||groups>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)return null;
    const {app,pack,scatter,verify}=await chainPipelines();check();
@@ -99,15 +111,15 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
    const storage=GPUBufferUsage.STORAGE,copySrc=GPUBufferUsage.COPY_SRC;
    try{
     let src=alloc(size,storage|copySrc,plane),dst=alloc(size,storage|copySrc);
-    const q=alloc(n*160,storage),r=alloc(n*32,storage),flags=alloc(n*4,storage),fault=alloc(4,storage|copySrc,new Uint32Array(1));
-    const read=alloc(size+4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+    const q=alloc(n*160,storage),r=alloc(n*32,storage),flags=alloc(n*4,storage);
+    const snapshots=layers.length*size,read=alloc(snapshots+4*layers.length,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
     const enc=device.createCommandEncoder();
     const dispatch=(pipe,entries,x,y=1)=>{
      const bind=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:entries.map(([binding,buffer])=>({binding,resource:{buffer}}))});
      const pass=enc.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(x,y);pass.end();
     };
     for(let j=0;j<layers.length;j++){
-     const l=layers[j],m=matrices[j];
+     const l=layers[j],m=matrices[j],fault=alloc(4,storage|copySrc,new Uint32Array(1));
      if(m){
       // Coverage remains exact host binary64, including the original
       // zero-alpha skip and rounded shape classification.
@@ -116,7 +128,7 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
        const x=origin[0]+(i%width+.5)/rate,y=origin[1]+(Math.floor(i/width)+.5)/rate;
        mask[i]=Number(!!controlSolidSample(l,x,y)[3]);
       }
-      if(!mask.some(Boolean))continue;
+      if(!mask.some(Boolean)){enc.copyBufferToBuffer(src,0,read,j*size,size);enc.copyBufferToBuffer(fault,0,read,snapshots+j*4,4);continue;}
       const template=Float32Array.from(appearanceQueryLanes({kind:"vibrant",sourceAlpha:l.opacity,sampled:[0,0,0,0],destination:[0,0,0,0],matrix:m.matrix,clampLimit:m.clampLimit}));
       const mb=alloc(n*4,storage,mask),tb=alloc(160,storage,template);
       dispatch(pack,[[0,src],[1,mb],[2,tb],[3,q],[6,fault]],groups);
@@ -131,11 +143,16 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
       dispatch(verify,[[0,dst],[6,fault],[7,flags]],groups);
      }
      [src,dst]=[dst,src];
+     enc.copyBufferToBuffer(src,0,read,j*size,size);enc.copyBufferToBuffer(fault,0,read,snapshots+j*4,4);
     }
-    enc.copyBufferToBuffer(src,0,read,0,size);enc.copyBufferToBuffer(fault,0,read,size,4);device.queue.submit([enc.finish()]);
+    await submit([enc.finish()]);
     await read.mapAsync(GPUMapMode.READ);
-    try{check();const mapped=read.getMappedRange();if(new Uint32Array(mapped,size,1)[0])return null;
-     const out=new Float32Array(mapped,0,size/4).slice();if(!out.every(Number.isFinite))return null;return out;
+    try{check();const mapped=read.getMappedRange(),faults=new Uint32Array(mapped,snapshots,layers.length);
+     const first=faults.findIndex(v=>v!==0);
+     if(first===0)return null;
+     const completed=first<0?layers.length:first;
+     const out=new Float32Array(mapped,(completed-1)*size,size/4).slice();if(!out.every(Number.isFinite))return null;
+     return {plane:out,completed};
     }finally{read.unmap();}
    }finally{owned.forEach(b=>b.destroy());}
   }
@@ -164,7 +181,7 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
       Object.assign(scratch,{src,ls,h,out,read,flags,flagRead,bind});
      }
      const {out,read,flags,flagRead,bind}=scratch;
-     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,combined?size:0,size/4);device.queue.submit([enc.finish()]);
+     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,combined?size:0,size/4);if(reuse)await submit([enc.finish()]);else device.queue.submit([enc.finish()]);
      if(combined)await read.mapAsync(GPUMapMode.READ);else await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
      const mapped=read.getMappedRange(),result=new Float32Array(mapped,0,size/4).slice(),uncertain=new Uint32Array(combined?mapped:flagRead.getMappedRange(),combined?size:0,size/16);
      // A grouped wrapper stack must fall back to individual stages if any

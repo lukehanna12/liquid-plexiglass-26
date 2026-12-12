@@ -81,3 +81,25 @@ test("packed requests preserve distinct source identity and exact typed slices",
  });
  s.dispose();
 });
+test("conservative optical grid omits only points outside the proved support",async()=>{
+ const {controlOpticalOutside,controlOpticalGrid,controlOpticalField}=await import("../web/control-execution.mjs");
+ const {mode4Field}=await import("../web/native-field.mjs");
+ for(const [w,h,r] of [[30,30,15],[240,16,8],[91.25,111.75,6.5],[1.75,2.25,.5]]){
+  const left=-3.125,top=5.25,surface={rect:[left,top,w,h],geometry:{nativeMode:4,radius:r}};
+  for(const rate of [1,1.25,2]){
+   const view={width:123,height:117,origin:[-43.375,-37.25],rate};
+   for(const [threshold,shift] of [[0,[0,0]],[18,[0,-7]],[54,[0,-8]],[.01,[1.25,-3.5]]]){
+    const grid=controlOpticalGrid(surface,view,threshold,shift);
+    assert.ok(grid);
+    for(let j=0;j<view.height;j++)for(let i=0;i<view.width;i++){
+     const x=view.origin[0]+(i+.5)/rate+shift[0],y=view.origin[1]+(j+.5)/rate+shift[1];
+     const omitted=i<grid[0]||i>=grid[2]||j<grid[1]||j>=grid[3];
+     if(omitted){
+      assert.ok(controlOpticalOutside(surface,x,y,threshold));
+      assert.ok(mode4Field(x-left-w/2,y-top-h/2,w,h,r).distance>threshold);
+     }
+    }
+   }
+  }
+ }
+});

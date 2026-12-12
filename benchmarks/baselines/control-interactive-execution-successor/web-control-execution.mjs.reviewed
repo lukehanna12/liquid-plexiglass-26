@@ -2,6 +2,7 @@ import {mode4Field} from "./native-field.mjs";
 // Internal serial mounted-control resource lifetime. No rendered sample cache.
 export const controlExecution=Symbol("mounted control execution");
 export const controlAirRows=Symbol("mounted AIR packed point rows");
+export const controlAirDiscardScale=Symbol("normalized AIR exact zero admission");
 export const controlAirSidecar=Symbol("independent optical sidecar");
 export const controlAppearanceRows=Symbol("mounted appearance packed rows");
 // Only package-generated immutable glyph coverage may run out of serial order.
@@ -144,15 +145,23 @@ function mode4OpticalField(x,y,width,height,radius){
  const denom=1-((u*u)*clampValue(rad))*polynomial;
  if(!(denom>0))throw new RangeError("Unexpected nonpositive rational denominator");
  const rounded=(rad+1)-1/denom;
- const sx=maxValue(0,nx*K-L),sy=maxValue(0,ny*K-L);
- const smooth=Math.hypot(sx,sy)*M+N;
- const normalized=(rounded+(smooth-rounded)*0)-1;
+ // For bounded finite coordinates the zero blend's smooth operand is
+ // finite. Its signed zero cannot change the subsequent subtract-one.
+ const normalized=Math.abs(nx)<1e100&&Math.abs(ny)<1e100?rounded-1:(rounded+(Math.hypot(maxValue(0,nx*K-L),maxValue(0,ny*K-L))*M+N-rounded)*0)-1;
  const distance=minValue(maxValue(hx,hy),0)+normalized*k;
  const px=Math.max(0,hx),py=Math.max(0,hy),len=Math.hypot(px,py);
  const normal=len>0?[px/len,py/len]:hx>hy?[1,0]:[0,1];
- const n=[normal[0]*(x>=0?1:-1),normal[1]*(y>=0?1:-1)],length=Math.hypot(x,y*width/height);
- const radial=length===0?[0,0]:[x/length,(y*width/height)/length];
- const mx=mix(n[0],radial[0],0),my=mix(n[1],radial[1],0),l=Math.hypot(mx,my);
+ const nx0=normal[0]*(x>=0?1:-1),ny0=normal[1]*(y>=0?1:-1);
+ // The radial blend is zero. A positive or negative zero intermediate
+ // contributes only signed zero; the final identity matrix sums remove
+ // it, except when both terms are negative zero. Retain canonical
+ // arithmetic on axes (and exceptional radial coordinates).
+ let mx=nx0,my=ny0;
+ if(nx0===0||ny0===0||!Number.isFinite(y*width/height)){
+  const length=Math.hypot(x,y*width/height),rx=length===0?0:x/length,ry=length===0?0:(y*width/height)/length;
+  mx=mix(nx0,rx,0);my=mix(ny0,ry,0);
+ }
+ const l=Math.hypot(mx,my);
  const opticalNormal=l===0?null:[(1*mx+0*my)/l,(0*mx+1*my)/l];
  // The canonical field can expose a gradient fallback on exceptional inputs.
  if(!opticalNormal||!Number.isFinite(distance))return mode4Field(x,y,width,height,radius);
@@ -162,4 +171,41 @@ export function controlOpticalField(surface,x,y,fallback){
  const [left,top,w,h]=surface.rect,g=surface.geometry;
  if(!surface.path&&g.renderMode!==6&&g.nativeMode===4&&g.radius>0)return mode4OpticalField(x-left-w/2,y-top-h/2,w,h,g.radius);
  return fallback(surface,x,y);
+}
+
+// Conservative lower bound for the canonical default mode-4 distance.
+// In Bernstein form the rational polynomial on [0,1] has coefficients
+// < .6; consequently its denominator exceeds .4. With max(q)>0,
+// inner=0 and rad >= (max(q)+k)/k, hence d >= max(q)-1.5*k.
+// The extra .5*k and one logical unit are strict margins for binary64
+// rounding in the admitted bounded domain. Other geometry stays canonical.
+export function controlOpticalOutside(surface,x,y,threshold=0){
+ const [left,top,w,h]=surface.rect,g=surface.geometry,r=g.radius;
+ if(surface.path||g.renderMode===6||g.nativeMode!==4||!(r>=1e-6&&r<=1e6)||!(w>=1e-6&&w<=1e6&&h>=1e-6&&h<=1e6)||!(threshold>=0&&threshold<=1e6))return false;
+ const px=x-left-w/2,py=y-top-h/2;
+ if(!(Math.abs(px)<=1e6&&Math.abs(py)<=1e6))return false;
+ const q=Math.max(Math.abs(px)-w/2,Math.abs(py)-h/2);
+ return q>2*(r*K)+threshold+1;
+}
+
+
+// Restrict an immutable sample lattice to the exact conservative mode-4
+// support. Admission uses its actual binary64 coordinates, not a rebased
+// viewport or rounded inverse transform. Endpoints also prove all omitted
+// coordinates are in the bounded domain. The caller retains original indices.
+export function controlOpticalGrid(surface,view,threshold=0,shift=[0,0]){
+ const [left,top,w,h]=surface.rect,g=surface.geometry,r=g.radius;
+ if(surface.path||g.renderMode===6||g.nativeMode!==4||!(r>=1e-6&&r<=1e6)||!(w>=1e-6&&w<=1e6&&h>=1e-6&&h<=1e6)||!(threshold>=0&&threshold<=1e6))return null;
+ const extent=[w,h],origin=[left,top],count=[view.width,view.height],margin=2*(r*K)+threshold+1;
+ const ranges=[];
+ for(let axis=0;axis<2;axis++){
+  const coordinate=i=>view.origin[axis]+(i+.5)/view.rate+shift[axis]-origin[axis]-extent[axis]/2;
+  if(!(Math.abs(coordinate(0))<=1e6&&Math.abs(coordinate(count[axis]-1))<=1e6))return null;
+  let first=count[axis],last=0;
+  for(let i=0;i<count[axis];i++){
+   if(Math.abs(coordinate(i))-extent[axis]/2<=margin){first=Math.min(first,i);last=i+1;}
+  }
+  ranges.push([first,last]);
+ }
+ return ranges[0][0]>=ranges[0][1]||ranges[1][0]>=ranges[1][1]?[0,0,0,0]:[ranges[0][0],ranges[1][0],ranges[0][1],ranges[1][1]];
 }

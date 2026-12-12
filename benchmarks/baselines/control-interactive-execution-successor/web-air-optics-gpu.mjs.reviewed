@@ -1,4 +1,4 @@
-import {controlAirRows} from "./control-execution.mjs";
+import {controlAirRows,controlAirDiscardScale} from "./control-execution.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
@@ -23,11 +23,11 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
  if(!(source instanceof AirMipSource))throw TypeError("Explicit AirMipSource required");
  let shaderSource;
  const acquisition=acquireGpuExecutionDevice("air",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});},{storageBytes:reuse?source.texels*16:0});
- const lease=await acquisition,{adapter,device}=lease,owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map(),retained=new Map();let batchEntry=null;
+ const lease=await acquisition,{adapter,device}=lease,owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map(),retained=new Map();let batchEntry=null;const compactIdle=[];
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});
  const check=()=>{lease.check();if(disposed||lost||errors.length)throw Error(errors.join("; ")||"AIR evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();for(const ex of retained.values())ex.dispose();retained.clear();pipelines.clear();lease.release();}};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());for(const s of compactIdle)s.buffers.forEach(b=>b.destroy());compactIdle.length=0;batch?.dispose();for(const ex of retained.values())ex.dispose();retained.clear();pipelines.clear();lease.release();}};
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
  function buffer(a,usage,track=true){
   if(a.byteLength>limit)throw RangeError("AIR GPU buffer budget");
@@ -41,10 +41,13 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
   const module=lease.module(code);
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
   const {texels,meta,words}=source[gpuTransport](),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
-  async function executor(entryPoint){
+  async function pipelineFor(entryPoint){
     check();let pending=pipelines.get(entryPoint);
     if(!pending){pending=lease.pipeline(module,entryPoint);pipelines.set(entryPoint,pending);}
-    const pipeline=await pending;check();
+    const pipeline=await pending;check();return pipeline;
+  }
+  async function executor(entryPoint){
+    const pipeline=await pipelineFor(entryPoint);
     if(reuse){
       let ex=retained.get(entryPoint);
       if(!ex){if(retained.size===2){const first=retained.keys().next().value;retained.get(first).dispose();retained.delete(first);}ex=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check,{retainSlots:2});retained.set(entryPoint,ex);}
@@ -69,6 +72,63 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
      return Array.from({length:count},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.subarray(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
     });
   };
+  // A separate integer-copy bridge expands the invariant operands into the
+  // original 23-vec4 Query records. The optical module and entry point
+  // remain unmodified; even signed-zero words reach the canonical kernel.
+  const compactLayout=code.includes("struct Query { point:vec4<f32>, shape:vec4<f32>, normalMatrix:vec4<f32>,\n face0:vec4<f32>,face1:vec4<f32>,face2:vec4<f32>,shadow0:vec4<f32>,shadow1:vec4<f32>,shadow2:vec4<f32>,\n weights:vec4<f32>,distances:vec4<f32>,lens:vec4<f32>,blurShadow:vec4<f32>,\n opacity:vec4<f32>,outer:vec4<f32>,holding:vec4<f32>,output:vec4<f32>,flags:vec4<f32>,bleed0:vec4<f32>,bleed1:vec4<f32>,bleed2:vec4<f32>,bleedParameters:vec4<f32>,bleedEdge:vec4<f32> }");
+  let compactPipeline=null;
+  const compactBytes=x=>x.count*(32+368+48*2)+368;
+  const releaseCompact=x=>x?.buffers.forEach(b=>b.destroy());
+  const bridge=()=>compactPipeline??=(async()=>{
+   const bridgeModule=device.createShaderModule({code:`
+@group(0) @binding(0) var<storage,read> input:array<vec4<u32>>;
+@group(0) @binding(1) var<storage,read_write> output:array<vec4<u32>>;
+@compute @workgroup_size(64)
+fn expand(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&output)/23u){return;}
+ let start=i*23u;output[start]=input[23u+i*2u];output[start+1u]=input[24u+i*2u];
+ for(var k=2u;k<23u;k++){output[start+k]=input[k];}
+}
+`});
+   return device.createComputePipelineAsync({layout:"auto",compute:{module:bridgeModule,entryPoint:"expand"}});
+  })();
+  async function dispatchCompact(template,rows,indices,count){
+   const input=new Float32Array(92+count*8);input.set(template);
+   for(let i=0;i<count;i++){const j=indices[i]*8;input.set(rows.subarray(j,j+8),92+i*8);}
+   const [expand,pipeline]=await Promise.all([bridge(),pipelineFor("normalizedBackground")]);check();
+   const idx=compactIdle.findIndex(x=>x.count===count);
+   let scratch=idx<0?null:compactIdle.splice(idx,1)[0],ok=false;
+   try{
+    if(scratch)device.queue.writeBuffer(scratch.input,0,input);
+    else{
+     const buffers=[];scratch={buffers,count};
+     const alloc=(size,usage)=>{const b=device.createBuffer({size,usage});buffers.push(b);return b;};
+     const src=alloc(input.byteLength,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST),queries=alloc(count*368,GPUBufferUsage.STORAGE),out=alloc(count*48,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),read=alloc(count*48,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+     const bind=(pipe,bs)=>device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:bs.map((buffer,binding)=>({binding,resource:{buffer}}))});
+     Object.assign(scratch,{input:src,queries,out,read,expand:bind(expand,[src,queries]),evaluate:bind(pipeline,[queries,values,levels,out])});
+     device.queue.writeBuffer(src,0,input);
+    }
+    const encoder=device.createCommandEncoder(),groups=Math.ceil(count/64);
+    for(const [pipe,bind] of [[expand,scratch.expand],[pipeline,scratch.evaluate]]){
+     const pass=encoder.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(groups);pass.end();
+    }
+    encoder.copyBufferToBuffer(scratch.out,0,scratch.read,0,count*48);device.queue.submit([encoder.finish()]);
+    await scratch.read.mapAsync(GPUMapMode.READ);
+    let result;
+    try{
+     check();const data=new Float32Array(scratch.read.getMappedRange());
+     if(!data.every(Number.isFinite))throw Error("Nonfinite AIR GPU result");
+     result=new Float32Array(count*4);
+     for(let i=0;i<count;i++){const k=i*12;if(data[k+9]!==1)throw RangeError("AIR GPU operand outside validated domain");result.set(data.subarray(k,k+4),i*4);}
+    }finally{scratch.read.unmap();}
+    check();ok=true;return result;
+   }finally{
+    if(scratch){
+     if(ok&&!disposed&&compactBytes(scratch)<=24*1024*1024){compactIdle.push(scratch);while(compactIdle.length>4||compactIdle.reduce((n,x)=>n+compactBytes(x),0)>24*1024*1024)releaseCompact(compactIdle.shift());}
+     else releaseCompact(scratch);
+    }
+   }
+  }
   const finiteSource=source.sampling==="native-half"||source.sampling==="native-bgra8";
   const finiteEntry=name=>source.sampling==="native-bgra8"?name+"BGRA8":name;
   const dispatch=async(points,makeQuery,entryPoint)=>{
@@ -99,6 +159,12 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
    });
    return dispatchPacked(packed,points.length,await executor("normalizedBackground"));
   };
+  function discardScale(u,bleed){
+   if(!reuse||!shadowDiscardSource)return 0;
+   if(bleed!==null)validateAirBleed(bleed);
+   const t=uniformTemplate(u,bleed);
+   return t[52]>=2**-124&&t[55]>=0&&t[55]<=.4?t[52]:0;
+  }
   async function evaluateControlRows(rows,u,bleed){
    check();if(!reuse||!(rows instanceof Float32Array)||!rows.length||rows.length%8||rows.length/8>65536||!rows.every(Number.isFinite))throw RangeError("Invalid packed AIR point rows");
    if(bleed!==null)validateAirBleed(bleed);
@@ -106,27 +172,32 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
    // At saturated positive shadow distance, the original dyadic polynomial
    // evaluates exactly to 1/4096 at t=2 (all intermediate values exact).
    // If shadow opacity <= .4, its weight is strictly below AIR's EPS and
-   // the original normalized shader returns positive zero RGBA. A margin
-   // on the product guarantees saturation regardless of f32 contraction.
+   // the original normalized shader returns positive zero RGBA. Saturation
+   // starts at scale*distance=2; the 2.125 threshold leaves a strict
+   // rounding margin regardless of f32 contraction.
    // This path consumes RGBA only; diagnostics and finite/native paths
    // always execute their original shader. No nonzero sample is omitted.
    const scale=template[52],opacity=template[55],canDiscard=shadowDiscardSource&&scale>=2**-124&&opacity>=0&&opacity<=.4;
    let used=0;
    for(let i=0;i<count;i++){
     const off=i*8;if(rows[off+6]<0||rows[off+6]>1||rows[off+7]<0||rows[off+7]>1)throw RangeError("Invalid AIR point");
-    if(canDiscard&&rows[off+6]===0&&scale*rows[off+5]>=9)continue;
+    if(canDiscard&&rows[off+6]===0&&scale*rows[off+5]>=2.125)continue;
     indices[used++]=i;
    }
    if(!used)return new Float32Array(count*4);
-   const packed=new Float32Array(used*92);
-   for(let i=0;i<used;i++){const off=indices[i]*8;packed.set(template,i*92);packed.set(rows.subarray(off,off+8),i*92);}
-   const result=await dispatchPacked(packed,used,await executor("normalizedBackground"),true);
+   let result;
+   if(compactLayout&&used>=512&&used*368<=limit&&(92+used*8)*4<=limit)result=await dispatchCompact(template,rows,indices,used);
+   else{
+    const packed=new Float32Array(used*92);
+    for(let i=0;i<used;i++){const off=indices[i]*8;packed.set(template,i*92);packed.set(rows.subarray(off,off+8),i*92);}
+    result=await dispatchPacked(packed,used,await executor("normalizedBackground"),true);
+   }
    if(used===count)return result;
    const out=new Float32Array(count*4);
    for(let i=0;i<used;i++)out.set(result.subarray(i*4,i*4+4),indices[i]*4);
    return out;
   }
-  return Object.freeze({[controlAirRows]:evaluateControlRows,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+  return Object.freeze({[controlAirRows]:evaluateControlRows,[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");

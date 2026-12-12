@@ -1,5 +1,5 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
-import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows} from "./control-execution.mjs";
+import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows,controlOpticalOutside,controlOpticalGrid} from "./control-execution.mjs";
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
 import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
@@ -731,7 +731,44 @@ function lowerSampleBound(count,coordinate,edge){
  while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(coordinate(mid)<edge)lo=mid+1;else hi=mid;}
  return lo;
 }
+// Exact packed menu quadrature: retain the unrounded source coordinate,
+ // original row-major nine-tap order, and every binary64 accumulation.
+async function packedMenuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width){
+ const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],height=n/width;
+ const bounded=clip&&Object.isFrozen(clip);
+ const x0=bounded?lowerSampleBound(width,j=>point(j)[0],clip[0]):0;
+ const x1=bounded?lowerSampleBound(width,j=>point(j)[0],clip[0]+clip[2]):width;
+ const y0=bounded?lowerSampleBound(height,j=>point(j*width)[1],clip[1]):0;
+ const y1=bounded?lowerSampleBound(height,j=>point(j*width)[1],clip[1]+clip[3]):height;
+ const capacity=16380,rows=new Float32Array(capacity*8),sourceRows=new Float64Array(capacity*4),weights=new Float64Array(capacity);
+ const indices=new Uint32Array(capacity/9),out=new Float64Array(capacity/9*3);
+ let used=0,rowCount=0;
+ const flush=async()=>{
+  if(!used)return;
+  const rgba=await gpu[controlAirRows](rows.subarray(0,used*8),b.uniforms,b.bleed);
+  for(let i=0;i<used;i++){
+   const j=i*4,k=Math.floor(i/9)*3,keep=1-rgba[j+3],alpha=rgba[j+3]+sourceRows[j+3]*keep,weight=weights[i];
+   for(let c=0;c<3;c++){const value=rgba[j+c]+sourceRows[j+c]*keep;out[k+c]+=weight*clamp(alpha>0?value/alpha:0);}
+  }
+  for(let i=0;i<rowCount;i++)plane.set(selectionColor(out.subarray(i*3,i*3+3),l.color),indices[i]*4);
+  out.fill(0,0,rowCount*3);used=0;rowCount=0;
+ };
+ for(let j=y0;j<y1;j++)for(let i=j*width+x0,end=j*width+x1;i<end;i++){
+  const [x,y]=point(i);
+  if(!bounded&&clip&&(x<clip[0]||x>=clip[0]+clip[2]||y<clip[1]||y>=clip[1]+clip[3])||shellSolidSample(l,x,y)[3]===0)continue;
+  indices[rowCount++]=i;
+  for(let a=0;a<3;a++)for(let c=0;c<3;c++){
+   const px=x+rowNodes[a],py=y+rowNodes[c],g=controlOpticalField(surface,px,py,field),sd=controlOpticalField(surface,px+offset[0],py+offset[1],field).distance;
+   const u=(px-left)/w,v=(py-top)/h,normal=g.opticalNormal??g.gradient??[0,0],off=used*8;
+   rows[off]=u;rows[off+1]=v;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;
+   sourceRows.set(source.sample([u,v],0),used*4);weights[used++]=rowWeights[a]*rowWeights[c];
+  }
+  if(used===capacity)await flush();
+ }
+ await flush();
+}
 async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width,execution){
+ if(execution&&gpu&&typeof gpu[controlAirRows]==="function"&&Object.isFrozen(l)&&(!clip||Object.isFrozen(clip)))return packedMenuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width);
  const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],rows=[];
  const packed=execution&&gpu&&typeof gpu[controlAirRows]==="function",batchSize=packed?16384:4096,rowLimit=packed?2048:512;
  const geometry=(x,y)=>packed?controlOpticalField(surface,x,y,field):field(surface,x,y);
@@ -836,12 +873,25 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
       const result=evaluator?await evaluator.evaluateForeground(qs,b.foreground):qs.map(q=>evaluateAirForeground(q,b.foreground,(uv,lod)=>src.source.sample(uv,lod)));
       colors.push(...result);qs=[];
      };
-     for(let i=0;i<n;i++){
-      const [x,y]=point(i),g=controlOpticalField(surface,x,y,field);
+     const grid=controlOpticalGrid(surface,view),[x0,y0,x1,y1]=grid??[0,0,v.width,v.height];
+     for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){
+      const i=yy*v.width+xx,[x,y]=point(i);if(!grid&&controlOpticalOutside(surface,x,y))continue;const g=controlOpticalField(surface,x,y,field);
       if(g.distance>0||g.distance<b.foreground.edgeStart)continue;
       qs.push({uv:[(x-sr[0])/sr[2],(y-sr[1])/sr[3]],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,fwidth:0,fieldOpacity:1});indices.push(i);if(qs.length===4096)await flush();
      }
      await flush();return {indices,colors};
+    }:parallel&&optical.profile==="menu"&&preparedLayers&&preparedLayers[1].some(l=>l.id==="menu-highlight")?async evaluator=>{
+     // The menu highlight samples the immutable source and optical material;
+     // it does not read the destination. Prepare its overwrite in parallel.
+     if(!evaluator||typeof evaluator[controlAirRows]!=="function")return null;
+     const selected=preparedLayers[1].filter(l=>l.id==="menu-highlight");
+     const layers=[];
+     for(const l of selected){
+      const pixels=new Float32Array(n*4);
+      await menuSelection(pixels,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,evaluator,menuClip,v.width,execution);
+      layers.push({layer:l,pixels});
+     }
+     return {menuLayers:layers};
     }:null;
     const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed,[controlExecution]:execution,[controlAirSidecar]:sidecar});
     return {b,surface,f};
@@ -865,15 +915,16 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     if(layout.kind==="glass-segmented"||layout.kind==="glass-toggle"){
      // Native measured matrix/coverage order; current composed logical
      // destination is the portable host-selected sampled backdrop.
+     let chainStart=0;
      if(execution&&gpu&&preparedMatrices&&layers.length>1){
       const matrices=layers.map(l=>{
        if(!preparedMatrices.has(l))preparedMatrices.set(l,controlLayerMatrix(layout.kind,layout.scheme,l.id));
        return preparedMatrices.get(l);
       });
       const chained=await gpu.evaluateChain(layers,matrices,plane,view);
-      if(chained!==null){plane=chained;return;}
+      if(chained!==null){plane=chained.plane;chainStart=chained.completed;if(chainStart===layers.length)return;}
      }
-     for(let layerIndex=0;layerIndex<layers.length;layerIndex++){
+     for(let layerIndex=chainStart;layerIndex<layers.length;layerIndex++){
       const l=layers[layerIndex];
       let m;
       if(preparedMatrices){
@@ -972,7 +1023,13 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     }
     if(optical.profile==="menu"&&above.length){
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await airEvaluator();
-     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip,v.width,execution);else await solids([l]);}
+     for(const l of above){
+      if(l.id==="menu-highlight"){
+       const ready=f.sidecar?.menuLayers?.find(x=>x.layer===l);
+       if(ready){for(let i=0;i<plane.length;i+=4)if(ready.pixels[i+3]===1)plane.set(ready.pixels.subarray(i,i+4),i);}
+       else await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip,v.width,execution);
+      }else await solids([l]);
+     }
     }else await solids(above);
     for(let i=0;i<n;i++)overPlaneAt(trigger,i*4,plane,i*4,optical.opacity);
     plane=trigger;
