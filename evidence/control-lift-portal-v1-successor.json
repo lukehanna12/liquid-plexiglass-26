@@ -1,0 +1,67 @@
+{
+  "parent": "f936a697dce9c4ccd49a47fa8b578ffa4a24cc85",
+  "previousReview": "evidence/control-interactive-execution-successor.json",
+  "changes": [
+    {
+      "path": "rust/air_optics.rs",
+      "priorGitBlob": "f4047b6defd6d5cf268518e05e904b5f262c32f6",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v1-successor/rust-air_optics.rs.prior",
+      "gitBlob": "046c5ad0ae8ae936a2a4ad49c4945dacae617fa9",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v1-successor/rust-air_optics.rs.reviewed",
+      "line": 201,
+      "anchor": "fn native_lift_blur",
+      "classification": "bounded-native",
+      "scope": "Observed LiftPortal lifted-thumb encoder background operands and bounded portable admission; foreground source, native masks and full compositing remain unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V1.md"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "priorGitBlob": "3678b09bbe4904720fd4d7c31cb6180e6af0bbdc",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v1-successor/rust-native_controls.rs.prior",
+      "gitBlob": "0208ea161cb6a85cf57d1ce9da5090b5ab9b81dc",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v1-successor/rust-native_controls.rs.reviewed",
+      "line": 2703,
+      "anchor": "pub fn slider_thumb_optics",
+      "classification": "bounded-native",
+      "scope": "Observed LiftPortal lifted-thumb encoder background operands and bounded portable admission; foreground source, native masks and full compositing remain unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V1.md"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "priorGitBlob": "b34d3b0c8b1800768bbefcd85e1b5de54832ef44",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics-gpu.mjs.prior",
+      "gitBlob": "c4ea126989bd9ecc768573bd5718f62dbab2e1b4",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics-gpu.mjs.reviewed",
+      "line": 16,
+      "anchor": "export function packAirQuery",
+      "classification": "bounded-native",
+      "scope": "Observed LiftPortal lifted-thumb encoder background operands and bounded portable admission; foreground source, native masks and full compositing remain unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V1.md"
+    },
+    {
+      "path": "web/air-optics.mjs",
+      "priorGitBlob": "9d703fe8e170bbda99eb204b77b71b25872b4260",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics.mjs.prior",
+      "gitBlob": "e07e0f1dd0b9cb08b9f89e1c6643715e3e3f57b7",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics.mjs.reviewed",
+      "line": 65,
+      "anchor": "const nativeLiftBlur",
+      "classification": "bounded-native",
+      "scope": "Observed LiftPortal lifted-thumb encoder background operands and bounded portable admission; foreground source, native masks and full compositing remain unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V1.md"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "priorGitBlob": "2c31050c749f4244265ba11b39a806ecd0f97b75",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v1-successor/web-native-controls.mjs.prior",
+      "gitBlob": "d76e79eabb9934d3ba2546aebb31124f89465ce9",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v1-successor/web-native-controls.mjs.reviewed",
+      "line": 563,
+      "anchor": "export function sliderThumbOptics",
+      "classification": "bounded-native",
+      "scope": "Observed LiftPortal lifted-thumb encoder background operands and bounded portable admission; foreground source, native masks and full compositing remain unresolved.",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V1.md"
+    }
+  ],
+  "additions": []
+}

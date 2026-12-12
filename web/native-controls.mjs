@@ -557,17 +557,18 @@ export function menuReplayBytes(scheme,size,selectedSurfaceScale=.25){
  return bytes;
 }
 // Native SwiftUI slider lift graph, sampled at multiple logical heights.
- // The actual encoder argument transport and zero-height shadow limit are not
- // recovered. Source scale, clamp selection and shadow transport are bounded.
-export function sliderThumbOptics(scheme,size,sourceRect,edr=1,scale=.25){
+ // Full owned window-root traces: shared lift background operands.
+// Native zero-height shadow displacement is inactive (shadowFaceOpacity=0);
+// continuous source remapping and highlight/foreground producers remain bounded.
+export function sliderThumbOptics(scheme,size,sourceRect,edr=1,scale=1){
  if(!["dark","light"].includes(scheme)||!vec(size,2)||size.some(x=>x<=0)||!rect(sourceRect)||!Number.isFinite(edr)||edr<0||!(scale>0&&scale<=1))throw RangeError("Invalid slider lift operands");
- const d=Math.min(...size),h=size[1],shadowFill=[.3374999463558197,.4451470971107483,.5625,1];
- const uniforms={displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]],innerAmount:-.5*d,innerHeight:.18*d,outerAmount:0,outerHeight:1,outerStart:-1,outerEnd:-.5,blurWord:observedBlurWord(2,1,scale),shadowAmount:.25*d,shadowHeight:1e-6,shadowOffset:[0,-7],shadowBlurWord:0,shadowCoverageScale:1/8,faceRows:rows({white:1,black:Math.fround(.1),saturation:1,fill:[0,0,0,0]}),shadowRows:rows({white:1,black:0,saturation:1,fill:shadowFill}),shadowFaceOpacity:0,shadowBaseAlpha:1,blurWeights:[1,.5,0,-.5],blurDistances:[-10,-1,0,0],faceOpacity:1,shadowDistanceOffset:0,shadowOpacity:half(.18),outerOpacity:0,holdingOpacity:1,holdingStart:-1,holdingEnd:-.5,holdingWhite:half(.97),clampLimit:0,preserveHue:false,complex:true,edr};
+ const d=Math.min(...size),h=size[1];
+ const uniforms={displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]],innerAmount:-.5*d,innerHeight:.18*d,outerAmount:0,outerHeight:1,outerStart:-1,outerEnd:-.5,blurWord:observedBlurWord(2,1,scale),shadowAmount:.25*d,shadowHeight:1e-6,shadowOffset:[0,-7],shadowBlurWord:0,shadowCoverageScale:1/8,faceRows:rows({white:1,black:Math.fround(.1),saturation:1,fill:[0,0,0,0]}),shadowRows:[0xad1f,0x0064,0x8064,0x35c1,0x8007,0xad1f,0x001d,0x3713,0x0045,0x8046,0xad1f,0x386b].map(decodeBinary16),shadowFaceOpacity:0,shadowBaseAlpha:Math.fround(1.08),blurWeights:[0,-.25,-.35009765625,-.199951171875],blurDistances:[-10,0,0,0],faceOpacity:1,shadowDistanceOffset:0,shadowOpacity:half(.18),outerOpacity:0,holdingOpacity:1,holdingStart:-1,holdingEnd:-.5,holdingWhite:half(.97),clampLimit:0,preserveHue:false,complex:true,edr};
  const bleed={rows:[1,0,0,0,0,1,0,0,0,0,1,0],amount:0,height:1,blurWord:0,start:1,end:0,opacity:0,darken:scheme==="light"?[1,0]:[-1,1]};
  const angle=-Math.PI/12;
  const foreground={displacementMatrix:uniforms.displacementMatrix,refractionAmount:0,refractionInvHeight:0,refractionOffset:0,refractionAngle:[1,0],aberrationAmount:h/19,aberrationInvHeight:0,aberrationOffset:h/1.8,aberrationAngle:[Math.cos(angle),Math.sin(angle)],edgeStart:-h*.2,edgeEnd:0,edgeOpacityStart:1,edgeOpacityEnd:0,edr};
  validateAirUniforms(uniforms);validateAirBleed(bleed);
- return freeze({uniforms,bleed,foreground,sourceRect:sourceRect.slice(),scope:"Measured native slider lift filter graph; explicit bounded AIR parameter projection",captured:false});
+ return freeze({uniforms,bleed,foreground,sourceRect:sourceRect.slice(),scope:"Observed native lift encoder background operands; continuous remap, zero-height inactive shadow, foreground source and masks remain bounded",captured:false});
 }
 // Settled, freshly mounted ordinary 2x wrappers. Native delegate words,
  // not arbitrary source RGB, drive the recovered observer/descriptor path.
@@ -619,7 +620,7 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   validateAirUniforms(uniforms);
   return freeze({...b,uniforms,scope:"Owned explicit glassEffect wrapper graph; size continuation and backdrop-dependent face projection are bounded",captured:false});
  }
- if(profile==="slider-thumb"){if(face!==null)throw RangeError("Slider lift face is fixed; supply resolved binding instead");return sliderThumbOptics(scheme,size??[25,20],sourceRect,edr,selectedSurfaceScale??.25);}
+ if(profile==="slider-thumb"){if(face!==null)throw RangeError("Slider lift face is fixed; supply resolved binding instead");return sliderThumbOptics(scheme,size??[25,20],sourceRect,edr,selectedSurfaceScale??1);}
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme],hex=BUTTON_CAPTURES[profile+"-"+scheme+"-"+pressed];
  if(profile==="menu"){
   const menuSize=size??p.size,bytes=menuReplayBytes(scheme,menuSize,selectedSurfaceScale??.25);

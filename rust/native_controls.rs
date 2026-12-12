@@ -2722,26 +2722,27 @@ pub fn slider_thumb_optics(
     u.outer_height = 1.;
     u.outer_start = -1.;
     u.outer_end = -0.5;
-    u.blur_word = f64::from(crate::observed_blur_word(2., 1., 0.25)?);
+    u.blur_word = f64::from(crate::observed_blur_word(2., 1., 1.)?);
     u.shadow_amount = 0.25 * d;
     u.shadow_height = 1e-6;
     u.shadow_distance_offset = 0.;
     u.shadow_coverage_scale = 1. / 8.;
     u.shadow_blur_word = 0.;
     u.shadow_face_opacity = 0.;
-    u.shadow_base_alpha = 1.;
+    u.shadow_base_alpha = f64::from(1.08_f32);
     u.face_opacity = 1.;
     u.outer_opacity = 0.;
-    u.blur_weights = [1., 0.5, 0., -0.5];
-    u.blur_distances = [-10., -1., 0., 0.];
+    u.blur_weights = [0., -0.25, -0.35009765625, -0.199951171875];
+    u.blur_distances = [-10., 0., 0., 0.];
     u.complex = true;
     let face = crate::public::native_face_words(1., 0.1, 1., [0.; 4])?;
-    let shadow = crate::public::native_face_words(
-        1.,
-        0.,
-        1.,
-        [0.3374999463558197, 0.4451470971107483, 0.5625, 1.],
-    )?;
+    // Actual native linear-context half words, identical across the held
+    // slider and toggle captures. No unverified color producer is implied.
+    let shadow = [
+        [0xad1f, 0x0064, 0x8064, 0x35c1],
+        [0x8007, 0xad1f, 0x001d, 0x3713],
+        [0x0045, 0x8046, 0xad1f, 0x386b],
+    ];
     let half = |w: u16| {
         let sign = if w & 0x8000 != 0 { -1. } else { 1. };
         let e = ((w >> 10) & 31) as i32;

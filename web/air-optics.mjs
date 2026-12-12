@@ -61,13 +61,17 @@ export function explicitSdfGradientWordV1(center,left,right,up,down,scale,bias,n
 // The positive-side limiting step is analytic; exact equality is portable.
 const materializationBlurStep=u=>{const p=u.faceOpacity,[a,b,c,d]=u.blurWeights,[x,y,z,w]=u.blurDistances,k=p*(.2+.3*p);return p>0&&a===p&&x<y&&y===-p&&z===0&&w===0&&c===0&&b>0&&d<0&&Math.abs(b-(p-k))<=.002*p&&Math.abs(d+k)<=.002*p;};
 export const windowBlurStep=u=>materializationBlurStep(u)||u.blurDistances[1]===-1&&u.blurDistances[2]===0&&u.blurDistances[3]===0&&(u.blurDistances[0]<-1&&u.blurWeights.every((x,i)=>x===[1,.5,0,-.5][i])||u.blurDistances[0]===-24&&u.blurWeights.every((x,i)=>x===[.5,-.5,.5,-.5][i]));
+// Captured LiftPortal base264 arguments: two terminal zero-width lanes.
+const nativeLiftBlur=u=>u.blurDistances.every((x,i)=>x===[-10,0,0,0][i])&&u.blurWeights.every((x,i)=>x===[0,-.25,-.35009765625,-.199951171875][i]);
+export const airBlurStep=(u,i)=>i===2&&windowBlurStep(u)||i>=1&&nativeLiftBlur(u);
 export function validateAirUniforms(u){
  if(!u||!valid(u.displacementMatrix,4)||!valid(u.faceRows,12)||!valid(u.shadowRows,12)||!valid(u.blurWeights,4)||!valid(u.blurDistances,4)||
  ![u.innerAmount,u.innerHeight,u.outerAmount,u.outerHeight,u.blurWord,u.shadowAmount,u.shadowHeight,u.shadowDistanceOffset,u.shadowCoverageScale,u.shadowBlurWord,u.holdingStart,u.holdingEnd,u.holdingWhite,u.clampLimit,u.edr,u.outerStart,u.outerEnd].every(Number.isFinite)||
  u.innerHeight<=0||u.outerHeight<=0||u.shadowHeight<=0||u.blurWord<0||u.shadowBlurWord<0||u.shadowCoverageScale<0||u.edr<0||(u.complex&&u.outerOpacity>0&&u.outerEnd===u.outerStart)||u.holdingEnd<u.holdingStart||
- ![u.faceOpacity,u.shadowOpacity,u.shadowFaceOpacity,u.shadowBaseAlpha,u.outerOpacity,u.holdingOpacity].every(unit)||
+ ![u.faceOpacity,u.shadowOpacity,u.shadowFaceOpacity,u.outerOpacity,u.holdingOpacity].every(unit)||
+ !(unit(u.shadowBaseAlpha)||nativeLiftBlur(u)&&u.shadowFaceOpacity===0&&u.shadowBaseAlpha===Math.fround(1.08))||
  typeof u.complex!=="boolean"||typeof u.preserveHue!=="boolean"||
- u.blurDistances.some((v,i)=>i>0&&(v<u.blurDistances[i-1]||v===u.blurDistances[i-1]&&u.blurWeights[i]!==0&&!(i===3&&windowBlurStep(u)))))throw RangeError("Invalid explicit AIR operands");
+ u.blurDistances.some((v,i)=>i>0&&(v<u.blurDistances[i-1]||v===u.blurDistances[i-1]&&u.blurWeights[i]!==0&&!airBlurStep(u,i-1))))throw RangeError("Invalid explicit AIR operands");
  return u;
 }
 function matrix(rows,rgb,scale=1){

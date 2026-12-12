@@ -197,6 +197,14 @@ fn window_blur_step(u: &Uniforms) -> bool {
         && ((u.blur_distances[0] < -1. && u.blur_weights == [1., 0.5, 0., -0.5])
             || (u.blur_distances[0] == -24. && u.blur_weights == [0.5, -0.5, 0.5, -0.5]))
 }
+// Observed LiftPortal zero-width terminal blur intervals.
+fn native_lift_blur(u: &Uniforms) -> bool {
+    u.blur_distances == [-10., 0., 0., 0.]
+        && u.blur_weights == [0., -0.25, -0.35009765625, -0.199951171875]
+}
+fn air_blur_step(u: &Uniforms, i: usize) -> bool {
+    (i == 2 && window_blur_step(u)) || (i >= 1 && native_lift_blur(u))
+}
 fn distribution(d: f64, u: &Uniforms) -> f64 {
     u.blur_weights[0]
         - (0..3)
@@ -308,14 +316,16 @@ pub fn evaluate_background(
             u.face_opacity,
             u.shadow_opacity,
             u.shadow_face_opacity,
-            u.shadow_base_alpha,
             u.outer_opacity,
         ]
         .into_iter()
         .all(unit)
+        || !(unit(u.shadow_base_alpha)
+            || native_lift_blur(u)
+                && u.shadow_face_opacity == 0.
+                && u.shadow_base_alpha == f64::from(1.08_f32))
         || u.blur_distances.windows(2).enumerate().any(|(i, w)| {
-            w[1] < w[0]
-                || w[1] == w[0] && u.blur_weights[i + 1] != 0. && !(i == 2 && window_blur_step(u))
+            w[1] < w[0] || w[1] == w[0] && u.blur_weights[i + 1] != 0. && !air_blur_step(u, i)
         })
     {
         return Err(Error("invalid explicit AIR operands"));

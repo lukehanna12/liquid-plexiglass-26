@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const interactiveRead=p=>readFile(new URL(p,root));
+const liftRead=p=>readFile(new URL(p,root));
+const liftReview=JSON.parse(await liftRead("evidence/control-lift-portal-v1-successor.json"));
+const liftChanges=new Map(liftReview.changes.map(r=>[r.path,r]));
+const interactiveRead=p=>liftRead(liftChanges.get(p)?.baselineSource??p);
 const interactiveExecutionReview=JSON.parse(await interactiveRead("evidence/control-interactive-execution-successor.json"));
 const interactiveChanges=new Map(interactiveExecutionReview.changes.map(r=>[r.path,r]));
 const renderRead=p=>interactiveRead(interactiveChanges.get(p)?.baselineSource??p);
@@ -1019,4 +1022,21 @@ test("known non-native decisions are bound to pinned source and named anchors",a
   assert.ok(r.scope.length>30);
  }
  assert.ok(record.annotations.length>=50);
+});
+
+test("LiftPortal bounded-native successor binds preserved predecessor and exact candidate",async()=>{
+ assert.equal(liftReview.parent,"f936a697dce9c4ccd49a47fa8b578ffa4a24cc85");
+ assert.equal(liftReview.previousReview,"evidence/control-interactive-execution-successor.json");
+ assert.equal(liftChanges.size,5);
+ assert.deepEqual([...liftChanges.keys()].sort(),["rust/air_optics.rs","rust/native_controls.rs","web/air-optics-gpu.mjs","web/air-optics.mjs","web/native-controls.mjs"]);
+ for(const r of liftReview.changes){
+  const old=await interactiveRead(r.path),candidate=await liftRead(r.path);
+  assert.equal(blob(old),r.priorGitBlob,r.path);
+  assert.equal(blob(candidate),r.gitBlob,r.path);
+  assert.deepEqual(candidate,await liftRead(r.reviewedSource),r.path);
+  assert.ok(candidate.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(r.classification,"bounded-native");
+  assert.ok(r.scope.length>40);
+  assert.ok((await liftRead(r.evidence)).length>0);
+ }
 });
