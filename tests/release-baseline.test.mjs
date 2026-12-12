@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const rawRead=p=>readFile(new URL(p,root));
+const liveRead=p=>readFile(new URL(p,root));
+const portableHost=JSON.parse(await liveRead("evidence/portable-host-successor.json"));
+const hostChanges=new Map(portableHost.changes.map(r=>[r.path,r]));
+const rawRead=p=>liveRead(hostChanges.get(p)?.baselineSource??p);
 const menu=JSON.parse(await rawRead("evidence/control-menu-successor.json"));
 const menuChanges=new Map(menu.changes.map(r=>[r.path,r]));
 const preMenuRead=p=>rawRead(menuChanges.get(p)?.baselineSource??p);
@@ -34,6 +37,33 @@ const successor=JSON.parse(await read("evidence/control-successor.json"));
 const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("portable host successor admits exact reviewed additive API and preserves preceding reviews",async()=>{
+ assert.equal(portableHost.parent,"e079e8544be1dd94803c40686a2be7308331edef");
+ assert.equal(portableHost.previousReview,"evidence/control-menu-successor.json");
+ assert.deepEqual([...hostChanges.keys()].sort(),["types/api-rendering-webgpu.d.mts","types/index.d.mts","web/api-rendering-webgpu.mjs","web/index.mjs"]);
+ assert.equal(portableHost.changes.length,hostChanges.size);
+ assert.deepEqual(portableHost.additions.map(r=>r.path),["web/portable-fragment-host.mjs"]);
+ for(const r of [...portableHost.changes,...portableHost.additions]){
+  const bytes=await liveRead(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await liveRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.ok(r.scope.length>40);assert.ok((await liveRead(r.evidence)).length>0);
+  assert.equal(r.classification,r.baselineSource?"maintenance":"portable");
+  if(r.baselineSource){
+   const prior=await liveRead(r.baselineSource);
+   assert.equal(blob(prior),r.priorGitBlob,r.path);
+   // The preceding source is still checked by the historical review chain.
+   // Only the two additive portable host exports/declarations may differ.
+   const oldText=prior.toString("utf8");
+   const newText=bytes.toString("utf8");
+   const strip=text=>text.split("\n").filter(l=>!l.includes("specializePortableFragmentSources")&&!l.includes("sharePortableFragmentOutputs")).join("\n");
+   if(r.path==="types/api-rendering-webgpu.d.mts"){
+    assert.equal(newText.replace(",specializePortableFragmentSources,sharePortableFragmentOutputs",""),oldText);
+   }else assert.equal(strip(newText),strip(oldText),r.path);
+  }
+ }
+});
 test("menu successor preserves exact preceding source reviews",async()=>{
  assert.equal(menuChanges.size,menu.changes.length);
  for(const r of menu.changes){
@@ -93,7 +123,7 @@ test("constituent successor extends rather than replaces historical source bindi
 });
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
- assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/"))].map(r=>r.path).sort());
+ assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions].map(r=>r.path).sort());
  assert.equal(successorChanges.size,successor.changes.length);
  for(const r of [...successor.changes,...successor.additions]){
   const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob,r.path);assert.deepEqual(raw,await read(r.reviewedSource),r.path);

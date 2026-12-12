@@ -1,0 +1,66 @@
+{
+  "parent": "e079e8544be1dd94803c40686a2be7308331edef",
+  "previousReview": "evidence/control-menu-successor.json",
+  "changes": [
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "882277a4e5038ca5e6f7654c485a9ae7f739dd5b",
+      "reviewedSource": "benchmarks/baselines/portable-host-successor/web-index.mjs.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive static public interface for portable host integration; existing native arithmetic, ABI, and all preceding source reviews remain unchanged.",
+      "evidence": "docs/PORTABLE_FRAGMENT_OPTIMIZATION.md",
+      "line": 37,
+      "anchor": "export {specializePortableFragmentSources,sharePortableFragmentOutputs} from \"./portable-fragment-host.mjs\";",
+      "priorGitBlob": "f297449476c68e8b3a9ad271d66fe0f0d5fb53d8",
+      "baselineSource": "benchmarks/baselines/portable-host-successor/web-index.mjs.prior"
+    },
+    {
+      "path": "web/api-rendering-webgpu.mjs",
+      "gitBlob": "e13fe3976922a8b656c1d0853d9fe56955c68834",
+      "reviewedSource": "benchmarks/baselines/portable-host-successor/web-api-rendering-webgpu.mjs.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive static public interface for portable host integration; existing native arithmetic, ABI, and all preceding source reviews remain unchanged.",
+      "evidence": "docs/PORTABLE_FRAGMENT_OPTIMIZATION.md",
+      "line": 12,
+      "anchor": "export {specializePortableFragmentSources,sharePortableFragmentOutputs} from \"./portable-fragment-host.mjs\";",
+      "priorGitBlob": "a407374372a06b302da57941f35bb7293eefca55",
+      "baselineSource": "benchmarks/baselines/portable-host-successor/web-api-rendering-webgpu.mjs.prior"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "2986e2c4389ef2a406ee9c10ae41e43b039b5d93",
+      "reviewedSource": "benchmarks/baselines/portable-host-successor/types-index.d.mts.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive static public interface for portable host integration; existing native arithmetic, ABI, and all preceding source reviews remain unchanged.",
+      "evidence": "docs/PORTABLE_FRAGMENT_OPTIMIZATION.md",
+      "line": 767,
+      "anchor": "export function specializePortableFragmentSources(source:string,variants:ReadonlyArray<{name:string;sampler:string}>,options:{sourceContract:\"opaque-rgb-texture\"}):string;",
+      "priorGitBlob": "27349ce15819b4689f5717dd3d655a0e7467c2d6",
+      "baselineSource": "benchmarks/baselines/portable-host-successor/types-index.d.mts.prior"
+    },
+    {
+      "path": "types/api-rendering-webgpu.d.mts",
+      "gitBlob": "9214ef51a1478ed4058d8085ee713fc9eab2552a",
+      "reviewedSource": "benchmarks/baselines/portable-host-successor/types-api-rendering-webgpu.d.mts.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive static public interface for portable host integration; existing native arithmetic, ABI, and all preceding source reviews remain unchanged.",
+      "evidence": "docs/PORTABLE_FRAGMENT_OPTIMIZATION.md",
+      "line": 16,
+      "anchor": "export {linkPortableFragmentKernels,specializePortableFragmentSources,sharePortableFragmentOutputs} from \"./index.mjs\";",
+      "priorGitBlob": "d157b47afb4250bad508351892b139562694ba0c",
+      "baselineSource": "benchmarks/baselines/portable-host-successor/types-api-rendering-webgpu.d.mts.prior"
+    }
+  ],
+  "additions": [
+    {
+      "path": "web/portable-fragment-host.mjs",
+      "gitBlob": "4edebb4098e8ede053d6cee8d96462644aeef790",
+      "reviewedSource": "benchmarks/baselines/portable-host-successor/web-portable-fragment-host.mjs.reviewed",
+      "classification": "portable",
+      "scope": "Host-independent exact source transformations of the current portable WGSL evaluator; concrete texture-source and shared attachment contracts require parity admission, and general fallback remains unchanged.",
+      "evidence": "docs/PORTABLE_FRAGMENT_OPTIMIZATION.md",
+      "line": 46,
+      "anchor": "export function specializePortableFragmentSources(source,variants,{sourceContract}={}){"
+    }
+  ]
+}

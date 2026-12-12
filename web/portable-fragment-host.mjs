@@ -87,12 +87,13 @@ export function sharePortableFragmentOutputs(source,{outputType,outputs,fragment
  if(typeof source!=="string"||!Array.isArray(outputs)||outputs.length<2||outputs.length>8||!Array.isArray(fragments)||!fragments.length)throw TypeError("Invalid shared fragment output contract");
  const type=name(outputType),fields=outputs.map(name);
  if(new Set(fields).size!==fields.length)throw Error("Duplicate fragment output field");
- const entries=fragments.map(f=>({entry:name(f.entry),input:name(f.input),inputType:name(f.inputType),color:name(f.color),shared:name(f.shared)}));
+ const entries=fragments.map(f=>({entry:name(f.entry),input:name(f.input),wrapperInput:name(f.wrapperInput??f.input),inputType:name(f.inputType),color:name(f.color),shared:name(f.shared)}));
+ if(entries.some(f=>f.wrapperInput==="c"))throw Error("Shared wrapper input collision");
  const newNames=[type,...entries.flatMap(f=>[f.color,f.shared])];
  if(new Set(newNames).size!==newNames.length||newNames.some(n=>new RegExp("\\b"+n+"\\b").test(source)))throw Error("Shared fragment name collision");
  for(const f of entries)source=once(source,"@fragment\nfn "+f.entry+"("+f.input+":"+f.inputType+")->@location(0) vec4<f32>{","fn "+f.color+"("+f.input+":"+f.inputType+")->vec4<f32>{");
  source+="\nstruct "+type+"{"+fields.map((n,i)=>"@location("+i+") "+n+":vec4<f32>,").join("")+"}\n";
- for(const f of entries)source+="@fragment fn "+f.entry+"("+f.input+":"+f.inputType+")->@location(0) vec4<f32>{return "+f.color+"("+f.input+");}\n";
- for(const f of entries)source+="@fragment fn "+f.shared+"("+f.input+":"+f.inputType+")->"+type+"{let c="+f.color+"("+f.input+");return "+type+"("+fields.map(()=>"c").join(",")+");}\n";
+ for(const f of entries)source+="@fragment fn "+f.entry+"("+f.wrapperInput+":"+f.inputType+")->@location(0) vec4<f32>{return "+f.color+"("+f.wrapperInput+");}\n";
+ for(const f of entries)source+="@fragment fn "+f.shared+"("+f.wrapperInput+":"+f.inputType+")->"+type+"{let c="+f.color+"("+f.wrapperInput+");return "+type+"("+fields.map(()=>"c").join(",")+");}\n";
  return source;
 }

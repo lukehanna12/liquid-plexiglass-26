@@ -81,3 +81,11 @@ test("shared fragment output code preserves the original entry and computes each
  assert.throws(()=>sharePortableFragmentOutputs(base,{...opts,outputs:["display","display"]}),/Duplicate/);
  assert.throws(()=>sharePortableFragmentOutputs(code,opts),/collision/);
 });
+
+test("shared output wrapper can preserve the host ABI spelling",()=>{
+ const source="@fragment\nfn old(input:Full)->@location(0) vec4<f32>{return input.color;}";
+ const code=sharePortableFragmentOutputs(source,{outputType:"Pair",outputs:["a","b"],fragments:[{entry:"old",input:"input",wrapperInput:"in",inputType:"Full",color:"computeColor",shared:"both"}]});
+ assert.ok(code.includes("fn computeColor(input:Full)"));
+ assert.ok(code.includes("fn old(in:Full)->@location(0) vec4<f32>{return computeColor(in);}"));
+ assert.ok(code.includes("fn both(in:Full)->Pair{let c=computeColor(in);return Pair(c,c);}"));
+});

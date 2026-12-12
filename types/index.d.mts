@@ -765,7 +765,7 @@ export function nativeActiveControlFaceBlack(luminance:number,darkWeight:number)
 /** Build-time portable f32 fragment linkage; the host supplies the source sampler. */
 export function linkPortableFragmentKernels(airSource:string,appearanceSource:string,options?:{optimize?:boolean;opaqueOnly?:boolean;opaqueRgbSource?:boolean;packedAppearance?:boolean}):Readonly<{air:string;appearance:string}>;
 export function specializePortableFragmentSources(source:string,variants:ReadonlyArray<{name:string;sampler:string}>,options:{sourceContract:"opaque-rgb-texture"}):string;
-export function sharePortableFragmentOutputs(source:string,options:{outputType:string;outputs:ReadonlyArray<string>;fragments:ReadonlyArray<{entry:string;input:string;inputType:string;color:string;shared:string}>}):string;
+export function sharePortableFragmentOutputs(source:string,options:{outputType:string;outputs:ReadonlyArray<string>;fragments:ReadonlyArray<{entry:string;input:string;wrapperInput?:string;inputType:string;color:string;shared:string}>}):string;
 
 /** Explicit resolved Float32 state; not automatic display profile or headroom selection. */
 export type ReferenceWhiteToneMapState = readonly [scale:number,slope:number,sourcePeak:number,target:number,extensionIntercept:number,extensionSlope:number,exponent:number,knee:number,p0:number,p1:number,p2:number,inverseA:number,inverseB:number,inverseC:number,inverseScale:number,targetReciprocal:number,floor:number];
