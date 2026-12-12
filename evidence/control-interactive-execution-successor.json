@@ -97,6 +97,18 @@
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.prior"
+    },
+    {
+      "path": "web/shell-native-material.mjs",
+      "gitBlob": "b9b508ab6c2ac6f7e2d5d62cde8fbf6c29c0a440",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-shell-native-material.mjs.reviewed",
+      "line": 52,
+      "anchor": "export function shellSourceFromScene",
+      "classification": "lossless-optimization",
+      "scope": "Hoist exact repeated sparse source mip axis terms; retain binary64 box rectangle integration and original per-channel accumulation order.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-shell-native-material.mjs.prior"
     }
   ],
   "additions": [
