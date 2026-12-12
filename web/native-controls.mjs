@@ -396,12 +396,15 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   const k=h/16,measured={12:[16,4],14:[18,4],16:[20,6],20:[24,6]}[h],restW=measured?.[0]??20*k,barH=measured?.[1]??6*k;
   // The native lifted thumb grows 25% about the resting-width travel centre.
   const standard=!!measured&&w>=1.25*restW,tw=nativeGeometry?.thumb[2]??Math.min(w,standard?restW*(1+.25*p.thumbProgress[0]):measured&&h!==16?restW+5*k*p.thumbProgress[0]:(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,travelW=standard?restW:tw,cx=nativeGeometry?nativeGeometry.thumb[0]+tw/2:x+travelW/2+(w-travelW)*v,track=nativeGeometry?.bar??(measured&&h!==16?[x,y+(h-barH)/2,w,barH]:[x,y+5*k,w,6*k]),radius=track[3]/2;
-  // Bounded resting endpoint interpolation: 560/568 mounted half-point widths;
-  // the eight half-point residuals are retained. No private coefficient proof.
-  const value=clamp(p.value),edgeRamp=50.75;
+  // Native endpoint blend: track fraction to resting thumb centre over
+  // the first/last 2% of the range, independent of standard lift phase.
+  // Continuous geometry is unsnapped; explicit 2x keeps its edge rounding.
+  // One held-out resting half-point tie remains unresolved.
+  const value=clamp(p.value),resting=p.thumbProgress.every(z=>z===0)&&p.thumbMaterial===0;
   let fillW=s.rtl?x+w-cx:cx-x;
-  if(measured&&w>=restW&&(standard||p.thumbProgress.every(z=>z===0)&&p.thumbMaterial===0)&&(value<1/edgeRamp||value>1-1/edgeRamp)){
-   fillW=(w-restW)*value+restW/2*(clamp(edgeRamp*value)+clamp(1-edgeRamp*(1-value)));
+  const blend=Math.min(1,50*value,50*(1-value));
+  if(measured&&w>=restW&&(standard||resting)&&blend<1){
+   fillW=(1-blend)*w*value+blend*((w-restW)*value+restW/2);
    if(nativeGeometry)fillW=s.rtl?w-Math.round(2*(w-fillW))/2:Math.round(2*fillW)/2;
   }
   const fill=s.rtl?[x+w-fillW,track[1],fillW,track[3]]:[x,track[1],fillW,track[3]];

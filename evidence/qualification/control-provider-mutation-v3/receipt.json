@@ -1,0 +1,1117 @@
+{
+  "adversePairs": {
+    "mutation/glass-toggle-selection-12-baseline": 28,
+    "mutation/glass-toggle-selection-3-baseline": 30
+  },
+  "auxiliaryJoins": 1417,
+  "exactPairFrames": 2554,
+  "frameRecords": 5120,
+  "holdoutPairs": 40,
+  "pairedFrames": 2560,
+  "results": {
+    "mutation-holdout/clear-freeze-size-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/clear-freeze-translation-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/clear-jump-size-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/clear-jump-translation-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/clear-slow-size-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        11,
+        12,
+        30
+      ]
+    },
+    "mutation-holdout/clear-slow-translation-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        11,
+        12
+      ]
+    },
+    "mutation-holdout/clear-sparse-size-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/clear-sparse-translation-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-segment-freeze-size-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/glass-segment-freeze-translation-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-segment-jump-size-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-segment-jump-translation-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-segment-slow-size-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        11,
+        12,
+        30
+      ]
+    },
+    "mutation-holdout/glass-segment-slow-translation-trace": {
+      "auxiliaryJoins": 21,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        11,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-segment-sparse-size-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-segment-sparse-translation-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-toggle-freeze-size-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/glass-toggle-freeze-translation-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/glass-toggle-jump-size-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-toggle-jump-translation-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-toggle-slow-size-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        11,
+        12,
+        30
+      ]
+    },
+    "mutation-holdout/glass-toggle-slow-translation-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        11,
+        12
+      ]
+    },
+    "mutation-holdout/glass-toggle-sparse-size-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/glass-toggle-sparse-translation-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/prominent-freeze-size-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/prominent-freeze-translation-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/prominent-jump-size-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/prominent-jump-translation-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/prominent-slow-size-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        11,
+        12,
+        30
+      ]
+    },
+    "mutation-holdout/prominent-slow-translation-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        11,
+        12
+      ]
+    },
+    "mutation-holdout/prominent-sparse-size-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/prominent-sparse-translation-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/regular-freeze-size-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/regular-freeze-translation-trace": {
+      "auxiliaryJoins": 7,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSSSSSSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12
+      ]
+    },
+    "mutation-holdout/regular-jump-size-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/regular-jump-translation-trace": {
+      "auxiliaryJoins": 15,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMSSSSSSSSSSS",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/regular-slow-size-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        11,
+        12,
+        30
+      ]
+    },
+    "mutation-holdout/regular-slow-translation-trace": {
+      "auxiliaryJoins": 4,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSSSSSSMMSSSSSSSSSSSSSSSSSMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        11,
+        12
+      ]
+    },
+    "mutation-holdout/regular-sparse-size-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation-holdout/regular-sparse-translation-trace": {
+      "auxiliaryJoins": 14,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMM.M.M..M.MM..M..M..M.M",
+      "shapeChanges": [],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation/clear-label-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/clear-label-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/clear-none-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/clear-none-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/clear-size-12-trace": {
+      "auxiliaryJoins": 18,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSMMMMSSSSMMMMMMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation/clear-size-3-trace": {
+      "auxiliaryJoins": 20,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSSSMMMMSSSSMMMMMMMMMMMMMMMM",
+      "shapeChanges": [
+        3,
+        11
+      ],
+      "writerFrames": [
+        8,
+        11
+      ]
+    },
+    "mutation/clear-source-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/clear-source-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-segment-none-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-segment-none-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-segment-selection-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-segment-selection-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-segment-size-12-trace": {
+      "auxiliaryJoins": 18,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSMMMMSSSSMMMMMMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation/glass-segment-size-3-trace": {
+      "auxiliaryJoins": 20,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSSSMMMMSSSSMMMMMMMMMMMMMMMM",
+      "shapeChanges": [
+        3,
+        11
+      ],
+      "writerFrames": [
+        8,
+        11
+      ]
+    },
+    "mutation/glass-segment-source-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-segment-source-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        3
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-toggle-none-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-toggle-none-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-toggle-selection-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        14,
+        16,
+        19,
+        20,
+        23,
+        25,
+        28,
+        31
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-toggle-selection-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        3,
+        6,
+        9,
+        11,
+        14,
+        16,
+        18,
+        20,
+        23,
+        26,
+        29,
+        31
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-toggle-size-12-trace": {
+      "auxiliaryJoins": 18,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSMMMMSSSSMMMMMMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation/glass-toggle-size-3-trace": {
+      "auxiliaryJoins": 20,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSSSMMMMSSSSMMMMMMMMMMMMMMMM",
+      "shapeChanges": [
+        3,
+        11
+      ],
+      "writerFrames": [
+        8,
+        11
+      ]
+    },
+    "mutation/glass-toggle-source-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/glass-toggle-source-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/prominent-label-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/prominent-label-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/prominent-none-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/prominent-none-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/prominent-size-12-trace": {
+      "auxiliaryJoins": 18,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSMMMMSSSSMMMMMMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation/prominent-size-3-trace": {
+      "auxiliaryJoins": 20,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSSSMMMMSSSSMMMMMMMMMMMMMMMM",
+      "shapeChanges": [
+        3,
+        11
+      ],
+      "writerFrames": [
+        8,
+        11
+      ]
+    },
+    "mutation/prominent-source-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/prominent-source-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/regular-label-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/regular-label-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/regular-none-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/regular-none-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/regular-size-12-trace": {
+      "auxiliaryJoins": 18,
+      "graphChanges": [
+        12,
+        20
+      ],
+      "sequence": ".SSSSSMMMMMMMSSSSMMMMSSSSMMMMMMM",
+      "shapeChanges": [
+        12,
+        20
+      ],
+      "writerFrames": [
+        6,
+        12,
+        20
+      ]
+    },
+    "mutation/regular-size-3-trace": {
+      "auxiliaryJoins": 20,
+      "graphChanges": [
+        3,
+        11
+      ],
+      "sequence": ".SSSSSSSMMMMSSSSMMMMMMMMMMMMMMMM",
+      "shapeChanges": [
+        3,
+        11
+      ],
+      "writerFrames": [
+        8,
+        11
+      ]
+    },
+    "mutation/regular-source-12-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    },
+    "mutation/regular-source-3-trace": {
+      "auxiliaryJoins": 26,
+      "graphChanges": [],
+      "sequence": ".SSSSSMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "shapeChanges": [],
+      "writerFrames": [
+        6
+      ]
+    }
+  },
+  "runs": 160,
+  "sourceHashes": {
+    "evidence/qualification/control-provider-mutation-v3/ProviderMutationHoldout.swift": "c4e24f664a53c50fd669f9e5f37806f259eb474a909ad19ab799c641944a4b61",
+    "evidence/qualification/control-provider-mutation-v3/ProviderMutationSweep.swift": "15225e10b666952d8dc25d933a363f498d0168888648283af19b0e1cf16a3065",
+    "evidence/qualification/control-provider-mutation-v3/observations.json.gz": "562f38f0e564dc7c9b8656cc8891438a22a874efb233bea1236ccacbc88410a1",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f",
+    "native/control-offscreen-clock-provider-v1/verify.py": "65b2a687103233557674ebe04fbe1a20c786eab5da581e06a1737413664a4dd4",
+    "native/control-provider-mutation-v3/verify.py": "76c702937c15f4aba6616fc7ec1b6f5326e8709d418c0369ef8e9c5c8bed652c"
+  },
+  "traces": 80
+}

@@ -1,0 +1,11 @@
+# Control provider active-window offscreen transfer v4
+
+macOS 26.5.1 (25F80), Apple M2. Fresh processes with an owned visible, key, active NSWindow, SwiftUI hosting view, explicit CARenderer target, and the same owned queue tracing. This is not capture of the display compositor. Window state is recorded on every frame. No general display-active selection is claimed.
+
+20 trace/baseline pairs, 800 frame records, 400 paired hashes (241 equal), 136 auxiliary writer/consumer joins. Geometry and layer topology match across and within every pair; scalar filter feedback can differ. The four ordinary controls and empty scene retain no observed glass provider; all five glass routes retain SDF at frozen caller time. At .2 s dense time four initially tested light routes promote at frame 6 and stay MASK. Prominent initially promotes at 6, falls back at 7–10, and promotes again at 11. Its before/after glassBackground scalar changes include bleed, face and shadow coefficients. Glass-toggle and Regular also have within-run scalar changes in their respective initial arms.
+
+With 2.5 s instead of .8 s pre-render wait, all five light routes promote at 6 and stay MASK, including Prominent. This is not a complete solution: only 62 of the 100 longer-settled paired hashes match; Regular and glass-segment retain divergent starting filter words across independent runs. The active feedback source and update timing must be isolated before any claim of a deterministic active native provider or output equality. The initial comparisons include six pairs with only their sentinel matching and one partially matching Regular pair; two longer-settled pairs also match only the sentinel. These are observations, not proof of tracer-induced differences.
+
+Next: time-stamped model/presentation filter words and actual writer/consumer joins per draw; control foreground/background feedback context independently of caller-clock schedule. Qualify exact active producer operands and display path, then integrate automatic dispatch. Preserve the existing qualified default meanwhile.
+
+Replay: `PYTHONDONTWRITEBYTECODE=1 python3 native/control-provider-active-v4/verify.py`. Full source, app plist, observations and receipt in `evidence/qualification/control-provider-active-v4/`.

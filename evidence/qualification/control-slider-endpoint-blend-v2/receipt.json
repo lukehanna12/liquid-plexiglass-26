@@ -1,0 +1,48 @@
+{
+  "heldDrag": {
+    "blendExact": 200,
+    "cases": 200,
+    "legacyExact": 192
+  },
+  "historical": {
+    "blendExact": 568,
+    "cases": 568,
+    "legacyExact": 560,
+    "residuals": []
+  },
+  "holdout": {
+    "blendExact": 1071,
+    "cases": 1072,
+    "legacyExact": 1009,
+    "residuals": [
+      [
+        "size3-width86.5-ltr-dark-enabled",
+        "large",
+        86.5,
+        0.98,
+        73.5,
+        73
+      ]
+    ]
+  },
+  "pressRelease": {
+    "blendExact": 1008,
+    "cases": 1008,
+    "legacyExact": 882
+  },
+  "sourceHashes": {
+    "evidence/qualification/control-constituents-v1/owned-graphs.json.gz": "a505b2d151bc35c8ae2da54084d55d5cb4187f140b2cd206eafa39ba1bc9a27f",
+    "evidence/qualification/control-slider-endpoint-blend-v2/HeldSliderEndpoint.Info.plist": "8c16f1d3c3aa543211d6b16c195d436d22e1c1681f075c8dc5cb9c39574eef4a",
+    "evidence/qualification/control-slider-endpoint-blend-v2/HeldSliderEndpoint.swift": "fd7c292d0605f6390fa64fba8e48fcca493e6ef7d181cf0749ba50929a15f6d1",
+    "evidence/qualification/control-slider-endpoint-blend-v2/PhaseSliderEndpoint.Info.plist": "516df63e33bd206ccdc2fb308f8ce3821afd3bcaeb7c8b5849d5da8f650a26aa",
+    "evidence/qualification/control-slider-endpoint-blend-v2/PhaseSliderEndpoint.swift": "360aef6e6bd7a56332335abd626000b24dd1b364740493963eddfaf9b89e5ace",
+    "evidence/qualification/control-slider-endpoint-blend-v2/SliderBlendSweep.swift": "8651d621fafef5005350c1c9468c5e6a54ec1d4c4c70dd648e1c86821713ba92",
+    "evidence/qualification/control-slider-endpoint-blend-v2/active.tsv": "67aacc987a90ba0209643d2239718b37255c6242806d7ff9a1d48d0d60565279",
+    "evidence/qualification/control-slider-endpoint-blend-v2/held-slider.json.gz": "ae0d6859feddc9389861b119ade5bc62031e63bc66aa15466e0f0b82710b0fcc",
+    "evidence/qualification/control-slider-endpoint-blend-v2/heldout-graphs.json.gz": "67f9ee2721773e9acde7eea66c11af860cb238c687ae481a0f630b1399f667ef",
+    "evidence/qualification/control-slider-endpoint-blend-v2/heldout.tsv": "003cbd2c52397e52d75ffe3632769eaf1e41275c6f0ffeb143a2e59036ef2aee",
+    "evidence/qualification/control-slider-endpoint-blend-v2/phase-slider.json.gz": "f45840a6a790ddecbcbb2f875f62eb5e1192ba5c8f6144bd2b88a5116cfcde36",
+    "evidence/qualification/control-slider-endpoint-blend-v2/physical-gpu.json": "7dce1cf16f5d14894cb133e4d5d92c88c1f5268318cfa54387a1f47144893c5b",
+    "native/control-slider-endpoint-blend-v2/verify.py": "dd80796e07d7caf173a2b9a20c96e57a0b841b14f4d87d6618c07901dfce2443"
+  }
+}

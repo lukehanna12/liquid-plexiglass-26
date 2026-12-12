@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const fidelityRead=p=>readFile(new URL(p,root));
+const frontierRead=p=>readFile(new URL(p,root));
+const frontier=JSON.parse(await frontierRead("evidence/control-frontier-successor.json"));
+const frontierChanges=new Map(frontier.changes.map(r=>[r.path,r]));
+const fidelityRead=p=>frontierRead(frontierChanges.get(p)?.baselineSource??p);
 const fidelityUI=JSON.parse(await fidelityRead("evidence/turnkey-fidelity-successor.json"));
 const fidelityChanges=new Map(fidelityUI.changes.map(r=>[r.path,r]));
 const latestRead=p=>fidelityRead(fidelityChanges.get(p)?.baselineSource??p);
@@ -38,6 +41,22 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("native control frontier preserves all preceding reviewed sources",async()=>{
+ assert.equal(frontier.parent,"701c03bb605d25c8dd4c6e88e60c4fd9db8214b3");
+ assert.equal(frontier.previousReview,"evidence/turnkey-fidelity-successor.json");
+ assert.deepEqual([...frontierChanges.keys()].sort(),["rust/native_controls.rs","web/native-controls.mjs"]);
+ assert.equal(frontier.changes.length,frontierChanges.size);
+ for(const r of frontier.changes){
+  const prior=[...fidelityUI.changes,...menu.changes].find(x=>x.path===r.path);
+  assert.equal(r.priorGitBlob,prior.gitBlob);assert.equal(r.baselineSource,prior.reviewedSource);
+  assert.equal(blob(await frontierRead(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await frontierRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await frontierRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));
+  assert.equal(r.classification,"bounded-native");assert.ok(r.scope.length>40);
+  assert.ok((await frontierRead(r.evidence)).length>0);
+ }
+});
 test("mounted native-fidelity successor preserves all previous reviews",async()=>{
  assert.equal(fidelityUI.parent,"6318d62f09230792920f602ca777130517fe20d5");
  assert.equal(fidelityUI.previousReview,"evidence/turnkey-zoom-successor.json");

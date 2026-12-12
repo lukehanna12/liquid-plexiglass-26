@@ -2210,19 +2210,20 @@ fn layout_impl(
                     [x, y + 5. * k, w, 6. * k]
                 }
             });
-            // Bounded resting endpoint interpolation. Eight half-point residuals
-            // are retained; this is not a recovered private coefficient.
+            // Native endpoint fill blends track fraction and resting thumb
+            // centre over the first/last 2%, independent of standard lift phase.
+            // Continuous geometry remains unsnapped; the explicit 2x route
+            // retains its edge rounding. One resting half-point tie is unresolved.
             let value = clamp(p.value);
-            let edge_ramp = 50.75;
+            let resting = p.thumb_progress == [0., 0.] && p.thumb_material == 0.;
+            let blend = 1_f64.min(50. * value).min(50. * (1. - value));
             let mut fill_w = if s.rtl { x + w - cx } else { cx - x };
             if matches!(h, 12. | 14. | 16. | 20.)
                 && w >= rest_w
-                && (standard || (p.thumb_progress == [0., 0.] && p.thumb_material == 0.))
-                && (value < 1. / edge_ramp || value > 1. - 1. / edge_ramp)
+                && (standard || resting)
+                && blend < 1.
             {
-                fill_w = (w - rest_w) * value
-                    + rest_w / 2.
-                        * (clamp(edge_ramp * value) + clamp(1. - edge_ramp * (1. - value)));
+                fill_w = (1. - blend) * w * value + blend * ((w - rest_w) * value + rest_w / 2.);
                 if native_slider.is_some() {
                     fill_w = if s.rtl {
                         w - (2. * (w - fill_w)).round() / 2.

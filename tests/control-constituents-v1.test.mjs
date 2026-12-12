@@ -11,8 +11,8 @@ const trackLayers=r=>r.graph.filter(x=>/^0\/1\/0\/0\/\d+$/.test(x.path)&&x.backg
 const active=r=>r.status.key;
 const alphaWords=a=>a.map(x=>[fword(x.color[3]),x.opacity]);
 const nativeAlphaWords=a=>a.map(x=>[fword(x.background.components[3]),x.opacity]);
-test("resting slider constituents and explicit window activity, with bounded endpoint residuals",()=>{
- let samples=0,exact=0,alphas=0;const residuals=[];
+test("resting slider constituents and explicit window activity, with improved bounded endpoint blend",()=>{
+ let samples=0,exact=0,alphas=0,legacyExact=0;const residuals=[];
  for(const [name,rs] of Object.entries(graphs)){
   if(!name.startsWith("graph")&&!name.startsWith("ramp"))continue;
   for(const r of rs.slice(1,-1)){
@@ -22,6 +22,9 @@ test("resting slider constituents and explicit window activity, with bounded end
    const native=trackLayers(r),width=native[1]?.bounds[0]??0,fw=fill?.rect[2]??0;
    const predicted=r.rtl?w-roundHalf(w-fw):roundHalf(fw);
    samples++;
+   const R={12:16,14:18,16:20,20:24}[h],v=r.value,c=t=>Math.min(1,Math.max(0,t));
+   const legacy=(w-R)*v+R/2*(c(50.75*v)+c(1-50.75*(1-v)));
+   if((r.rtl?w-roundHalf(w-legacy):roundHalf(legacy))===width)legacyExact++;
    if(predicted===width)exact++;
    else {assert.equal(Math.abs(predicted-width),.5);residuals.push([name,r.value,predicted,width]);}
    assert.equal(l.regions.track[3],native[0].bounds[1]);
@@ -30,7 +33,7 @@ test("resting slider constituents and explicit window activity, with bounded end
    if(r.value===1)assert.equal(fill.rect[2],w);
   }
  }
- assert.equal(samples,568);assert.equal(exact,560);assert.equal(residuals.length,8);
+ assert.equal(samples,568);assert.equal(legacyExact,560);assert.equal(exact,568);assert.equal(residuals.length,0);
  assert.ok(alphas>450);
  assert.throws(()=>layout(state("slider"),{rect:[0,0,180,16],windowActive:"inactive"}));
 });

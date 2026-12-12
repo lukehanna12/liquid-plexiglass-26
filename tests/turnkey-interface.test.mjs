@@ -44,7 +44,12 @@ test("the original manifest entrypoints and root declarations are preserved addi
  for(const [name,entry] of Object.entries(before.exports))assert.deepEqual(after.exports[name],entry,name);
  const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;trackGeometry?:boolean;","maxPixels?:number;").replace("invalidate():void;whenIdle():Promise<PresentationPlan|null>;dispose():void}","invalidate():void;dispose():void}").replace("foregroundCoverage?:(x:number,y:number,index:number,sampleX:number,sampleY:number)=>number;","");
  for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
- const native=get("web/native-controls.mjs").split("\n// Host scheduling only:")[0].replace("const sliderLiftReleaseEnd=.4;\n","").replace("t>=sliderLiftReleaseEnd","t>=.4")
+ // Replay the exact mounted predecessor. The additive frontier review
+ // separately checks current bytes and links them to this archived source.
+ const frontier=JSON.parse(get("evidence/control-frontier-successor.json"));
+ const controlReview=frontier.changes.find(r=>r.path==="web/native-controls.mjs");
+ assert.ok(controlReview);
+ const native=get(controlReview.baselineSource).split("\n// Host scheduling only:")[0].replace("const sliderLiftReleaseEnd=.4;\n","").replace("t>=sliderLiftReleaseEnd","t>=.4")
   .replace(",foregroundCoverage}={})","}={})")
   .replace(' if(foregroundCoverage!==undefined&&(layout.kind!=="button"||typeof foregroundCoverage!=="function"))throw TypeError("Button foreground requires a host coverage function");\n',"")
   .replace("+Number(foregroundCoverage!==undefined)","")

@@ -57,3 +57,16 @@ This update records the subsequent bounded results without replacing the origina
 | Toolbar-segmented | Earlier separate toolbar optical and layout route retained | Independent provider, all variants and pressed/foreground masks |
 
 Reports: [Motion v2](CONTROL_MOTION_V2.md), [Feedback v3](CONTROL_FEEDBACK_V3.md), [Segment v4](CONTROL_SEGMENT_MOTION_V4.md), [Menu v5](CONTROL_MENU_V5.md). The new wrapper renderer is explicitly host-notification driven; menu separator color and menu width remain explicit host inputs. Portable render comparisons do not qualify the missing native producers.
+
+## Cumulative successor: endpoint blend v2, provider schedule v2 mutation v3 and active v4
+
+| Constituent | New qualified evidence / default integration | Next dependency |
+|---|---|---|
+| Regular, Clear, Prominent body; glass-toggle and glass-segmented outer wrapper | Shared hidden fixed-graph program selector: first actual glass draw anchors the caller clock, approximately .334 s eligibility, then 2 or 3 actual draws before promotion. 130 traces, 40 prospective holdouts, 763 auxiliary joins, 1,752 paired frame hashes. | Active/display routing, mutation and invalidation reset, cache lifetime, upstream sampled resource words. Do not yet apply this hidden selector to active default optical rendering. |
+| Shared glass wrapper mutation and resource lifecycle | 80 traces / 80 baselines, 40 prospective holdouts, 1,417 auxiliary joins. Size and translation can reset eligibility; mutation draw can write/consume MASK before SDF fallback. Glass-segment translation is a distinct rewrite-without-reset route. | Exact invalidation/cache key and active/display transfer; two dynamic toggle selection pairs retain six nonidentical frames. |
+| Active-window glass provider (owned offscreen target) | 20 traced pairs; frozen clock stays SDF, long-settled dense clock promotes on frame 6 for all five routes. Prominent short-settled fallback and independently varying filter words expose unresolved feedback. 241/400 paired hashes, 136 joins. | Time-stamped feedback/producer operands, display compositor routing; do not generalize hidden selection. |
+| Slider resting and moving fill | Continuous endpoint blend integrated into JS/Rust defaults. 568/568 historical and 1,071/1,072 held-out resting widths, 200/200 active drag and 1,008/1,008 press/release checkpoints; one resting half-point tie retained. | Native rounding/tie, narrow lifted geometry, actual motion clock, edge coverage and storage. |
+| Ordinary slider, toggle, segment, dropdown | No hidden glass fragment in the tested static route, independent paired frame hashes. | Individual constituent native producer (not evidence against active or transient glass). |
+| Toolbar-segmented and dropdown popup | No new constituent qualification in the above static-route clock study. | Separate toolbar/popup provider and pressed/foreground masks, as before. |
+
+Reports: [Endpoint blend v2](CONTROL_SLIDER_ENDPOINT_BLEND_V2.md), [Provider schedule v2](CONTROL_PROVIDER_SCHEDULE_V2.md), [Provider mutation v3](CONTROL_PROVIDER_MUTATION_V3.md), [Active provider v4](CONTROL_PROVIDER_ACTIVE_V4.md). Historical receipts remain unchanged.

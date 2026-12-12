@@ -1,0 +1,30 @@
+{
+  "parent": "701c03bb605d25c8dd4c6e88e60c4fd9db8214b3",
+  "previousReview": "evidence/turnkey-fidelity-successor.json",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "e6b5ada5a9083e4fd3be199a0c08e3d817358452",
+      "priorGitBlob": "5f26f85f5e054040bdb2266dea3b86141103c39d",
+      "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-frontier-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Continuous slider endpoint blend qualified by mounted resting and active held/press-release graph sweeps; unsnapped default standard lift and rest geometry, one unresolved resting half-point tie.",
+      "evidence": "docs/CONTROL_SLIDER_ENDPOINT_BLEND_V2.md",
+      "line": 399,
+      "anchor": "Native endpoint blend:"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "57c0eefa63b56715b90d6e746dacdc0efc59dfc0",
+      "priorGitBlob": "2e625aebaebf714a3ff229fed49a2a11ec983776",
+      "baselineSource": "benchmarks/baselines/control-menu-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-frontier-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Continuous slider endpoint blend qualified by mounted resting and active held/press-release graph sweeps; unsnapped default standard lift and rest geometry, one unresolved resting half-point tie.",
+      "evidence": "docs/CONTROL_SLIDER_ENDPOINT_BLEND_V2.md",
+      "line": 2213,
+      "anchor": "Native endpoint fill blends track fraction"
+    }
+  ]
+}

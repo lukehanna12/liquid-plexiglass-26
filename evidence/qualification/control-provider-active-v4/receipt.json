@@ -1,0 +1,179 @@
+{
+  "auxiliaryJoins": 136,
+  "cases": {
+    "clear-dark-frozen-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": ".SSSSSSSSSSSSSSSSSSS",
+      "traceGraphStable": true
+    },
+    "clear-light-linear-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "clear-light-settled-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "dropdown-light-linear-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": "....................",
+      "traceGraphStable": true
+    },
+    "glass-segment-dark-frozen-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSSSSSSSSSSSSSSS",
+      "traceGraphStable": true
+    },
+    "glass-segment-light-linear-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "glass-segment-light-settled-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": false
+    },
+    "glass-toggle-dark-frozen-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": ".SSSSSSSSSSSSSSSSSSS",
+      "traceGraphStable": true
+    },
+    "glass-toggle-light-linear-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": false
+    },
+    "glass-toggle-light-settled-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "none-light-linear-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": "....................",
+      "traceGraphStable": true
+    },
+    "prominent-dark-frozen-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSSSSSSSSSSSSSSS",
+      "traceGraphStable": true
+    },
+    "prominent-light-linear-trace": {
+      "auxiliaryJoins": 10,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSMSSSSMMMMMMMMM",
+      "traceGraphStable": false
+    },
+    "prominent-light-settled-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "regular-dark-frozen-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSSSSSSSSSSSSSSS",
+      "traceGraphStable": false
+    },
+    "regular-light-linear-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 13,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "regular-light-settled-trace": {
+      "auxiliaryJoins": 14,
+      "baselineGraphStable": false,
+      "pairedBeforeEqual": false,
+      "pairedFrames": 1,
+      "sequence": ".SSSSSMMMMMMMMMMMMMM",
+      "traceGraphStable": true
+    },
+    "segment-light-linear-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": "....................",
+      "traceGraphStable": true
+    },
+    "slider-light-linear-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": "....................",
+      "traceGraphStable": true
+    },
+    "toggle-light-linear-trace": {
+      "auxiliaryJoins": 0,
+      "baselineGraphStable": true,
+      "pairedBeforeEqual": true,
+      "pairedFrames": 20,
+      "sequence": "....................",
+      "traceGraphStable": true
+    }
+  },
+  "exactPairFrames": 241,
+  "frameRecords": 800,
+  "pairedFrames": 400,
+  "runs": 40,
+  "sourceHashes": {
+    "evidence/qualification/control-provider-active-v4/ActiveProviderSweep.Info.plist": "16855316fea79599e4915a7b5711153f0f2d193178d5eb924794f4ed01320060",
+    "evidence/qualification/control-provider-active-v4/ActiveProviderSweep.swift": "5d5b8d452ffd80b1be9d13bed983016e773537d5e5faa325152d6821823e0783",
+    "evidence/qualification/control-provider-active-v4/observations.json.gz": "6b8902283828d146035a96201a491132e1dd2e6810a0b48d3c153a01e846532c",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f",
+    "native/control-offscreen-clock-provider-v1/verify.py": "65b2a687103233557674ebe04fbe1a20c786eab5da581e06a1737413664a4dd4",
+    "native/control-provider-active-v4/verify.py": "181c266d1753114898571125abca523672de88fa507fd192f66db2f3bce085c9"
+  },
+  "traces": 20
+}
