@@ -9,3 +9,5 @@ Default active 36pt toolbar at the three observed widths now executes bounded co
 Raw capture and reproducible public Metal probes retained in ~/Documents/LP26Research/LiftPortal-20261212-v3-fb979a8. Remaining: exact corner arithmetic, fused corner execution, live toolbar selection portal, unrestricted density/derivative and source composition.
 
 Qualification: full npm 636 passed, 0 failed, 7 skipped; affected Rust lanes 58 passed, 0 failed. Physical Apple Metal-3 WebGPU 18 cases, 3,456 compared CPU/GPU channel values, max absolute error 1.7881393432617188e-7, all cold/warm words identical. Native replay raw input verifier passes. No full hosted CI or package publication performed.
+
+Prospective holdout: a wider Dark Aqua RTL toolbar, independent native before/after gates and unchanged generic replay procedure, matches another 624,960/624,960 native channel words. 669 pixels change between gates. Total exact native-to-native replay across two captured toolbar cases: 1,249,920 words. Holdout bytes and source arguments retained under dark-held-holdout in the V3 research directory.
