@@ -3,9 +3,11 @@
 import base64, hashlib, json, struct, sys
 from pathlib import Path
 from collections import Counter
-root=Path(sys.argv[1]).expanduser()
-repo=Path(__file__).resolve().parents[2]
-fixture=json.loads((repo/'evidence/qualification/control-lift-portal-v1/bindings.json').read_text())
+here=Path(__file__).resolve().parent
+root=Path(sys.argv[1]).expanduser() if len(sys.argv)>1 else here
+local_fixture=here/'bindings.json'
+fixture_path=local_fixture if local_fixture.exists() else here.parents[1]/'evidence/qualification/control-lift-portal-v1/bindings.json'
+fixture=json.loads(fixture_path.read_text())
 def case(name):
     d=next((root/name).rglob('result.json')).parent
     return d, json.loads((d/'result.json').read_text())
