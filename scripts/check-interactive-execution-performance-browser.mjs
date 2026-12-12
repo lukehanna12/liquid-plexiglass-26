@@ -10,7 +10,7 @@ try{
  browser=await chromium.launch({channel:"chromium",headless:false});
  const page=await browser.newPage({viewport:{width:800,height:600}});
  await page.goto("http://127.0.0.1:"+server.address().port);
- const result=await page.evaluate(async({sourceSize,iterations,largeSourceOnly,shared,allControls,density})=>{
+ const result=await page.evaluate(async({sourceSize,iterations,largeSourceOnly,shared,allControls,density,transitions})=>{
  const m=await import("/web/index.mjs"),{controlExecution,createControlExecution,createControlSourcePool}=await import("/web/control-execution.mjs"),{createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
  const e=await createControlSolidEvaluator(),adapter=e.adapter;e.dispose();if(adapter.vendor!=="apple"||adapter.isFallbackAdapter)throw Error("not physical Apple GPU");
  const [w,h]=sourceSize;
@@ -59,6 +59,45 @@ try{
  }
  const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)];
  const results=[];
+ if(transitions){
+  const {controlSolidBounds}=await import("/web/control-gpu.mjs");
+  const changed=new Float64Array(values);for(let i=0;i<changed.length;i+=4)changed[i]=1-changed[i];
+  const changedScene=new m.ContinuousScene(w,h,changed,{origin:[-50,-20],step:[200/w,200/h]});
+  for(const kind of ["dropdown","command-menu","glass-toggle","slider","button"]){
+   const command=kind==="command-menu",session=createControlExecution(),cases=[];
+   let state=command?m.nativeCommandMenuState({scheme:"dark",count:3}):m.nativeControlState(kind,{scheme:"dark",count:3,value:.5});
+   const r=[0,0,kind==="slider"?240:kind==="glass-toggle"?54:90,kind==="slider"?16:24];
+   if(kind==="dropdown"||command){
+    state=command?m.advanceNativeCommandMenu(state,"open",0):m.advanceNativeControl(state,"open",0);
+    for(const [i,index] of [0,1,2,1,0,2,1].entries()){
+     state=command?m.advanceNativeCommandMenu(state,"move",i/100,{index}):m.advanceNativeControl(state,"move",i/100,{index});
+     cases.push({state,time:i/100,scene:i===5?changedScene:scene,label:i===5?"changed-source":i===6?"restored-source":i<3?"new-highlight":"revisited-highlight"});
+    }
+   }else{
+    state=m.advanceNativeControl(state,"down",0,kind==="slider"?{position:.5,thumb:true}:{inside:true});
+    for(const [i,time] of [.05,.075,.1,.125,.15,.175,.2].entries())cases.push({state,time,scene:i===5?changedScene:scene,label:i===5?"changed-source":i===6?"restored-source":"changing-pose"});
+   }
+   const frame=async(c,session)=>{
+    const l=command?m.nativeCommandMenuLayout(c.state,{rect:r,menuWidth:90,time:c.time}):m.nativeControlLayout(c.state,{rect:r,menuWidth:90,time:c.time,windowActive:true});
+    const bounds=[r,l.regions.popup,l.regions.thumb,...l.solid.map(x=>x.id==="menu-highlight"&&l.regions.menuClip?l.regions.menuClip:controlSolidBounds(x)),...l.glass.map(x=>x.rect),l.backdrop?.rect].filter(Boolean);
+    const left=Math.floor(Math.min(...bounds.map(x=>x[0]))*density)/density,top=Math.floor(Math.min(...bounds.map(x=>x[1]))*density)/density;
+    const right=Math.ceil(Math.max(...bounds.map(x=>x[0]+x[2]))*density)/density,bottom=Math.ceil(Math.max(...bounds.map(x=>x[1]+x[3]))*density)/density;
+    const viewport={width:Math.round((right-left)*density),height:Math.round((bottom-top)*density),origin:[left,top],density,samples:2};
+    const f=()=>m.renderNativeControlFrame(l,c.scene,viewport,{backend:"gpu",...(session?{[controlExecution]:session}:{})});
+    const t=performance.now(),rgba=await(session?session.frame(f):f());
+    return {ms:performance.now()-t,words:new Uint32Array(rgba.buffer)};
+   };
+   try{
+    await frame(cases[0],session);
+    for(const [i,c] of cases.entries()){
+     const a=await frame(c,null),b=await frame(c,session);
+     if(a.words.length!==b.words.length||a.words.some((v,j)=>v!==b.words[j]))throw Error("Transition parity "+kind+" "+i);
+     results.push({kind,density,step:i,label:c.label,words:a.words.length,candidateMS:b.ms});
+    }
+   }finally{session.dispose();}
+  }
+  return {adapter,sourceSize,results};
+ }
  if(allControls){
   const {controlSolidBounds}=await import("/web/control-gpu.mjs");
   const cases=[["button",90,24,"pressed"],["slider",240,16,"rest"],["slider",240,16,"pressed"],["segmented",120,24,"pressed"],["glass-segmented",120,24,"pressed"],["toolbar-segmented",120,36,"pressed"],["toggle",54,24,"pressed"],["glass-toggle",54,24,"pressed"],["dropdown",90,24,"rest"],["dropdown",90,24,"open"],["command-menu",90,24,"rest"],["command-menu",90,24,"open"]];
@@ -103,6 +142,6 @@ try{
  }finally{exec.dispose();}
  }
  return {adapter,sourceSize,results};
- },{sourceSize:[Number(process.env.LP_BENCH_WIDTH??2),Number(process.env.LP_BENCH_HEIGHT??2)],iterations:Number(process.env.LP_BENCH_ITERATIONS??7),largeSourceOnly:process.env.LP_BENCH_SOURCE_ONLY??false,shared:process.env.LP_BENCH_SHARED==="1",allControls:process.env.LP_BENCH_ALL==="1",density:Number(process.env.LP_BENCH_DENSITY??1)});
+ },{sourceSize:[Number(process.env.LP_BENCH_WIDTH??2),Number(process.env.LP_BENCH_HEIGHT??2)],iterations:Number(process.env.LP_BENCH_ITERATIONS??7),largeSourceOnly:process.env.LP_BENCH_SOURCE_ONLY??false,shared:process.env.LP_BENCH_SHARED==="1",allControls:process.env.LP_BENCH_ALL==="1",density:Number(process.env.LP_BENCH_DENSITY??1),transitions:process.env.LP_BENCH_TRANSITIONS==="1"});
  console.log(JSON.stringify(result));
 }finally{await browser?.close();server.close();}

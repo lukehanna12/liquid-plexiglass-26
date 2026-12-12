@@ -1,6 +1,8 @@
 import {mode4Field} from "./native-field.mjs";
-// Internal serial mounted-control resource lifetime. No rendered sample cache.
+// Internal serial mounted-control resource lifetime. Exact same-input stage reuse only.
 export const controlExecution=Symbol("mounted control execution");
+export const controlResourceCheck=Symbol("mounted evaluator health check");
+export const controlAirMemo=Symbol("generated immutable optical stage");
 export const controlAirRows=Symbol("mounted AIR packed point rows");
 export const controlAirForegroundRows=Symbol("mounted AIR packed foreground rows");
 export const controlAirPaintRows=Symbol("mounted AIR and appearance rows");
@@ -102,13 +104,52 @@ export function createControlSourcePool(){
   }
  });
 }
+// Exact, type-tagged operands: preserve signed zeros, undefined, and
+// object field identity. Reject accessors, exotic objects, nonfinite
+// operands and oversized keys instead of guessing their equivalence.
+export function controlExactKey(value){
+ let nodes=0;
+ const visit=(v,depth)=>{
+  if(++nodes>4096||depth>12)throw Error("Memo key budget");
+  if(v===null)return ["null"];
+  if(v===undefined)return ["undefined"];
+  if(typeof v==="number"){if(!Number.isFinite(v))throw Error("Nonfinite key");return ["number",Object.is(v,-0)?"-0":String(v)];}
+  if(typeof v==="string"||typeof v==="boolean")return [typeof v,v];
+  if(typeof v!=="object")throw Error("Unsupported key");
+  if(Array.isArray(v))return ["array",v.map(x=>visit(x,depth+1))];
+  if(Object.getPrototypeOf(v)!==Object.prototype&&Object.getPrototypeOf(v)!==null)throw Error("Nonplain key");
+  return ["object",Object.keys(v).sort().map(k=>{
+   const d=Object.getOwnPropertyDescriptor(v,k);if(!d||!("value" in d))throw Error("Accessor key");
+   return [k,visit(d.value,depth+1)];
+  })];
+ };
+ try{return JSON.stringify(visit(value,0));}catch{return null;}
+}
+// Match contiguous lattice coordinates by their actual binary64 values.
+// The view can grow or move, but reused samples are never interpolated,
+// rebased or rescaled. A rounding difference breaks the matching run.
+export function controlExactAxisOverlap(oldOrigin,oldCount,newOrigin,newCount,rate){
+ let i=0,j=0,best=[0,0,0],run=0,startI=0,startJ=0;
+ while(i<oldCount&&j<newCount){
+  const a=oldOrigin+(i+.5)/rate,b=newOrigin+(j+.5)/rate;
+  if(Object.is(a,b)){
+   if(!run){startI=i;startJ=j;}run++;
+   if(run>best[2])best=[startI,startJ,run];
+   i++;j++;
+  }else{
+   run=0;if(a<b)i++;else if(b<a)j++;else{i++;j++;}
+  }
+ }
+ return best;
+}
 export function createControlExecution(pool=null){
- const slots=new Map();let busy=false,closed=false,generation=0;
+ const slots=new Map(),memo=[];let busy=false,closed=false,generation=0,memoBytes=0;
+ const clearMemo=()=>{memo.length=0;memoBytes=0;};
  const release=(slot,failed=false)=>{
   if(slot.lease){if(failed)slot.lease.invalidate();slot.lease.release();}
   else if(slot.pending)void slot.pending.then(v=>v.dispose(),()=>{});else slot.value?.dispose();
  };
- const clear=(failed=false)=>{for(const slot of slots.values())release(slot,failed);slots.clear();};
+ const clear=(failed=false)=>{clearMemo();for(const slot of slots.values())release(slot,failed);slots.clear();};
  return Object.freeze({
   async frame(render){
    if(closed||busy)throw Error("Control execution unavailable");
@@ -117,11 +158,75 @@ export function createControlExecution(pool=null){
    catch(error){clear(true);throw error;}
    finally{busy=false;if(closed)clear();}
   },
+  lookupPlane(resource,kind,key,bytes){
+   if(!busy)throw Error("Control execution requires an active frame");
+   if(key===null||!resource||typeof resource[controlResourceCheck]!=="function")return null;
+   resource[controlResourceCheck]();
+   const i=memo.findIndex(x=>x.resource===resource&&x.kind===kind&&x.key===key&&x.bytes===bytes);
+   if(i<0)return null;
+   const entry=memo.splice(i,1)[0];memo.push(entry);return entry.plane.slice();
+  },
+  rememberPlane(resource,kind,key,plane){
+   if(!busy)throw Error("Control execution requires an active frame");
+   if(closed||key===null||!resource||typeof resource[controlResourceCheck]!=="function"||!(plane instanceof Float32Array)||plane.byteLength<=0||plane.byteLength>8*1024*1024)return;
+   resource[controlResourceCheck]();
+   memo.push({resource,kind,key,bytes:plane.byteLength,plane:plane.slice()});memoBytes+=plane.byteLength;
+   while(memo.length>32||memoBytes>8*1024*1024)memoBytes-=memo.shift().bytes;
+  },
+  async memoPlane(resource,kind,key,bytes,create){
+   if(!busy)throw Error("Control execution requires an active frame");
+   // Never reuse across an evaluator retirement, a changed source or
+   // a changed sample lattice. A healthy live resource is mandatory.
+   if(key===null||!resource||typeof resource[controlResourceCheck]!=="function"||!Number.isSafeInteger(bytes)||bytes<=0||bytes>8*1024*1024)return create();
+   resource[controlResourceCheck]();
+   const i=memo.findIndex(x=>x.resource===resource&&x.kind===kind&&x.key===key&&x.bytes===bytes);
+   if(i>=0){const entry=memo.splice(i,1)[0];memo.push(entry);return entry.plane.slice();}
+   const plane=await create();resource[controlResourceCheck]();
+   if(!(plane instanceof Float32Array)||plane.byteLength!==bytes)throw Error("Invalid exact stage result");
+   // The renderer mutates its returned plane; only an independent copy
+   // is retained. Store no animation approximation or rescaled raster.
+   if(!closed){
+    memo.push({resource,kind,key,bytes,plane:plane.slice()});memoBytes+=bytes;
+    while(memo.length>32||memoBytes>8*1024*1024)memoBytes-=memo.shift().bytes;
+   }
+   return plane;
+  },
+  async memoOpticalPlane(resource,key,view,out,create){
+   if(!busy)throw Error("Control execution requires an active frame");
+   const bytes=out.byteLength;
+   if(key===null||!resource||typeof resource[controlResourceCheck]!=="function"||bytes<=0||bytes>8*1024*1024)return create(null);
+   resource[controlResourceCheck]();
+   let best=null,area=0;
+   for(const entry of memo){
+    if(entry.resource!==resource||entry.kind!=="normalized-optics-grid"||entry.key!==key||!Object.is(entry.view.rate,view.rate))continue;
+    const old=entry.view,x=controlExactAxisOverlap(old.origin[0],old.width,view.origin[0],view.width,view.rate),y=controlExactAxisOverlap(old.origin[1],old.height,view.origin[1],view.height,view.rate);
+    const size=x[2]*y[2];if(size>area){best={entry,x,y};area=size;}
+    if(size===view.width*view.height)break;
+   }
+   let overlap=null;
+   if(best){
+    const {entry,x,y}=best;
+    for(let j=0;j<y[2];j++){
+     const src=((y[0]+j)*entry.view.width+x[0])*4,dst=((y[1]+j)*view.width+x[1])*4;
+     out.set(entry.plane.subarray(src,src+x[2]*4),dst);
+    }
+    overlap=[x[1],y[1],x[1]+x[2],y[1]+y[2]];
+    const i=memo.indexOf(entry);memo.splice(i,1);memo.push(entry);
+    if(area===view.width*view.height){resource[controlResourceCheck]();return out;}
+   }
+   const plane=await create(overlap);resource[controlResourceCheck]();
+   if(plane!==out||plane.byteLength!==bytes)throw Error("Invalid exact optical stage");
+   if(!closed){
+    memo.push({resource,kind:"normalized-optics-grid",key,bytes,view:{width:view.width,height:view.height,origin:[...view.origin],rate:view.rate},plane:plane.slice()});memoBytes+=bytes;
+    while(memo.length>32||memoBytes>8*1024*1024)memoBytes-=memo.shift().bytes;
+   }
+   return plane;
+  },
   async get(kind,key,create){
    if(!busy)throw Error("Control execution requires an active frame");
    const old=slots.get(kind);
    if(old&&old.key===key&&(!old.lease||old.lease.valid||old.generation===generation)){old.generation=generation;return old.pending??old.value;}
-   if(old){if(old.pending)throw Error("Concurrent source change");slots.delete(kind);release(old);}
+   if(old){if(old.pending)throw Error("Concurrent source change");slots.delete(kind);clearMemo();release(old);}
    const lease=pool&&["air","solid","appearance"].includes(kind)?pool.acquire(key,create,kind):null;
    const slot={key,pending:null,value:null,lease,generation};slots.set(kind,slot);
    slot.pending=lease?lease.promise:Promise.resolve().then(create).then(value=>wrapEvaluator(kind,value));
@@ -155,7 +260,7 @@ function scalarMode4Distance(hx,hy,nx,ny,k){
  const normalized=Math.abs(nx)<1e100&&Math.abs(ny)<1e100?rounded-1:(rounded+(Math.hypot(maxValue(0,nx*K-L),maxValue(0,ny*K-L))*M+N-rounded)*0)-1;
  return minValue(maxValue(hx,hy),0)+normalized*k;
 }
-function scalarMode4Normal(x,y,width,height,hx,hy){
+function scalarMode4Normal(x,y,width,height,hx,hy,out=null,offset=0){
  const px=Math.max(0,hx),py=Math.max(0,hy);
  // On a single-axis normal the canonical normalization is exactly +/-1.
  // Its zero lane is negative only if BOTH original coordinates are
@@ -164,7 +269,9 @@ function scalarMode4Normal(x,y,width,height,hx,hy){
  if((px===0||py===0)&&Math.abs(x)<=1e6&&Math.abs(y)<=1e6&&width>=1e-6&&width<=1e6&&height>=1e-6&&height<=1e6&&(x>=0||x<=-1e-100)&&(y>=0||y<=-1e-100)){
   const zero=x<0&&y<0?-0:0;
   const horizontal=px>0||py===0&&hx>hy;
-  return horizontal?[x>=0?1:-1,zero]:[zero,y>=0?1:-1];
+  const a=horizontal?(x>=0?1:-1):zero,b=horizontal?zero:(y>=0?1:-1);
+  if(out){out[offset]=a;out[offset+1]=b;return true;}
+  return [a,b];
  }
  const len=px===0?py:py===0?px:Math.hypot(px,py);
  const nx0=(len>0?px/len:hx>hy?1:0)*(x>=0?1:-1),ny0=(len>0?py/len:hx>hy?0:1)*(y>=0?1:-1);
@@ -174,7 +281,10 @@ function scalarMode4Normal(x,y,width,height,hx,hy){
   mx=mix(nx0,rx,0);my=mix(ny0,ry,0);
  }
  const l=Math.hypot(mx,my);
- return l===0?null:[(1*mx+0*my)/l,(0*mx+1*my)/l];
+ if(l===0)return null;
+ const a=(1*mx+0*my)/l,b=(0*mx+1*my)/l;
+ if(out){out[offset]=a;out[offset+1]=b;return true;}
+ return [a,b];
 }
 function mode4OpticalField(x,y,width,height,radius,distanceOnly=false){
  const hw=width/2,hh=height/2;
@@ -200,19 +310,23 @@ export function controlOpticalDistance(surface,x,y,fallback){
  return fallback(surface,x,y).distance;
 }
 
-// Conservative lower bound for the canonical default mode-4 distance.
-// In Bernstein form the rational polynomial on [0,1] has coefficients
-// < .6; consequently its denominator exceeds .4. With max(q)>0,
-// inner=0 and rad >= (max(q)+k)/k, hence d >= max(q)-1.5*k.
-// The extra .5*k and one logical unit are strict margins for binary64
-// rounding in the admitted bounded domain. Other geometry stays canonical.
+// Tighter conservative support bound for canonical default mode-4.
+// On eighths of [0,1], Bernstein upper bounds of P are respectively
+// .377,.405,.404,.381,.329,.268,.210,.162; lower bounds of
+// 1/(sqrt(1+u*u)*(1+sqrt(1+u*u))) are
+// .494,.477,.452,.422,.389,.355,.323,.292.
+// Thus 1/(1-u*u*P)-1 <= sqrt(1+u*u)-1. For q=max(qx,qy)>0,
+// big=(q+k)/k >=1, rad=big*sqrt(1+u*u), inner=0, and d>=q
+// in real arithmetic. The one-unit margin dominates accumulated
+// binary64 error in this bounded domain (coordinates and extent <=1e6,
+// radius >=1e-6, denominator >.595). Unadmitted geometry stays canonical.
 export function controlOpticalOutside(surface,x,y,threshold=0){
  const [left,top,w,h]=surface.rect,g=surface.geometry,r=g.radius;
  if(surface.path||g.renderMode===6||g.nativeMode!==4||!(r>=1e-6&&r<=1e6)||!(w>=1e-6&&w<=1e6&&h>=1e-6&&h<=1e6)||!(threshold>=0&&threshold<=1e6))return false;
  const px=x-left-w/2,py=y-top-h/2;
  if(!(Math.abs(px)<=1e6&&Math.abs(py)<=1e6))return false;
  const q=Math.max(Math.abs(px)-w/2,Math.abs(py)-h/2);
- return q>2*(r*K)+threshold+1;
+ return q>threshold+1;
 }
 
 
@@ -223,7 +337,7 @@ export function controlOpticalOutside(surface,x,y,threshold=0){
 export function controlOpticalGrid(surface,view,threshold=0,shift=[0,0]){
  const [left,top,w,h]=surface.rect,g=surface.geometry,r=g.radius;
  if(surface.path||g.renderMode===6||g.nativeMode!==4||!(r>=1e-6&&r<=1e6)||!(w>=1e-6&&w<=1e6&&h>=1e-6&&h<=1e6)||!(threshold>=0&&threshold<=1e6))return null;
- const extent=[w,h],origin=[left,top],count=[view.width,view.height],margin=2*(r*K)+threshold+1;
+ const extent=[w,h],origin=[left,top],count=[view.width,view.height],margin=threshold+1;
  const ranges=[];
  for(let axis=0;axis<2;axis++){
   const coordinate=i=>view.origin[axis]+(i+.5)/view.rate+shift[axis]-origin[axis]-extent[axis]/2;
@@ -256,8 +370,19 @@ export function prepareControlOpticalAxes(surface,xs,ys,fallback){
  };
  const ax=axis(xs,left,w),ay=axis(ys,top,h);if(!ax||!ay)return null;
  const distance=(i,j)=>scalarMode4Distance(ax[i*3+1],ay[j*3+1],ax[i*3+2],ay[j*3+2],k);
+ const writeNormal=(i,j,out,offset)=>{
+  const ok=scalarMode4Normal(ax[i*3],ay[j*3],w,h,ax[i*3+1],ay[j*3+1],out,offset);
+  if(!ok){const f=fallback(surface,xs[i],ys[j]),normal=f.opticalNormal??f.gradient??[0,0];out[offset]=normal[0];out[offset+1]=normal[1];}
+ };
  return {
-  distance,
+  distance,writeNormal,
+  write(i,j,out,offset){
+   const d=distance(i,j);
+   if(!Number.isFinite(d)){
+    const f=fallback(surface,xs[i],ys[j]),normal=f.opticalNormal??f.gradient??[0,0];out[offset]=normal[0];out[offset+1]=normal[1];return f.distance;
+   }
+   writeNormal(i,j,out,offset);return d;
+  },
   field(i,j){
    const d=distance(i,j),normal=scalarMode4Normal(ax[i*3],ay[j*3],w,h,ax[i*3+1],ay[j*3+1]);
    if(!normal||!Number.isFinite(d))return fallback(surface,xs[i],ys[j]);

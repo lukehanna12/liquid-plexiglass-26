@@ -169,3 +169,90 @@ test("mounted resource pool isolates kinds and retains each resource until its f
  });
  b.dispose();await Promise.resolve();assert.deepEqual(disposed.sort(),["air","appearance","solid"]);
 });
+test("exact memo keys distinguish signed zero, null, undefined and changed operands",async()=>{
+ const {controlExactKey}=await import("../web/control-execution.mjs");
+ assert.notEqual(controlExactKey([-0]),controlExactKey([0]));
+ assert.notEqual(controlExactKey([undefined]),controlExactKey([null]));
+ assert.equal(controlExactKey({b:[1,-0],a:true}),controlExactKey({a:true,b:[1,-0]}));
+ assert.notEqual(controlExactKey({x:1}),controlExactKey({x:1.0000000000000002}));
+ assert.equal(controlExactKey([Infinity]),null);
+ assert.equal(controlExactKey({get x(){throw Error("must not invoke");}}),null);
+});
+test("stage memo owns copies, checks resource health, and retires results after source replacement",async()=>{
+ const {controlResourceCheck,controlExactKey}=await import("../web/control-execution.mjs");
+ const s=createControlExecution(),a={},b={};let calls=0,healthy=true;
+ const factory=async()=>({dispose(){},[controlResourceCheck](){if(!healthy)throw Error("resource lost");}});
+ const key=controlExactKey([1,-0,2]);
+ const run=source=>s.frame(async()=>{
+  const resource=await s.get("air",source,factory);
+  return s.memoPlane(resource,"test",key,16,async()=>{calls++;return Float32Array.of(1,-0,3,4);});
+ });
+ const first=await run(a);first[0]=99;
+ const next=await run(a);assert.deepEqual(next,Float32Array.of(1,-0,3,4));assert.equal(calls,1);
+ await run(b);assert.equal(calls,2);
+ healthy=false;await assert.rejects(run(b),/resource lost/);healthy=true;
+ await run(b);assert.equal(calls,3);
+ s.dispose();
+});
+test("optical overlap reuses only bit-identical coordinates and recomputes missing samples",async()=>{
+ const {controlResourceCheck,controlExactAxisOverlap}=await import("../web/control-execution.mjs");
+ assert.deepEqual(controlExactAxisOverlap(-2,5,-1,6,2),[2,0,3]);
+ assert.deepEqual(controlExactAxisOverlap(0,5,.25,5,1),[0,0,0]);
+ for(const rate of [1,1.25,2,3,7])for(const origin of [-13.125,-0,0,100.00000000000001])for(const delta of [-5,-1,0,1,5]){
+  const a=origin,b=origin+delta/rate,[i,j,count]=controlExactAxisOverlap(a,33,b,37,rate);
+  for(let k=0;k<count;k++)assert.ok(Object.is(a+(i+k+.5)/rate,b+(j+k+.5)/rate));
+ }
+ const s=createControlExecution(),resource={dispose(){},[controlResourceCheck](){}},source={};let computed=0;
+ const render=view=>s.frame(async()=>{
+  await s.get("air",source,async()=>resource);
+  const out=new Float32Array(view.width*view.height*4);
+  const canonical=(x,y)=>[view.origin[0]+(x+.5)/view.rate,view.origin[1]+(y+.5)/view.rate,-0,1];
+  const result=await s.memoOpticalPlane(resource,"optics",view,out,async overlap=>{
+   for(let y=0;y<view.height;y++)for(let x=0;x<view.width;x++){
+    if(overlap&&x>=overlap[0]&&x<overlap[2]&&y>=overlap[1]&&y<overlap[3])continue;
+    out.set(canonical(x,y),(y*view.width+x)*4);computed++;
+   }
+   return out;
+  });
+  const expected=new Float32Array(out.length);
+  for(let y=0;y<view.height;y++)for(let x=0;x<view.width;x++)expected.set(canonical(x,y),(y*view.width+x)*4);
+  assert.deepEqual(result,expected);return result;
+ });
+ await render({width:5,height:5,origin:[0,0],rate:2});assert.equal(computed,25);
+ await render({width:5,height:5,origin:[.5,0],rate:2});assert.equal(computed,30);
+ await render({width:4,height:4,origin:[.5,.5],rate:2});assert.equal(computed,30);
+ await render({width:5,height:5,origin:[.625,0],rate:2});assert.equal(computed,55);
+ s.dispose();
+});
+test("direct packed geometry writes retain Float32 and binary64 values across axes and corners",async()=>{
+ const {prepareControlOpticalAxes}=await import("../web/control-execution.mjs");
+ const {mode4Field}=await import("../web/native-field.mjs");
+ for(const [w,h,r] of [[90,24,12],[25.5,20.4,10.2],[.001,1e6,.0005]]){
+  const surface={rect:[0,0,w,h],geometry:{nativeMode:4,radius:r}},xs=Float64Array.from({length:91},(_,i)=>(i-21)*w/49),ys=Float64Array.from({length:83},(_,i)=>(i-19)*h/43);
+  const axes=prepareControlOpticalAxes(surface,xs,ys,()=>{throw Error("Unexpected fallback");}),row=new Float32Array(2);
+  assert.ok(axes);
+  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){
+   const a=mode4Field(xs[i]-w/2,ys[j]-h/2,w,h,r),d=axes.write(i,j,row,0);
+   assert.equal(d,a.distance);assert.deepEqual(row,Float32Array.from(a.opticalNormal));
+  }
+ }
+});
+test("tight mode-4 support has an exact rational Bernstein certificate",()=>{
+ const choose=(n,k)=>{let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);return x;};
+ const scale=33554432n;
+ const p=[9010405n,10637007n*4n,-238631n*512n,13237265n*8n,-485519n*64n];
+ const upper=[377,405,404,381,329,268,210,162],lower=[494,477,452,422,389,355,323,292];
+ const sqrtUpper=[1007783,1030777,1068001,1118034,1179248,1250000,1328769,1414214];
+ for(let i=0;i<8;i++){
+  const q=Array.from({length:5},(_,k)=>p.reduce((sum,a,j)=>j<k?sum:sum+a*choose(j,k)*BigInt(i)**BigInt(j-k)*8n**BigInt(4-j),0n));
+  const den=scale*8n**4n*12n;
+  for(let j=0;j<5;j++){
+   let b=0n;for(let k=0;k<=j;k++)b+=q[k]*choose(j,k)*(12n/choose(4,k));
+   assert.ok(b*1000n<BigInt(upper[i])*den);
+  }
+  const t=BigInt(sqrtUpper[i]),s=1000000n;
+  assert.ok(t*t*64n>=s*s*(64n+BigInt(i+1)**2n));
+  assert.ok(BigInt(lower[i])*t*(s+t)<1000n*s*s);
+  assert.ok(upper[i]<lower[i]);
+ }
+});

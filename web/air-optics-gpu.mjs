@@ -1,4 +1,4 @@
-import {controlAirRows,controlAirDiscardScale,controlAirPaintRows,controlAirForegroundRows} from "./control-execution.mjs";
+import {controlAirRows,controlAirDiscardScale,controlAirPaintRows,controlAirForegroundRows,controlResourceCheck} from "./control-execution.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
@@ -336,7 +336,7 @@ fn paintScatter(@builtin(global_invocation_id) id:vec3<u32>){
    }
    return dispatchPacked(packed,count,await executor("normalizedForeground"),true);
   }
-  return Object.freeze({[controlAirForegroundRows]:evaluateForegroundRows,[controlAirRows]:evaluateControlRows,...(reuse&&compactLayout?{[controlAirPaintRows]:evaluatePaintRows}:{}),[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+  return Object.freeze({[controlResourceCheck]:check,[controlAirForegroundRows]:evaluateForegroundRows,[controlAirRows]:evaluateControlRows,...(reuse&&compactLayout?{[controlAirPaintRows]:evaluatePaintRows}:{}),[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");

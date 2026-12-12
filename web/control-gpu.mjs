@@ -1,3 +1,4 @@
+import {controlResourceCheck} from "./control-execution.mjs";
 import {appearanceQueryLanes} from "./native-appearance.mjs";
 // Continuous rounded-rectangle control layers, final-sample GPU evaluation.
 import {shellSolidSample} from "./shell-layout.mjs";
@@ -135,6 +136,19 @@ struct Output{rgba:vec4<f32>,flags:vec4<f32>}
 @group(0) @binding(6) var<storage,read_write> fault:atomic<u32>;
 @group(0) @binding(7) var<storage,read> ambiguous:array<u32>;
 fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38));}
+@group(0) @binding(8) var<storage,read> snapshots:array<vec4<u32>>;
+@group(0) @binding(9) var<storage,read> stageFaults:array<u32>;
+@group(0) @binding(10) var<storage,read_write> selected:array<vec4<u32>>;
+@group(0) @binding(11) var<storage,read_write> completedStages:array<u32>;
+@compute @workgroup_size(64)
+fn selectPrefix(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;let n=arrayLength(&selected);if(i>=n){return;}
+ var completed=arrayLength(&stageFaults);
+ for(var j=0u;j<completed;j++){if(stageFaults[j]!=0u){completed=j;break;}}
+ if(i==0u){completedStages[0]=completed;}
+ if(completed==0u){selected[i]=vec4<u32>(0u);}
+ else{selected[i]=snapshots[(completed-1u)*n+i];}
+}
 @compute @workgroup_size(64) fn pack(@builtin(global_invocation_id) id:vec3<u32>){
  let i=id.x;if(i>=arrayLength(&src)){return;}
  var q=queryTemplate;var c=src[i];
@@ -157,16 +171,16 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
     if(errors.length)throw Error(errors.map(x=>x.message).join("; "));
    }
    const make=(module,entryPoint)=>device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});
-   const [app,pack,scatter,verify]=await Promise.all([make(appearance,"main"),make(bridge,"pack"),make(bridge,"scatter"),make(bridge,"verify")]);
-   return {app,pack,scatter,verify};
+   const [app,pack,scatter,verify,selectPrefix]=await Promise.all([make(appearance,"main"),make(bridge,"pack"),make(bridge,"scatter"),make(bridge,"verify"),make(bridge,"selectPrefix")]);
+   return {app,pack,scatter,verify,selectPrefix};
   })();
-  async function evaluateChain(layers,matrices,plane,view){
+  async function evaluateChain(layers,matrices,plane,view,{snapshotStage=0}={}){
    check();
    const {width,height,origin,rate}=view,n=width*height,size=plane.byteLength,groups=Math.ceil(n/64);
-   if(!reuse||!layers.length||layers.length>32||n*160*2+size*(layers.length+4)>16*1024*1024)return null;
+   if(!reuse||!layers.length||layers.length>32||!Number.isInteger(snapshotStage)||snapshotStage<0||snapshotStage>layers.length||n*160*2+size*(layers.length+4+Number(!!snapshotStage))>16*1024*1024)return null;
    const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
-   if(n*160>limit||groups>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)return null;
-   const {app,pack,scatter,verify}=await chainPipelines();check();
+   if(n*160>limit||size*layers.length>limit||groups>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)return null;
+   const {app,pack,scatter,verify,selectPrefix}=await chainPipelines();check();
    const owned=[];let reusable=false;
    const alloc=(size,usage,data)=>{
     if(data)usage|=GPUBufferUsage.COPY_DST;
@@ -180,7 +194,10 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
    try{
     let src=alloc(size,storage|copySrc,plane),dst=alloc(size,storage|copySrc);
     const q=alloc(n*160,storage),r=alloc(n*32,storage),flags=alloc(n*4,storage);
-    const snapshots=layers.length*size,read=alloc(snapshots+4*layers.length,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+    const snapshots=alloc(layers.length*size,storage|GPUBufferUsage.COPY_DST|copySrc);
+    const faults=alloc(layers.length*4,storage|GPUBufferUsage.COPY_DST);
+    const selected=alloc(size,storage|copySrc),completedBuffer=alloc(4,storage|copySrc);
+    const read=alloc(size+4+(snapshotStage?size:0),GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
     const enc=device.createCommandEncoder();
     const dispatch=(pipe,entries,x,y=1)=>{
      const bind=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:entries.map(([binding,buffer])=>({binding,resource:{buffer}}))});
@@ -192,7 +209,7 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
       // Coverage remains exact host binary64, including the original
       // zero-alpha skip and rounded shape classification.
       const mask=controlMatrixCoverage(l,view);
-      if(!mask.some(Boolean)){enc.copyBufferToBuffer(src,0,read,j*size,size);enc.copyBufferToBuffer(fault,0,read,snapshots+j*4,4);continue;}
+      if(!mask.some(Boolean)){enc.copyBufferToBuffer(src,0,snapshots,j*size,size);enc.copyBufferToBuffer(fault,0,faults,j*4,4);continue;}
       const template=Float32Array.from(appearanceQueryLanes({kind:"vibrant",sourceAlpha:l.opacity,sampled:[0,0,0,0],destination:[0,0,0,0],matrix:m.matrix,clampLimit:m.clampLimit}));
       const mb=alloc(n*4,storage,mask),tb=alloc(160,storage,template);
       dispatch(pack,[[0,src],[1,mb],[2,tb],[3,q],[6,fault]],groups);
@@ -207,16 +224,19 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
       dispatch(verify,[[0,dst],[6,fault],[7,flags]],groups);
      }
      [src,dst]=[dst,src];
-     enc.copyBufferToBuffer(src,0,read,j*size,size);enc.copyBufferToBuffer(fault,0,read,snapshots+j*4,4);
+     enc.copyBufferToBuffer(src,0,snapshots,j*size,size);enc.copyBufferToBuffer(fault,0,faults,j*4,4);
     }
+    dispatch(selectPrefix,[[8,snapshots],[9,faults],[10,selected],[11,completedBuffer]],groups);
+    enc.copyBufferToBuffer(selected,0,read,0,size);enc.copyBufferToBuffer(completedBuffer,0,read,size,4);
+    if(snapshotStage)enc.copyBufferToBuffer(snapshots,(snapshotStage-1)*size,read,size+4,size);
     await submit([enc.finish()]);
     await read.mapAsync(GPUMapMode.READ);
-    try{check();const mapped=read.getMappedRange(),faults=new Uint32Array(mapped,snapshots,layers.length);
-     const first=faults.findIndex(v=>v!==0);
-     if(first===0){reusable=true;return null;}
-     const completed=first<0?layers.length:first;
-     const out=new Float32Array(mapped,(completed-1)*size,size/4).slice();if(!out.every(Number.isFinite))return null;
-     reusable=true;return {plane:out,completed};
+    try{check();const mapped=read.getMappedRange(),completed=new Uint32Array(mapped,size,1)[0];
+     if(completed>layers.length)throw Error("Invalid GPU stage prefix");
+     if(completed===0){reusable=true;return null;}
+     const out=new Float32Array(mapped,0,size/4).slice();if(!out.every(Number.isFinite))return null;
+     const prefix=snapshotStage&&completed>=snapshotStage?new Float32Array(mapped,size+4,size/4).slice():null;
+     reusable=true;return {plane:out,completed,prefix};
     }finally{read.unmap();}
    }finally{
     for(const entry of owned){
@@ -227,7 +247,7 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
     while(chainIdle.length>96||bytes>24*1024*1024){const x=chainIdle.shift();bytes-=x.size;x.buffer.destroy();}
    }
   }
-  return Object.freeze({evaluateChain,dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+  return Object.freeze({[controlResourceCheck]:check,evaluateChain,dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    async evaluate(layers,plane,view,{strictGrouped=false}={}){
     check();const {width,height,origin,rate}=view,size=plane.byteLength;
     if(!layers.length)return plane;
