@@ -1,0 +1,36 @@
+{
+  "scope": "Exact native generic replay of captured active toolbar draws with native destination. Portable corner field and fused arithmetic residuals retained.",
+  "nativePixels": 156240,
+  "nativeWords": 624960,
+  "nativeReplaySHA256": "bc2c66921eea190376ec15fb8ff0fe3a99c1f045695d8f01852f747ff49ab4ab",
+  "captureSHA256": "bc2c66921eea190376ec15fb8ff0fe3a99c1f045695d8f01852f747ff49ab4ab",
+  "maskRowsSHA256": "b348bb5568a0848b87e740c0d5c1aa14e25b2629e1689c9073d5b21aeafc8422",
+  "fusedSHA256": "7e014e02084bc554452aa1d8504dfa56d973489c1bb43f339c45d5b914e4949e",
+  "artifacts": {
+    "analytic-field-0.bin": "3609b528a03af9af9ea6c230bb4b6a569d33e3f1012b1466a2b27e5242204d9b",
+    "analytic-field-1.bin": "7a6c20615438cf4753be25c682fe0468910b656adda375a38acec88a8fa77755",
+    "analytic-highlight-0.bin": "000fe83f27cd576de5fa4ad375ffbf4b9c8b6ab7cc4cc3ac8e8cca0d92c48f34",
+    "analytic-highlight-1.bin": "4ad38b7be56f8000def87777a23d8036ac18fac00769c0d9a095d1c4b1cb95ad",
+    "analytic-fused-0.bin": "0cb46d9ebe6003f6a6fe0a1373388a04dbdf0bd5ade732a524e25badfc7c7adb",
+    "analytic-fused-1.bin": "bc2c66921eea190376ec15fb8ff0fe3a99c1f045695d8f01852f747ff49ab4ab"
+  },
+  "fieldReplay": {
+    "straightSamples": 4902,
+    "cornerSamples": 2204,
+    "cornerFieldResidualWords": [
+      72,
+      308,
+      58,
+      0
+    ],
+    "cornerMaskResidualPixels": 32,
+    "maxMaskError": 0.0006103515625,
+    "cornerCompositionResidualPixels": 64,
+    "maxCompositionError": 0.000244140625
+  },
+  "fusedExplicitField": {
+    "nonDiscardWords": 5184,
+    "nonDiscardResiduals": 0,
+    "discardPixels": 1392
+  }
+}

@@ -6,7 +6,8 @@ import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,creat
 import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
 import {AirMipSource,prepareSourceLattice} from "./air-mip-source.mjs";
-import {vibrantColorMatrix} from "./native-appearance.mjs";
+import {vibrantColorMatrix,keyFillHighlight} from "./native-appearance.mjs";
+import {explicitSdfImageCandidateV1} from "./native-field.mjs";
 import {nativeAffineMatrix,nativeWindowAffineMatrix} from "./native-affine.mjs";
 import {decodeSRGB} from "./output-color.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
@@ -830,6 +831,26 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width,
 // LiftPortal V2: the native foreground source is a separate, post-background
 // capture. The producer is admitted only on the observed settled half-point
 // geometry; the host precomposition and allocation selection remain bounded.
+// Actual active toolbar selectors 21/20, 66/43: analytic field -> key/fill
+// alpha -> vibrant destination. The corner field is the retained bounded
+// half candidate (32 residual mask pixels in the first native replay).
+const toolbarHighlightHalf=x=>decodeBinary16(binary16Bits(x));
+const toolbarHighlightMatrix=Object.freeze(Array.from({length:20},(_,i)=>decodeBinary16([0x414c,0xb59c,0xb59d,0,0xbcb9,0x3f48,0xbcb8,0,0xaf9c,0xafa1,0x41c3,0,0,0,0,0x3c00,0x30cd,0x30cd,0x30cd,0][4*(i%5)+Math.floor(i/5)])));
+const toolbarHighlightOperands=Object.freeze({key:[1,-(2**-24),0,-.70703125],fill:[-.70703125,1,-(2**-24),0],shaping:[.70703125,.70703125,.7001953125,0],keyColor:[1,1,1,1],fillColor:[1,1,1,1]});
+export function toolbarHighlightAlpha(rect,p){
+ const [x,y,w,h]=rect,hw=w/2,hh=h/2,lx=p[0]-x-hw,ly=y+hh-p[1];
+ if(Math.abs(lx)>hw+1||Math.abs(ly)>hh+1||Math.abs(ly)<hh-3&&Math.abs(lx)<hw-29)return 0;
+ const op=Math.abs(lx)>hw-18*1.5286649465560913?21:20;
+ const at=(a,b)=>explicitSdfImageCandidateV1(op,[a-x-hw,y+hh-b],[hw,hh],op===21?[0,1,18,0]:[0,0,0,0]);
+ const q=at(...p),nd=v=>Math.fround(-toolbarHighlightHalf(v[0])*toolbarHighlightHalf(1/Math.sqrt(toolbarHighlightHalf(toolbarHighlightHalf(v[1]*v[1])+toolbarHighlightHalf(v[2]*v[2])))));
+ const d=nd(q),dx=(Math.floor(p[0])%2+2)%2===0?1:-1,dy=(Math.floor(p[1])%2+2)%2===0?1:-1;
+ const fw=Math.fround(Math.abs(nd(at(p[0]+dx,p[1]))-d)+Math.abs(nd(at(p[0],p[1]+dy))-d));
+ const a=keyFillHighlight({...toolbarHighlightOperands,field:q,fwidth:fw,nativeFiniteAppearance:true,quadDerivativeResolved:true});
+ return a.discarded?0:clamp(a.rgba[3]);
+}
+function toolbarHighlightAdmitted(layout,backdrop,bindings){
+ return layout.windowActive===true&&layout.kind==="toolbar-segmented"&&backdrop?.opacity===1&&backdrop.radius===18&&backdrop.rect[3]===36&&[184.5,280.5,318].includes(backdrop.rect[2])&&!Reflect.ownKeys(bindings).length;
+}
 const liftSourceStage=Symbol("internal LiftPortal background-only stage");
 function liftSourcePlan(layout,optical,bindings){
  if(!optical||optical.profile!=="slider-thumb"||!optical.pressed||optical.opacity!==1||layout.windowActive!==true||Reflect.ownKeys(bindings).length)return null;
@@ -898,6 +919,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  const paintLayers=layout.kind==="slider"?layout.solid.map(sliderTrackPaint):layout.solid;if(layout.wrapperFeedback!==undefined&&(!["glass-toggle","glass-segmented"].includes(layout.kind)||backdrop?.profile!=="control-wrapper"))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
  const src=optical||backdrop?(source??shellSourceFromScene(scene)):null;
  if((optical||backdrop)&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
+ const toolbarHighlight=toolbarHighlightAdmitted(layout,backdrop,bindings);
  const liftPlan=backgroundOnly?null:liftSourcePlan(layout,optical,bindings);
  const liftSource=liftPlan?await prepareLiftForeground(layout,scene,src,liftPlan):null;
  // Resolve once per logical frame, not once per output subsample.
@@ -1049,6 +1071,16 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      f=results[0].value;earlyOptical=results[1].value;
     }else f=await wrapper();
     plane=backdrop.opacity===1?f.rgba:f.rgba.map(v=>v*backdrop.opacity);
+    if(toolbarHighlight){
+     const r=src.sourceRect;
+     for(let i=0;i<n;i++){
+      const p=point(i),a=toolbarHighlightAlpha(backdrop.rect,p);if(!a)continue;
+      const j=i*4,d=Array.from(plane.subarray(j,j+4)),b=src.source.sample([(p[0]-r[0])/r[2],(p[1]-r[1])/r[3]],0);
+      const sampled=over(b,d);
+      const c=vibrantColorMatrix({sourceAlpha:a,sampled,destination:d,matrix:toolbarHighlightMatrix,clampLimit:1});
+      plane.set(c,j);
+     }
+    }
    }
    // The dropdown trigger is below the popup; native popup highlight is above it.
    const [below,above]=preparedLayers??[paintLayers.filter(l=>!isAbove(l)),paintLayers.filter(isAbove)];

@@ -1,0 +1,31 @@
+{
+  "parent": "fb979a83070460eca47d86e9fcebb294c0a41834",
+  "previousReview": "evidence/control-lift-portal-v2-successor.json",
+  "changes": [
+    {
+      "path": "rust/native_controls.rs",
+      "priorGitBlob": "23fab9a5b693712a219f6a246b4ec4c788b01c7f",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v3-successor/rust-native_controls.rs.prior",
+      "gitBlob": "3d40defbf854d443a96a77a81bf7486beb6c960a",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v3-successor/rust-native_controls.rs.reviewed",
+      "line": 3532,
+      "anchor": "fn toolbar_highlight_alpha",
+      "classification": "bounded-native",
+      "scope": "Exact native replay; bounded portable field and fused corner residuals",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V3.md"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "priorGitBlob": "e8fc26a3393f1648cde31785287a3342d887f224",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-v3-successor/web-native-controls.mjs.prior",
+      "gitBlob": "628728a80463e006bc8ec5fbdae40d8ed397aba8",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-v3-successor/web-native-controls.mjs.reviewed",
+      "line": 840,
+      "anchor": "export function toolbarHighlightAlpha",
+      "classification": "bounded-native",
+      "scope": "Exact native replay; bounded portable field and fused corner residuals",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_V3.md"
+    }
+  ],
+  "additions": []
+}

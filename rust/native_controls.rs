@@ -3528,6 +3528,108 @@ pub fn render_frame_with_button_appearance(
     render_frame_impl(l, source, source_rect, view, binding, Some(a))
 }
 
+// Active toolbar analytic highlight (bounded corner-field candidate).
+fn toolbar_highlight_alpha(r: Rect, p: Vec2) -> Result<f64> {
+    let [x, y, w, h] = r;
+    let (hw, hh) = (w / 2., h / 2.);
+    let (lx, ly) = (p[0] - x - hw, y + hh - p[1]);
+    if lx.abs() > hw + 1. || ly.abs() > hh + 1. || ly.abs() < hh - 3. && lx.abs() < hw - 29. {
+        return Ok(0.);
+    }
+    let rounded = lx.abs() > hw - 18. * 1.5286649465560913;
+    let half = crate::air_optics::nrh;
+    let at = |a: f64, b: f64| -> Color {
+        let (px, py) = (a - x - hw, y + hh - b);
+        let (qx, qy) = (px.abs() - hw, py.abs() - hh);
+        let sign = |v: f64| if v >= 0. { 1. } else { -1. };
+        let (dist, n) = if !rounded {
+            let (a, b) = (half(qx), half(qy));
+            (
+                a.max(b),
+                if a > b {
+                    [sign(px), 0.]
+                } else {
+                    [0., sign(py)]
+                },
+            )
+        } else {
+            let k = 18. * 1.5286649465560913;
+            let (nx, ny) = (((qx + k) / k).max(0.), ((qy + k) / k).max(0.));
+            let rad = nx.hypot(ny);
+            let big = nx.max(ny);
+            let u = if big > 0. {
+                (nx.min(ny) / big).clamp(0., 1.)
+            } else {
+                0.
+            };
+            let poly = (((3.1560099124908447 - u * 0.9260540008544922) * u - 3.6412200927734375)
+                * u
+                + 1.268030047416687)
+                * u
+                + 0.2685309946537018;
+            let rounded = rad + 1. - 1. / (1. - u * u * rad.clamp(0., 1.) * poly);
+            let smooth = (nx * 1.5286649465560913 - 0.5286650061607361)
+                .max(0.)
+                .hypot((ny * 1.5286649465560913 - 0.5286650061607361).max(0.))
+                * 0.6541655659675598
+                + 0.3458344340324402;
+            let axis = if ny > nx { 1. } else { -1. };
+            let v = rounded + (smooth - rounded) * (0.5 - axis + axis * u).clamp(0., 1.);
+            let (hx, hy) = (qx + 18., qy + 18.);
+            let dist = half(half(hx).max(half(hy)).min(0.) + half(k * half(v - 1.)));
+            let (ax, ay) = (hx.max(0.), hy.max(0.));
+            let len = ax.hypot(ay);
+            let n = if len > 0. {
+                [ax / len, ay / len]
+            } else if hx > hy {
+                [1., 0.]
+            } else {
+                [0., 1.]
+            };
+            (dist, [sign(px) * half(n[0]), sign(py) * half(n[1])])
+        };
+        let inv = half(1. / half(n[0] * n[0] + n[1] * n[1]).sqrt());
+        [dist, half(n[0] * inv), half(n[1] * inv), 1.]
+    };
+    let q = at(p[0], p[1]);
+    let nd = |v: Color| {
+        (-half(v[0]) * half(1. / half(half(v[1] * v[1]) + half(v[2] * v[2])).sqrt())) as f32
+    };
+    let d = nd(q);
+    let dx = if p[0].floor().rem_euclid(2.) == 0. {
+        1.
+    } else {
+        -1.
+    };
+    let dy = if p[1].floor().rem_euclid(2.) == 0. {
+        1.
+    } else {
+        -1.
+    };
+    let fw = f64::from((nd(at(p[0] + dx, p[1])) - d).abs() + (nd(at(p[0], p[1] + dy)) - d).abs());
+    let a = native_appearance::Highlight {
+        field: q,
+        key: [1., -2f64.powi(-24), 0., -0.70703125],
+        fill: [-0.70703125, 1., -2f64.powi(-24), 0.],
+        shaping: [0.70703125, 0.70703125, 0.7001953125, 0.],
+        key_color: [1.; 4],
+        fill_color: [1.; 4],
+        fwidth: fw,
+    }
+    .evaluate_finite_resolved_derivative()?;
+    Ok(if a.discarded {
+        0.
+    } else {
+        a.rgba[3].clamp(0., 1.)
+    })
+}
+fn toolbar_highlight_matrix() -> [[f64; 5]; 4] {
+    let w = [
+        0x414c, 0xb59c, 0xb59d, 0, 0xbcb9, 0x3f48, 0xbcb8, 0, 0xaf9c, 0xafa1, 0x41c3, 0, 0, 0, 0,
+        0x3c00, 0x30cd, 0x30cd, 0x30cd, 0,
+    ];
+    std::array::from_fn(|i| std::array::from_fn(|j| lift_half(w[j * 4 + i])))
+}
 // Native foreground capture V2. Exact observed word operation; the upstream
 // portable composition and compact guard allocation remain bounded.
 fn lift_source_plan(l: &ControlLayout) -> Option<(Rect, Rect, [usize; 2])> {
@@ -3993,6 +4095,34 @@ fn render_frame_stage(
                 let mut c = background.as_ref().map_or([0.; 4], |b| {
                     b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
                 });
+                if l.kind == Kind::ToolbarSegmented && l.window_active && binding.is_none() {
+                    if let Some(g) = &l.backdrop {
+                        if g.opacity == 1.
+                            && g.radius == 18.
+                            && g.rect[3] == 36.
+                            && [184.5, 280.5, 318.].contains(&g.rect[2])
+                        {
+                            let a = toolbar_highlight_alpha(g.rect, p)?;
+                            if a > 0. {
+                                let b = source.sample(
+                                    [
+                                        (p[0] - source_rect[0]) / source_rect[2],
+                                        (p[1] - source_rect[1]) / source_rect[3],
+                                    ],
+                                    0.,
+                                )?;
+                                c = native_appearance::vibrant_color_matrix(Vibrant {
+                                    source_alpha: a,
+                                    sampled: over(b, c, 1.),
+                                    destination: c,
+                                    matrix: toolbar_highlight_matrix(),
+                                    clamp_limit: 1.,
+                                    preserve_hue: false,
+                                })?;
+                            }
+                        }
+                    }
+                }
                 for (a, matrix) in &below {
                     let sample = control_solid_sample(a, p)?;
                     if wrapped_kind && sample[3] > 0. {
@@ -4136,6 +4266,39 @@ mod lift_foreground_source_tests {
         let mut bad = [0; 16];
         bad[0] = 0x7c00;
         assert!(lift_foreground_words([0., 0., 2., 2.], 2, 2, &bad).is_err());
+    }
+    #[test]
+    fn toolbar_highlight_native_mask_candidate() {
+        let data =
+            include_str!("../evidence/qualification/control-lift-portal-v3/analytic-alpha.tsv");
+        let (mut n, mut straight, mut active, mut bad) = (0, 0, 0, 0);
+        for line in data.lines() {
+            let a = line
+                .split('\t')
+                .take(5)
+                .map(|v| v.parse::<i32>().unwrap())
+                .collect::<Vec<_>>();
+            let got = crate::output_color::half_bits(
+                toolbar_highlight_alpha(
+                    [256.5, 208., 184.5, 36.],
+                    [a[0] as f64 + 0.5, a[1] as f64 + 0.5],
+                )
+                .unwrap(),
+            );
+            assert_eq!(got, a[4] as u16, "point {} {}", a[0], a[1]);
+            n += 1;
+            if a[2] == 1 {
+                straight += 1;
+            }
+            if a[3] != 0 {
+                active += 1;
+            }
+            if a[3] != a[4] {
+                assert_eq!(a[2], 0);
+                bad += 1;
+            }
+        }
+        assert_eq!((n, straight, active, bad), (7600, 4902, 477, 32));
     }
     #[test]
     fn native_toolbar_complete_background_descriptor() {
