@@ -1,0 +1,30 @@
+{
+  "parent": "1a22493c52f1a10463dc24c5f94b32664c56ac28",
+  "previousReview": "evidence/control-frontier-successor.json",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "14be583d602348c1a06658d975a11984d42aadd9",
+      "priorGitBlob": "e6b5ada5a9083e4fd3be199a0c08e3d817358452",
+      "baselineSource": "benchmarks/baselines/control-frontier-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-active-feedback-binding-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Qualified extended-white and linear-premultiplied appearance word transport; default ordinary glass wrapper combined shadow alpha; no automatic backdrop selector.",
+      "evidence": "docs/CONTROL_ACTIVE_FEEDBACK_BINDING_V5.md",
+      "line": 455,
+      "anchor": "Actual active control fragment bindings qualify"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "f4d8483e66adaebb5e984e01f19af8b443c60def",
+      "priorGitBlob": "57c0eefa63b56715b90d6e746dacdc0efc59dfc0",
+      "baselineSource": "benchmarks/baselines/control-frontier-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-active-feedback-binding-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Qualified extended-white and linear-premultiplied appearance word transport; default ordinary glass wrapper combined shadow alpha; no automatic backdrop selector.",
+      "evidence": "docs/CONTROL_ACTIVE_FEEDBACK_BINDING_V5.md",
+      "line": 2847,
+      "anchor": "Actual active control fragment bindings qualify"
+    }
+  ]
+}

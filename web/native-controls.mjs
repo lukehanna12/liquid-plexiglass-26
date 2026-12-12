@@ -6,7 +6,8 @@ import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {vibrantColorMatrix} from "./native-appearance.mjs";
-import {nativeAffineMatrix} from "./native-affine.mjs";
+import {nativeAffineMatrix,nativeWindowAffineMatrix} from "./native-affine.mjs";
+import {decodeSRGB} from "./output-color.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {observedBlurWord,nativeMaterialScalars} from "./public-scalars.mjs";
 import {inactiveWindowUniforms,nativeWindowFaceClamp} from "./window-appearance.mjs";
@@ -451,16 +452,24 @@ export function nativeControlHitTest(layout,point){
  return freeze({inside,index:index<0?null:index,thumb,position,travel});
 }
 
+// Actual active control fragment bindings qualify the extended-white affine
+// path and linear-premultiplied fill transport. Retain the bounded prior
+// projection only outside the observed extended-white domain.
 function rows(m){
- const {white,black,saturation,fill}=m,f=Math.fround,b=Math.min(1,white),a=nativeAffineMatrix(b,black,saturation).slice();
- // Bounded extended-white projection uses the observed YCC luma contribution;
- // arithmetic outside the original unit input constructor is not word-qualified.
- const extra=f(f(white)-f(b)),luma=Array.from(new Float32Array(new Uint32Array([0x3e59b3d0,0x3f371759,0x3d93dd98]).buffer));
- for(let i=0;i<3;i++)for(let j=0;j<3;j++)a[i*5+j]=f(a[i*5+j]+f(extra*luma[j]));
+ const {white,black,saturation,fill}=m,f=Math.fround;
+ const b=Math.min(1,white),qualified=white<=f(1.15),a=qualified?nativeWindowAffineMatrix(f(white),f(black),f(saturation)):nativeAffineMatrix(b,black,saturation).slice();
+ if(!qualified){
+  const extra=f(f(white)-f(b)),luma=Array.from(new Float32Array(new Uint32Array([0x3e59b3d0,0x3f371759,0x3d93dd98]).buffer));
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)a[i*5+j]=f(a[i*5+j]+f(extra*luma[j]));
+ }
  const scale=f(1-f(fill[3]));
- return [0,1,2].flatMap(i=>[0,1,2,4].map(j=>decodeBinary16(binary16Bits(f(f(a[i*5+j]*scale)+(j===4?f(fill[i]):0))))));
+ return [0,1,2].flatMap(i=>[0,1,2,4].map(j=>decodeBinary16(binary16Bits(j===4?f(f(a[i*5+j]*scale)+f(fill[i])):f(a[i*5+j]*scale)))));
 }
-function filterMatrix(q,k){const p="input"+k+"ColorMatrix",c=q[p+"FillColor"]?.components??[0,0,0,0];return {white:q[p+"White"],black:q[p+"Black"],saturation:q[p+"Saturation"],fill:[c[0]*c[3],c[1]*c[3],c[2]*c[3],c[3]]};}
+function filterMatrix(q,k){
+ const p="input"+k+"ColorMatrix",c=q[p+"FillColor"]?.components??[0,0,0,0],f=Math.fround;
+ const a=k==="Shadow"?f(c[3]+q.inputSDRShadowOpacity):f(c[3]);
+ return {white:q[p+"White"],black:q[p+"Black"],saturation:q[p+"Saturation"],fill:[...c.slice(0,3).map(x=>f(decodeSRGB(x)*c[3])),a]};
+}
 const half=x=>decodeBinary16(binary16Bits(Math.fround(x)));
 // Native menu CAFilter scalar families, constrained by six independent Oracle
 // cases plus two three-item controls. The clamp continuation outside witnesses
@@ -541,7 +550,7 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
  }
  if(profile==="toolbar-wrapper"){
   const b=nativeControlOptics("control-wrapper","dark",{sourceRect,edr,selectedSurfaceScale,size:size??[184.5,36],face:face??{white:Math.fround(.5676470398902893),black:Math.fround(.1),saturation:Math.fround(1.3),fill:[0,0,0,0]}});
-  const uniforms={...b.uniforms,blurWord:observedBlurWord(2/3,1,selectedSurfaceScale??.25)};
+  const uniforms={...b.uniforms,blurWord:observedBlurWord(2/3,1,selectedSurfaceScale??.25),shadowRows:rows({white:.5,black:0,saturation:1,fill:[0,0,0,0]})};
   return freeze({...b,uniforms,scope:"Native toolbar platter graph at 36pt; adaptive face and other sizes are bounded",captured:false});
  }
  if(profile==="control-wrapper"){
@@ -549,7 +558,7 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   const b=nativeControlOptics("menu",scheme,{sourceRect,edr,selectedSurfaceScale,size:size??[169.5,24]});
   const f=face??(dark?{white:Math.fround(.9),black:Math.fround(.44375),saturation:1,fill:[0,0,0,Math.fround(.4620535969734192)]}:{white:Math.fround(1.0125),black:Math.fround(.4125),saturation:1,fill:[.46875,.46875,.46875,.46875]});
   if(!vec(f.fill,4)||!f.fill.every(unit)||f.fill.slice(0,3).some(x=>x>f.fill[3])||!Number.isFinite(f.white)||f.white<0||f.white>1.2||!unit(f.black)||!Number.isFinite(f.saturation)||f.saturation<0||f.saturation>2)throw RangeError("Invalid resolved wrapper face");
-  const uniforms={...b.uniforms,faceRows:rows(f),clampLimit:half(dark?1:1.028672456741333),shadowCoverageScale:1/24,shadowOffset:[0,-8],shadowOpacity:half(dark?.4:.5),shadowFaceOpacity:0,shadowBaseAlpha:dark?Math.fround(.08):Math.fround(.2645454704761505+.08),shadowRows:rows({white:dark?.5:1,black:0,saturation:dark?1:Math.fround(1.8),fill:[0,0,0,dark?0:Math.fround(.2645454704761505)]}),holdingOpacity:1,holdingWhite:half(.97)};
+  const uniforms={...b.uniforms,faceRows:rows(f),clampLimit:half(dark?1:1.028672456741333),shadowCoverageScale:1/24,shadowOffset:[0,-8],shadowOpacity:half(dark?.4:.5),shadowFaceOpacity:0,shadowBaseAlpha:dark?Math.fround(.08):Math.fround(.2645454704761505+.08),shadowRows:rows({white:dark?.5:1,black:0,saturation:dark?1:Math.fround(1.8),fill:[0,0,0,dark?Math.fround(.08):Math.fround(.2645454704761505+.08)]}),holdingOpacity:1,holdingWhite:half(.97)};
   validateAirUniforms(uniforms);
   return freeze({...b,uniforms,scope:"Owned explicit glassEffect wrapper graph; size continuation and backdrop-dependent face projection are bounded",captured:false});
  }
@@ -566,15 +575,15 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Menu scalar family and owned same-input native shader replays; explicit logical source remap, offscreen context and general-size extension",captured:false});
  }
 
- if(captured&&hex&&selectedSurfaceScale===null&&(face===null||Number.isFinite(face.white)&&face.white<=1)){
+ if(captured&&hex&&selectedSurfaceScale===null&&(face===null||Number.isFinite(face.white)&&face.white<=Math.fround(1.15))){
   const bytes=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
   if(d.getUint16(180,true)===0&&!Number.isFinite(d.getFloat32(52,true)))d.setFloat32(52,1,true);
   if(d.getUint16(190,true)===0&&!Number.isFinite(d.getFloat32(76,true)))d.setFloat32(76,0,true);
   // A host-resolved adaptive face patches only its twelve half words.
   // All other captured optical operands remain authoritative.
   if(face!==null){
-   const m=nativeFaceMatrix({white:face.white,black:face.black,saturation:face.saturation,premultipliedFill:face.fill});
-   bytes.set(Uint8Array.from(m.nativeFaceBinding.match(/../g),v=>parseInt(v,16)),128);
+   if(!vec(face.fill,4)||!face.fill.every(unit)||face.fill.slice(0,3).some(x=>x>face.fill[3])||face.white<0||!unit(face.black)||!Number.isFinite(face.saturation)||face.saturation<0||face.saturation>2)throw RangeError("Invalid resolved control face");
+   rows(face).forEach((x,i)=>d.setUint16(80+2*i,binary16Bits(x),true));
   }
   const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
   const u={...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed={...b.bleed};
@@ -588,13 +597,13 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   return freeze({uniforms:u,bleed,sourceRect:sourceRect.slice(),scope:face!==null?"Captured button template with explicit host-resolved native face; no automatic feedback or timing claim":dim===24?"Native owned button binding, host source extent remapped":qualified?"Native mounted button size geometry projected onto retained binding; adaptive state/scale unresolved":"Normal-size portable fallback; unqualified dimensions",captured:dim===24&&face===null});
  }
  // Explicit non-menu graph fallback projected into the existing continuous AIR ABI.
- // Source scale, clamp gamma, auxiliary blur, shadow contribution and extended-white
- // row transport are bounded host conventions until a native encoder join is obtained.
+ // Source scale, clamp gamma and auxiliary blur remain bounded host conventions;
+ // the observed linear-context appearance transport is now independently joined.
  const q=p.filter,scale=selectedSurfaceScale??(profile==="clear"?.5:.25);
  if(!Number.isFinite(scale)||scale<=0||scale>1)throw RangeError("Invalid control source scale");
  const f=face??filterMatrix(q,"Face"),sh=filterMatrix(q,"Shadow");
  if(!vec(f.fill,4)||!f.fill.every(unit)||f.fill.slice(0,3).some(x=>x>f.fill[3])||!Number.isFinite(f.white)||f.white<0||f.white>1.2||!unit(f.black)||!Number.isFinite(f.saturation)||f.saturation<0||f.saturation>2)throw RangeError("Invalid resolved control face");
- const uniforms={displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]],innerAmount:Math.fround(q.inputInnerRefractionAmount),innerHeight:1/Math.fround(1/q.inputInnerRefractionHeight),outerAmount:Math.fround(q.inputOuterRefractionAmount),outerHeight:1/Math.fround(1/q.inputOuterRefractionHeight),outerStart:-1,outerEnd:-.5,blurWord:observedBlurWord(q.inputBlurRadius,1,scale),shadowAmount:q.inputShadowAmount,shadowHeight:q.inputShadowHeight,shadowOffset:[0,-8],shadowBlurWord:q.inputShadowBlurRadius*.2,shadowCoverageScale:1/q.inputShadowRadius||0,faceRows:rows(f),shadowRows:rows(sh),shadowFaceOpacity:q.inputShadowVibrancyContribution,shadowBaseAlpha:clamp(sh.fill[3]+q.inputSDRShadowOpacity),blurWeights:[1,.5,0,-.5],blurDistances:[q.inputBlurDistance0,-1,0,0],faceOpacity:1,shadowDistanceOffset:q.inputShadowDistanceOffset,shadowOpacity:half(q.inputShadowOpacity),outerOpacity:half(q.inputRefractionOpacity),holdingOpacity:1,holdingStart:-1,holdingEnd:-.5,holdingWhite:half(q.inputSDRHoldingToneWhite),clampLimit:half(q.inputClamp),preserveHue:false,complex:true,edr};
+ const uniforms={displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]],innerAmount:Math.fround(q.inputInnerRefractionAmount),innerHeight:1/Math.fround(1/q.inputInnerRefractionHeight),outerAmount:Math.fround(q.inputOuterRefractionAmount),outerHeight:1/Math.fround(1/q.inputOuterRefractionHeight),outerStart:-1,outerEnd:-.5,blurWord:observedBlurWord(q.inputBlurRadius,1,scale),shadowAmount:q.inputShadowAmount,shadowHeight:q.inputShadowHeight,shadowOffset:[0,-8],shadowBlurWord:q.inputShadowBlurRadius*.2,shadowCoverageScale:1/q.inputShadowRadius||0,faceRows:rows(f),shadowRows:rows(sh),shadowFaceOpacity:q.inputShadowVibrancyContribution,shadowBaseAlpha:sh.fill[3],blurWeights:[1,.5,0,-.5],blurDistances:[q.inputBlurDistance0,-1,0,0],faceOpacity:1,shadowDistanceOffset:q.inputShadowDistanceOffset,shadowOpacity:half(q.inputShadowOpacity),outerOpacity:half(q.inputRefractionOpacity),holdingOpacity:1,holdingStart:-1,holdingEnd:-.5,holdingWhite:half(q.inputSDRHoldingToneWhite),clampLimit:half(q.inputClamp),preserveHue:false,complex:true,edr};
  if(!Number.isFinite(uniforms.shadowCoverageScale))uniforms.shadowCoverageScale=0;
  const bleed={rows:rows(filterMatrix(q,"Bleed")),amount:q.inputBleedAmount,height:q.inputBleedHeight||1,blurWord:q.inputBleedBlurRadius*.2,start:1,end:0,opacity:half(q.inputBleedOpacity),darken:q.inputBleedDarkenBlend?[1,0]:[-1,1]};
  validateAirUniforms(uniforms);validateAirBleed(bleed);

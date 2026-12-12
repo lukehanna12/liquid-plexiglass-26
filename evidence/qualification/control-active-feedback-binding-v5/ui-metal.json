@@ -1,0 +1,340 @@
+{
+  "browser": "passed",
+  "backend": "gpu",
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "components": [
+    "button",
+    "segmented",
+    "glass-segmented",
+    "toolbar-segmented",
+    "slider",
+    "dropdown",
+    "toggle",
+    "glass-toggle",
+    "command-menu",
+    "glass",
+    "glass",
+    "glass",
+    "glass",
+    "widget",
+    "dock",
+    "window",
+    "notification",
+    "apps",
+    "shell",
+    "frame",
+    "clock",
+    "clock",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffect",
+    "glassEffectContainer",
+    "glassEffectView",
+    "glassEffectContainerView",
+    "glassButton",
+    "glassProminentButton",
+    "appKitGlassButton",
+    "toolbar",
+    "glassEffect-interaction",
+    "nativeIntrinsicSegments",
+    "mountedZoom",
+    "mountedVectorForegroundZoom",
+    "button-foreground-light-regular",
+    "button-foreground-light-clear",
+    "button-foreground-light-prominent",
+    "button-foreground-dark-regular",
+    "button-foreground-dark-clear",
+    "button-foreground-dark-prominent",
+    "native-public-button",
+    "native-appkit-button",
+    "mounted-browser-glyph",
+    "native-resting-slider",
+    "native-toggle",
+    "native-toolbar",
+    "vector-button-foreground",
+    "native-widget-host",
+    "native-banner",
+    "resolved-clock-foreground"
+  ],
+  "timings": [
+    {
+      "kind": "button",
+      "initialMS": 134.89999997615814,
+      "interactionMS": 7,
+      "directMS": 43.5
+    },
+    {
+      "kind": "segmented",
+      "initialMS": 26.199999928474426,
+      "interactionMS": 34.60000002384186,
+      "directMS": 17.899999976158142
+    },
+    {
+      "kind": "glass-segmented",
+      "initialMS": 140.69999992847443,
+      "interactionMS": 141,
+      "directMS": 117.89999997615814
+    },
+    {
+      "kind": "toolbar-segmented",
+      "initialMS": 66.29999995231628,
+      "interactionMS": 65.60000002384186,
+      "directMS": 51.299999952316284
+    },
+    {
+      "kind": "slider",
+      "initialMS": 37.299999952316284,
+      "interactionMS": 31.600000023841858,
+      "directMS": 25.600000023841858
+    },
+    {
+      "kind": "dropdown",
+      "initialMS": 36.90000009536743,
+      "interactionMS": 0.8999999761581421,
+      "directMS": 17.899999976158142
+    },
+    {
+      "kind": "toggle",
+      "initialMS": 47.800000071525574,
+      "interactionMS": 33.60000002384186,
+      "directMS": 17.699999928474426
+    },
+    {
+      "kind": "glass-toggle",
+      "initialMS": 132,
+      "interactionMS": 117.89999997615814,
+      "directMS": 117.79999995231628
+    },
+    {
+      "kind": "command-menu",
+      "initialMS": 30.300000071525574,
+      "interactionMS": 0.8999999761581421,
+      "directMS": 16.699999928474426
+    },
+    {
+      "kind": "glass",
+      "initialMS": 43.299999952316284,
+      "directMS": 15.5
+    },
+    {
+      "kind": "glass",
+      "initialMS": 41.10000002384186,
+      "directMS": 25.299999952316284
+    },
+    {
+      "kind": "glass",
+      "initialMS": 41.300000071525574,
+      "directMS": 24.5
+    },
+    {
+      "kind": "glass",
+      "initialMS": 41.89999997615814,
+      "directMS": 17.40000009536743
+    },
+    {
+      "kind": "widget",
+      "initialMS": 53.40000009536743,
+      "directMS": 21.600000023841858
+    },
+    {
+      "kind": "dock",
+      "initialMS": 49.299999952316284,
+      "directMS": 33.40000009536743
+    },
+    {
+      "kind": "window",
+      "initialMS": 48.700000047683716,
+      "directMS": 26.100000023841858
+    },
+    {
+      "kind": "notification",
+      "initialMS": 333.2000000476837,
+      "directMS": 44.199999928474426
+    },
+    {
+      "kind": "apps",
+      "initialMS": 1051,
+      "directMS": 752.5
+    },
+    {
+      "kind": "shell",
+      "initialMS": 26.40000009536743,
+      "directMS": 25.899999976158142
+    },
+    {
+      "kind": "frame",
+      "initialMS": 31.799999952316284,
+      "directMS": 17.5
+    },
+    {
+      "kind": "clock",
+      "initialMS": 16.59999990463257,
+      "directMS": 1.5
+    },
+    {
+      "kind": "clock",
+      "initialMS": 55.800000071525574,
+      "directMS": 27.199999928474426
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 56.10000002384186,
+      "directMS": 17.5
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 41.60000002384186,
+      "directMS": 18
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 31.799999952316284,
+      "directMS": 1
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 48.89999997615814,
+      "directMS": 25.200000047683716
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 41.60000002384186,
+      "directMS": 18.09999990463257
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 47.90000009536743,
+      "directMS": 18.799999952316284
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 55.799999952316284,
+      "directMS": 18.40000009536743
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 48.300000071525574,
+      "directMS": 23.100000023841858
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 18.799999952316284,
+      "directMS": 17.600000023841858
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 32.39999997615814,
+      "directMS": 17.600000023841858
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 48.89999997615814,
+      "directMS": 24.59999990463257
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 48.90000009536743,
+      "directMS": 18.299999952316284
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 41,
+      "directMS": 24.899999976158142
+    },
+    {
+      "kind": "glassEffect",
+      "initialMS": 40.60000002384186,
+      "directMS": 26
+    },
+    {
+      "kind": "glassEffectContainer",
+      "initialMS": 59.89999997615814,
+      "directMS": 24.300000071525574
+    },
+    {
+      "kind": "glassEffectView",
+      "initialMS": 39.5,
+      "directMS": 17.5
+    },
+    {
+      "kind": "glassEffectContainerView",
+      "initialMS": 57.199999928474426,
+      "directMS": 34.200000047683716
+    },
+    {
+      "kind": "glassButton",
+      "initialMS": 41.700000047683716,
+      "directMS": 25.5
+    },
+    {
+      "kind": "glassProminentButton",
+      "initialMS": 33.09999990463257,
+      "directMS": 17.600000023841858
+    },
+    {
+      "kind": "appKitGlassButton",
+      "initialMS": 32.299999952316284,
+      "directMS": 17.5
+    },
+    {
+      "kind": "toolbar",
+      "initialMS": 49.90000009536743,
+      "directMS": 33
+    }
+  ],
+  "comparison": {
+    "frames": 137,
+    "channels": 1139636
+  },
+  "zooms": [
+    {
+      "zoom": 1,
+      "pixels": 660,
+      "tiles": 4
+    },
+    {
+      "zoom": 1.25,
+      "pixels": 1064,
+      "tiles": 6
+    },
+    {
+      "zoom": 8,
+      "pixels": 1728,
+      "tiles": 9
+    },
+    {
+      "zoom": 64,
+      "pixels": 1728,
+      "tiles": 9
+    },
+    {
+      "zoom": 1000,
+      "pixels": 1728,
+      "tiles": 9
+    }
+  ],
+  "analyticZoom": 1000000,
+  "nativeGeometryWitnesses": 512,
+  "nativePlacementWitnesses": 88,
+  "nativeKeyWitnesses": 92,
+  "nativeButtonActionWitnesses": 60,
+  "pixels": "byte-exact versus same backend canonical renderer",
+  "sameScene": "no redraw",
+  "disposal": "passed"
+}

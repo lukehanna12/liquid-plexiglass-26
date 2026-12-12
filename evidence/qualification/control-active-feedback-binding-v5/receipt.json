@@ -1,0 +1,346 @@
+{
+  "browserChecks": [
+    {
+      "file": "ui-metal.json",
+      "backend": "gpu",
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "comparison": {
+        "frames": 137,
+        "channels": 1139636
+      }
+    },
+    {
+      "file": "ui-v5-session.json",
+      "backend": "gpu",
+      "adapter": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "isFallbackAdapter": true
+      },
+      "comparison": {
+        "frames": 137,
+        "channels": 1139636
+      }
+    },
+    {
+      "file": "ui-v5-metal.json",
+      "backend": "gpu",
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "comparison": {
+        "frames": 137,
+        "channels": 1139636
+      }
+    },
+    {
+      "file": "ui-v5-cpu.json",
+      "backend": "cpu",
+      "adapter": null,
+      "comparison": {
+        "frames": 137,
+        "channels": 1139636
+      }
+    }
+  ],
+  "discriminators": {
+    "fresh": {
+      "stages": 160,
+      "checkpoints": 320,
+      "delegates": 329,
+      "observers": 69,
+      "delivered": 69,
+      "fp": 59,
+      "byte": 45,
+      "both": 36,
+      "neither": 1,
+      "screenFP": 59
+    },
+    "persistent": {
+      "stages": 88,
+      "checkpoints": 176,
+      "delegates": 578,
+      "observers": 86,
+      "delivered": 88,
+      "fp": 80,
+      "byte": 58,
+      "both": 51,
+      "neither": 1,
+      "screenFP": 80
+    },
+    "shared": 32,
+    "freshShared": 36,
+    "ties": {
+      "n": 1112,
+      "up": 1112,
+      "even": 556,
+      "down": 0
+    },
+    "near": {
+      "n": 504,
+      "up": 495,
+      "even": 393,
+      "down": 193
+    },
+    "neutral": [
+      {
+        "key": "active-dark-regular-0",
+        "stages": 26,
+        "delivered": 26,
+        "direct": 20,
+        "standaloneP3": 19,
+        "bgra8": 16,
+        "gray8": 16,
+        "nativeP3": 20,
+        "formatCounts": {
+          "direct": 20,
+          "half": 20,
+          "halfTrunc": 20,
+          "linearHalf": 19,
+          "linearHalfTrunc": 16,
+          "unorm8": 16,
+          "unorm10": 19,
+          "unorm16": 19,
+          "xr10": 20
+        }
+      },
+      {
+        "key": "active-light-segmented-0",
+        "stages": 26,
+        "delivered": 26,
+        "direct": 20,
+        "standaloneP3": 19,
+        "bgra8": 16,
+        "gray8": 16,
+        "nativeP3": 20,
+        "formatCounts": {
+          "direct": 20,
+          "half": 20,
+          "halfTrunc": 20,
+          "linearHalf": 19,
+          "linearHalfTrunc": 16,
+          "unorm8": 16,
+          "unorm10": 19,
+          "unorm16": 19,
+          "xr10": 20
+        }
+      }
+    ],
+    "neutralShared": 26
+  },
+  "scalarJoins": 37824,
+  "sourceJoins": 1182,
+  "sourceScales": {
+    "0.5": 118,
+    "0.25": 1064
+  },
+  "runs": 40,
+  "pairedFrames": 800,
+  "matchingFrames": 568,
+  "hiddenMatchingFrames": 400,
+  "actualDraws": 1182,
+  "analyticDraws": 603,
+  "sampledDraws": 579,
+  "appearanceGroupsPerDraw": 6,
+  "exactAppearanceGroups": 7092,
+  "exactAppearanceBytes": 96924,
+  "modelPresentationAfterMatches": 3546,
+  "encodedPremultiplicationMisses": 60,
+  "modelChanges": 102,
+  "portableFaceChecks": 1182,
+  "uniqueFaceFixtures": 82,
+  "cases": [
+    {
+      "key": "clear-dark-active-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "clear-dark-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "clear-light-active-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "clear-light-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "glass-segment-dark-active-trace",
+      "draws": 59,
+      "matches": 1,
+      "encodedMiss": 0,
+      "graphChanges": 11
+    },
+    {
+      "key": "glass-segment-dark-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "glass-segment-light-active-trace",
+      "draws": 59,
+      "matches": 1,
+      "encodedMiss": 24,
+      "graphChanges": 16
+    },
+    {
+      "key": "glass-segment-light-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "glass-toggle-dark-active-trace",
+      "draws": 59,
+      "matches": 27,
+      "encodedMiss": 0,
+      "graphChanges": 11
+    },
+    {
+      "key": "glass-toggle-dark-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "glass-toggle-light-active-trace",
+      "draws": 61,
+      "matches": 1,
+      "encodedMiss": 15,
+      "graphChanges": 14
+    },
+    {
+      "key": "glass-toggle-light-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "prominent-dark-active-trace",
+      "draws": 59,
+      "matches": 28,
+      "encodedMiss": 0,
+      "graphChanges": 13
+    },
+    {
+      "key": "prominent-dark-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "prominent-light-active-trace",
+      "draws": 59,
+      "matches": 1,
+      "encodedMiss": 18,
+      "graphChanges": 15
+    },
+    {
+      "key": "prominent-light-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "regular-dark-active-trace",
+      "draws": 59,
+      "matches": 28,
+      "encodedMiss": 0,
+      "graphChanges": 13
+    },
+    {
+      "key": "regular-dark-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    },
+    {
+      "key": "regular-light-active-trace",
+      "draws": 59,
+      "matches": 1,
+      "encodedMiss": 3,
+      "graphChanges": 9
+    },
+    {
+      "key": "regular-light-hidden-trace",
+      "draws": 59,
+      "matches": 40,
+      "encodedMiss": 0,
+      "graphChanges": 0
+    }
+  ],
+  "sourceHashes": {
+    "benchmarks/baselines/control-active-feedback-binding-successor/rust-native_controls.rs.reviewed": "d8e39d6f9b1c3215d6323d25229780d2e8944d8acdebaa2d9b5f3fc4c16f6b3c",
+    "benchmarks/baselines/control-active-feedback-binding-successor/web-native-controls.mjs.reviewed": "a78c6e0d9123ee47e80511f62fd5815b7ecffcfeb51224abf85d8c51b44dcc63",
+    "evidence/qualification/control-active-feedback-binding-v5/AsyncFeedbackBindingSweep.Info.plist": "cb8aa988c91d4445c55c193b4882d3775e6555e0e8a5ecab7b3778f08e1722f0",
+    "evidence/qualification/control-active-feedback-binding-v5/AsyncFeedbackBindingSweep.swift": "c6b2ce0a2667216ad52e99f4e8d67739e642adf39b6ffb1c2aa82414e899f56e",
+    "evidence/qualification/control-active-feedback-binding-v5/FeedbackBindingTrace.m": "d9ebe54010da81917bec68dd5718c082e35c4f2d6e7c88c028938714d053d9aa",
+    "evidence/qualification/control-active-feedback-binding-v5/PersistentFeedbackSweep.swift": "0d17cf10caf252379ef1271563bcaaff984387299eb95b7813408e1f03ef10b6",
+    "evidence/qualification/control-active-feedback-binding-v5/ScreenColorOperands.swift": "a108d4c5e06d32d8d0137c17d7a8a77e29db9914508d890c862c609bbb93226c",
+    "evidence/qualification/control-active-feedback-binding-v5/UniformFeedbackSweep.Info.plist": "e9dfefb1ff205108be028975d78d7777fbfe0ccea5b57c4ab236514dbea4d94a",
+    "evidence/qualification/control-active-feedback-binding-v5/UniformFeedbackSweep.swift": "6ce9b2f446a807afb8a452a154428ec291cce4c3eaf8e88e55175cad8c6cd315",
+    "evidence/qualification/control-active-feedback-binding-v5/binding-corpus.json.gz": "2427408b37e7e394ba71e28a4a6f68ddf3039a4f21ff6859dc12a6b4f4bbda3b",
+    "evidence/qualification/control-active-feedback-binding-v5/browser-progress-probe.mjs": "95924a7d82690ade2291e423451cd936e47e5aac141e47fac8b4c6d2be2df93c",
+    "evidence/qualification/control-active-feedback-binding-v5/browser-session-probe.mjs": "9aa4580d3933fe67cbc3e62214667d9d66d2693d577984734741036439e5d8bd",
+    "evidence/qualification/control-active-feedback-binding-v5/feedback-binding-runner.py": "7df6c1d7e40f47ea996357fd086c4e3adab9039127d2b0878645788d287d4d90",
+    "evidence/qualification/control-active-feedback-binding-v5/feedback-colors.json": "5899c6006eeb35de20696925744c10d00c03fce97971a2917947865bb98a0397",
+    "evidence/qualification/control-active-feedback-binding-v5/neutral-discriminators.json.gz": "24612ca68709aa447b40f8744927f9589ec7fc59ca14f4ec6504a48d2cdc92f1",
+    "evidence/qualification/control-active-feedback-binding-v5/neutral-feedback-colors.json": "3c2340645a08cad0dfc27f8eb8cc385c8d34f5ad8dec45fbd07041fe24f255da",
+    "evidence/qualification/control-active-feedback-binding-v5/neutral-feedback-runner.py": "7c2832ef3314d75373f35d1bef9eb6b43259ae0221dbc6459db4327bb6e09c3b",
+    "evidence/qualification/control-active-feedback-binding-v5/observe-persistent-feedback.py": "9ea1f80d122f0bd5970f8c2ba9938dc8575b7db16b634e6caa54935a2ae90bd8",
+    "evidence/qualification/control-active-feedback-binding-v5/observe-uniform-feedback.py": "1424e5f9b1624a5775d9d3ac758e681db3e11d7bcf25b6f0d95b7357813befed",
+    "evidence/qualification/control-active-feedback-binding-v5/persistent-discriminators.json.gz": "3f07a1aa5cc582236ea9ff43082c9a7dd92e046c03f9b8293c36da6f7a132a0c",
+    "evidence/qualification/control-active-feedback-binding-v5/persistent-feedback-runner.py": "aae5eaf1ca1f4b0e33d6eb0aa183961543fae405b41b054ba846e791a85a0fbc",
+    "evidence/qualification/control-active-feedback-binding-v5/resolved-faces.tsv": "6eb87cf08c01c93f7761d21921cd88f47996e30b657790454709b1b8b60dee22",
+    "evidence/qualification/control-active-feedback-binding-v5/run-slider-near-ties.py": "8cca9796d603b6613c479fb3163139fdf6e253e1e9fcedd2b782510fb55cbcf8",
+    "evidence/qualification/control-active-feedback-binding-v5/run-slider-ties.py": "17af3bc0d4efecfc181aefc8470941c18c3c49011f5322605e79057063d8b30f",
+    "evidence/qualification/control-active-feedback-binding-v5/screen-color-operands.json": "21df10ca93f4cd1eb7bb0dd2898bf23314749b0a9188cea9a680ec49bb980b5c",
+    "evidence/qualification/control-active-feedback-binding-v5/slider-near-ties.json.gz": "e127c51026bb8f90032cf7897f9e733da8b4b05845a1e4366c2b78a9e4fba863",
+    "evidence/qualification/control-active-feedback-binding-v5/slider-ties.json.gz": "f60f1958de4af905448b30fcc37ab99dbee83fa931fe143b159568929a5d4d66",
+    "evidence/qualification/control-active-feedback-binding-v5/ui-metal.json": "cf77fbca746651a7526f8e5adb1ed08f36fc404604d8e8dce6dfa361794155fe",
+    "evidence/qualification/control-active-feedback-binding-v5/ui-software.json": "ac913fda45ea60d0b0c442f77caddc0be31a5db78c0c5b2c233a7e9488df039f",
+    "evidence/qualification/control-active-feedback-binding-v5/ui-v5-cpu.json": "5de9d44f7ea1d4f8c9ea63358b611bcf6f5872fe34db9494b5cb3d07bce916f1",
+    "evidence/qualification/control-active-feedback-binding-v5/ui-v5-metal.json": "c58181b3d47a71d0bb8f8048ab9dd87dde7649cddc6bba5c38bd1f680c9fa6c3",
+    "evidence/qualification/control-active-feedback-binding-v5/ui-v5-session.json": "cdf5a5636567bc989d94a17afa82c1ffbad7aed5343606dbb9e33820a2a445cd",
+    "evidence/qualification/control-active-feedback-binding-v5/uniform-discriminators.json.gz": "edf25b06bd468450af9a69e66e73346de18fd347c499aa5a6fc1880044c1e6f1",
+    "evidence/qualification/control-active-feedback-binding-v5/uniform-feedback-runner.py": "d82f1c50f5f53cfdc9f22a3ff694b3a762d6a2d908239c560047dad0ea5d4f88",
+    "native/control-active-feedback-binding-v5/discriminators.mjs": "1220923ab74df7fd50f596854c7b4ba32c27ce7d0e12080f7aa299bdf3d7fb14",
+    "native/control-active-feedback-binding-v5/verify.mjs": "064e6d6d3eda2cf0ff4e3276e7f5d7e681108242e3c7d687fdde1b558aac05a9",
+    "tests/control_active_feedback_binding_v5.rs": "b369e3400c39cfc141ef65b5aa4a20a4e3ceeb18fb9bae9119f3bef62950f25a",
+    "web/api-core.mjs": "0dd7d3ab58c989d4116b8254feb4447f345a1fd060ef02901a329b4c1db4d54d",
+    "web/backdrop-feedback.mjs": "95bb03372a26d4ab337653992da3e91d6bfd4c74661f03f30a4e6fa289d3b3f0",
+    "web/binary16.mjs": "28acdd5b85bcb6293750260273c3deafd08d94aae657c0f5e7889ef8f29baaed",
+    "web/native-affine.mjs": "ed329e5a9479ebea0e0516f09dcbfa29e659faec26d8452d6e807d80f979b0a9",
+    "web/native-filter.mjs": "6baafc26e1fa14383c30664a445e33aa9aaae840ce2fc08070f53e004acc251c",
+    "web/output-color.mjs": "13451558e7a08b2b2dbb6f92019de86daec369174b60677bc0830140c055e43a",
+    "web/public-scalars.mjs": "a43f7a4cacf7d7aba0091be768d573db72ac8754fbc016fc04ac2c1ed867f5e9"
+  }
+}

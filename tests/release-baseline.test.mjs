@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const frontierRead=p=>readFile(new URL(p,root));
+const bindingRead=p=>readFile(new URL(p,root));
+const bindingReview=JSON.parse(await bindingRead("evidence/control-active-feedback-binding-successor.json"));
+const bindingChanges=new Map(bindingReview.changes.map(r=>[r.path,r]));
+const frontierRead=p=>bindingRead(bindingChanges.get(p)?.baselineSource??p);
 const frontier=JSON.parse(await frontierRead("evidence/control-frontier-successor.json"));
 const frontierChanges=new Map(frontier.changes.map(r=>[r.path,r]));
 const fidelityRead=p=>frontierRead(frontierChanges.get(p)?.baselineSource??p);
@@ -52,6 +55,22 @@ const successor=JSON.parse(await read("evidence/control-successor.json"));
 const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("active feedback binding preserves all preceding reviewed sources",async()=>{
+ assert.equal(bindingReview.parent,"1a22493c52f1a10463dc24c5f94b32664c56ac28");
+ assert.equal(bindingReview.previousReview,"evidence/control-frontier-successor.json");
+ assert.deepEqual([...bindingChanges.keys()].sort(),["rust/native_controls.rs","web/native-controls.mjs"]);
+ assert.equal(bindingReview.changes.length,bindingChanges.size);
+ for(const r of bindingReview.changes){
+  const prior=frontier.changes.find(x=>x.path===r.path);
+  assert.equal(r.priorGitBlob,prior.gitBlob);assert.equal(r.baselineSource,prior.reviewedSource);
+  assert.equal(blob(await bindingRead(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await bindingRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await bindingRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));
+  assert.equal(r.classification,"bounded-native");assert.ok(r.scope.length>40);
+  assert.ok((await bindingRead(r.evidence)).length>0);
+ }
+});
 test("native control frontier preserves all preceding reviewed sources",async()=>{
  assert.equal(frontier.parent,"701c03bb605d25c8dd4c6e88e60c4fd9db8214b3");
  assert.equal(frontier.previousReview,"evidence/turnkey-fidelity-successor.json");

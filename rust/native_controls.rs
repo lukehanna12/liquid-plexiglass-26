@@ -2844,75 +2844,66 @@ pub fn control_wrapper_feedback_optics(
     Ok((b, a))
 }
 
+// Actual active control fragment bindings qualify the same extended-white
+// and linear-premultiplied appearance matrix writer used by window glass.
+fn control_appearance_rows(face: native_filter::Matrix) -> Result<[[f64; 4]; 3]> {
+    let fill = face.premultiplied_fill;
+    if !fill.iter().all(|x| (0. ..=1.).contains(x)) || fill[..3].iter().any(|x| *x > fill[3]) {
+        return Err(Error("invalid resolved control face fill"));
+    }
+    let matrix =
+        crate::public::native_window_affine_matrix(face.white, face.black, face.saturation)?;
+    let half = |x: f32| {
+        let w = crate::output_color::half_bits(f64::from(x));
+        let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+        let e = ((w >> 10) & 31) as i32;
+        let m = f64::from(w & 1023);
+        sign * if e == 0 {
+            m * 2_f64.powi(-24)
+        } else {
+            (1024. + m) * 2_f64.powi(e - 25)
+        }
+    };
+    Ok(std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            let v = matrix[i * 5 + [0, 1, 2, 4][j]] * (1. - fill[3]);
+            half(if j == 3 { v + fill[i] } else { v })
+        })
+    }))
+}
+
 /// Owned .glassEffect wrapper graph; explicit face witness, not adaptive selection.
 pub fn control_wrapper_optics(scheme: Scheme, size: Vec2, sr: Rect, edr: f64) -> Result<Binding> {
     let mut b = menu_optics(scheme, size, sr, edr)?;
     let dark = scheme == Scheme::Dark;
     let u = &mut b.uniforms;
-    u.face_rows = if dark {
-        [
-            [
-                0.475830078125,
-                -0.209228515625,
-                -0.0210723876953125,
-                0.23876953125,
-            ],
-            [
-                -0.06219482421875,
-                0.328857421875,
-                -0.0211334228515625,
-                0.23876953125,
-            ],
-            [
-                -0.062225341796875,
-                -0.209228515625,
-                0.5166015625,
-                0.23876953125,
-            ],
-        ]
+    let a = if dark {
+        0.4620535969734192_f32
     } else {
-        [
-            [
-                0.486083984375,
-                -0.1519775390625,
-                -0.0153045654296875,
-                0.68798828125,
-            ],
-            [
-                -0.045166015625,
-                0.37939453125,
-                -0.015350341796875,
-                0.68798828125,
-            ],
-            [
-                -0.045196533203125,
-                -0.1519775390625,
-                0.51611328125,
-                0.68798828125,
-            ],
-        ]
+        0.46875
     };
-    u.shadow_rows = if dark {
-        [
-            [0.8935546875, -0.357666015625, -0.0360107421875, 0.],
-            [-0.1063232421875, 0.642578125, -0.0361328125, 0.],
-            [-0.1063232421875, -0.357666015625, 0.9638671875, 0.],
-        ]
+    let rgb = if dark { 0. } else { a };
+    u.face_rows = control_appearance_rows(native_filter::Matrix {
+        white: if dark { 0.9 } else { 1.0125 },
+        black: if dark { 0.44375 } else { 0.4125 },
+        saturation: 1.,
+        premultiplied_fill: [rgb, rgb, rgb, a],
+    })?;
+    let shadow_alpha = if dark {
+        0.08_f32
     } else {
-        [
-            [1.19921875, -0.4208984375, -0.042388916015625, 0.],
-            [-0.1251220703125, 0.90283203125, -0.042510986328125, 0.],
-            [-0.1251220703125, -0.420654296875, 1.28125, 0.],
-        ]
+        0.2645454704761505_f32 + 0.08_f32
     };
+    u.shadow_rows = control_appearance_rows(native_filter::Matrix {
+        white: if dark { 0.5 } else { 1. },
+        black: 0.,
+        saturation: if dark { 1. } else { 1.8 },
+        premultiplied_fill: [0., 0., 0., shadow_alpha],
+    })?;
     u.shadow_coverage_scale = 1. / 24.;
     u.shadow_opacity = if dark { 0.39990234375 } else { 0.5 };
     u.shadow_face_opacity = 0.;
-    u.shadow_base_alpha = if dark {
-        f64::from(0.08_f32)
-    } else {
-        0.34454548358917236
-    };
+    u.shadow_base_alpha = f64::from(shadow_alpha);
     u.composite.clamp_limit = if dark { 1. } else { 1.0283203125 };
     u.composite.holding_opacity = 1.;
     u.composite.holding_white = 0.97021484375;
@@ -2923,6 +2914,12 @@ pub fn control_wrapper_optics(scheme: Scheme, size: Vec2, sr: Rect, edr: f64) ->
 /// Native toolbar platter witness at 36pt; general dimensions and adaptive face are bounded.
 pub fn toolbar_wrapper_optics(size: Vec2, sr: Rect, edr: f64) -> Result<Binding> {
     let mut b = control_wrapper_optics(Scheme::Dark, size, sr, edr)?;
+    b.uniforms.shadow_rows = control_appearance_rows(native_filter::Matrix {
+        white: 0.5,
+        black: 0.,
+        saturation: 1.,
+        premultiplied_fill: [0.; 4],
+    })?;
     let words = crate::public::native_face_words(0.5676470398902893, 0.1, 1.3, [0.; 4])?;
     let half = |w: u16| {
         let sign = if w & 0x8000 != 0 { -1. } else { 1. };
@@ -3059,25 +3056,7 @@ pub fn button_resolved_face_optics(
         return Err(Error("expected button material"));
     }
     let (mut b, _) = button_size_optics(profile, scheme, pressed, size, sr, edr)?;
-    let words = crate::public::native_face_words(
-        face.white,
-        face.black,
-        face.saturation,
-        face.premultiplied_fill,
-    )?;
-    // The captured template has already been decoded. Decode the native half
-    // transport exactly, including subnormal and signed zero values.
-    let half = |w: u16| {
-        let sign = if w & 0x8000 != 0 { -1. } else { 1. };
-        let e = (w >> 10) & 31;
-        let m = w & 1023;
-        sign * if e == 0 {
-            f64::from(m) * 2f64.powi(-24)
-        } else {
-            f64::from(m + 1024) * 2f64.powi(i32::from(e) - 25)
-        }
-    };
-    b.uniforms.face_rows = words.map(|row| row.map(half));
+    b.uniforms.face_rows = control_appearance_rows(face)?;
     // Resolved fields no longer represent an unmodified captured ABI.
     b.bytes.clear();
     Ok(b)

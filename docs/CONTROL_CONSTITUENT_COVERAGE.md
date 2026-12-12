@@ -70,3 +70,13 @@ Reports: [Motion v2](CONTROL_MOTION_V2.md), [Feedback v3](CONTROL_FEEDBACK_V3.md
 | Toolbar-segmented and dropdown popup | No new constituent qualification in the above static-route clock study. | Separate toolbar/popup provider and pressed/foreground masks, as before. |
 
 Reports: [Endpoint blend v2](CONTROL_SLIDER_ENDPOINT_BLEND_V2.md), [Provider schedule v2](CONTROL_PROVIDER_SCHEDULE_V2.md), [Provider mutation v3](CONTROL_PROVIDER_MUTATION_V3.md), [Active provider v4](CONTROL_PROVIDER_ACTIVE_V4.md). Historical receipts remain unchanged.
+
+## Cumulative successor: active feedback binding v5
+
+| Constituent | Additional qualification / integration | Remaining |
+|---|---|---|
+| Regular, Clear, Prominent body; glass-toggle and glass-segmented wrapper | 1,182 actual argument bindings, 7,092 exact appearance groups, 3,546 graph checkpoint joins, 37,824 scalar fields and 1,182 source-writer/blur joins. Extended-white face and linear-premultiplied fill transport, combined SDR shadow alpha in ordinary wrapper defaults; resolved button retains captured geometry/optics. | Notification producer, automatic selection, live resource/storage, foreground and full composite. |
+| Shared active feedback | 160 fresh stages / 69 observer deliveries; 88 persistent color stages with callbacks and 32 cross-control matches. Eight persistent floating-point reduction residuals retained. Two neutral half-bin sweeps agree across 26 colors but refute direct quantization at six. | Exact sampled reduction and state delivery; do not infer settled selector. |
+| Slider filled track | 1,112 exact binary ties round upward; near-tie 495/504 retained. | Binary operand and phase arithmetic of the nine residuals; physical lift/drag resource words. |
+
+Report: [Active feedback binding v5](CONTROL_ACTIVE_FEEDBACK_BINDING_V5.md).
