@@ -3,11 +3,11 @@
 import {ContinuousScene,Glass,glassEffect,render,renderUnion,renderContainer,glassEffectTransition,glassEffectPresence,defaultGlassEffect,glassEffectView,GlassEffectContainer,GlassEffectContainerView,glassButtonStyle,glassProminentButtonStyle} from "./api-core.mjs";
 import {appKitGlassButtonEffect,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
 import {createFramePresenter} from "./presentation.mjs";
-import {nativeControlState,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,renderNativeControlFrame} from "./native-controls.mjs";
+import {nativeControlState,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,renderNativeControlFrame} from "./native-controls.mjs";
 import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest} from "./shell-notifications.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
-import {clockFontRequest,clockGlassPlan,clockFontSVGPaths,clockGlassUnionPath} from "./clock-font.mjs";
+import {clockFontRequest,clockGlassPlan,clockGlassAlignedPlan,clockFontSVGPaths,clockGlassUnionPath} from "./clock-font.mjs";
 import {nativeWindowCapturedBinding,renderWindowGlassFrame,windowActivationState,requestWindowActivation,commitWindowActivation} from "./window-appearance.mjs";
 
 export const LP26_CONTROL_KINDS=Object.freeze(["button","segmented","glass-segmented","toolbar-segmented","slider","dropdown","toggle","glass-toggle","command-menu"]);
@@ -51,7 +51,14 @@ function mountView(host,context,config,spec){
  const origin=()=>{
   if(config.origin!==undefined){if(!Array.isArray(config.origin)||config.origin.length!==2||!config.origin.every(val))throw RangeError("Invalid logical origin");return [...config.origin];}
   const b=root.getBoundingClientRect(),a=context.coordinateRoot?.getBoundingClientRect();
-  return [b.left-(a?.left??0),b.top-(a?.top??0)];
+  if(!a)return [b.left,b.top];
+  const style=win.getComputedStyle(context.coordinateRoot),dimension=k=>{
+   const horizontal=k==="width",sides=horizontal?["Left","Right"]:["Top","Bottom"];
+   const width=parseFloat(style[k]);return style.boxSizing==="border-box"?width:width+sides.reduce((v,side)=>v+parseFloat(style["padding"+side])+parseFloat(style["border"+side+"Width"]),0);
+  };
+  const sx=a.width/dimension("width"),sy=a.height/dimension("height");
+  if(![sx,sy].every(x=>val(x)&&x>0))throw RangeError("Coordinate root has no finite axis-aligned extent");
+  return [(b.left-a.left)/sx,(b.top-a.top)/sy];
  };
  const presenter=createFramePresenter(visual,(viewport,job)=>{
   if(preparedRevision!==job.revision){
@@ -62,10 +69,10 @@ function mountView(host,context,config,spec){
   }
   const v={...viewport,origin:[viewport.origin[0]+prepared.world[0],viewport.origin[1]+prepared.world[1]]};
   return prepared.render(v);
- },{retainLastFrame:true,...context.presentation,...config.presentation,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
+ },{retainLastFrame:true,trackGeometry:true,...context.presentation,...config.presentation,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
  const cleanups=[];
  function on(el,type,fn,options){el.addEventListener(type,fn,options);cleanups.push(()=>el.removeEventListener(type,fn,options));}
- function settle(){if(running||queued||raf)return;const ws=waiters;waiters=[];for(const w of ws)error?w.reject(error):w.resolve(lastPlan);}
+ function settle(){if(running||queued||raf)return;const ws=waiters;waiters=[];for(const w of ws)error?w.reject(error):presenter.whenIdle().then(w.resolve,w.reject);}
  function schedule(){if(!destroyed&&!running&&!raf){raf=win.requestAnimationFrame(()=>{raf=0;void run();});}}
  function invalidate(hard=false){if(destroyed)return;force||=hard;queued=true;schedule();}
  async function run(){
@@ -94,7 +101,7 @@ function mountView(host,context,config,spec){
   get disposed(){return destroyed;},
   get stats(){return Object.freeze({rendered,skipped});},
   invalidate:()=>invalidate(true),
-  whenIdle(){if(destroyed)return Promise.reject(Error("LP26 view disposed"));if(!running&&!queued&&!raf)return error?Promise.reject(error):Promise.resolve(lastPlan);return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
+  whenIdle(){if(destroyed)return Promise.reject(Error("LP26 view disposed"));if(!running&&!queued&&!raf)return error?Promise.reject(error):presenter.whenIdle();return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
   dispose(){if(destroyed)return;destroyed=true;queued=false;win.cancelAnimationFrame(raf);raf=0;for(const cleanup of cleanups.splice(0))cleanup();spec.dispose?.();presenter.dispose();root.remove();context.views.delete(api);const ws=waiters;waiters=[];for(const w of ws)w.reject(Error("LP26 view disposed"));}
  };
  try{spec.mount?.({root,doc,win,clock,on,invalidate,api});}
@@ -112,8 +119,8 @@ function controlSize(kind,config,doc){
  if(!measure)throw Error("Control text measurement unavailable");
  measure.font="13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif";
  const labels=base==="button"?[config.label||"Button"]:["segmented","dropdown"].includes(base)?config.items:[];
- const widths=labels.map(s=>measure.measureText(String(s)).width);
- return [...nativeControlIntrinsicMetrics(base,{controlSize:size,labelWidths:widths,sliderWidth:base==="slider"?240:undefined,rtl:!!config.rtl}).frame];
+ const widths=config.labelWidths??labels.map(s=>measure.measureText(String(s)).width);
+ return [...nativeControlIntrinsicMetrics(base,{controlSize:size,labelWidths:widths,sliderWidth:base==="slider"?(config.sliderWidth??240):undefined,rtl:!!config.rtl}).frame];
 }
 function stateOptions(config,now){
  return {scheme:config.scheme,style:config.style,count:Math.max(1,config.items?.length??0),selected:config.selected??0,value:typeof config.value==="boolean"?Number(config.value):config.value,steps:config.steps,increment:config.increment,enabled:config.enabled,reduceMotion:config.reduceMotion,rtl:config.rtl,continuous:config.continuous,disabledItems:config.disabledItems,time:now};
@@ -131,8 +138,17 @@ function mountControl(host,context,initial){
  let ui,activePointer=null,trigger=null,popup=null,items=[],labelNode=null,lastLayout=null;
  const isOpen=()=>kind==="command-menu"?state.open:state.phase==="open";
  const openLike=()=>kind==="command-menu"?state.open:state.phase==="open"||state.phase==="closing";
- const layoutOptions=(origin,time)=>({...config.layout,rect:[...origin,...size],time});
- const layout=(origin,time,s=state)=>kind==="command-menu"?nativeCommandMenuLayout(s,layoutOptions(origin,time)):nativeControlLayout(s,layoutOptions(origin,time));
+ function resolveLayout(s,origin,time,frameSize,c){
+  const options={...c.layout,rect:[...origin,...frameSize],time};
+  if(kind==="command-menu")return nativeCommandMenuLayout(s,options);
+  // Native intrinsic segment geometry is admitted only for the original
+  // host-resolved title advances. Slider-rest snapping is a separate explicit
+  // measured 2x route and cannot be generalized into an animated/zoomed view.
+  if(kind==="segmented"&&c.size===undefined&&c.labelWidths!==undefined&&c.layout?.appKitGeometry===undefined)
+   return nativeControlIntrinsicLayout(s,{...c.layout,origin,time,controlSize:c.controlSize??"regular",labelWidths:c.labelWidths});
+  return nativeControlLayout(s,options);
+ }
+ const layout=(origin,time,s=state)=>resolveLayout(s,origin,time,size,config);
  function notify(previous,event){
   if(kind==="command-menu"){if(state.invoked!==null)config.onAction?.(state.invoked,state);return;}
   if((event==="set"||event==="enable"||event==="focus")&&!state.activate)return;
@@ -277,13 +293,12 @@ function mountControl(host,context,initial){
     state=advanceNativeControl(state,"tick",Math.max(state.time,time));
     if(state.activate||state.changed)notify(previous,"tick");
    }
-   const captured=state,l=layout([0,0],Math.max(state.time,time),captured),frameSize=size.slice(),frameOptions={...config.layout};
+   const captured=state,l=layout([0,0],Math.max(state.time,time),captured),frameSize=size.slice(),frameConfig={...config,layout:{...config.layout}};
    sync(l);
    const rect=localRect(size),extent=extentOf(rect,[l.regions.popup,l.regions.thumb,...l.solid.map(x=>x.rect),...l.glass.map(x=>x.rect)],config.outset??0);
    const backend=config.backend??context.backend,options={...config.renderOptions,backend};
    return {rect,extent,key:l,animate:kind!=="command-menu"&&nativeControlAnimationPending(state,Math.max(state.time,time)),make:(origin,scene)=>{
-    const geometryOptions={...frameOptions,rect:[...origin,...frameSize],time:Math.max(captured.time,time)};
-    const world=kind==="command-menu"?nativeCommandMenuLayout(captured,geometryOptions):nativeControlLayout(captured,geometryOptions);
+    const world=resolveLayout(captured,origin,Math.max(captured.time,time),frameSize,frameConfig);
     return v=>renderNativeControlFrame(world,scene,v,options);
    }};
   }
@@ -309,7 +324,7 @@ function mountControl(host,context,initial){
    if(Object.hasOwn(patch,"value")&&(toggle(kind)||kind==="slider"))mounted.setValue(patch.value);
    if(Object.hasOwn(patch,"selected")&&(segments(kind)||kind==="dropdown"))mounted.setSelected(patch.selected);
    if(Object.hasOwn(patch,"enabled"))mounted.setEnabled(patch.enabled);
-   if(Object.hasOwn(patch,"size")||Object.hasOwn(patch,"controlSize")||Object.hasOwn(patch,"label"))size=controlSize(kind,config,doc);
+   if(Object.hasOwn(patch,"size")||Object.hasOwn(patch,"controlSize")||Object.hasOwn(patch,"label")||Object.hasOwn(patch,"labelWidths")||Object.hasOwn(patch,"sliderWidth"))size=controlSize(kind,config,doc);
   }
   sync(layout([0,0],Math.max(state.time,ui.clock())));ui.invalidate(true);
  };
@@ -344,7 +359,7 @@ function mountGlass(host,context,initial,resolveSurface=glassEffect){
    env=e;const {root,on,doc}=e;
    content=config.content;if(content)root.append(content);
    const locate=event=>{const b=root.getBoundingClientRect();point=[(event.clientX-b.left)*config.size[0]/b.width,(event.clientY-b.top)*config.size[1]/b.height];};
-   const change=event=>{if(config.interaction!==undefined)return;locate(event);e.invalidate();};
+   const change=event=>{if(config.interaction!==undefined||config.enabled===false)return;locate(event);e.invalidate();};
    on(root,"pointerenter",event=>{hover=1;change(event);});
    on(root,"pointermove",change);
    on(root,"pointerleave",event=>{hover=0;change(event);});
@@ -357,7 +372,7 @@ function mountGlass(host,context,initial,resolveSurface=glassEffect){
    on(e.win,"blur",()=>{active=null;hover=press=0;e.invalidate();});
   },
   sample(){
-   const c={...config},rect=localRect(c.size),capturedPoint=point.slice(),h=hover,p=press;
+   const c={...config},rect=localRect(c.size),capturedPoint=point.slice(),h=c.enabled===false?0:hover,p=c.enabled===false?0:press;
    const resolve=r=>typeof c.surface==="function"?c.surface(r):c.surface??resolveSurface({...c.glassOptions,rect:r,glass:c.glass??c.glassOptions?.glass??Glass.regular});
    const local=resolve(rect);
    const interaction=c.interaction??(local.glass.isInteractive||c.container?.surfaces.some(s=>s.glass.isInteractive)||c.union?.some(s=>s.glass.isInteractive)?{pointer:[...capturedPoint,0,0],hover:h,press:p}:{});
@@ -478,13 +493,16 @@ function mountWindow(host,context,initial){
 }
 function mountClock(host,context,initial){
  const config={...initial};
- let requestRevision=0,disposed=false,run=null,plan=null;
+ let requestRevision=0,disposed=false,run=null,plan=null,baseline=null;
  const doc=checkHost(host),svg=doc.createElementNS("http://www.w3.org/2000/svg","svg");
  svg.setAttribute("role","img");svg.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
  const view=mountFrame(host,context,{...config,content:svg,frame:({origin,rect,scene,backend})=>{
   if(!run)return v=>new Float32Array(v.width*v.height*4);
   if(!config.glass)return v=>new Float32Array(v.width*v.height*4);
-  const base=[origin[0]+(config.baseline?.[0]??0),origin[1]+(config.baseline?.[1]??config.pointSize)];
+  // The canonical vector field evaluates relative to the surface center;
+  // the SVG glyph run is in local top-left coordinates. Translate once,
+  // independently of world position or destination zoom.
+  const base=[baseline[0]-rect[2]/2,baseline[1]-rect[3]/2];
   const path=clockGlassUnionPath(run,config.pointSize,base);
   if(!path)return v=>new Float32Array(v.width*v.height*4);
   // Explicit portable glass field on native host glyph geometry. The
@@ -497,8 +515,12 @@ function mountClock(host,context,initial){
   const next=config.run??await config.resolveRun?.(request);
   if(disposed||revision!==requestRevision)return;
   if(!next)throw TypeError("Clock requires a native resolved glyph run or resolveRun");
-  const baseline=config.baseline??[0,config.pointSize];
-  plan=clockGlassPlan(next,config.pointSize,config.variant??"settled",baseline);run=next;
+  baseline=config.baseline??[0,config.pointSize];
+  if(config.alignment){
+   plan=clockGlassAlignedPlan(next,config.pointSize,config.variant??"settled",config.alignment);
+   baseline=plan.baselineOrigin;
+  }else plan=clockGlassPlan(next,config.pointSize,config.variant??"settled",baseline);
+  run=next;
   svg.setAttribute("aria-label",config.text);svg.setAttribute("viewBox","0 0 "+config.size.join(" "));
   const paths=clockFontSVGPaths(next,baseline);
   svg.replaceChildren(...paths.map(d=>{const p=doc.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",d);p.setAttribute("fill",config.fill??"currentColor");p.setAttribute("fill-rule","nonzero");return p;}));
@@ -534,8 +556,8 @@ function mountNotification(host,context,initial={}){
    on(close,"click",e=>{e.stopPropagation();send("close");});
    on(label,"click",e=>{if(e.detail===0){send("press");send("release");}});
    on(root,"pointerenter",()=>send("hover"));on(root,"pointerleave",()=>{if(grab===null)send("leave");});
-   on(root,"pointerdown",e=>{if(e.button!==0||e.target===close)return;grab={id:e.pointerId,x:e.clientX};root.setPointerCapture?.(e.pointerId);send("press");});
-   on(root,"pointermove",e=>{if(grab?.id===e.pointerId){drag=Math.max(0,e.clientX-grab.x);ui.invalidate();}});
+   on(root,"pointerdown",e=>{if(e.button!==0||e.target===close)return;grab={id:e.pointerId,x:e.clientX,scale:config.width/root.getBoundingClientRect().width};root.setPointerCapture?.(e.pointerId);send("press");});
+   on(root,"pointermove",e=>{if(grab?.id===e.pointerId){drag=Math.max(0,(e.clientX-grab.x)*grab.scale);ui.invalidate();}});
    on(root,"pointerup",e=>{if(grab?.id!==e.pointerId)return;const swipe=notificationDragPose(drag,config.width,config.swipeThreshold??config.width/2).dismiss;grab=null;drag=0;send(swipe?"swipe":"release",{inside:true});});
    on(root,"pointercancel",()=>{grab=null;drag=0;send("cancel");});
    if(config.timeoutMs>0)timeout=env.win.setInterval(()=>{if(state.phase==="visible")send("timeout");},config.timeoutMs);

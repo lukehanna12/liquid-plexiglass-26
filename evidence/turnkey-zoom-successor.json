@@ -1,0 +1,54 @@
+{
+  "parent": "4e7dfd22f2392f1d354ec92aa52d705d931af2d3",
+  "previousReview": "evidence/turnkey-public-successor.json",
+  "changes": [
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "288241f1956f79c364c508a3d41ff61ea622f573",
+      "priorGitBlob": "11dd2a1d19f171d74033852336d079ec54ebf293",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/types-index.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-zoom-successor/types-index.d.mts.reviewed",
+      "line": 549,
+      "anchor": "export interface FramePresenter",
+      "scope": "Additive mounted zoom tracking, original native intrinsic layout, clock-local original glyph controls, destination sampling and current-frame completion; prior default presenter policy retained.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "types/ui.d.mts",
+      "gitBlob": "7a3a74cbd1e705333f2dbf880538738781ef28d5",
+      "priorGitBlob": "f5ed64f753e144c3625fe12f8f8c6174b3c4f14f",
+      "baselineSource": "benchmarks/baselines/turnkey-public-successor/types-ui.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-zoom-successor/types-ui.d.mts.reviewed",
+      "line": 59,
+      "anchor": "export function createLP26UI",
+      "scope": "Additive mounted zoom tracking, original native intrinsic layout, clock-local original glyph controls, destination sampling and current-frame completion; prior default presenter policy retained.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "web/presentation.mjs",
+      "gitBlob": "e0c15308e1f69b8d9097d167595288b6342063ad",
+      "priorGitBlob": "46ff8f27084202600f91c6fcf0dd98db7e70eb3e",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/web-presentation.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-zoom-successor/web-presentation.mjs.reviewed",
+      "line": 51,
+      "anchor": "trackGeometry=false",
+      "scope": "Additive mounted zoom tracking, original native intrinsic layout, clock-local original glyph controls, destination sampling and current-frame completion; prior default presenter policy retained.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "d47019aa49170fa10f08ede25083a260f7cd2284",
+      "priorGitBlob": "c5479703e7d6427486f657dfe3d99d7cb0401f16",
+      "baselineSource": "benchmarks/baselines/turnkey-public-successor/web-ui.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-zoom-successor/web-ui.mjs.reviewed",
+      "line": 626,
+      "anchor": "export function createLP26UI",
+      "scope": "Additive mounted zoom tracking, original native intrinsic layout, clock-local original glyph controls, destination sampling and current-frame completion; prior default presenter policy retained.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    }
+  ]
+}

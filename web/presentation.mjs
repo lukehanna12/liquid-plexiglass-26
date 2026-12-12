@@ -48,13 +48,13 @@ export function presentationRGBA8(frame,width,height){
  }
  return out;
 }
-export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,onError=()=>{}}={}){
+export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,trackGeometry=false,onError=()=>{}}={}){
  if(!host?.ownerDocument||typeof provider!=="function"||typeof onError!=="function")throw TypeError("Presentation host and frame provider required");
  const doc=host.ownerDocument,win=doc.defaultView;
  if(!win||win.getComputedStyle(host).position==="static")throw TypeError("Presentation host must establish a positioned containing block");
  const layer=doc.createElement("div");layer.style.cssText="position:absolute;inset:0;overflow:hidden;pointer-events:none";
  host.append(layer);
- let options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null,committedGeometry=null,committedView=null;
+ let options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null,committedGeometry=null,committedView=null,geometryRAF=0,lastError=null;
  function snapshot(){
   const b=layer.getBoundingClientRect(),vv=win.visualViewport;
   return {rect:[b.left,b.top,b.width,b.height],clip:vv?[vv.offsetLeft,vv.offsetTop,vv.width,vv.height]:[0,0,win.innerWidth,win.innerHeight],pixelRatio:win.devicePixelRatio*(vv?.scale??1)};
@@ -66,7 +66,7 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
  function invalidate(){
   if(disposed||!options)return;
   observedGeometry=snapshot();
-  revision++;pending=true;lastPlan=null;
+  revision++;pending=true;lastPlan=null;lastError=null;
   // Same destination lattice: keep the previous complete frame visible until
   // its replacement is fully rendered. Geometry changes still hide stale pixels.
   if(!retainLastFrame||!same(committedGeometry,observedGeometry)||!same(committedView,options))layer.style.visibility="hidden";
@@ -91,11 +91,16 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
    if(disposed||generation!==revision)return;
    if(!same(geometry,snapshot())){invalidate();return;}
    layer.replaceChildren(fragment);committedGeometry=geometry;committedView=view;layer.style.visibility="visible";lastPlan=plan;settle(null,plan);
-  }catch(error){if(!disposed&&generation===revision){layer.replaceChildren();committedGeometry=null;committedView=null;settle(error);onError(error);}}
+  }catch(error){if(!disposed&&generation===revision){layer.replaceChildren();committedGeometry=null;committedView=null;lastError=error;settle(error);onError(error);}}
   finally{running=false;if(pending&&!disposed&&!raf)raf=win.requestAnimationFrame(()=>{raf=0;void run();});}
  }
  function watchDPR(){query?.removeEventListener("change",watchDPR);query=win.matchMedia("(resolution: "+win.devicePixelRatio+"dppx)");query.addEventListener("change",watchDPR,{once:true});invalidate();}
  function geometryChanged(){if(options&&!same(observedGeometry,snapshot()))invalidate();}
+ // Transform animations and sibling-driven layout movement do not necessarily
+ // generate resize or mutation events. Track the actual destination lattice
+ // only when requested; never rerender an unchanged lattice.
+ function track(){if(disposed)return;geometryChanged();geometryRAF=win.requestAnimationFrame(track);}
+ if(trackGeometry)geometryRAF=win.requestAnimationFrame(track);
  const observer=new win.ResizeObserver(geometryChanged);observer.observe(host);
  // ResizeObserver does not see transforms. Watch discrete host/ancestor
  // class or style changes, without observing our own tile DOM.
@@ -109,7 +114,8 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
   draw(next){if(disposed)return Promise.reject(Error("Presenter disposed"));if(!next||!positive(next.logicalWidth))return Promise.reject(RangeError("Logical width required"));
    options={logicalWidth:next.logicalWidth,origin:(next.origin??[0,0]).slice(),samples:next.samples??2};invalidate();return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
   invalidate,
-  dispose(){if(disposed)return;disposed=true;revision++;pending=false;win.cancelAnimationFrame(raf);observer.disconnect();mutations.disconnect();query?.removeEventListener("change",watchDPR);
+  whenIdle(){if(disposed)return Promise.reject(Error("Presenter disposed"));geometryChanged();if(!running&&!pending&&!raf)return lastError?Promise.reject(lastError):Promise.resolve(lastPlan);return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
+  dispose(){if(disposed)return;disposed=true;revision++;pending=false;win.cancelAnimationFrame(raf);win.cancelAnimationFrame(geometryRAF);observer.disconnect();mutations.disconnect();query?.removeEventListener("change",watchDPR);
    for(const event of ["resize","scroll"])win.removeEventListener(event,geometryChanged,true);
    win.visualViewport?.removeEventListener("resize",geometryChanged);win.visualViewport?.removeEventListener("scroll",geometryChanged);layer.remove();lastPlan=null;settle(Error("Presenter disposed"));}
  });

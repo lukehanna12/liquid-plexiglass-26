@@ -84,7 +84,7 @@ try{
    ["shell",{layout:origin=>m.desktopWidget({origin,size:32})},shellRender],
    ["frame",{size:[32,24],frame:({rect,scene,backend})=>v=>m.render(m.glassEffect({rect}),scene,v,undefined,{backend})},(_,v)=>renderSurface(v)],
    ["clock",clockConfig,(_,v)=>new Float32Array(v.width*v.height*4)],
-   ["clock",{...clockConfig,glass:m.Glass.regular},(_,v)=>m.render(m.glassEffect({rect:[0,0,32,24],shape:"path",path:m.clockGlassUnionPath(run,20,[2,20]),glass:m.Glass.regular}),scene,v,undefined,{backend})]
+   ["clock",{...clockConfig,glass:m.Glass.regular},(_,v)=>m.render(m.glassEffect({rect:[0,0,32,24],shape:"path",path:m.clockGlassUnionPath(run,20,[-14,8]),glass:m.Glass.regular}),scene,v,undefined,{backend})]
   ];
   for(const [kind,config,render] of cases){
    const start=performance.now(),view=ui[kind](host,{...config,origin:[0,0]});
@@ -158,9 +158,45 @@ try{
   document.dispatchEvent(new PointerEvent("pointerup",{clientX:x,clientY:y,pointerId:9}));
   await exact(view,rd(m.defaultGlassEffect({rect,glass:interactive}),{pointer:[8,6,0,0],hover:1,press:0}),"interactive surface released");
   view.dispose();results.push("glassEffect-interaction");
-  ui.dispose();return {adapter,components:results,timings,comparison};
+  // Use the exact measured-intrinsic route when native label advances exist.
+  const nativeWidths=[17,42,24],nativeOptions={controlSize:"regular",labelWidths:nativeWidths};
+  const intrinsic=ui.segmented(host,{items:["A","B","C"],origin:[0,0],...nativeOptions});
+  await intrinsic.whenIdle();
+  const expectedLayout=m.nativeControlIntrinsicLayout(intrinsic.state,nativeOptions);
+  check(JSON.stringify(intrinsic.layout.regions.items)===JSON.stringify(expectedLayout.regions.items),"intrinsic segment geometry");
+  await exact(intrinsic,v=>m.renderNativeControlFrame(expectedLayout,scene,v,{backend}),"intrinsic segment");
+  intrinsic.dispose();results.push("nativeIntrinsicSegments");
+  // Mount into a small actual browser viewport, zoom the coordinate root,
+  // and compare the exact destination tiles against a nonuniform scene.
+  const iframe=document.createElement("iframe");iframe.style.cssText="width:48px;height:36px;border:0;position:fixed;left:0;top:0;";
+  document.body.append(iframe);
+  const doc=iframe.contentDocument;doc.body.style.margin="0";doc.body.style.overflow="hidden";
+  const coordinateRoot=doc.createElement("div");coordinateRoot.style.cssText="position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;";
+  doc.body.append(coordinateRoot);const anchor=doc.createElement("div");anchor.style.cssText="position:absolute;left:8px;top:6px;";coordinateRoot.append(anchor);
+  const varied=new m.ContinuousScene(2,2,[.2,.3,.4,1,.7,.1,.3,1,.2,.8,.1,1,.7,.5,.9,1],{step:[32,32]});
+  const zoomUI=m.createLP26UI({scene:varied,coordinateRoot,backend:"auto",samples:1,presentation:{tileSize:16}});
+  const zoomView=zoomUI.glassEffect(anchor,{size:[32,24],glassOptions:{shape:"rectangle"}});
+  const zoomSurface=m.defaultGlassEffect({rect:[8,6,32,24],shape:"rectangle"});
+  const zooms=[];
+  for(const z of [1,1.25,8,64,1000]){
+   coordinateRoot.style.transform="translate("+(-10*z)+"px,"+(-8*z)+"px) scale("+z+")";
+   const plan=await zoomView.whenIdle();
+   check(plan&&plan.rate===z,"actual destination zoom "+z+" "+plan?.rate);
+   check(plan.pixels<=48*36,"visible-only zoom budget");
+   await exact(zoomView,v=>m.render(zoomSurface,varied,{...v,origin:[v.origin[0]+8,v.origin[1]+6]},undefined,{backend:"auto"}),"mounted zoom "+z);
+   zooms.push({zoom:z,pixels:plan.pixels,tiles:plan.tiles.length});
+  }
+  const animation=coordinateRoot.animate([{transform:"translate(-10000px,-8000px) scale(1000)"},{transform:"translate(-160px,-128px) scale(16)"}],{duration:1000,fill:"forwards"});
+  animation.finish();const animatedPlan=await zoomView.whenIdle();
+  check(animatedPlan.rate===16,"transform animation destination refresh");
+  await exact(zoomView,v=>m.render(zoomSurface,varied,{...v,origin:[v.origin[0]+8,v.origin[1]+6]},undefined,{backend:"auto"}),"animated zoom");
+  zoomUI.dispose();iframe.remove();results.push("mountedZoom");
+  // The analytic destination planner itself is not bounded by CSS layout.
+  const million=m.planPresentation({rect:[-10e6,-5e6,20e6,15e6],clip:[0,0,16,12],logicalWidth:20,pixelRatio:2,tileSize:7});
+  check(million.rate===2e6&&million.pixels===32*24,"million-fold analytical lattice");
+  ui.dispose();return {adapter,components:results,timings,comparison,zooms,analyticZoom:1e6};
  },{backend,native});
- assert.equal(result.components.length,44);
+ assert.equal(result.components.length,46);
  assert.ok(result.comparison.frames>=45&&result.comparison.channels>1000);
  const report={browser:"passed",backend,native,...result,pixels:"byte-exact versus same backend canonical renderer",sameScene:"no redraw",disposal:"passed"};
  if(process.env.LP_UI_RECEIPT){await mkdir(resolve(process.env.LP_UI_RECEIPT,".."),{recursive:true});await writeFile(process.env.LP_UI_RECEIPT,JSON.stringify(report,null,2)+"\n");}

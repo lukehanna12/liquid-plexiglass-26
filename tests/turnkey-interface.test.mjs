@@ -41,7 +41,7 @@ test("the original manifest entrypoints and root declarations are preserved addi
  const get=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  const before=JSON.parse(get("benchmarks/baselines/turnkey-interface-successor/package.json.prior")),after=JSON.parse(get("package.json"));
  for(const [name,entry] of Object.entries(before.exports))assert.deepEqual(after.exports[name],entry,name);
- const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;","maxPixels?:number;");
+ const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;trackGeometry?:boolean;","maxPixels?:number;").replace("invalidate():void;whenIdle():Promise<PresentationPlan|null>;dispose():void}","invalidate():void;dispose():void}");
  for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
  const native=get("web/native-controls.mjs").split("\n// Host scheduling only:")[0].replace("const sliderLiftReleaseEnd=.4;\n","").replace("t>=sliderLiftReleaseEnd","t>=.4");
  assert.equal(native,get("benchmarks/baselines/turnkey-interface-successor/web-native-controls.mjs.prior"));

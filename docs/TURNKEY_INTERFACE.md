@@ -135,3 +135,34 @@ automatic fallback; forced GPU rejects it. No fallback is used to bypass
 shader/device errors. The hardware witness is preserved separately from
 the earlier 22-case witness. The new source successor preserves both
 prior reviews and the original source baseline.
+
+## Native geometry and live destination zoom
+
+When a host supplies native title advances, the mounted segmented control
+uses the canonical AppKit intrinsic item geometry. Browser-measured text
+advances remain a portable fallback, not a native font observation.
+Optional clock alignment uses the recovered native flush calculation.
+Clock glass paths retain original curves in surface-centered coordinates,
+and SVG foregrounds retain the original local glyph controls.
+
+The mounted presenter tracks actual destination geometry, including
+transform animation and sibling layout movement, and waits for the current
+destination lattice rather than reporting a stale prior frame. The default
+advanced presenter behavior is unchanged; continuous geometry tracking is
+opt-in there. Scene coordinates are logical relative to the supplied
+axis-aligned coordinate root, not scaled CSS screen coordinates. Browser
+pinch/page zoom, DPR and uniform CSS scaling affect destination density,
+not optical geometry. Notification drag distances also remain logical.
+
+The mounted browser suite now includes 46 cases and 94 exact rendered
+tiles (564,848 RGBA channel bytes), with a nonuniform source at actual
+1x, 1.25x, 8x, 64x and 1000x mounted zoom, a transform-animation refresh,
+and a 1,000,000x analytic destination plan. No source texture, field,
+glyph or final image is deliberately resampled to a lower resolution.
+Forced GPU precision violations still reject; auto may select the existing
+CPU evaluator. The presenter rejects oversized/unsupported destinations.
+No literal unbounded floating-point or browser compositor precision claim
+is made. Arbitrary rotated, skewed or nonuniform CSS transforms are outside
+the axis-aligned uniform destination contract. Host-resolved native glyphs,
+color operands, toolbar geometry and explicit captured bindings remain
+necessary where the repository has not recovered their producers.
