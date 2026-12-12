@@ -835,6 +835,7 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width,
 // alpha -> vibrant destination. The corner field is the retained bounded
 // half candidate (32 residual mask pixels in the first native replay).
 const toolbarHighlightHalf=x=>decodeBinary16(binary16Bits(x));
+const toolbarStraightRow=(r,p)=>Math.abs(p[0]-r[0]-r[2]/2)<r[2]/2-29;
 const toolbarHighlightMatrix=Object.freeze(Array.from({length:20},(_,i)=>decodeBinary16([0x414c,0xb59c,0xb59d,0,0xbcb9,0x3f48,0xbcb8,0,0xaf9c,0xafa1,0x41c3,0,0,0,0,0x3c00,0x30cd,0x30cd,0x30cd,0][4*(i%5)+Math.floor(i/5)])));
 const toolbarHighlightOperands=Object.freeze({key:[1,-(2**-24),0,-.70703125],fill:[-.70703125,1,-(2**-24),0],shaping:[.70703125,.70703125,.7001953125,0],keyColor:[1,1,1,1],fillColor:[1,1,1,1]});
 export function toolbarHighlightAlpha(rect,p){
@@ -880,7 +881,8 @@ export function liftForegroundWords(rect,width,height,words){
  for(let j=0;j<Math.ceil(y+h);j++)for(let i=0;i<Math.ceil(x+w);i++){
   const a=Math.max(0,Math.min(i+1,x+w)-Math.max(i,x))*Math.max(0,Math.min(j+1,y+h)-Math.max(j,y));
   const from=(Math.min(j,my)*width+Math.min(i,mx))*4,to=(j*width+i)*4;
-  for(let k=0;k<4;k++)out[to+k]=binary16Bits(decodeBinary16(words[from+k])*a);
+  if(a===1){out[to]=words[from];out[to+1]=words[from+1];out[to+2]=words[from+2];out[to+3]=words[from+3];}
+  else for(let k=0;k<4;k++)out[to+k]=binary16Bits(decodeBinary16(words[from+k])*a);
  }
  return out;
 }
@@ -905,6 +907,20 @@ async function prepareLiftForeground(layout,scene,src,plan){
  // and full native source addressing are qualified.
  return {source:new AirMipSource([{width,height,values:Float64Array.from(masked,decodeBinary16)}]),sourceRect:sr};
 }
+const liftCaptureIdentities=new WeakMap();let nextLiftCaptureIdentity=0;
+function liftCaptureKey(src,layout,plan){
+ let id=liftCaptureIdentities.get(src.source);
+ if(id===undefined){id=++nextLiftCaptureIdentity;liftCaptureIdentities.set(src.source,id);}
+ return controlExactKey([id,src.sourceRect,src.edr,layout,plan]);
+}
+async function ownedLiftCapture(layout,scene,src,plan){
+ const capture=await prepareLiftForeground(layout,scene,src,plan);
+ let gpu=null,closed=false;
+ return {capture,async evaluator(){
+  if(closed||!capture)throw Error("Lift capture retired");
+  return gpu??=createAirOpticsEvaluator(capture.source,{reuse:true});
+ },dispose(){closed=true;if(gpu)void gpu.then(g=>g.dispose(),()=>{});}};
+}
 export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={},foregroundCoverage,[controlExecution]:execution=null,[liftSourceStage]:backgroundOnly=false}={}){
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
  for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
@@ -921,7 +937,9 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  if((optical||backdrop)&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
  const toolbarHighlight=toolbarHighlightAdmitted(layout,backdrop,bindings);
  const liftPlan=backgroundOnly?null:liftSourcePlan(layout,optical,bindings);
- const liftSource=liftPlan?await prepareLiftForeground(layout,scene,src,liftPlan):null;
+ const captureKey=liftPlan&&execution&&source===null&&generatedControlLayouts.has(layout)&&Object.isFrozen(src)&&Object.isFrozen(src.sourceRect)&&foregroundCoverage===undefined?liftCaptureKey(src,layout,liftPlan):null;
+ const liftCapture=captureKey!==null?await execution.get("lift-capture",captureKey,()=>ownedLiftCapture(layout,scene,src,liftPlan)):null;
+ const liftSource=liftCapture?liftCapture.capture:liftPlan?await prepareLiftForeground(layout,scene,src,liftPlan):null;
  // Resolve once per logical frame, not once per output subsample.
  let wrapperBinding=null,wrapperSurface=null;
  if(backdrop){
@@ -961,7 +979,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
   if(backend!=="cpu"&&gpuPrecision){
    try{gpu=await solidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
    if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint||foregroundCoverage!==undefined)&&gpu)appearance=await appearanceEvaluator();
-   if(liftSource&&gpu)liftGpu=await createAirOpticsEvaluator(liftSource.source);
+   if(liftSource&&gpu)liftGpu=liftCapture?await liftCapture.evaluator():await createAirOpticsEvaluator(liftSource.source);
   }
   const renderSample=async(sx,sy)=>{
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
@@ -1073,8 +1091,12 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     plane=backdrop.opacity===1?f.rgba:f.rgba.map(v=>v*backdrop.opacity);
     if(toolbarHighlight){
      const r=src.sourceRect;
+     let row=-1,rowAlpha;
      for(let i=0;i<n;i++){
-      const p=point(i),a=toolbarHighlightAlpha(backdrop.rect,p);if(!a)continue;
+      const p=point(i),jrow=Math.floor(i/v.width);
+      if(jrow!==row){row=jrow;rowAlpha=undefined;}
+      const a=toolbarStraightRow(backdrop.rect,p)?(rowAlpha??=toolbarHighlightAlpha(backdrop.rect,p)):toolbarHighlightAlpha(backdrop.rect,p);
+      if(!a)continue;
       const j=i*4,d=Array.from(plane.subarray(j,j+4)),b=src.source.sample([(p[0]-r[0])/r[2],(p[1]-r[1])/r[3]],0);
       const sampled=over(b,d);
       const c=vibrantColorMatrix({sourceAlpha:a,sampled,destination:d,matrix:toolbarHighlightMatrix,clampLimit:1});
@@ -1255,7 +1277,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    }
   }else for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++)accumulate(await renderSample(sx,sy));
   return out;
- }finally{liftGpu?.dispose();if(!execution){rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}}
+ }finally{if(!liftCapture)liftGpu?.dispose();if(!execution){rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}}
 }
 import {createControlSolidEvaluator,controlSolidSample,controlMatrixCoverage} from "./control-gpu.mjs";
 export {CONTROL_EVIDENCE};

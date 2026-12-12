@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const liftV3Read=p=>readFile(new URL(p,root));
+const liftOptRead=p=>readFile(new URL(p,root));
+const liftOptReview=JSON.parse(await liftOptRead("evidence/control-lift-portal-optimization.json"));
+const liftOptChanges=new Map(liftOptReview.changes.map(r=>[r.path,r]));
+const liftV3Read=p=>liftOptRead(liftOptChanges.get(p)?.baselineSource??p);
 const liftV3Review=JSON.parse(await liftV3Read("evidence/control-lift-portal-v3-successor.json"));
 const liftV3Changes=new Map(liftV3Review.changes.map(r=>[r.path,r]));
 const liftV2Read=p=>liftV3Read(liftV3Changes.get(p)?.baselineSource??p);
@@ -1071,5 +1074,17 @@ test("LiftPortal V3 binds retained predecessor and candidate",async()=>{
   assert.equal(blob(old),r.priorGitBlob,r.path);assert.equal(blob(candidate),r.gitBlob,r.path);
   assert.deepEqual(candidate,await liftV3Read(r.reviewedSource),r.path);
   assert.ok(candidate.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.equal(r.classification,"bounded-native");
+ }
+});
+
+test("LiftPortal optimization retains exact predecessor and reviewed sources",async()=>{
+ assert.equal(liftOptReview.parent,"76d482940e2347e1f3153d920988d279343cc252");
+ assert.equal(liftOptReview.previousReview,"evidence/control-lift-portal-v3-successor.json");
+ assert.deepEqual([...liftOptChanges.keys()].sort(),["rust/native_controls.rs","web/native-controls.mjs"]);
+ for(const r of liftOptReview.changes){
+  const old=await liftV3Read(r.path),candidate=await liftOptRead(r.path);
+  assert.equal(blob(old),r.priorGitBlob,r.path);assert.equal(blob(candidate),r.gitBlob,r.path);
+  assert.deepEqual(candidate,await liftOptRead(r.reviewedSource),r.path);
+  assert.ok(candidate.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.equal(r.classification,"lossless-optimization");
  }
 });

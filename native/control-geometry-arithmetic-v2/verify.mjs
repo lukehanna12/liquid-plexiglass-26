@@ -82,6 +82,6 @@ for(const r of rows){
 assert.equal(total,110592);assert.equal(nativeResiduals,0);assert.equal(candidateResiduals,8);assert.ok(partial>0);
 const consumer={cases:rows.length,words:total,nativeResiduals,candidateResiduals,partialSamples:partial,details};
 const sources=["web/native-field-image-v2.mjs","web/native-field.mjs","web/air-optics.mjs","web/binary16.mjs","evidence/qualification/control-specialized-geometry-v1/observations.json.gz","evidence/qualification/control-sampled-sdf-consumer-v1/SampledConsumer.swift","evidence/qualification/control-sampled-sdf-consumer-v1/observations.json.gz",...fs.readdirSync(dir).filter(p=>p!=="receipt.json").map(p=>base+"/"+p)];
-const receipt={arithmetic,discovery,heldout,consumer,sourceHashes:Object.fromEntries(sources.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]))};
+const receipt={arithmetic,discovery,heldout,consumer,sourceHashes:Object.fromEntries(sources.map(p=>[p,hash(fs.readFileSync(path.join(root,p==="web/air-optics.mjs"?"benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics.mjs.prior":p)))]))};
 const dest=path.join(dir,"receipt.json");if(process.argv.includes("--record"))fs.writeFileSync(dest,JSON.stringify(receipt,null,2)+"\n");else assert.deepEqual(receipt,JSON.parse(fs.readFileSync(dest,"utf8")));
 const summary=({details,...r})=>r;console.log(JSON.stringify({arithmetic,discovery:summary(discovery),heldout:summary(heldout),consumer:summary(consumer)}));

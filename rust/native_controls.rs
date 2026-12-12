@@ -3720,8 +3720,12 @@ fn lift_foreground_words(r: Rect, width: usize, height: usize, words: &[u16]) ->
                 * ((j as f64 + 1.).min(y + h) - (j as f64).max(y)).max(0.);
             let from = (j.min(my) * width + i.min(mx)) * 4;
             let to = (j * width + i) * 4;
-            for k in 0..4 {
-                out[to + k] = crate::output_color::half_bits(lift_half(words[from + k]) * a);
+            if a == 1. {
+                out[to..to + 4].copy_from_slice(&words[from..from + 4]);
+            } else {
+                for k in 0..4 {
+                    out[to + k] = crate::output_color::half_bits(lift_half(words[from + k]) * a);
+                }
             }
         }
     }
@@ -4087,6 +4091,17 @@ fn render_frame_stage(
             } else {
                 None
             };
+            let toolbar = l.backdrop.as_ref().filter(|g| {
+                l.kind == Kind::ToolbarSegmented
+                    && l.window_active
+                    && binding.is_none()
+                    && g.opacity == 1.
+                    && g.radius == 18.
+                    && g.rect[3] == 36.
+                    && [184.5, 280.5, 318.].contains(&g.rect[2])
+            });
+            let toolbar_matrix = toolbar.map(|_| toolbar_highlight_matrix());
+            let (mut last_row, mut row_alpha) = (usize::MAX, None);
             for i in 0..n {
                 let p = [
                     origin[0] + (i % view.width) as f64 / rate + 0.5 / rate,
@@ -4095,32 +4110,39 @@ fn render_frame_stage(
                 let mut c = background.as_ref().map_or([0.; 4], |b| {
                     b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
                 });
-                if l.kind == Kind::ToolbarSegmented && l.window_active && binding.is_none() {
-                    if let Some(g) = &l.backdrop {
-                        if g.opacity == 1.
-                            && g.radius == 18.
-                            && g.rect[3] == 36.
-                            && [184.5, 280.5, 318.].contains(&g.rect[2])
-                        {
+                if let Some(g) = toolbar {
+                    let row = i / view.width;
+                    if row != last_row {
+                        last_row = row;
+                        row_alpha = None;
+                    }
+                    let a = if (p[0] - g.rect[0] - g.rect[2] / 2.).abs() < g.rect[2] / 2. - 29. {
+                        if let Some(a) = row_alpha {
+                            a
+                        } else {
                             let a = toolbar_highlight_alpha(g.rect, p)?;
-                            if a > 0. {
-                                let b = source.sample(
-                                    [
-                                        (p[0] - source_rect[0]) / source_rect[2],
-                                        (p[1] - source_rect[1]) / source_rect[3],
-                                    ],
-                                    0.,
-                                )?;
-                                c = native_appearance::vibrant_color_matrix(Vibrant {
-                                    source_alpha: a,
-                                    sampled: over(b, c, 1.),
-                                    destination: c,
-                                    matrix: toolbar_highlight_matrix(),
-                                    clamp_limit: 1.,
-                                    preserve_hue: false,
-                                })?;
-                            }
+                            row_alpha = Some(a);
+                            a
                         }
+                    } else {
+                        toolbar_highlight_alpha(g.rect, p)?
+                    };
+                    if a > 0. {
+                        let b = source.sample(
+                            [
+                                (p[0] - source_rect[0]) / source_rect[2],
+                                (p[1] - source_rect[1]) / source_rect[3],
+                            ],
+                            0.,
+                        )?;
+                        c = native_appearance::vibrant_color_matrix(Vibrant {
+                            source_alpha: a,
+                            sampled: over(b, c, 1.),
+                            destination: c,
+                            matrix: toolbar_matrix.unwrap(),
+                            clamp_limit: 1.,
+                            preserve_hue: false,
+                        })?;
                     }
                 }
                 for (a, matrix) in &below {
@@ -4269,8 +4291,11 @@ mod lift_foreground_source_tests {
     }
     #[test]
     fn toolbar_highlight_native_mask_candidate() {
-        let data =
-            include_str!("../evidence/qualification/control-lift-portal-v3/analytic-alpha.tsv");
+        let data = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/evidence/qualification/control-lift-portal-v3/analytic-alpha.tsv"
+        ))
+        .unwrap();
         let (mut n, mut straight, mut active, mut bad) = (0, 0, 0, 0);
         for line in data.lines() {
             let a = line

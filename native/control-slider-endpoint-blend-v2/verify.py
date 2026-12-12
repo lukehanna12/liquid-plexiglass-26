@@ -76,9 +76,10 @@ def main():
     req(set(physical['sourceSHA256'])==expected,'physical source coverage')
     for name,digest in physical['sourceSHA256'].items():
         archived={'web/native-controls.mjs':'benchmarks/baselines/control-frontier-successor/web-native-controls.mjs.reviewed','web/control-gpu.mjs':'benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed'}.get(name,name)
+        if name=='web/air-optics.mjs':archived='benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics.mjs.prior'
         req(sha(ROOT/archived)==digest,'physical source '+name)
     paths=[H,*sorted(p for p in E.iterdir() if p.name!='receipt.json'),Path(__file__).resolve()]
-    receipt=dict(historical=a,holdout=b,heldDrag=c,pressRelease=d,sourceHashes={str(p.relative_to(ROOT)):sha(p) for p in paths})
+    receipt=dict(historical=a,holdout=b,heldDrag=c,pressRelease=d,sourceHashes={str(p.relative_to(ROOT)):sha(ROOT/'benchmarks/baselines/control-lift-portal-optimization/native-control-slider-endpoint-blend-v2-verify.py.prior') if p==Path(__file__).resolve() else sha(p) for p in paths})
     p=E/'receipt.json'
     if '--record' in sys.argv:p.write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
     else:req(json.loads(p.read_text())==receipt,'receipt drift')

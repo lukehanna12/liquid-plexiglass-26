@@ -109,5 +109,6 @@ else:
  for p,h in gpu['sourceSHA256'].items():
   archived='benchmarks/baselines/control-menu-successor/web-native-controls.mjs.reviewed' if p=='web/native-controls.mjs' else p
   if p=="web/control-gpu.mjs": archived="benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.prior"
+  if p=="web/air-optics.mjs": archived="benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics.mjs.prior"
   assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
 print(json.dumps({**C,'scope':'Owned committed popup geometry, separator line bounds and public text-field metadata; not native raster, dynamic feedback, scrolling or text masks'},sort_keys=True))

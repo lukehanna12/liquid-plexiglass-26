@@ -1,0 +1,31 @@
+{
+  "parent": "76d482940e2347e1f3153d920988d279343cc252",
+  "previousReview": "evidence/control-lift-portal-v3-successor.json",
+  "changes": [
+    {
+      "path": "rust/native_controls.rs",
+      "priorGitBlob": "3d40defbf854d443a96a77a81bf7486beb6c960a",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-optimization/rust-native_controls.rs.prior",
+      "gitBlob": "aca672dbe35bbed516b9cc76b7e57e5186968da0",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-optimization/rust-native_controls.rs.reviewed",
+      "line": 3532,
+      "anchor": "fn toolbar_highlight_alpha",
+      "classification": "lossless-optimization",
+      "scope": "Exact capture reuse, full-coverage word copy, central straight mask row reuse; no changes to bounded native optical operands",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_OPTIMIZATION.md"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "priorGitBlob": "628728a80463e006bc8ec5fbdae40d8ed397aba8",
+      "baselineSource": "benchmarks/baselines/control-lift-portal-optimization/web-native-controls.mjs.prior",
+      "gitBlob": "09c1458dff55dfc37cd410e8806c387f513e774a",
+      "reviewedSource": "benchmarks/baselines/control-lift-portal-optimization/web-native-controls.mjs.reviewed",
+      "line": 911,
+      "anchor": "function liftCaptureKey",
+      "classification": "lossless-optimization",
+      "scope": "Exact capture reuse, full-coverage word copy, central straight mask row reuse; no changes to bounded native optical operands",
+      "evidence": "docs/CONTROL_LIFT_PORTAL_OPTIMIZATION.md"
+    }
+  ],
+  "additions": []
+}

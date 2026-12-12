@@ -121,6 +121,7 @@ assert physical["frames"] == 40 and physical["channels"] == 1920 and physical["m
 for name, digest in physical["sourceSHA256"].items():
     archived = "benchmarks/baselines/control-constituent-successor/web-native-controls.mjs.reviewed" if name == "web/native-controls.mjs" else name
     if name=="web/control-gpu.mjs": archived="benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.prior"
+    if name=="web/air-optics.mjs": archived="benchmarks/baselines/control-lift-portal-v1-successor/web-air-optics.mjs.prior"
     assert sha((ROOT / archived).read_bytes()) == digest, name
 print(json.dumps({"pairedCases": len(pairs), "frameHashPairs": 3*(len(pairs)+len(rows)),
     "causalInterventions": len(rows), "writerConsumerJoins": joins, "graphSamples": n, "graphFiles": len(graphs), "wrapperActivitySamples": 20}, sort_keys=True))
