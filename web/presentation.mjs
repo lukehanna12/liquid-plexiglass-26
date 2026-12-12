@@ -48,15 +48,19 @@ export function presentationRGBA8(frame,width,height){
  }
  return out;
 }
-export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,trackGeometry=false,immediateDraw=false,onError=()=>{}}={}){
+export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,trackGeometry=false,immediateDraw=false,displayHost=null,onError=()=>{}}={}){
  if(!host?.ownerDocument||typeof provider!=="function"||typeof onError!=="function")throw TypeError("Presentation host and frame provider required");
  const doc=host.ownerDocument,win=doc.defaultView;
  if(!win||win.getComputedStyle(host).position==="static")throw TypeError("Presentation host must establish a positioned containing block");
  const layer=doc.createElement("div");layer.style.cssText="position:absolute;inset:0;overflow:hidden;pointer-events:none";
  host.append(layer);
+ // A separate committed host allows changing animation extents without
+ // resizing or shifting the previously completed destination lattice.
+ const paint=displayHost?doc.createElement("div"):layer;
+ if(displayHost){paint.style.cssText=layer.style.cssText;displayHost.append(paint);}
  let spare=[],options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null,committedGeometry=null,committedView=null,geometryRAF=0,lastError=null;
- function snapshot(){
-  const b=layer.getBoundingClientRect(),vv=win.visualViewport;
+ function snapshot(target=layer){
+  const b=target.getBoundingClientRect(),vv=win.visualViewport;
   return {rect:[b.left,b.top,b.width,b.height],clip:vv?[vv.offsetLeft,vv.offsetTop,vv.width,vv.height]:[0,0,win.innerWidth,win.innerHeight],pixelRatio:win.devicePixelRatio*(vv?.scale??1)};
  }
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -67,9 +71,11 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
   if(disposed||!options)return;
   observedGeometry=snapshot();
   revision++;pending=true;lastPlan=null;lastError=null;
-  // Same destination lattice: keep the previous complete frame visible until
-  // its replacement is fully rendered. Geometry changes still hide stale pixels.
-  if(!retainLastFrame||!same(committedGeometry,observedGeometry)||!same(committedView,options))layer.style.visibility="hidden";
+  // Keep only a complete frame on its original lattice. In atomic-host mode
+  // the old bounds stay unchanged while the next extent is measured/rendered.
+  // External movement, viewport or DPR changes still invalidate stale pixels.
+  const retained=displayHost?same(committedGeometry,snapshot(paint)):same(committedGeometry,observedGeometry)&&same(committedView,options);
+  if(!retainLastFrame||!retained)paint.style.visibility="hidden";
   if(!running&&!raf)raf=win.requestAnimationFrame(()=>{raf=0;void run();});
  }
  async function run(){
@@ -92,14 +98,21 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
    }
    if(disposed||generation!==revision)return;
    if(!same(geometry,snapshot())){invalidate();return;}
-   const previous=Array.from(layer.children);layer.replaceChildren(fragment);
+   if(displayHost){
+    for(const key of ["left","top","width","height"])displayHost.style[key]=host.style[key];
+    if(!same(geometry,snapshot(paint)))throw Error("Committed presentation lattice mismatch");
+   }
+   const previous=Array.from(paint.children);paint.replaceChildren(fragment);
    // Reuse only detached exact-size scratch canvases; never modify a visible frame.
-   spare=previous.length<=64&&previous.reduce((n,c)=>n+c.width*c.height,0)<=4194304?previous:[];committedGeometry=geometry;committedView=view;layer.style.visibility="visible";lastPlan=plan;settle(null,plan);
-  }catch(error){if(!disposed&&generation===revision){layer.replaceChildren();committedGeometry=null;committedView=null;lastError=error;settle(error);onError(error);}}
+   spare=previous.length<=64&&previous.reduce((n,c)=>n+c.width*c.height,0)<=4194304?previous:[];committedGeometry=geometry;committedView=view;paint.style.visibility="visible";lastPlan=plan;settle(null,plan);
+  }catch(error){if(!disposed&&generation===revision){paint.replaceChildren();paint.style.visibility="hidden";committedGeometry=null;committedView=null;lastError=error;settle(error);onError(error);}}
   finally{running=false;if(pending&&!disposed&&!raf)raf=win.requestAnimationFrame(()=>{raf=0;void run();});}
  }
  function watchDPR(){query?.removeEventListener("change",watchDPR);query=win.matchMedia("(resolution: "+win.devicePixelRatio+"dppx)");query.addEventListener("change",watchDPR,{once:true});invalidate();}
- function geometryChanged(){if(options&&!same(observedGeometry,snapshot()))invalidate();}
+ function geometryChanged(){
+  if(options&&!same(observedGeometry,snapshot()))invalidate();
+  else if(displayHost&&committedGeometry&&(running||pending)&&!same(committedGeometry,snapshot(paint)))paint.style.visibility="hidden";
+ }
  // Transform animations and sibling-driven layout movement do not necessarily
  // generate resize or mutation events. Track the actual destination lattice
  // only when requested; never rerender an unchanged lattice.
@@ -124,6 +137,6 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
   whenIdle(){if(disposed)return Promise.reject(Error("Presenter disposed"));geometryChanged();if(!running&&!pending&&!raf)return lastError?Promise.reject(lastError):Promise.resolve(lastPlan);return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
   dispose(){if(disposed)return;disposed=true;revision++;pending=false;win.cancelAnimationFrame(raf);win.cancelAnimationFrame(geometryRAF);observer.disconnect();mutations.disconnect();query?.removeEventListener("change",watchDPR);
    for(const event of ["resize","scroll"])win.removeEventListener(event,geometryChanged,true);
-   win.visualViewport?.removeEventListener("resize",geometryChanged);win.visualViewport?.removeEventListener("scroll",geometryChanged);spare=[];layer.remove();lastPlan=null;settle(Error("Presenter disposed"));}
+   win.visualViewport?.removeEventListener("resize",geometryChanged);win.visualViewport?.removeEventListener("scroll",geometryChanged);spare=[];if(displayHost)paint.remove();layer.remove();lastPlan=null;settle(Error("Presenter disposed"));}
  });
 }

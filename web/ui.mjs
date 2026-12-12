@@ -52,7 +52,9 @@ function mountView(host,context,config,spec){
  const doc=checkHost(host),win=doc.defaultView;
  const root=element(doc,"div","position:relative;display:inline-block;vertical-align:middle;box-sizing:border-box;isolation:isolate;overflow:visible;font:13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;");
  const visual=element(doc,"div","position:absolute;pointer-events:none;z-index:-1;");
- visual.setAttribute("aria-hidden","true");root.append(visual);host.append(root);
+ visual.setAttribute("aria-hidden","true");root.append(visual);
+ const displayHost=spec.atomicPresentation?visual.cloneNode(false):null;
+ if(displayHost)root.append(displayHost);host.append(root);
  const start=win.performance.now(),clock=()=>Math.max(0,(win.performance.now()-start)/1000);
  let destroyed=false,queued=false,running=false,raf=0,current=null,lastKey=null,lastScene=null,lastRect=null,force=true,error=null,waiters=[],lastPlan=null;
  let preparedRevision=-1,prepared=null,rendered=0,skipped=0;
@@ -77,7 +79,7 @@ function mountView(host,context,config,spec){
   }
   const v={...viewport,origin:[viewport.origin[0]+prepared.world[0],viewport.origin[1]+prepared.world[1]]};
   return prepared.render(v);
- },{retainLastFrame:true,trackGeometry:true,immediateDraw:spec.immediateDraw??false,...context.presentation,...config.presentation,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
+ },{retainLastFrame:true,trackGeometry:true,immediateDraw:spec.immediateDraw??false,...context.presentation,...config.presentation,displayHost,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
  const cleanups=[];
  function on(el,type,fn,options){el.addEventListener(type,fn,options);cleanups.push(()=>el.removeEventListener(type,fn,options));}
  function settle(){if(running||queued||raf)return;const ws=waiters;waiters=[];for(const w of ws)error?w.reject(error):presenter.whenIdle().then(w.resolve,w.reject);}
@@ -295,7 +297,7 @@ function mountControl(host,context,initial){
  }
  const execution=createControlExecution();
  const mounted=mountView(host,context,config,{
-  immediateDraw:true,
+  immediateDraw:true,atomicPresentation:true,
   dispose(){execution.dispose();},
   mount(env){
    ui=env;serial++;

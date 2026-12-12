@@ -28,6 +28,28 @@ try{
   const host=document.createElement("div");document.body.append(host);
   const check=(ok,msg)=>{if(!ok)throw Error(msg);};
   const results=[],timings=[],comparison={frames:0,channels:0};
+  // Deliberately stall a new extent to verify the committed canvas stays
+  // visible, byte-identical and at its original destination pixel lattice.
+  {
+   const root=document.createElement("div"),measure=document.createElement("div"),paint=document.createElement("div");
+   root.style.cssText="position:absolute;left:120px;top:120px;width:100px;height:100px";
+   for(const n of [measure,paint])n.style.cssText="position:absolute;left:0px;top:0px;width:40px;height:20px";
+   root.append(measure,paint);host.append(root);
+   let hold=null,signal=null;
+   const presenter=m.createFramePresenter(measure,async v=>{if(hold){signal();await hold;}return new Uint8ClampedArray(v.width*v.height*4).fill(255);},{retainLastFrame:true,immediateDraw:true,trackGeometry:true,displayHost:paint});
+   await presenter.draw({logicalWidth:40,origin:[0,0],samples:1});
+   const old=paint.querySelector("canvas"),bounds=JSON.stringify(old.getBoundingClientRect().toJSON()),bytes=old.getContext("2d").getImageData(0,0,old.width,old.height).data;
+   let release;hold=new Promise(r=>release=r);const entered=new Promise(r=>signal=r);
+   measure.style.left="-7px";measure.style.top="-4px";measure.style.width="57px";measure.style.height="30px";
+   const next=presenter.draw({logicalWidth:57,origin:[-7,-4],samples:1});await entered;
+   check(paint.querySelector("canvas")===old&&getComputedStyle(old).visibility==="visible","Changing extent must retain a complete presentation");
+   check(JSON.stringify(old.getBoundingClientRect().toJSON())===bounds,"Retained pixels must not be moved or stretched");
+   const retainedBytes=old.getContext("2d").getImageData(0,0,old.width,old.height).data;
+   check(bytes.every((v,i)=>v===retainedBytes[i]),"Retained frame mutated");
+   hold=null;release();await next;
+   check(paint.querySelector("canvas")!==old&&paint.style.width==="57px"&&getComputedStyle(paint.querySelector("canvas")).visibility==="visible","Atomic replacement extent");
+   presenter.dispose();root.remove();
+  }
   async function exact(view,render,label){
    const plan=await view.whenIdle(),canvases=[...view.element.querySelectorAll("canvas")];
    check(plan&&canvases.length===plan.tiles.length&&canvases.length>0,label+" presentation plan");
