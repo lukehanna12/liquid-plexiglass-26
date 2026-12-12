@@ -1,0 +1,402 @@
+[
+  {
+    "stage": "held",
+    "sequence": 212,
+    "encoder": 45,
+    "vertexCount": 4,
+    "uniformHex": "0000903d00000000000000000000103e0000673f00005e3f0000000000000000",
+    "edrHex": "003c",
+    "matrix": [
+      0.0703125,
+      0.0,
+      0.0,
+      0.140625
+    ],
+    "clamp": [
+      0.90234375,
+      0.8671875
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "geometry": {
+      "bounded-shared-ranges": {
+        "fragment/1": {
+          "base64": "AACQPQAAAAAAAAAAAAAQPgAAZz8AAF4/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATEGctZ21AAC5vEg/uLwAAJyvoa/DQQAAAAAAAAAAADzNMM0wzTAAAAA8AAAAAAAAEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPYBQADwAAAAAADwAAAAAAACoOag5mjkAAAA8ADwAPAA8ADwAPAA8ADwAPAAAwzsAAA==",
+          "buffer": 7,
+          "length": 256,
+          "offset": 17264
+        },
+        "fragment/6": {
+          "base64": "ADwAAAAAAAAAAAAAAAAAAA==",
+          "buffer": 7,
+          "length": 16,
+          "offset": 17520
+        },
+        "vertex/1": {
+          "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAGNQY1ZTUAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAGNQY1ZTUAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIGNQY1ZTUAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIGNQY1ZTUAPAAAAAAAAPA/",
+          "buffer": 7,
+          "length": 192,
+          "offset": 17632
+        },
+        "vertex/2": {
+          "base64": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+          "buffer": 7,
+          "length": 64,
+          "offset": 17568
+        },
+        "vertex/3": {
+          "base64": "AAAAPAAAgDwAAAAAAAAAAAAAADwAAIA8AAAAAAAAAAA=",
+          "buffer": 7,
+          "length": 32,
+          "offset": 17536
+        }
+      },
+      "indices": {
+        "base64": "AAABAAIAAgADAAAA",
+        "buffer": 7,
+        "length": 12,
+        "offset": 17824
+      },
+      "vertex/1": {
+        "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAGNQY1ZTUAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAGNQY1ZTUAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIGNQY1ZTUAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIGNQY1ZTUAPAAAAAAAAPA/",
+        "buffer": 7,
+        "length": 192,
+        "offset": 17632
+      },
+      "vertex/2": {
+        "base64": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+        "buffer": 7,
+        "length": 64,
+        "offset": 17568
+      },
+      "vertex/3": {
+        "base64": "AAAAPAAAgDwAAAAAAAAAAA==",
+        "buffer": 7,
+        "length": 16,
+        "offset": 17536
+      }
+    }
+  },
+  {
+    "stage": "held",
+    "sequence": 384,
+    "encoder": 55,
+    "vertexCount": 4,
+    "uniformHex": "0000e0bd0000000000000000000060be0000673f00005e3f0000000000000000",
+    "edrHex": "003c",
+    "matrix": [
+      -0.109375,
+      0.0,
+      0.0,
+      -0.21875
+    ],
+    "clamp": [
+      0.90234375,
+      0.8671875
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "geometry": {
+      "bounded-shared-ranges": {
+        "fragment/1": {
+          "base64": "AADgvQAAAAAAAAAAAABgvgAAZz8AAF4/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAIAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLP5pJADwAAAAAADwAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAA==",
+          "buffer": 7,
+          "length": 256,
+          "offset": 32192
+        },
+        "fragment/6": {
+          "base64": "ADwAAAAAAAAAAAAAAAAAAA==",
+          "buffer": 7,
+          "length": 16,
+          "offset": 32448
+        },
+        "vertex/1": {
+          "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAABgQQAAgMAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAAACQwAAgMAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAAACQwAAUEIAPAA8ADwAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAABgQQAAUEIAPAA8ADwAPAAAAAAAAPA/",
+          "buffer": 7,
+          "length": 192,
+          "offset": 32560
+        },
+        "vertex/2": {
+          "base64": "zczMOwAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkvwAAWkAAAAAAAACAPw==",
+          "buffer": 7,
+          "length": 64,
+          "offset": 32496
+        },
+        "vertex/3": {
+          "base64": "AAAAPAAAgDwAAAAAAAAAAKuqqjsAAIA8AAAAAAAAAAA=",
+          "buffer": 7,
+          "length": 32,
+          "offset": 32464
+        }
+      },
+      "indices": {
+        "base64": "AAABAAIAAgADAAAA",
+        "buffer": 7,
+        "length": 12,
+        "offset": 32752
+      },
+      "vertex/1": {
+        "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAABgQQAAgMAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAAACQwAAgMAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAAACQwAAUEIAPAA8ADwAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAABgQQAAUEIAPAA8ADwAPAAAAAAAAPA/",
+        "buffer": 7,
+        "length": 192,
+        "offset": 32560
+      },
+      "vertex/2": {
+        "base64": "zczMOwAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkvwAAWkAAAAAAAACAPw==",
+        "buffer": 7,
+        "length": 64,
+        "offset": 32496
+      },
+      "vertex/3": {
+        "base64": "AAAAPAAAgDwAAAAAAAAAAA==",
+        "buffer": 7,
+        "length": 16,
+        "offset": 32464
+      }
+    }
+  },
+  {
+    "stage": "held",
+    "sequence": 733,
+    "encoder": 79,
+    "vertexCount": 4,
+    "uniformHex": "0000903d00000000000000000000103e0000673f00005e3f0000000000000000",
+    "edrHex": "003c",
+    "matrix": [
+      0.0703125,
+      0.0,
+      0.0,
+      0.140625
+    ],
+    "clamp": [
+      0.90234375,
+      0.8671875
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "geometry": {
+      "bounded-shared-ranges": {
+        "fragment/1": {
+          "base64": "AACQPQAAAAAAAAAAAAAQPgAAZz8AAF4/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAA8AAAAAAAAAAAAPAAAAAAAAAAAmjsAPAA8ADwAAAA8AAAAAAAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLP4BQADwAAAAAADwAAAAAAACoOag5ZjoAAAA8ADwAPAA8ADwAPAA8ADwAAAAAwzsAAA==",
+          "buffer": 7,
+          "length": 256,
+          "offset": 53184
+        },
+        "fragment/6": {
+          "base64": "ADwAAAAAAAAAAAAAAAAAAA==",
+          "buffer": 7,
+          "length": 16,
+          "offset": 53440
+        },
+        "vertex/1": {
+          "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIAPAA8ADwAPAAAAAAAAPA/AABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIAPAA8ADwAPAAAAAAAAPA/",
+          "buffer": 7,
+          "length": 192,
+          "offset": 53552
+        },
+        "vertex/2": {
+          "base64": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+          "buffer": 7,
+          "length": 64,
+          "offset": 53488
+        },
+        "vertex/3": {
+          "base64": "AAAAPAAAgDwAAAAAAAAAAAAAADwAAIA8AAAAAAAAAAA=",
+          "buffer": 7,
+          "length": 32,
+          "offset": 53456
+        }
+      },
+      "indices": {
+        "base64": "AAABAAIAAgADAAAA",
+        "buffer": 7,
+        "length": 12,
+        "offset": 53744
+      },
+      "vertex/1": {
+        "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIAPAA8ADwAPAAAAAAAAPA/AABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIAPAA8ADwAPAAAAAAAAPA/",
+        "buffer": 7,
+        "length": 192,
+        "offset": 53552
+      },
+      "vertex/2": {
+        "base64": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+        "buffer": 7,
+        "length": 64,
+        "offset": 53488
+      },
+      "vertex/3": {
+        "base64": "AAAAPAAAgDwAAAAAAAAAAA==",
+        "buffer": 7,
+        "length": 16,
+        "offset": 53456
+      }
+    }
+  },
+  {
+    "stage": "held",
+    "sequence": 947,
+    "encoder": 92,
+    "vertexCount": 4,
+    "uniformHex": "00000cbe000000000000000000008cbe0000673f00005e3f0000000000000000",
+    "edrHex": "003c",
+    "matrix": [
+      -0.13671875,
+      0.0,
+      0.0,
+      -0.2734375
+    ],
+    "clamp": [
+      0.90234375,
+      0.8671875
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "geometry": {
+      "bounded-shared-ranges": {
+        "fragment/1": {
+          "base64": "AAAMvgAAAAAAAAAAAACMvgAAZz8AAF4/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAA8AAAAAAAAAAAAPAAAAAAAAAAAmjsAPAA8ADwAAAA8AAAAAAAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLP5pJADwAAAAAADwAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAA==",
+          "buffer": 7,
+          "length": 256,
+          "offset": 69216
+        },
+        "fragment/6": {
+          "base64": "ADwAAAAAAAAAAAAAAAAAAA==",
+          "buffer": 7,
+          "length": 16,
+          "offset": 69472
+        },
+        "vertex/1": {
+          "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAACQQQAAkEEAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAAAGQwAAkEEAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAAAGQwAAlEIAPAA8ADwAPAAAAAAAAPA/AABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAACQQQAAlEIAPAA8ADwAPAAAAAAAAPA/",
+          "buffer": 7,
+          "length": 192,
+          "offset": 69584
+        },
+        "vertex/2": {
+          "base64": "q6oqPAAAAAAAAAAAAAAAAAAAAAAAAIC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMwAAA7j8AAAAAAACAPw==",
+          "buffer": 7,
+          "length": 64,
+          "offset": 69520
+        },
+        "vertex/3": {
+          "base64": "AAAAPAAAgDwAAAAAAAAAAKuqqjsAAAA8AAAAAAAAAAA=",
+          "buffer": 7,
+          "length": 32,
+          "offset": 69488
+        }
+      },
+      "indices": {
+        "base64": "AAABAAIAAgADAAAA",
+        "buffer": 7,
+        "length": 12,
+        "offset": 69776
+      },
+      "vertex/1": {
+        "base64": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAACQQQAAkEEAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAAAGQwAAkEEAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAAAGQwAAlEIAPAA8ADwAPAAAAAAAAPA/AABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAACQQQAAlEIAPAA8ADwAPAAAAAAAAPA/",
+        "buffer": 7,
+        "length": 192,
+        "offset": 69584
+      },
+      "vertex/2": {
+        "base64": "q6oqPAAAAAAAAAAAAAAAAAAAAAAAAIC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMwAAA7j8AAAAAAACAPw==",
+        "buffer": 7,
+        "length": 64,
+        "offset": 69520
+      },
+      "vertex/3": {
+        "base64": "AAAAPAAAgDwAAAAAAAAAAA==",
+        "buffer": 7,
+        "length": 16,
+        "offset": 69488
+      }
+    }
+  },
+  {
+    "stage": "held",
+    "sequence": 1029,
+    "encoder": 94,
+    "vertexCount": 4,
+    "uniformHex": "555595bd00000000000000000000e0bdabaa483f0000353f0000000000000000",
+    "edrHex": "003c",
+    "matrix": [
+      -0.0729166641831398,
+      0.0,
+      0.0,
+      -0.109375
+    ],
+    "clamp": [
+      0.7838541865348816,
+      0.70703125
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "geometry": {
+      "bounded-shared-ranges": {
+        "fragment/1": {
+          "base64": "VVWVvQAAAAAAAAAAAADgvauqSD8AADU/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAA8AAAAAAAAAAAAPAAAAAAAAAAAmjsAPAA8ADwAAAA8AAAAAAAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLP5pJADwAAAAAADwAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAA==",
+          "buffer": 7,
+          "length": 256,
+          "offset": 75776
+        },
+        "fragment/6": {
+          "base64": "ADwAAAAAAAAAAAAAAAAAAA==",
+          "buffer": 7,
+          "length": 16,
+          "offset": 76032
+        },
+        "vertex/1": {
+          "base64": "AABSQwAAXEIAAAAAAACAPwAAAAAAAAAAAABgQQAAYEEAPAA8ADwAPAAAAAAAAPA/AIC0QwAAXEIAAAAAAACAPwAAF0MAAAAAAAAlQwAAYEEAPAA8ADwAPAAAAAAAAAAAAIC0QwAAEkMAAAAAAACAPwAAF0MAALZCAAAlQwAA0kIAPAA8ADwAPAAAAAAAAPA/AABSQwAAEkMAAAAAAACAPwAAAAAAALZCAABgQQAA0kIAPAA8ADwAPAAAAAAAAPA/",
+          "buffer": 7,
+          "length": 192,
+          "offset": 76144
+        },
+        "vertex/2": {
+          "base64": "5pN7OwAAAAAAAAAAAAAAAAAAAAAK1yO8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAvwAAgD8AAAAAAACAPw==",
+          "buffer": 7,
+          "length": 64,
+          "offset": 76080
+        },
+        "vertex/3": {
+          "base64": "q6qqOwAAADwAAAAAAAAAAKuqqjsAAAA8AAAAAAAAAAA=",
+          "buffer": 7,
+          "length": 32,
+          "offset": 76048
+        }
+      },
+      "indices": {
+        "base64": "AAABAAIAAgADAAAA",
+        "buffer": 7,
+        "length": 12,
+        "offset": 76336
+      },
+      "vertex/1": {
+        "base64": "AABSQwAAXEIAAAAAAACAPwAAAAAAAAAAAABgQQAAYEEAPAA8ADwAPAAAAAAAAPA/AIC0QwAAXEIAAAAAAACAPwAAF0MAAAAAAAAlQwAAYEEAPAA8ADwAPAAAAAAAAAAAAIC0QwAAEkMAAAAAAACAPwAAF0MAALZCAAAlQwAA0kIAPAA8ADwAPAAAAAAAAPA/AABSQwAAEkMAAAAAAACAPwAAAAAAALZCAABgQQAA0kIAPAA8ADwAPAAAAAAAAPA/",
+        "buffer": 7,
+        "length": 192,
+        "offset": 76144
+      },
+      "vertex/2": {
+        "base64": "5pN7OwAAAAAAAAAAAAAAAAAAAAAK1yO8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAvwAAgD8AAAAAAACAPw==",
+        "buffer": 7,
+        "length": 64,
+        "offset": 76080
+      },
+      "vertex/3": {
+        "base64": "q6qqOwAAADwAAAAAAAAAAA==",
+        "buffer": 7,
+        "length": 16,
+        "offset": 76048
+      }
+    }
+  }
+]
