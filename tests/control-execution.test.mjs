@@ -56,3 +56,28 @@ test("failed shared source is retired without destroying another mounted view's 
  const next=await b.frame(()=>b.get("air",key,make));assert.notEqual(next,old);assert.equal(made,2);
  await Promise.resolve();assert.equal(disposed,1);a.dispose();b.dispose();await Promise.resolve();assert.equal(disposed,2);
 });
+test("scalar optical projection retains exact binary64 value and normal lanes",async()=>{
+ const {controlOpticalField}=await import("../web/control-execution.mjs");
+ const {mode4Field}=await import("../web/native-field.mjs");
+ for(const [w,h,r] of [[90,24,12],[199,16,8],[31,19,2.5],[25.5,28.25,3.75]]){
+  const surface={rect:[0,0,w,h],geometry:{nativeMode:4,radius:r}};
+  for(let i=0;i<20000;i++){
+   const x=((i*97)%1009)/1009*w*2-w,y=((i*179)%1013)/1013*h*2-h;
+   const a=mode4Field(x-w/2,y-h/2,w,h,r),b=controlOpticalField(surface,x,y,()=>{throw Error("unexpected fallback");});
+   assert.equal(b.distance,a.distance);assert.deepEqual(b.opticalNormal,a.opticalNormal);
+  }
+ }
+});
+test("packed requests preserve distinct source identity and exact typed slices",async()=>{
+ const {controlAirRows,controlAppearanceRows}=await import("../web/control-execution.mjs");
+ const s=createControlExecution();let calls=0;
+ await s.frame(async()=>{
+  const a=await s.get("air",{},async()=>({dispose(){},evaluate(){throw Error("wrong route");},[controlAirRows]:async rows=>{calls++;return Float32Array.from({length:rows.length/2},(_,i)=>i);}}));
+  const u={},b=await Promise.all([a[controlAirRows](new Float32Array(8),u,null),a[controlAirRows](new Float32Array(16),u,null)]);
+  assert.equal(calls,1);assert.deepEqual(Array.from(b[0]),[0,1,2,3]);assert.deepEqual(Array.from(b[1]),[4,5,6,7,8,9,10,11]);
+  const c=await s.get("appearance",null,async()=>({dispose(){},evaluate(){throw Error("wrong route");},[controlAppearanceRows]:async rows=>Float32Array.from({length:rows.length/10},(_,i)=>i)}));
+  const d=await Promise.all([c[controlAppearanceRows](new Float32Array(40)),c[controlAppearanceRows](new Float32Array(40))]);
+  assert.deepEqual(d.map(x=>Array.from(x)),[[0,1,2,3],[4,5,6,7]]);
+ });
+ s.dispose();
+});

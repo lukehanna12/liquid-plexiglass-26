@@ -1,3 +1,4 @@
+import {appearanceQueryLanes} from "./native-appearance.mjs";
 // Continuous rounded-rectangle control layers, final-sample GPU evaluation.
 import {shellSolidSample} from "./shell-layout.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
@@ -40,8 +41,106 @@ export async function createControlSolidEvaluator({reuse=false}={}){
  try{
   const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
-  return Object.freeze({dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
-   async evaluate(layers,plane,view){
+  let chainPending=null;
+  const chainPipelines=()=>chainPending??=(async()=>{
+   const response=await fetch(new URL("./native-appearance.wgsl",import.meta.url));
+   if(!response.ok)throw Error("Control appearance shader unavailable");
+   const appearance=device.createShaderModule({code:await response.text()});
+   const bridge=device.createShaderModule({code:`
+struct Query{lanes:array<vec4<f32>,10>}
+struct Output{rgba:vec4<f32>,flags:vec4<f32>}
+@group(0) @binding(0) var<storage,read> src:array<vec4<f32>>;
+@group(0) @binding(1) var<storage,read> mask:array<u32>;
+@group(0) @binding(2) var<storage,read> queryTemplate:Query;
+@group(0) @binding(3) var<storage,read_write> queries:array<Query>;
+@group(0) @binding(4) var<storage,read> results:array<Output>;
+@group(0) @binding(5) var<storage,read_write> dst:array<vec4<f32>>;
+@group(0) @binding(6) var<storage,read_write> fault:atomic<u32>;
+@group(0) @binding(7) var<storage,read> ambiguous:array<u32>;
+fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38));}
+@compute @workgroup_size(64) fn pack(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&src)){return;}
+ var q=queryTemplate;var c=src[i];
+ if(mask[i]==0u){c=vec4<f32>(0.0);}
+ else if(!all(abs(c)<=vec4<f32>(65504.0))||c.a<0.0||c.a>1.0){atomicOr(&fault,1u);c=vec4<f32>(0.0);}
+ q.lanes[1]=c;q.lanes[2]=c;queries[i]=q;
+}
+@compute @workgroup_size(64) fn scatter(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&src)){return;}
+ let o=results[i];if(mask[i]!=0u){if(!finite(o.rgba)||o.flags.x<0.0){atomicOr(&fault,1u);}dst[i]=o.rgba;}
+ else{dst[i]=src[i];}
+}
+@compute @workgroup_size(64) fn verify(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&src)){return;}
+ if(ambiguous[i]!=0u||!finite(src[i])){atomicOr(&fault,1u);}
+}
+`});
+   for(const m of [appearance,bridge]){
+    const errors=(await m.getCompilationInfo()).messages.filter(x=>x.type==="error");
+    if(errors.length)throw Error(errors.map(x=>x.message).join("; "));
+   }
+   const make=(module,entryPoint)=>device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});
+   const [app,pack,scatter,verify]=await Promise.all([make(appearance,"main"),make(bridge,"pack"),make(bridge,"scatter"),make(bridge,"verify")]);
+   return {app,pack,scatter,verify};
+  })();
+  async function evaluateChain(layers,matrices,plane,view){
+   check();
+   const {width,height,origin,rate}=view,n=width*height,size=plane.byteLength,groups=Math.ceil(n/64);
+   if(!reuse||!layers.length||layers.length>32||n*160*2+size*4>16*1024*1024)return null;
+   const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
+   if(n*160>limit||groups>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)return null;
+   const {app,pack,scatter,verify}=await chainPipelines();check();
+   const owned=[];
+   const alloc=(size,usage,data)=>{
+    const b=device.createBuffer({size,usage,mappedAtCreation:!!data});owned.push(b);
+    if(data){new Uint8Array(b.getMappedRange()).set(new Uint8Array(data.buffer??data,data.byteOffset??0,data.byteLength));b.unmap();}
+    return b;
+   };
+   const storage=GPUBufferUsage.STORAGE,copySrc=GPUBufferUsage.COPY_SRC;
+   try{
+    let src=alloc(size,storage|copySrc,plane),dst=alloc(size,storage|copySrc);
+    const q=alloc(n*160,storage),r=alloc(n*32,storage),flags=alloc(n*4,storage),fault=alloc(4,storage|copySrc,new Uint32Array(1));
+    const read=alloc(size+4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+    const enc=device.createCommandEncoder();
+    const dispatch=(pipe,entries,x,y=1)=>{
+     const bind=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:entries.map(([binding,buffer])=>({binding,resource:{buffer}}))});
+     const pass=enc.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(x,y);pass.end();
+    };
+    for(let j=0;j<layers.length;j++){
+     const l=layers[j],m=matrices[j];
+     if(m){
+      // Coverage remains exact host binary64, including the original
+      // zero-alpha skip and rounded shape classification.
+      const mask=new Uint32Array(n);
+      for(let i=0;i<n;i++){
+       const x=origin[0]+(i%width+.5)/rate,y=origin[1]+(Math.floor(i/width)+.5)/rate;
+       mask[i]=Number(!!controlSolidSample(l,x,y)[3]);
+      }
+      if(!mask.some(Boolean))continue;
+      const template=Float32Array.from(appearanceQueryLanes({kind:"vibrant",sourceAlpha:l.opacity,sampled:[0,0,0,0],destination:[0,0,0,0],matrix:m.matrix,clampLimit:m.clampLimit}));
+      const mb=alloc(n*4,storage,mask),tb=alloc(160,storage,template);
+      dispatch(pack,[[0,src],[1,mb],[2,tb],[3,q],[6,fault]],groups);
+      dispatch(app,[[0,q],[1,r]],groups);
+      dispatch(scatter,[[0,src],[1,mb],[4,r],[5,dst],[6,fault]],groups);
+     }else{
+      const data=Float32Array.from([l.rect[0]-origin[0],l.rect[1]-origin[1],l.rect[2],l.rect[3],...l.color,l.radius,l.opacity,l.shadowSigma??0,0]);
+      if(!data.every(Number.isFinite))return null;
+      const head=new ArrayBuffer(16),dv=new DataView(head);dv.setUint32(0,width,true);dv.setUint32(4,height,true);dv.setUint32(8,1,true);dv.setFloat32(12,1/rate,true);
+      const lb=alloc(48,storage,data),hb=alloc(16,GPUBufferUsage.UNIFORM,head);
+      dispatch(pipeline,[[0,src],[1,lb],[2,hb],[3,dst],[4,flags]],Math.ceil(width/8),Math.ceil(height/8));
+      dispatch(verify,[[0,dst],[6,fault],[7,flags]],groups);
+     }
+     [src,dst]=[dst,src];
+    }
+    enc.copyBufferToBuffer(src,0,read,0,size);enc.copyBufferToBuffer(fault,0,read,size,4);device.queue.submit([enc.finish()]);
+    await read.mapAsync(GPUMapMode.READ);
+    try{check();const mapped=read.getMappedRange();if(new Uint32Array(mapped,size,1)[0])return null;
+     const out=new Float32Array(mapped,0,size/4).slice();if(!out.every(Number.isFinite))return null;return out;
+    }finally{read.unmap();}
+   }finally{owned.forEach(b=>b.destroy());}
+  }
+  return Object.freeze({evaluateChain,dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+   async evaluate(layers,plane,view,{strictGrouped=false}={}){
     check();const {width,height,origin,rate}=view,size=plane.byteLength;
     if(!layers.length)return plane;
     const data=new Float32Array(layers.length*12);
@@ -68,6 +167,9 @@ export async function createControlSolidEvaluator({reuse=false}={}){
      const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,combined?size:0,size/4);device.queue.submit([enc.finish()]);
      if(combined)await read.mapAsync(GPUMapMode.READ);else await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
      const mapped=read.getMappedRange(),result=new Float32Array(mapped,0,size/4).slice(),uncertain=new Uint32Array(combined?mapped:flagRead.getMappedRange(),combined?size:0,size/16);
+     // A grouped wrapper stack must fall back to individual stages if any
+     // stage is ambiguous; its original per-layer repair cannot be fused.
+     if(strictGrouped&&uncertain.some(v=>v!==0)){read.unmap();if(!combined)flagRead.unmap();check();ok=true;return null;}
      // Resolve only f32-near-boundary samples in logical f64, preserving exact
      // source-over order. No cached raster, no approximate coverage threshold.
      for(let i=0;i<uncertain.length;i++)if(uncertain[i]){

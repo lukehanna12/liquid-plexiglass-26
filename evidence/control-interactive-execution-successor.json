@@ -4,12 +4,12 @@
   "changes": [
     {
       "path": "web/native-controls.mjs",
-      "gitBlob": "fb73f1fb8b58e8ce8d0a2ddf65483126549b1b36",
+      "gitBlob": "589e8de6358b245729eaa55dbdbf1bc8ab310b2b",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-controls.mjs.reviewed",
       "line": 767,
       "anchor": "export async function renderNativeControlFrame",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
       "baselineSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed"
@@ -28,12 +28,12 @@
     },
     {
       "path": "web/control-gpu.mjs",
-      "gitBlob": "d70dd67b917f49528b11d985c98f685f1d0037a1",
+      "gitBlob": "2d7ad1b8092b4ae5c0236ed46aafa055f0d413f1",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-gpu.mjs.reviewed",
-      "line": 31,
+      "line": 32,
       "anchor": "export async function createControlSolidEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "ede15bc5e00eb2f5315b36c63a256b73832a7d1b",
       "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed"
@@ -52,24 +52,24 @@
     },
     {
       "path": "web/api-core.mjs",
-      "gitBlob": "f51b078119c8788f1d02a886d22741382bae8869",
+      "gitBlob": "44d4607cee5393c3b3d9906a3f8bef31e8983448",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.reviewed",
       "line": 1226,
       "anchor": "export async function renderAirUnionFrame",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "51dacef27eb858dd502eac56e6fc524667f52025",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.prior"
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "f9c912553ac240dedb45ef04586a843fbe441fb7",
+      "gitBlob": "475adc4fa4ebfd365ce594611489df03a8eb504e",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.reviewed",
-      "line": 21,
+      "line": 22,
       "anchor": "export async function createAirOpticsEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.prior"
@@ -88,12 +88,12 @@
     },
     {
       "path": "web/native-appearance-gpu.mjs",
-      "gitBlob": "7a0f6599fd2e97b341d64862c9ba380b8cd8577b",
+      "gitBlob": "6b536d34b3d6e862f134c0cf74776bdf579e9716",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.reviewed",
-      "line": 5,
+      "line": 6,
       "anchor": "export async function createNativeAppearanceEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.prior"
@@ -114,12 +114,12 @@
   "additions": [
     {
       "path": "web/control-execution.mjs",
-      "gitBlob": "1573889431a5aaab2409d62bcaa5fd046f41b1c1",
+      "gitBlob": "7cb1ff8348e0317be74e43023dbe8daeb24bce0a",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-execution.mjs.reviewed",
-      "line": 65,
+      "line": 98,
       "anchor": "export function createControlExecution",
       "classification": "portable",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Share immutable AIR source GPU allocation within a UI context; reference-counted retirement and failure isolation.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Share immutable AIR source GPU allocation within a UI context; reference-counted retirement and failure isolation. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md"
     }
   ]

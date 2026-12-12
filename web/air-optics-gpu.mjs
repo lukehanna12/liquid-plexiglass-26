@@ -1,3 +1,4 @@
+import {controlAirRows} from "./control-execution.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
@@ -50,12 +51,17 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
     return batch;
   }
   check();
-  const dispatchPacked=(packed,count,executor)=>{
+  const dispatchPacked=(packed,count,executor,rgbaOnly=false)=>{
     check();
     if(packed.byteLength>limit)throw RangeError("AIR GPU buffer budget");
     return executor.run(packed,count*12*4,Math.ceil(count/64),mapped=>{
      const data=new Float32Array(mapped);
      if(!data.every(Number.isFinite))throw Error("Nonfinite AIR GPU result");
+     if(rgbaOnly){
+      const rgba=new Float32Array(count*4);
+      for(let i=0;i<count;i++){const k=i*12;if(data[k+9]!==1)throw RangeError("AIR GPU operand outside validated domain");rgba.set(data.subarray(k,k+4),i*4);}
+      return rgba;
+     }
      const nullable=v=>v<0?null:v;
      return Array.from({length:count},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.subarray(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
     });
@@ -71,13 +77,16 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
   // The invariant uniform lanes are identical for every point in this dispatch.
   // Validate/round them once, then snapshot the eight varying point lanes
   // directly into the exact original Float32 transport layout.
-  const dispatchUniform=async(points,u,bleed)=>{
-   check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
+  const uniformTemplate=(u,bleed)=>{
    const template=new Float32Array(92);
    template.set(packAirQuery({uv:[0,0],normal:[0,0],distance:0,shadowDistance:0,coverage:0,shadowShapeOpacity:1},u));
    if(bleed){template[70]=1;template.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!template.every(Number.isFinite)||template[85]<=0||template[87]!==0&&template[88]===template[89])throw RangeError("Bleed f32 transport exhausted");}
    template[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");
-   const packed=new Float32Array(points.length*92);
+   return template;
+  };
+  const dispatchUniform=async(points,u,bleed)=>{
+   check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
+   const template=uniformTemplate(u,bleed),packed=new Float32Array(points.length*92);
    points.forEach((p,i)=>{
     if(!p||!finite(p.uv,2)||!finite(p.normal,2)||![p.distance,p.shadowDistance,p.coverage,p.shadowShapeOpacity].every(Number.isFinite)||p.coverage<0||p.coverage>1||p.shadowShapeOpacity<0||p.shadowShapeOpacity>1)throw RangeError("Invalid AIR point");
     const off=i*92;packed.set(template,off);
@@ -87,7 +96,17 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
    });
    return dispatchPacked(packed,points.length,await executor("normalizedBackground"));
   };
-  return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+  async function evaluateControlRows(rows,u,bleed){
+   check();if(!reuse||!(rows instanceof Float32Array)||!rows.length||rows.length%8||rows.length/8>65536||!rows.every(Number.isFinite))throw RangeError("Invalid packed AIR point rows");
+   if(bleed!==null)validateAirBleed(bleed);
+   const count=rows.length/8,template=uniformTemplate(u,bleed),packed=new Float32Array(count*92);
+   for(let i=0;i<count;i++){
+    const off=i*8;if(rows[off+6]<0||rows[off+6]>1||rows[off+7]<0||rows[off+7]>1)throw RangeError("Invalid AIR point");
+    packed.set(template,i*92);packed.set(rows.subarray(off,off+8),i*92);
+   }
+   return dispatchPacked(packed,count,await executor("normalizedBackground"),true);
+  }
+  return Object.freeze({[controlAirRows]:evaluateControlRows,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");

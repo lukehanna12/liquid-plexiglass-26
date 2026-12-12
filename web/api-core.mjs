@@ -22,7 +22,7 @@ export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 export {evaluateAirForeground,validateAirForeground,decodeAirForegroundUniforms} from "./air-foreground.mjs";
 export {AirMipSource};
 import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
-import {controlExecution} from "./control-execution.mjs";
+import {controlExecution,controlOpticalField,controlAirRows,controlAirSidecar} from "./control-execution.mjs";
 export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
@@ -1223,7 +1223,7 @@ export function renderAirFrame(surface,source,uniforms,viewport,options){
  }
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null,[controlExecution]:execution=null}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null,[controlExecution]:execution=null,[controlAirSidecar]:sidecar=null}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
@@ -1253,7 +1253,9 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  let gpu=null;
  if(useGPU)try{gpu=await (execution?execution.get("air",source,()=>createAirOpticsEvaluator(source,{reuse:true})):createAirOpticsEvaluator(source));}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
 
- const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
+ const sidecarJob=sidecar&&execution?Promise.resolve().then(()=>sidecar(gpu)).then(value=>({value}),error=>({error})):null;
+ const sidecarResult=async()=>{if(!sidecarJob)return {};const r=await sidecarJob;if("error" in r)throw r.error;return {sidecar:r.value};};
+ const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?execution&&!group[0].path?controlOpticalField(group[0],x,y,field):field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
  const appearance=(c,p,x,y)=>{
   if(!p.coverage||!tintLayers.length)return c;
   for(const t of tintLayers)c=projectContainerTint(c,unionField(t.members,x,y,spacing,plan.budget).distance,t.matrix);
@@ -1263,6 +1265,22 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
  const flush=async()=>{if(!batch.length)return;const results=rawBinding===null?await gpu.evaluate(batch,uniforms,bleed):await gpu.evaluateBinding(batch,rawBinding.bytes,rawBinding.route);results.forEach((r,i)=>accumulate(indices[i],appearance(r.rgba,batch[i],...positions[i])));batch=[];indices=[];positions=[];};
  try{
+  // Mounted generated controls consume only normalized RGBA. The canonical
+  // coordinates and binary64 field are unchanged; pack point lanes directly.
+  if(execution&&gpu&&typeof gpu[controlAirRows]==="function"&&group.length===1&&!group[0].path&&!mapping&&!tintLayers.length&&rawBinding===null&&samples===1){
+   const size=width*height;
+   for(let start=0;start<size;start+=4096){
+    const n=Math.min(4096,size-start),rows=new Float32Array(n*8);
+    for(let j=0;j<n;j++){
+     const i=start+j,x=i%width,y=Math.floor(i/width),px=origin[0]+(x+.5)/rate,py=origin[1]+(y+.5)/rate;
+     const g=geometry(px,py),sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance,normal=g.opticalNormal??g.gradient??[0,0];
+     const off=j*8;rows[off]=(px-left)/w;rows[off+1]=(py-top)/h;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;
+    }
+    const rgba=await gpu[controlAirRows](rows,uniforms,bleed);
+    for(let i=0;i<rgba.length;i++)out[start*4+i]+=rgba[i];
+   }
+   return {rgba:out,backend:"gpu",precision:plan,...await sidecarResult()};
+  }
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
    const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,uv=[(px-left)/w,(py-top)/h];
    let p;
@@ -1278,8 +1296,8 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
    else accumulate(i,appearance(evaluateAirBackground(p,uniforms,(uv,lod)=>source.sample(uv,lod),bleed).rgba,p,px,py));
   }
   if(gpu)await flush();
-  return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};
- }finally{if(!execution)gpu?.dispose();}
+  return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan,...await sidecarResult()};
+ }finally{if(sidecarJob)await sidecarJob;if(!execution)gpu?.dispose();}
 }
 
 /** Portable source-over composition at each final subsample, not native z-order inference. */

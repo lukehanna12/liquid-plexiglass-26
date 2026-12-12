@@ -1,5 +1,9 @@
+import {mode4Field} from "./native-field.mjs";
 // Internal serial mounted-control resource lifetime. No rendered sample cache.
 export const controlExecution=Symbol("mounted control execution");
+export const controlAirRows=Symbol("mounted AIR packed point rows");
+export const controlAirSidecar=Symbol("independent optical sidecar");
+export const controlAppearanceRows=Symbol("mounted appearance packed rows");
 // Only package-generated immutable glyph coverage may run out of serial order.
 const pureCoverage=new WeakSet();
 export const markControlCoverage=fn=>(pureCoverage.add(fn),fn);
@@ -32,10 +36,39 @@ function coalesceRows(evaluator,method){
   if(!scheduled){scheduled=true;queueMicrotask(flush);}
  });
 }
+// Typed point transport avoids constructing a JS object and diagnostic
+// result for every final sample. Preserve per-caller contiguous slices.
+function coalescePacked(evaluator,method,inputStride,outputStride){
+ let jobs=[],scheduled=false;
+ return (rows,...args)=>new Promise((resolve,reject)=>{
+  jobs.push({rows,args,resolve,reject});
+  if(scheduled)return;scheduled=true;
+  queueMicrotask(()=>{
+   scheduled=false;const pending=jobs; jobs=[];const groups=[];
+   for(const job of pending){
+    let g=groups.find(g=>g.args.length===job.args.length&&g.args.every((v,i)=>v===job.args[i])&&g.length+job.rows.length<=16384*inputStride);
+    if(!g){g={args:job.args,length:0,jobs:[]};groups.push(g);}
+    g.jobs.push(job);g.length+=job.rows.length;
+   }
+   for(const g of groups){
+    const packed=new Float32Array(g.length);let offset=0;
+    for(const job of g.jobs){packed.set(job.rows,offset);offset+=job.rows.length;}
+    Promise.resolve().then(()=>evaluator[method](packed,...g.args)).then(result=>{
+     try{
+      if(!(result instanceof Float32Array)||result.length!==g.length/inputStride*outputStride)throw Error("AIR packed result cardinality");
+      let i=0;for(const job of g.jobs){job.resolve(result.slice(i,i+job.rows.length/inputStride*outputStride));i+=job.rows.length/inputStride*outputStride;}
+     }catch(error){for(const job of g.jobs)job.reject(error);}
+    },error=>{for(const job of g.jobs)job.reject(error);});
+   }
+  });
+ });
+}
 function wrapEvaluator(kind,value){
  if(!["air","appearance"].includes(kind)||typeof value.evaluate!=="function")return value;
  const methods=kind==="air"?["evaluate","evaluateForeground"]:["evaluate"],result={...value};
  for(const method of methods)if(typeof value[method]==="function")result[method]=coalesceRows(value,method);
+ if(kind==="air"&&typeof value[controlAirRows]==="function")result[controlAirRows]=coalescePacked(value,controlAirRows,8,4);
+ if(kind==="appearance"&&typeof value[controlAppearanceRows]==="function")result[controlAppearanceRows]=coalescePacked(value,controlAppearanceRows,40,4);
  return Object.freeze(result);
 }
 // One source upload per immutable source within a mounted UI context.
@@ -89,4 +122,44 @@ export function createControlExecution(pool=null){
   },
   dispose(){closed=true;if(!busy)clear();}
  });
+}
+
+const K=1.5286649465560913,C=0.9260540008544922,B=3.1560099124908447,D=-3.6412200927734375,E=1.268030047416687,F=0.2685309946537018,L=0.5286650061607361,M=0.6541655659675598,N=0.3458344340324402;
+const mix=(a,b,t)=>a+(b-a)*t;
+// Scalar projection of the exact default mode-4 field. Optical transport
+// consumes distance and the shading normal, not the AD gradient. Keep the
+// value lane of each original operation and the post-normal normalization.
+const maxValue=(a,b)=>a>b?a:b>a?b:a;
+const minValue=(a,b)=>-maxValue(-a,-b);
+const clampValue=a=>minValue(maxValue(a,0),1);
+function mode4OpticalField(x,y,width,height,radius){
+ const hw=width/2,hh=height/2;
+ if(![x,y,hw,hh,radius].every(Number.isFinite)||hw<=0||hh<=0||radius<=0)return mode4Field(x,y,width,height,radius);
+ const k=radius*K,adj=mix(k,radius,0),qx=Math.abs(x)-hw,qy=Math.abs(y)-hh;
+ const hx=qx+adj,hy=qy+adj;
+ const nx=maxValue(0,(qx+k)*(1/k)),ny=maxValue(0,(qy+k)*(1/k));
+ const rad=Math.hypot(nx,ny),big=maxValue(nx,ny),small=minValue(nx,ny);
+ const u=big>0?clampValue(small/big):0;
+ const polynomial=(((B-u*C)*u+D)*u+E)*u+F;
+ const denom=1-((u*u)*clampValue(rad))*polynomial;
+ if(!(denom>0))throw new RangeError("Unexpected nonpositive rational denominator");
+ const rounded=(rad+1)-1/denom;
+ const sx=maxValue(0,nx*K-L),sy=maxValue(0,ny*K-L);
+ const smooth=Math.hypot(sx,sy)*M+N;
+ const normalized=(rounded+(smooth-rounded)*0)-1;
+ const distance=minValue(maxValue(hx,hy),0)+normalized*k;
+ const px=Math.max(0,hx),py=Math.max(0,hy),len=Math.hypot(px,py);
+ const normal=len>0?[px/len,py/len]:hx>hy?[1,0]:[0,1];
+ const n=[normal[0]*(x>=0?1:-1),normal[1]*(y>=0?1:-1)],length=Math.hypot(x,y*width/height);
+ const radial=length===0?[0,0]:[x/length,(y*width/height)/length];
+ const mx=mix(n[0],radial[0],0),my=mix(n[1],radial[1],0),l=Math.hypot(mx,my);
+ const opticalNormal=l===0?null:[(1*mx+0*my)/l,(0*mx+1*my)/l];
+ // The canonical field can expose a gradient fallback on exceptional inputs.
+ if(!opticalNormal||!Number.isFinite(distance))return mode4Field(x,y,width,height,radius);
+ return {distance,opticalNormal};
+}
+export function controlOpticalField(surface,x,y,fallback){
+ const [left,top,w,h]=surface.rect,g=surface.geometry;
+ if(!surface.path&&g.renderMode!==6&&g.nativeMode===4&&g.radius>0)return mode4OpticalField(x-left-w/2,y-top-h/2,w,h,g.radius);
+ return fallback(surface,x,y);
 }

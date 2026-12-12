@@ -29,3 +29,13 @@ This avoids a separate GPU upload and AIR device/pipeline setup for every simult
 ## Exact source mip preparation
 
 For each mip level, repeated horizontal and vertical sparse hat-integral terms are prepared once rather than for every destination texel. Each original rectangle sum and binary64 per-channel accumulation is retained in the original order. A separate reference test compares transport and logical samples on odd and even source sizes, non-square steps and partial alpha. Local paired source preparation (excluding optical rendering): 1024x576 543.6 -> 506.3 ms; 1920x1080 1700.8 -> 1573.1 ms. Across four source sizes, all 14,208,792 transport words and 25,600 sampled f64 channels matched. Single local measurements are indicative, not a full statistical benchmark.
+
+## Ordered GPU-resident wrapper stages and exact typed transport
+
+Mounted immutable layouts can use a scalar mode-4 field projection which preserves the canonical distance and optical normal value lanes without calculating unused automatic derivatives. Its constants and value-lane operation order match the canonical field, which remains unchanged. The exact binary64 comparison covers 80,000 coordinates.
+
+AIR and normalized appearance queries now coalesce typed point/query lanes rather than per-point diagnostic objects. The original coordinate admission and optical shader entrypoints are retained. The output contains the same Float32 RGBA words. Matrix input validation and finite domain checks remain in the packed path.
+
+Glass-toggle and glass-segmented ordered solid/vibrancy stages use the original independently compiled solid and appearance compute entrypoints on one device with intermediate storage buffers. Bridge passes pack the canonical appearance query, apply binary64 host coverage masks and scatter the exact stage output; no optical math is fused or re-quantized. Intermediate nonfinite values or ambiguous solid geometry cause replay through the canonical per-layer repair path. Consecutive plain solid layers may group only when the GPU reports no ambiguity. Slider foreground optics and wrapper/thumb optical branches are independently scheduled, then composited in the original order.
+
+Physical Apple Metal 3 paired 512x288 nonuniform backdrop benchmark (seven frames per control, 2x2 supersampling): button 258.5 -> 32.9 ms; slider 249.7 -> 22.8 ms; glass toggle 653.5 -> 38.9 ms; glass segmented 444.1 -> 31.4 ms. All 376,768 output words matched. These are warm renderer medians at the benchmark's explicit small control dimensions, not full-size live-site frame guarantees. The 20 ms target remains open, especially ambiguous-edge replay and multiple optical/appearance readbacks.
