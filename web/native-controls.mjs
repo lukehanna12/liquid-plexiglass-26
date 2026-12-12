@@ -678,11 +678,12 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu){
 }
 // Evaluate each layer at final logical subsamples. Source textures are immutable
 // input mips; no pre-rendered optical or animation raster is rescaled.
-export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={}}={}){
+export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={},foregroundCoverage}={}){
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
  for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
+ if(foregroundCoverage!==undefined&&(layout.kind!=="button"||typeof foregroundCoverage!=="function"))throw TypeError("Button foreground requires a host coverage function");
  const v=validateViewport(viewport),n=v.width*v.height,count=v.samples*v.samples;
- if(n*count*(layout.solid.length+layout.glass.length+1+Number(!!layout.backdrop)+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
+ if(n*count*(layout.solid.length+layout.glass.length+1+Number(!!layout.backdrop)+Number(foregroundCoverage!==undefined)+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
  const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
  if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
  const optical=layout.glass[0],backdrop=layout.backdrop??null;if(layout.wrapperFeedback!==undefined&&(!["glass-toggle","glass-segmented"].includes(layout.kind)||backdrop?.profile!=="control-wrapper"))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
@@ -706,7 +707,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
   if(backend==="gpu"&&!gpuPrecision)throw RangeError("Control GPU coordinate precision exhausted");
   if(backend!=="cpu"&&gpuPrecision){
    try{gpu=await createControlSolidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
-   if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint)&&gpu)appearance=await createNativeAppearanceEvaluator();
+   if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint||foregroundCoverage!==undefined)&&gpu)appearance=await createNativeAppearanceEvaluator();
   }
   for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++){
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
@@ -755,11 +756,11 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      await flush();
     }
 
-    for(const role of ["tint","overlay"]){if(!layout.appearance?.[role])continue;
+    for(const role of foregroundCoverage===undefined?["tint","overlay"]:["tint","overlay","text"]){if(!layout.appearance?.[role])continue;
      const l=shellLayer("button-overlay",optical.rect,optical.radius,layout.scheme,"solid",[1,1,1,1]);
      let qs=[],indices=[];
      const flush=async()=>{if(!qs.length)return;const a=appearance?await appearance.evaluate(qs):qs.map(q=>({rgba:vibrantColorMatrix(q)}));a.forEach((r,j)=>plane.set(r.rgba,indices[j]*4));qs=[];indices=[];};
-     for(let i=0;i<n;i++){const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;const [rx,ry,rw,rh]=src.sourceRect,q=nativeControlForegroundQuery(layout,role,{sourceAlpha:1,sampled:src.source.sample([(x-rx)/rw,(y-ry)/rh],0),destination:Array.from(plane.subarray(i*4,i*4+4))});qs.push(q);indices.push(i);if(qs.length===4096)await flush();}await flush();
+     for(let i=0;i<n;i++){const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;const sourceAlpha=role==="text"?foregroundCoverage(x,y,i,sx,sy):1;if(!unit(sourceAlpha))throw RangeError("Invalid host foreground coverage");if(sourceAlpha===0)continue;const [rx,ry,rw,rh]=src.sourceRect,q=nativeControlForegroundQuery(layout,role,{sourceAlpha,sampled:src.source.sample([(x-rx)/rw,(y-ry)/rh],0),destination:Array.from(plane.subarray(i*4,i*4+4))});qs.push(q);indices.push(i);if(qs.length===4096)await flush();}await flush();
     }
     if(optical.profile==="menu"&&above.length){
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {LP26_CONTROL_KINDS,createLP26UI,ContinuousScene,nativeControlState,nativeControlPose,advanceNativeControl,nativeControlLayout} from "../web/index.mjs";
+import {LP26_CONTROL_KINDS,createLP26UI,ContinuousScene,nativeControlState,nativeControlPose,advanceNativeControl,nativeControlLayout,renderNativeControlFrame,nativeControlForegroundQuery,vibrantColorMatrix,shellSourceFromScene} from "../web/index.mjs";
+import {controlSolidBounds,controlShadowMask} from "../web/control-gpu.mjs";
 import {nativeControlAnimationPending} from "../web/native-controls.mjs";
 import * as entry from "../web/ui.mjs";
 test("ready-to-use inventory covers every engine control kind",()=>{
@@ -41,8 +42,41 @@ test("the original manifest entrypoints and root declarations are preserved addi
  const get=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  const before=JSON.parse(get("benchmarks/baselines/turnkey-interface-successor/package.json.prior")),after=JSON.parse(get("package.json"));
  for(const [name,entry] of Object.entries(before.exports))assert.deepEqual(after.exports[name],entry,name);
- const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;trackGeometry?:boolean;","maxPixels?:number;").replace("invalidate():void;whenIdle():Promise<PresentationPlan|null>;dispose():void}","invalidate():void;dispose():void}");
+ const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;trackGeometry?:boolean;","maxPixels?:number;").replace("invalidate():void;whenIdle():Promise<PresentationPlan|null>;dispose():void}","invalidate():void;dispose():void}").replace("foregroundCoverage?:(x:number,y:number,index:number,sampleX:number,sampleY:number)=>number;","");
  for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
- const native=get("web/native-controls.mjs").split("\n// Host scheduling only:")[0].replace("const sliderLiftReleaseEnd=.4;\n","").replace("t>=sliderLiftReleaseEnd","t>=.4");
+ const native=get("web/native-controls.mjs").split("\n// Host scheduling only:")[0].replace("const sliderLiftReleaseEnd=.4;\n","").replace("t>=sliderLiftReleaseEnd","t>=.4")
+  .replace(",foregroundCoverage}={})","}={})")
+  .replace(' if(foregroundCoverage!==undefined&&(layout.kind!=="button"||typeof foregroundCoverage!=="function"))throw TypeError("Button foreground requires a host coverage function");\n',"")
+  .replace("+Number(foregroundCoverage!==undefined)","")
+  .replace("||foregroundCoverage!==undefined","")
+  .replace('foregroundCoverage===undefined?["tint","overlay"]:["tint","overlay","text"]','["tint","overlay"]')
+  .replace('const sourceAlpha=role==="text"?foregroundCoverage(x,y,i,sx,sy):1;if(!unit(sourceAlpha))throw RangeError("Invalid host foreground coverage");if(sourceAlpha===0)continue;',"")
+  .replace("{sourceAlpha,sampled:src.source.sample","{sourceAlpha:1,sampled:src.source.sample");
  assert.equal(native,get("benchmarks/baselines/turnkey-interface-successor/web-native-controls.mjs.prior"));
+});
+
+test("host foreground is additive, preserves zero coverage, and consumes the recovered matrix",async()=>{
+ const scene=new ContinuousScene(1,1,[.2,.4,.6,1]),source=shellSourceFromScene(scene),viewport={width:12,height:8,origin:[22,8],density:1,samples:1};
+ for(const scheme of ["light","dark"])for(const style of ["regular","clear","prominent"]){
+  const layout=nativeControlLayout(nativeControlState("button",{style,scheme}),{rect:[0,0,68.5,24]});
+  const base=await renderNativeControlFrame(layout,scene,viewport,{backend:"cpu"});
+  const empty=await renderNativeControlFrame(layout,scene,viewport,{backend:"cpu",foregroundCoverage:()=>0});
+  assert.deepEqual(empty,base);
+  const full=await renderNativeControlFrame(layout,scene,viewport,{backend:"cpu",foregroundCoverage:()=>.75});
+  const [rx,ry,rw,rh]=source.sourceRect;
+  for(let i=0;i<viewport.width*viewport.height;i++){
+   const x=viewport.origin[0]+i%viewport.width+.5,y=viewport.origin[1]+Math.floor(i/viewport.width)+.5;
+   const q=nativeControlForegroundQuery(layout,"text",{sourceAlpha:.75,sampled:source.source.sample([(x-rx)/rw,(y-ry)/rh],0),destination:Array.from(base.subarray(i*4,i*4+4))});
+   const expected=vibrantColorMatrix(q);
+   for(let j=0;j<4;j++)assert.ok(Math.abs(expected[j]-full[i*4+j])<2e-7,scheme+" "+style);
+  }
+  assert.ok(full.some((x,i)=>Math.abs(x-base[i])>1e-5));
+  await assert.rejects(renderNativeControlFrame(layout,scene,viewport,{backend:"cpu",foregroundCoverage:()=>2}),/Invalid host foreground coverage/);
+ }
+});
+test("mounted shadow bounds contain the canonical finite shadow support",()=>{
+ const l={rect:[10,20,20,16],shadowSigma:6};
+ assert.deepEqual(controlSolidBounds(l),[-38,-28,116,112]);
+ assert.equal(controlShadowMask(l.rect,l.shadowSigma,-39,28),0);
+ assert.deepEqual(controlSolidBounds({rect:[1,2,3,4]}),[1,2,3,4]);
 });
