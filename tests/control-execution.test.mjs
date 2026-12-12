@@ -130,3 +130,42 @@ test("level-zero prepared source lattice preserves every binary64 interpolation 
   }
  }
 });
+test("bounded single-axis optical normals preserve signed zero and exact canonical lanes",async()=>{
+ const {controlOpticalField,prepareControlOpticalAxes}=await import("../web/control-execution.mjs");
+ const {mode4Field}=await import("../web/native-field.mjs");
+ for(const [w,h,r] of [[90,24,12],[240,16,8],[31.25,19.75,2.5],[1e-6,1e6,1e-6],[1e6,1e-6,1e-6]]){
+  const surface={rect:[0,0,w,h],geometry:{nativeMode:4,radius:r}};
+  const xs=[...Array.from({length:151},(_,i)=>(i-75)*w/43+w/2),0,w/2,w,-0,Number.MIN_VALUE,-Number.MIN_VALUE];
+  const ys=[...Array.from({length:149},(_,i)=>(i-74)*h/41+h/2),0,h/2,h,-0,Number.MIN_VALUE,-Number.MIN_VALUE];
+  const fallback=()=>{throw Error("Unexpected fallback");},axes=prepareControlOpticalAxes(surface,xs,ys,fallback);
+  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){
+   const a=mode4Field(xs[i]-w/2,ys[j]-h/2,w,h,r),b=controlOpticalField(surface,xs[i],ys[j],fallback);
+   assert.deepEqual(b.opticalNormal,a.opticalNormal);assert.equal(b.distance,a.distance);
+   if(axes)assert.deepEqual(axes.field(i,j).opticalNormal,a.opticalNormal);
+  }
+ }
+});
+test("prepared rounded matrix coverage equals canonical binary64 alpha classification",async()=>{
+ const {controlMatrixCoverage,controlSolidSample}=await import("../web/control-gpu.mjs");
+ const {shellLayer}=await import("../web/shell-layout.mjs");
+ for(const rect of [[0,0,90,24],[-13.25,4.5,23.75,18.25],[.125,.375,1.25,1.75]])for(const r of [0,Math.min(rect[2],rect[3])/2])for(const rate of [1,2,1.25]){
+  const l=shellLayer("matrix-test",rect,r,"dark","solid",[.4,.3,.2,.7]),view={width:201,height:135,origin:[-30.375,-20.125],rate};
+  const a=controlMatrixCoverage(l,view);
+  for(let i=0;i<a.length;i++)assert.equal(a[i],Number(!!controlSolidSample(l,view.origin[0]+(i%view.width+.5)/rate,view.origin[1]+(Math.floor(i/view.width)+.5)/rate)[3]));
+ }
+});
+test("mounted resource pool isolates kinds and retains each resource until its final view closes",async()=>{
+ const {createControlSourcePool,createControlExecution,controlAirForegroundRows}=await import("../web/control-execution.mjs");
+ const pool=createControlSourcePool(),a=createControlExecution(pool),b=createControlExecution(pool),calls=[],disposed=[];
+ const factory=kind=>async()=>{calls.push(kind);return {kind,dispose(){disposed.push(kind);},evaluate:async p=>p,[controlAirForegroundRows]:async rows=>new Float32Array(rows.length/2)};};
+ const read=s=>s.frame(async()=>Promise.all(["solid","appearance","air"].map(k=>s.get(k,null,factory(k)))));
+ const [x,y]=await Promise.all([read(a),read(b)]);
+ assert.deepEqual(calls.sort(),["air","appearance","solid"]);
+ assert.equal(x[0],y[0]);assert.equal(x[1],y[1]);assert.equal(x[2],y[2]);assert.notEqual(x[0],x[1]);
+ a.dispose();await Promise.resolve();assert.deepEqual(disposed,[]);
+ await b.frame(async()=>{const e=await b.get("air",null,factory("air"));const u={};
+  const r=await Promise.all([e[controlAirForegroundRows](new Float32Array(8),u),e[controlAirForegroundRows](new Float32Array(16),u)]);
+  assert.deepEqual(r.map(x=>x.length),[4,8]);
+ });
+ b.dispose();await Promise.resolve();assert.deepEqual(disposed.sort(),["air","appearance","solid"]);
+});

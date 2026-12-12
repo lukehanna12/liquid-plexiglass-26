@@ -1,5 +1,5 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
-import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows,controlOpticalOutside,controlOpticalGrid,controlOpticalDistance,prepareControlOpticalAxes,controlAirPaintPlan} from "./control-execution.mjs";
+import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows,controlOpticalOutside,controlOpticalGrid,controlOpticalDistance,prepareControlOpticalAxes,controlAirPaintPlan,controlAirForegroundRows} from "./control-execution.mjs";
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
 import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
@@ -719,6 +719,7 @@ function overPlaneAt(dest,j,src,k,opacity=1){
 // Three-node Gaussian quadrature per axis, sigma=radius/2, and the standard
 // separable soft-light/luma equations are bounded host approximations.
 const rowNodes=[-15*Math.sqrt(3),0,15*Math.sqrt(3)],rowWeights=[1/6,2/3,1/6];
+const rowTapWeights=rowWeights.flatMap(a=>rowWeights.map(b=>a*b));
 function selectionColor(rgb,tint){
  const l=clamp(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]),d=l<=.25?((16*l-12)*l+4)*l:Math.sqrt(l);
  return [...tint.slice(0,3).map(t=>.75*t+.25*(t<=.5?l-(1-2*t)*l*(1-l):l+(2*t-1)*(d-l))),1];
@@ -745,14 +746,16 @@ async function packedMenuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,
  const axes=prepareControlOpticalAxes(surface,xs,ys,field);
  const us=xs.map(x=>(x-left)/w),vs=ys.map(y=>(y-top)/h),sampleSource=source[prepareSourceLattice](us,vs);
  const shadowAxes=offset[0]===0&&offset[1]===0?axes:prepareControlOpticalAxes(surface,xs.map(x=>x+offset[0]),ys.map(y=>y+offset[1]),field);
- const capacity=16380,rows=new Float32Array(capacity*8),sourceRows=new Float64Array(capacity*4),weights=new Float64Array(capacity);
+ const capacity=Math.min(32760,9*(x1-x0)*(y1-y0));
+ if(!capacity)return;
+ const rows=new Float32Array(capacity*8),sourceRows=new Float64Array(capacity*4);
  const indices=new Uint32Array(capacity/9),out=new Float64Array(capacity/9*3);
  let used=0,rowCount=0;
  const flush=async()=>{
   if(!used)return;
   const rgba=await gpu[controlAirRows](rows.subarray(0,used*8),b.uniforms,b.bleed);
   for(let i=0;i<used;i++){
-   const j=i*4,k=Math.floor(i/9)*3,keep=1-rgba[j+3],alpha=rgba[j+3]+sourceRows[j+3]*keep,weight=weights[i];
+   const j=i*4,k=Math.floor(i/9)*3,keep=1-rgba[j+3],alpha=rgba[j+3]+sourceRows[j+3]*keep,weight=rowTapWeights[i%9];
    for(let c=0;c<3;c++){const value=rgba[j+c]+sourceRows[j+c]*keep;out[k+c]+=weight*clamp(alpha>0?value/alpha:0);}
   }
   for(let i=0;i<rowCount;i++)plane.set(selectionColor(out.subarray(i*3,i*3+3),l.color),indices[i]*4);
@@ -766,7 +769,7 @@ async function packedMenuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,
    const xi=(i%width-x0)*3+a,yi=(j-y0)*3+c,px=xs[xi],py=ys[yi],g=axes?axes.field(xi,yi):controlOpticalField(surface,px,py,field),sd=offset[0]===0&&offset[1]===0?g.distance:shadowAxes?shadowAxes.distance(xi,yi):controlOpticalDistance(surface,px+offset[0],py+offset[1],field);
    const u=us[xi],v=vs[yi],normal=g.opticalNormal??g.gradient??[0,0],off=used*8;
    rows[off]=u;rows[off+1]=v;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;
-   if(sampleSource)sampleSource(xi,yi,sourceRows,used*4);else sourceRows.set(source.sample([u,v],0),used*4);weights[used++]=rowWeights[a]*rowWeights[c];
+   if(sampleSource)sampleSource(xi,yi,sourceRows,used*4);else sourceRows.set(source.sample([u,v],0),used*4);used++;
   }
   if(used===capacity)await flush();
  }
@@ -878,6 +881,23 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     // background result. Schedule its original points independently.
     const sidecar=parallel&&optical.profile==="slider-thumb"&&b.foreground?async evaluator=>{
      const sr=b.sourceRect??src.sourceRect,indices=[],colors=[];
+     if(evaluator&&typeof evaluator[controlAirForegroundRows]==="function"&&!b.foreground.nativeFiniteForeground){
+      const grid=controlOpticalGrid(surface,view),[x0,y0,x1,y1]=grid??[0,0,v.width,v.height],chunks=[];
+      const xs=Float64Array.from({length:v.width},(_,i)=>origin[0]+(i+.5)/v.rate),ys=Float64Array.from({length:v.height},(_,i)=>origin[1]+(i+.5)/v.rate),axes=prepareControlOpticalAxes(surface,xs,ys,field);
+      const capacity=Math.min(16384,Math.max(1,(x1-x0)*(y1-y0))),rows=new Float32Array(capacity*8);
+      let used=0;
+      const flush=async()=>{if(!used)return;chunks.push(await evaluator[controlAirForegroundRows](rows.subarray(0,used*8),b.foreground));used=0;};
+      for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){
+       const i=yy*v.width+xx,x=xs[xx],y=ys[yy];if(!grid&&controlOpticalOutside(surface,x,y))continue;
+       const g=axes?axes.field(xx,yy):controlOpticalField(surface,x,y,field);
+       if(g.distance>0||g.distance<b.foreground.edgeStart)continue;
+       const off=used*8,n=g.opticalNormal??g.gradient??[0,0],u=(x-sr[0])/sr[2],vv=(y-sr[1])/sr[3];
+       if(!Number.isFinite(u)||!Number.isFinite(vv)||!Number.isFinite(g.distance)||!n.every(Number.isFinite))throw RangeError("Invalid foreground point");
+       rows[off]=u;rows[off+1]=vv;rows[off+2]=n[0];rows[off+3]=n[1];rows[off+4]=g.distance;rows[off+5]=0;rows[off+6]=1;rows[off+7]=0;
+       indices.push(i);used++;if(used===capacity)await flush();
+      }
+      await flush();return {indices,chunks};
+     }
      let qs=[];
      const flush=async()=>{
       if(!qs.length)return;
@@ -1007,7 +1027,10 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     // Optical output is premultiplied. Group opacity is applied once.
     const trigger=plane;plane=f.rgba;
     if(optical.profile==="slider-thumb"&&b.foreground){
-     if(f.sidecar){f.sidecar.colors.forEach((c,j)=>overPlaneAt(plane,f.sidecar.indices[j]*4,c,0));}else{
+     if(f.sidecar){
+      if(f.sidecar.chunks){let j=0;for(const chunk of f.sidecar.chunks)for(let k=0;k<chunk.length;k+=4)overPlaneAt(plane,f.sidecar.indices[j++]*4,chunk,k);}
+      else f.sidecar.colors.forEach((c,j)=>overPlaneAt(plane,f.sidecar.indices[j]*4,c,0));
+     }else{
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await airEvaluator();
      const sr=b.sourceRect??src.sourceRect;
      let qs=[],indices=[];

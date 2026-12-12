@@ -29,15 +29,39 @@ export function controlSolidSample(l,x,y){
  const a=controlShadowMask(l.rect,l.shadowSigma,x,y)*l.color[3]*l.opacity;
  return [l.color[0]*a,l.color[1]*a,l.color[2]*a,a];
 }
+// Exact binary64 rounded-rectangle coverage for admitted matrix layers.
+// Only the invariant axis operands are shared; every final sample is
+// evaluated on the original lattice. Shadow and custom shape routes retain
+// the canonical sampler.
+export function controlMatrixCoverage(l,view){
+ const {width,height,origin,rate}=view,mask=new Uint32Array(width*height);
+ if(l.shadowSigma||l.segment||l.ring){
+  for(let i=0;i<mask.length;i++)mask[i]=Number(!!controlSolidSample(l,origin[0]+(i%width+.5)/rate,origin[1]+(Math.floor(i/width)+.5)/rate)[3]);
+  return mask;
+ }
+ if(!l.color[3]||!l.opacity||l.color[3]*l.opacity===0)return mask;
+ const [a,b,w,h]=l.rect,r=l.radius;
+ const xs=Float64Array.from({length:width},(_,i)=>Math.abs(origin[0]+(i+.5)/rate-a-w/2)-w/2+r);
+ const ys=Float64Array.from({length:height},(_,i)=>Math.abs(origin[1]+(i+.5)/rate-b-h/2)-h/2+r);
+ for(let j=0;j<height;j++){
+  const y=ys[j],py=Math.max(0,y);
+  for(let i=0;i<width;i++){
+   const x=xs[i],px=Math.max(0,x);
+   const d=(px===0?py:py===0?px:Math.hypot(px,py))+Math.min(Math.max(x,y),0)-r;
+   mask[j*width+i]=Number(d<=0);
+  }
+ }
+ return mask;
+}
 export async function createControlSolidEvaluator({reuse=false}={}){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
  const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./control-solids.wgsl",import.meta.url));if(!response.ok)throw Error("Control shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,idle=[],readIdle=[];
+ const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,idle=[],readIdle=[],chainIdle=[];
  const listener=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",listener);device.lost.then(()=>lost=true);
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Control GPU unavailable");};
  const release=s=>{if(s)for(const b of s.buffers)b.destroy();};
- const dispose=()=>{if(!disposed){disposed=true;idle.forEach(release);idle=[];readIdle.forEach(x=>x.buffer.destroy());readIdle=[];device.removeEventListener("uncapturederror",listener);device.destroy();}};
+ const dispose=()=>{if(!disposed){disposed=true;idle.forEach(release);idle=[];readIdle.forEach(x=>x.buffer.destroy());readIdle=[];chainIdle.forEach(x=>x.buffer.destroy());chainIdle=[];device.removeEventListener("uncapturederror",listener);device.destroy();}};
  try{
   const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
@@ -143,11 +167,14 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
    const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
    if(n*160>limit||groups>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)return null;
    const {app,pack,scatter,verify}=await chainPipelines();check();
-   const owned=[];
+   const owned=[];let reusable=false;
    const alloc=(size,usage,data)=>{
-    const b=device.createBuffer({size,usage,mappedAtCreation:!!data});owned.push(b);
-    if(data){new Uint8Array(b.getMappedRange()).set(new Uint8Array(data.buffer??data,data.byteOffset??0,data.byteLength));b.unmap();}
-    return b;
+    if(data)usage|=GPUBufferUsage.COPY_DST;
+    const i=chainIdle.findIndex(x=>x.size===size&&x.usage===usage);
+    const entry=i<0?{size,usage,buffer:device.createBuffer({size,usage})}:chainIdle.splice(i,1)[0];
+    owned.push(entry);
+    if(data)device.queue.writeBuffer(entry.buffer,0,data);
+    return entry.buffer;
    };
    const storage=GPUBufferUsage.STORAGE,copySrc=GPUBufferUsage.COPY_SRC;
    try{
@@ -164,11 +191,7 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
      if(m){
       // Coverage remains exact host binary64, including the original
       // zero-alpha skip and rounded shape classification.
-      const mask=new Uint32Array(n);
-      for(let i=0;i<n;i++){
-       const x=origin[0]+(i%width+.5)/rate,y=origin[1]+(Math.floor(i/width)+.5)/rate;
-       mask[i]=Number(!!controlSolidSample(l,x,y)[3]);
-      }
+      const mask=controlMatrixCoverage(l,view);
       if(!mask.some(Boolean)){enc.copyBufferToBuffer(src,0,read,j*size,size);enc.copyBufferToBuffer(fault,0,read,snapshots+j*4,4);continue;}
       const template=Float32Array.from(appearanceQueryLanes({kind:"vibrant",sourceAlpha:l.opacity,sampled:[0,0,0,0],destination:[0,0,0,0],matrix:m.matrix,clampLimit:m.clampLimit}));
       const mb=alloc(n*4,storage,mask),tb=alloc(160,storage,template);
@@ -190,12 +213,19 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
     await read.mapAsync(GPUMapMode.READ);
     try{check();const mapped=read.getMappedRange(),faults=new Uint32Array(mapped,snapshots,layers.length);
      const first=faults.findIndex(v=>v!==0);
-     if(first===0)return null;
+     if(first===0){reusable=true;return null;}
      const completed=first<0?layers.length:first;
      const out=new Float32Array(mapped,(completed-1)*size,size/4).slice();if(!out.every(Number.isFinite))return null;
-     return {plane:out,completed};
+     reusable=true;return {plane:out,completed};
     }finally{read.unmap();}
-   }finally{owned.forEach(b=>b.destroy());}
+   }finally{
+    for(const entry of owned){
+     if(reusable&&!disposed&&entry.size<=24*1024*1024)chainIdle.push(entry);
+     else entry.buffer.destroy();
+    }
+    let bytes=chainIdle.reduce((n,x)=>n+x.size,0);
+    while(chainIdle.length>96||bytes>24*1024*1024){const x=chainIdle.shift();bytes-=x.size;x.buffer.destroy();}
+   }
   }
   return Object.freeze({evaluateChain,dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    async evaluate(layers,plane,view,{strictGrouped=false}={}){

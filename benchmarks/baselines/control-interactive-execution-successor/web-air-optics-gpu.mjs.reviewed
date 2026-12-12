@@ -1,4 +1,4 @@
-import {controlAirRows,controlAirDiscardScale,controlAirPaintRows} from "./control-execution.mjs";
+import {controlAirRows,controlAirDiscardScale,controlAirPaintRows,controlAirForegroundRows} from "./control-execution.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
@@ -101,13 +101,32 @@ fn packResults(@builtin(global_invocation_id) id:vec3<u32>){
  if(c.y!=0x3f800000u){atomicOr(&invalid,2u);}
  rgbaWords[i]=a;
 }
+@compute @workgroup_size(64)
+fn packPositiveZero(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&rgbaWords)){return;}
+ let k=i*3u;let a=resultWords[k];let b=resultWords[k+1u];let c=resultWords[k+2u];
+ if(!finiteWords(a)||!finiteWords(b)||!finiteWords(c)){atomicOr(&invalid,1u);}
+ if(c.y!=0x3f800000u){atomicOr(&invalid,2u);}
+ rgbaWords[i]=select(a,vec4<u32>(0u),(a&vec4<u32>(0x7fffffffu))==vec4<u32>(0u));
+}
 `});
    const make=entryPoint=>device.createComputePipelineAsync({layout:"auto",compute:{module:bridgeModule,entryPoint}});
-   return Promise.all([make("expand"),make("packResults")]);
+   return Promise.all([make("expand"),make("packResults"),make("packPositiveZero")]);
   })();
+  // Indices are emitted in increasing order by the RGBA-only admission
+  // loop. Copy contiguous surviving runs rather than allocating one view
+  // per point. The complete-range case needs only one bulk copy.
+  function forRetainedRuns(indices,count,visit){
+   for(let i=0;i<count;){
+    const first=i,source=indices[i++];
+    while(i<count&&indices[i]===source+i-first)i++;
+    visit(first,source,i-first);
+   }
+  }
   async function dispatchCompact(template,rows,indices,count){
    const input=new Float32Array(92+count*8);input.set(template);
-   for(let i=0;i<count;i++){const j=indices[i]*8;input.set(rows.subarray(j,j+8),92+i*8);}
+   if(count===rows.length/8)input.set(rows,92);
+   else forRetainedRuns(indices,count,(dst,src,n)=>input.set(rows.subarray(src*8,(src+n)*8),92+dst*8));
    const [[expand,packResults],pipeline]=await Promise.all([bridge(),pipelineFor("normalizedBackground")]);check();
    const idx=compactIdle.findIndex(x=>x.count===count);
    let scratch=idx<0?null:compactIdle.splice(idx,1)[0],ok=false;
@@ -158,11 +177,6 @@ fn packResults(@builtin(global_invocation_id) id:vec3<u32>){
 @group(0) @binding(6) var<storage,read_write> fault:atomic<u32>;
 fn finiteWords(v:vec4<u32>)->bool{return all((v&vec4<u32>(0x7f800000u))!=vec4<u32>(0x7f800000u));}
 @compute @workgroup_size(64)
-fn normalizeZero(@builtin(global_invocation_id) id:vec3<u32>){
- let i=id.x;if(i>=arrayLength(&src)){return;}
- let v=src[i];dst[i]=select(v,vec4<u32>(0u),(v&vec4<u32>(0x7fffffffu))==vec4<u32>(0u));
-}
-@compute @workgroup_size(64)
 fn paintPack(@builtin(global_invocation_id) id:vec3<u32>){
  let i=id.x;if(i>=arrayLength(&src)){return;}
  let role=queryTemplate[10].x;let covered=paint[3u*i+2u][role]!=0u;
@@ -188,7 +202,7 @@ fn paintScatter(@builtin(global_invocation_id) id:vec3<u32>){
     if(errors.length)throw Error(errors.map(x=>x.message).join("; "));
    }
    const make=(module,entryPoint)=>device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});
-   return Promise.all([make(app,"main"),make(bridgeModule,"normalizeZero"),make(bridgeModule,"paintPack"),make(bridgeModule,"paintScatter")]);
+   return Promise.all([make(app,"main"),make(bridgeModule,"paintPack"),make(bridgeModule,"paintScatter")]);
   })();
   async function evaluatePaintRows(rows,u,bleed,templates){
    check();
@@ -201,7 +215,7 @@ fn paintScatter(@builtin(global_invocation_id) id:vec3<u32>){
     if(rows[off+6]<0||rows[off+6]>1||rows[off+7]<0||rows[off+7]>1)throw RangeError("Invalid AIR point");
     input.set(rows.subarray(off,off+8),92+i*8);paint.set(rows.subarray(off+8,off+20),i*12);
    }
-   const [[expand,packResults],pipeline,[app,normalizeZero,paintPack,paintScatter]]=await Promise.all([bridge(),pipelineFor("normalizedBackground"),paintPipelines()]);check();
+   const [[expand,,packPositiveZero],pipeline,[app,paintPack,paintScatter]]=await Promise.all([bridge(),pipelineFor("normalizedBackground"),paintPipelines()]);check();
    const owned=[],storage=GPUBufferUsage.STORAGE,copySrc=GPUBufferUsage.COPY_SRC;
    const alloc=(bytes,usage,data)=>{
     const buf=device.createBuffer({size:bytes,usage,mappedAtCreation:!!data});owned.push(buf);
@@ -220,8 +234,7 @@ fn paintScatter(@builtin(global_invocation_id) id:vec3<u32>){
     };
     dispatch(expand,[[0,srcInput],[1,optical]]);
     dispatch(pipeline,[[0,optical],[1,values],[2,levels],[3,result]]);
-    dispatch(packResults,[[2,result],[3,src],[4,fault]]);
-    dispatch(normalizeZero,[[0,src],[5,dst]]);[src,dst]=[dst,src];
+    dispatch(packPositiveZero,[[2,result],[3,src],[4,fault]]);
     for(let j=0;j<templates.length;j++){
      const words=new Uint32Array(44);words.set(new Uint32Array(templates[j].buffer,templates[j].byteOffset,40));words[40]=j;
      const t=alloc(176,storage,words);
@@ -307,10 +320,23 @@ fn paintScatter(@builtin(global_invocation_id) id:vec3<u32>){
    }
    if(used===count)return result;
    const out=new Float32Array(count*4);
-   for(let i=0;i<used;i++)out.set(result.subarray(i*4,i*4+4),indices[i]*4);
+   forRetainedRuns(indices,used,(src,dst,n)=>out.set(result.subarray(src*4,(src+n)*4),dst*4));
    return out;
   }
-  return Object.freeze({[controlAirRows]:evaluateControlRows,...(reuse&&compactLayout?{[controlAirPaintRows]:evaluatePaintRows}:{}),[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+  async function evaluateForegroundRows(rows,u){
+   check();
+   if(!reuse||u.nativeFiniteForeground||!(rows instanceof Float32Array)||!rows.length||rows.length%8||rows.length/8>65536||!rows.every(Number.isFinite))throw RangeError("Invalid packed foreground points");
+   const template=foregroundQueryLanes({uv:[0,0],normal:[0,0],distance:0,fwidth:0,fieldOpacity:1},u);
+   template[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");
+   const count=rows.length/8,packed=new Float32Array(count*92);
+   for(let i=0;i<count;i++){
+    const off=i*8;
+    if(rows[off+5]<0||rows[off+6]<0||rows[off+6]>1||rows[off+7]!==0)throw RangeError("Invalid foreground point");
+    packed.set(template,i*92);packed.set(rows.subarray(off,off+8),i*92);
+   }
+   return dispatchPacked(packed,count,await executor("normalizedForeground"),true);
+  }
+  return Object.freeze({[controlAirForegroundRows]:evaluateForegroundRows,[controlAirRows]:evaluateControlRows,...(reuse&&compactLayout?{[controlAirPaintRows]:evaluatePaintRows}:{}),[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");

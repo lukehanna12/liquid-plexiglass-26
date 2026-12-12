@@ -1288,7 +1288,7 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
    // Both coordinate axes are monotone, so finite Float32 endpoint UVs
    // admit every intermediate coordinate, including omitted positive zeros.
    for(const u of [(origin[0]+.5/rate-left)/w,(origin[0]+(width-.5)/rate-left)/w,(origin[1]+.5/rate-top)/h,(origin[1]+(height-.5)/rate-top)/h])if(!Number.isFinite(Math.fround(u)))throw RangeError("AIR f32 transport domain");
-   const capacity=Math.min(size,16384),rows=new Float32Array(capacity*8),indices=new Uint32Array(capacity);
+   const capacity=Math.min(size,32768),rows=new Float32Array(capacity*8),indices=new Uint32Array(capacity);
    let used=0;
    const flushPacked=async()=>{
     if(!used)return;

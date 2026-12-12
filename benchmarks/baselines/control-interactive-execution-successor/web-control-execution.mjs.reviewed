@@ -2,6 +2,7 @@ import {mode4Field} from "./native-field.mjs";
 // Internal serial mounted-control resource lifetime. No rendered sample cache.
 export const controlExecution=Symbol("mounted control execution");
 export const controlAirRows=Symbol("mounted AIR packed point rows");
+export const controlAirForegroundRows=Symbol("mounted AIR packed foreground rows");
 export const controlAirPaintRows=Symbol("mounted AIR and appearance rows");
 export const controlAirPaintPlan=Symbol("mounted optical appearance plan");
 export const controlAirDiscardScale=Symbol("normalized AIR exact zero admission");
@@ -71,6 +72,7 @@ function wrapEvaluator(kind,value){
  const methods=kind==="air"?["evaluate","evaluateForeground"]:["evaluate"],result={...value};
  for(const method of methods)if(typeof value[method]==="function")result[method]=coalesceRows(value,method);
  if(kind==="air"&&typeof value[controlAirRows]==="function")result[controlAirRows]=coalescePacked(value,controlAirRows,8,4,65536);
+ if(kind==="air"&&typeof value[controlAirForegroundRows]==="function")result[controlAirForegroundRows]=coalescePacked(value,controlAirForegroundRows,8,4,16384);
  if(kind==="air"&&typeof value[controlAirPaintRows]==="function")result[controlAirPaintRows]=coalescePacked(value,controlAirPaintRows,20,4,16384);
  if(kind==="appearance"&&typeof value[controlAppearanceRows]==="function")result[controlAppearanceRows]=coalescePacked(value,controlAppearanceRows,40,4);
  return Object.freeze(result);
@@ -79,12 +81,13 @@ function wrapEvaluator(kind,value){
  // Lease ownership is per view. Failed records are retired without destroying
  // a resource still in use by a different view.
 export function createControlSourcePool(){
- const sources=new Map();
+ const resources=new Map();
  return Object.freeze({
-  acquire(key,create){
+  acquire(key,create,kind="air"){
+   let sources=resources.get(kind);if(!sources){sources=new Map();resources.set(kind,sources);}
    let record=sources.get(key);
    if(!record){
-    record={refs:0,valid:true,promise:Promise.resolve().then(create).then(v=>wrapEvaluator("air",v))};
+    record={refs:0,valid:true,promise:Promise.resolve().then(create).then(v=>wrapEvaluator(kind,v))};
     sources.set(key,record);
    }
    record.refs++;
@@ -119,7 +122,7 @@ export function createControlExecution(pool=null){
    const old=slots.get(kind);
    if(old&&old.key===key&&(!old.lease||old.lease.valid||old.generation===generation)){old.generation=generation;return old.pending??old.value;}
    if(old){if(old.pending)throw Error("Concurrent source change");slots.delete(kind);release(old);}
-   const lease=pool&&kind==="air"?pool.acquire(key,create):null;
+   const lease=pool&&["air","solid","appearance"].includes(kind)?pool.acquire(key,create,kind):null;
    const slot={key,pending:null,value:null,lease,generation};slots.set(kind,slot);
    slot.pending=lease?lease.promise:Promise.resolve().then(create).then(value=>wrapEvaluator(kind,value));
    try{slot.value=await slot.pending;slot.pending=null;return slot.value;}catch(e){if(slots.get(kind)===slot){slots.delete(kind);release(slot,true);}throw e;}
@@ -153,7 +156,17 @@ function scalarMode4Distance(hx,hy,nx,ny,k){
  return minValue(maxValue(hx,hy),0)+normalized*k;
 }
 function scalarMode4Normal(x,y,width,height,hx,hy){
- const px=Math.max(0,hx),py=Math.max(0,hy),len=px===0?py:py===0?px:Math.hypot(px,py);
+ const px=Math.max(0,hx),py=Math.max(0,hy);
+ // On a single-axis normal the canonical normalization is exactly +/-1.
+ // Its zero lane is negative only if BOTH original coordinates are
+ // negative: the zero-blend radial term and identity matrix add signed
+ // zeros in that order. Guard against exceptional radial underflow.
+ if((px===0||py===0)&&Math.abs(x)<=1e6&&Math.abs(y)<=1e6&&width>=1e-6&&width<=1e6&&height>=1e-6&&height<=1e6&&(x>=0||x<=-1e-100)&&(y>=0||y<=-1e-100)){
+  const zero=x<0&&y<0?-0:0;
+  const horizontal=px>0||py===0&&hx>hy;
+  return horizontal?[x>=0?1:-1,zero]:[zero,y>=0?1:-1];
+ }
+ const len=px===0?py:py===0?px:Math.hypot(px,py);
  const nx0=(len>0?px/len:hx>hy?1:0)*(x>=0?1:-1),ny0=(len>0?py/len:hx>hy?0:1)*(y>=0?1:-1);
  let mx=nx0,my=ny0;
  if(nx0===0||ny0===0||!Number.isFinite(y*width/height)){
