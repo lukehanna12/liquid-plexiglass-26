@@ -46,7 +46,7 @@ test("mounted zoom successor preserves the earlier reviewed interfaces",async()=
   assert.equal(blob(await latestRead(r.baselineSource)),r.priorGitBlob,r.path);
   const bytes=await latestRead(r.path);
   assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await latestRead(r.reviewedSource),r.path);
-  assert.ok(bytes.toString("utf8").split("\\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
   assert.equal(r.classification,"maintenance");assert.ok((await latestRead(r.evidence)).length>0);
  }
 });
