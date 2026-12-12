@@ -80,3 +80,9 @@ Reports: [Endpoint blend v2](CONTROL_SLIDER_ENDPOINT_BLEND_V2.md), [Provider sch
 | Slider filled track | 1,112 exact binary ties round upward; near-tie 495/504 retained. | Binary operand and phase arithmetic of the nine residuals; physical lift/drag resource words. |
 
 Report: [Active feedback binding v5](CONTROL_ACTIVE_FEEDBACK_BINDING_V5.md).
+
+### Solid paint / menu viewport v6
+- Slider: 458/458 modal RGBA16F writer snapshots (1,832 words), 634 writer/consumer joins, 375/375 paired native frame hashes across 77 traced cases. Ordinary static track/fill now consumes the recovered premultiply/opacity transport; default accent is decoded to linear. Native edges, pressed overlay, shadow and final composition remain open.
+- Popup: 680 native view checkpoints, including 274 clipped viewports and 286 arrow glyph boxes. Host-resolved viewport, hit testing, row/highlight clipping and mounted row visibility implemented. Automatic screen placement, glyph mask and scroll clock remain open.
+- Toolbar: 28 settled graphs, 4 completed/8 attempted runs. Normal disabled pill/divider graph opacity corrected. Separate 24-frame physical-target sentinel remained untouched; no toolbar shader qualification.
+See [Control solid paint and menu viewport v6](CONTROL_SOLID_MENU_V6.md).

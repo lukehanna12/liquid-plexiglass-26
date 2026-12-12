@@ -43,7 +43,8 @@ test("the original manifest entrypoints and root declarations are preserved addi
  const before=JSON.parse(get("benchmarks/baselines/turnkey-interface-successor/package.json.prior")),after=JSON.parse(get("package.json"));
  for(const [name,entry] of Object.entries(before.exports))assert.deepEqual(after.exports[name],entry,name);
  const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;trackGeometry?:boolean;","maxPixels?:number;").replace("invalidate():void;whenIdle():Promise<PresentationPlan|null>;dispose():void}","invalidate():void;dispose():void}").replace("foregroundCoverage?:(x:number,y:number,index:number,sampleX:number,sampleY:number)=>number;","");
- for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
+ const v6=JSON.parse(get("evidence/control-solid-menu-successor.json"));
+ for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(v6.changes.find(r=>r.path===path)?.baselineSource??path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
  // Replay the exact mounted predecessor. The additive frontier review
  // separately checks current bytes and links them to this archived source.
  const frontier=JSON.parse(get("evidence/control-frontier-successor.json"));

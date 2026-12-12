@@ -1,0 +1,54 @@
+{
+  "parent": "112fdf7d13a86010c400009fcc922ae0f0f1c6d0",
+  "previousReview": "evidence/control-package-performance-successor.json",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "9b147379945c583b036d56928730d3669521e379",
+      "priorGitBlob": "14b9c89e8157567a98ae52ab1704c2b47aa4a059",
+      "baselineSource": "benchmarks/baselines/control-package-performance-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-solid-menu-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Measured slider constituent paint transfer and explicit popup viewport, with qualified toolbar settled geometry and opacity; no unobserved producer inferred.",
+      "evidence": "docs/CONTROL_SOLID_MENU_V6.md",
+      "line": 47,
+      "anchor": "Native default accent"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "fd79c64753e7ece6d60868188240e81860d7e185",
+      "priorGitBlob": "4006971143216b88ccae521d6f9f6d1c35f85d38",
+      "baselineSource": "benchmarks/baselines/control-package-performance-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-solid-menu-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Measured slider constituent paint transfer and explicit popup viewport, with qualified toolbar settled geometry and opacity; no unobserved producer inferred.",
+      "evidence": "docs/CONTROL_SOLID_MENU_V6.md",
+      "line": 1466,
+      "anchor": "Native extended-sRGB accent"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "c53ba99ac3f341cf045a914b8d24335704a02fae",
+      "priorGitBlob": "e0989991d1b92aed00686cade566fdf145405b1d",
+      "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/types-index.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-solid-menu-successor/types-index.d.mts.reviewed",
+      "classification": "bounded-native",
+      "scope": "Measured slider constituent paint transfer and explicit popup viewport, with qualified toolbar settled geometry and opacity; no unobserved producer inferred.",
+      "evidence": "docs/CONTROL_SOLID_MENU_V6.md",
+      "line": 506,
+      "anchor": "menuScrollArrows?"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "e2eec0b4681e3774fdb1345a51fdcdc7e778d5de",
+      "priorGitBlob": "f940005ea3210c7385b078dd17a63be12ab5ac97",
+      "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-ui.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-solid-menu-successor/web-ui.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Measured slider constituent paint transfer and explicit popup viewport, with qualified toolbar settled geometry and opacity; no unobserved producer inferred.",
+      "evidence": "docs/CONTROL_SOLID_MENU_V6.md",
+      "line": 201,
+      "anchor": "Explicit viewport origin"
+    }
+  ]
+}

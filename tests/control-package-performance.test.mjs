@@ -5,6 +5,8 @@ import {performance} from "node:perf_hooks";
 import * as current from "../web/native-controls.mjs";
 const priorSource=new URL("../benchmarks/baselines/control-active-feedback-binding-successor/web-native-controls.mjs.reviewed",import.meta.url);
 const prior=await import("data:text/javascript;base64,"+Buffer.from(readFileSync(priorSource,"utf8").replace(/from "(\.\/[^"]+)"/g,(_,rel)=>"from "+JSON.stringify(new URL("../web/"+rel.slice(2),import.meta.url).href))).toString("base64"));
+const optimizedSource=new URL("../benchmarks/baselines/control-package-performance-successor/web-native-controls.mjs.reviewed",import.meta.url);
+const optimized=await import("data:text/javascript;base64,"+Buffer.from(readFileSync(optimizedSource,"utf8").replace(/from "(\.\/[^"]+)"/g,(_,rel)=>"from "+JSON.stringify(new URL("../web/"+rel.slice(2),import.meta.url).href))).toString("base64"));
 const schemes=["light","dark"],profiles=["regular","clear","prominent","menu","slider-thumb","control-wrapper","toolbar-wrapper"];
 const sizes=[[13,13],[24,20],[74.5,24],[80,28],[100,36],[169.5,24],[90,82],[100.75,23.5]];
 const faces=readFileSync(new URL("../evidence/qualification/control-active-feedback-binding-v5/resolved-faces.tsv",import.meta.url),"utf8").trim().split("\n").map(line=>{
@@ -44,7 +46,7 @@ test("lossless control preparation preserves every old/new operand, layout and c
   assert.deepEqual(a,b);
   for(const time of [0,.025,.15,.4]){
    const options={rect:[0,0,180,24],time,windowActive:time!==.4};
-   assert.deepEqual(current.nativeControlLayout(b,options),prior.nativeControlLayout(a,options));count++;
+   assert.deepEqual(optimized.nativeControlLayout(b,options),prior.nativeControlLayout(a,options));count++;
   }
  }
  // Explicit extended-white and invalid inputs, and no observable shared mutable bytes.
@@ -70,10 +72,10 @@ test("held-out continuous faces and scale contexts preserve exact predecessor be
 test("lossless control preparation retains the independent measured endpoint and feedback routes",async()=>{
  const {ContinuousScene}=await import("../web/sampling.mjs"),scene=new ContinuousScene(1,1,[.2,.4,.6,1]);
  for(const scheme of schemes)for(const kind of ["button","slider","glass-toggle","glass-segmented","toolbar-segmented","dropdown"]){
-  const state=current.nativeControlState(kind,{scheme,items:["One","Two","Three"],value:.98}),l=current.nativeControlLayout(state,{rect:[0,0,86.5,24]});
+  const state=current.nativeControlState(kind,{scheme,items:["One","Two","Three"],value:.98}),l=optimized.nativeControlLayout(state,{rect:[0,0,86.5,24]});
   for(const density of [1,10,100,1000]){
    const v={width:4,height:4,origin:[30,8],density,samples:1};
-   assert.deepEqual(await current.renderNativeControlFrame(l,scene,v,{backend:"cpu"}),await prior.renderNativeControlFrame(l,scene,v,{backend:"cpu"}));
+   assert.deepEqual(await optimized.renderNativeControlFrame(l,scene,v,{backend:"cpu"}),await prior.renderNativeControlFrame(l,scene,v,{backend:"cpu"}));
   }
  }
 });

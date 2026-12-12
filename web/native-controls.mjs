@@ -44,7 +44,19 @@ const kinds=["button","segmented","slider","dropdown","glass-segmented","toolbar
 const isSegment=k=>k==="segmented"||k==="glass-segmented"||k==="toolbar-segmented",isToggle=k=>k==="toggle"||k==="glass-toggle",hasWrapper=k=>k==="glass-segmented"||k==="glass-toggle"||k==="toolbar-segmented";
 const events=["down","move","up","cancel","open","choose","dismiss","key","set","enable","focus","tick"];
 const keys=["left","right","up","down","home","end","enter","space","escape"];
-const accentDefault=Object.freeze([0,0.4784314036369324,1,1]);
+// Native default accent is an extended-sRGB graph color, not linear RGB.
+const accentDefault=Object.freeze([0,decodeSRGB(0.4784314036369324),1,1]);
+// Slider track constituents write premultiplied binary16 color, then multiply
+// by binary16 nearest-UNORM8 layer opacity. Resolve the paint once; analytic
+// coverage, logical geometry and output integration remain continuous.
+function sliderTrackPaint(l){
+ if(l.id!=="track"&&!/^(fill-[0-3]|fill-inactive-[01]|fill-disabled)$/.test(l.id))return l;
+ const half=x=>decodeBinary16(binary16Bits(x));
+ const o=half(Math.round(Math.fround(Math.fround(l.opacity)*255))/255);
+ const a=half(half(l.color[3])*o);
+ const rgb=l.color.slice(0,3).map(c=>a===0?0:half(half(c*l.color[3])*o)/a);
+ return {...l,color:[...rgb,a],opacity:1};
+}
 const overlayAlpha=0.09803921729326248,baseAlpha=0.0470588244497776;
 const neutral=(scheme,a)=>scheme==="dark"?[1,1,1,a]:[0,0,0,a];
 
@@ -306,7 +318,15 @@ function appKitControlGeometry(s,p,r,g){
  if(g.kind==="menu-rows"){
   const separators=g.separators;
   if(s.kind!=="dropdown"||![16,20,24,28].includes(h)||!Array.isArray(separators)||new Set(separators).size!==separators.length||!separators.every(i=>integer(i,s.count)&&s.disabledItems.includes(i))||g.origin!==undefined&&!vec(g.origin,2)||g.separatorColor!==undefined&&(!vec(g.separatorColor,4)||!g.separatorColor.every(unit)))throw RangeError("Unqualified AppKit menu rows");
-  return {menuRows:{separators,origin:g.origin,separatorColor:g.separatorColor}};
+  let viewport;
+  if(g.viewport!==undefined){
+   const v=g.viewport;
+   if(!v||!g.origin||separators.length||!Number.isSafeInteger(v.height)||!Number.isSafeInteger(v.offset)||typeof v.up!=="boolean"||typeof v.down!=="boolean")throw RangeError("Unqualified AppKit menu viewport");
+   const full=24*s.count+10,clip=v.height-24*(Number(v.up)+Number(v.down));
+   if(clip<=0||v.offset<0||v.offset+clip>full||v.up!==(v.offset>0)||v.down!==(v.offset+clip<full))throw RangeError("Unqualified AppKit menu viewport");
+   viewport={height:v.height,offset:v.offset,up:v.up,down:v.down,clip};
+  }
+  return {menuRows:{separators,origin:g.origin,separatorColor:g.separatorColor,viewport}};
  }
  if(g.kind==="segmented"){
   const widths=g.widths;
@@ -376,7 +396,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
  const background=()=>{q("base",r,segR,neutral(scheme,s.kind==="glass-segmented"?(scheme==="dark"?.08:.04):baseAlpha),s.enabled?1:s.kind==="dropdown"?.5:1);q("base-2",r,segR,neutral(scheme,.03),s.enabled?1:s.kind==="dropdown"?.5:1);};
  if(s.kind==="toolbar-segmented"){
   // Witness: 184.5 x 36, three equal nominal segments, 4pt exterior and 1/2pt interior insets.
-  const tk=h/36,sw=w/s.count,jOf=i=>s.rtl?s.count-1-i:i,scale=Math.min(tk,sw/8),z=s.enabled?1:.25;
+  const tk=h/36,sw=w/s.count,jOf=i=>s.rtl?s.count-1-i:i,scale=Math.min(tk,sw/8),z=s.enabled||h===36&&sw>=8?1:.25;
   const gray=v=>[v,v,v,1],fill=gray(scheme==="dark"?0.13725489377975464:0.9019607901573181),divider=gray(scheme==="dark"?0.0784313753247261:0.9490196108818054);
   for(let i=0;i<s.count;i++){const j=jOf(i),a=j===0?0:scale;regions.items.push(f([j*sw+a,0,sw-a,h]));}
   const pill=i=>{const j=jOf(i),a=(j===0?4:2)*scale,b=(j===s.count-1?4:1)*scale;return f([j*sw+a,4*tk,Math.max(sw-a-b,sw/16),28*tk]);};
@@ -446,8 +466,14 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
  }else{
   background();if(p.visible){
    const m=nativeGeometry?.menuRows,sep=m?.separators??[],mw=menuWidth,mh=rowHeight*s.count+10-13*sep.length,[px,py]=m?.origin??[s.rtl?x+w-mw:x,y+h+menuGap];
-   regions.popup=[px,py,mw,mh];glass.push({id:"popup",rect:regions.popup,radius:Math.min(12,mw/2,mh/2),profile:"menu",pressed:false,opacity:p.opacity});
-   let top=py+5;
+   const vp=m?.viewport,visibleH=vp?.height??mh;
+   regions.popup=[px,py,mw,visibleH];glass.push({id:"popup",rect:regions.popup,radius:Math.min(12,mw/2,visibleH/2),profile:"menu",pressed:false,opacity:p.opacity});
+   if(vp){
+    regions.menuClip=[px,py+24*Number(vp.up),mw,vp.clip];
+    regions.menuScrollArrows=[];
+    for(const [direction,shown,dy] of [["up",vp.up,0],["down",vp.down,visibleH-24]])if(shown)regions.menuScrollArrows.push({direction,rect:[px,py+dy,mw,24],glyph:[px+Math.floor((mw-13)/2),py+dy+8,13,8]});
+   }
+   let top=py+5+(vp?24*Number(vp.up)-vp.offset:0);
    if(m)regions.menuSeparators=[];
    for(let i=0;i<s.count;i++){
     const isSep=sep.includes(i),rh=isSep?11:rowHeight;if(!m)top=py+5+i*rowHeight;
@@ -464,7 +490,8 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
 export function nativeControlHitTest(layout,point){
  if(!vec(point,2))throw RangeError("Invalid point");
  const hit=b=>b&&point[0]>=b[0]&&point[0]<=b[0]+b[2]&&point[1]>=b[1]&&point[1]<=b[1]+b[3];
- const index=layout.regions.items.findIndex((r,i)=>hit(r)&&!layout.regions.menuSeparators?.some(v=>v.index===i)),thumb=!!hit(layout.regions.thumb);
+ const clip=layout.regions.menuClip,insideClip=!clip||point[0]>=clip[0]&&point[0]<clip[0]+clip[2]&&point[1]>=clip[1]&&point[1]<clip[1]+clip[3];
+ const index=insideClip?layout.regions.items.findIndex((r,i)=>hit(r)&&!layout.regions.menuSeparators?.some(v=>v.index===i)):-1,thumb=!!hit(layout.regions.thumb);
  let position=null,travel=null;if(layout.kind==="slider"||isToggle(layout.kind)){const [x,,w,h]=layout.rect,tw=layout.regions.thumb[2],edge=isToggle(layout.kind)?0:tw/2;travel=w-2*edge;position=travel===0?.5:(point[0]-x-edge)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
  const [x,y,w,h]=layout.rect,inside=isToggle(layout.kind)?point[0]>=x&&point[0]<x+w&&point[1]>=y&&point[1]<y+h:!!hit(layout.rect)||!!hit(layout.regions.popup)||thumb;
  return freeze({inside,index:index<0?null:index,thumb,position,travel});
@@ -687,7 +714,7 @@ function selectionColor(rgb,tint){
  const l=clamp(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]),d=l<=.25?((16*l-12)*l+4)*l:Math.sqrt(l);
  return [...tint.slice(0,3).map(t=>.75*t+.25*(t<=.5?l-(1-2*t)*l*(1-l):l+(2*t-1)*(d-l))),1];
 }
-async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu){
+async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip){
  const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],rows=[];
  let queries=[],tasks=[];
  const flush=async()=>{
@@ -700,7 +727,7 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu){
   queries=[];tasks=[];
  };
  for(let i=0;i<n;i++){
-  const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;
+  const [x,y]=point(i);if(clip&&(x<clip[0]||x>=clip[0]+clip[2]||y<clip[1]||y>=clip[1]+clip[3])||shellSolidSample(l,x,y)[3]===0)continue;
   const row={i,rgb:[0,0,0]};rows.push(row);
   for(let a=0;a<3;a++)for(let c=0;c<3;c++){
    const px=x+rowNodes[a],py=y+rowNodes[c],g=field(surface,px,py),sd=field(surface,px+offset[0],py+offset[1]).distance;
@@ -722,7 +749,10 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  if(n*count*(layout.solid.length+layout.glass.length+1+Number(!!layout.backdrop)+Number(foregroundCoverage!==undefined)+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
  const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
  if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
- const optical=layout.glass[0],backdrop=layout.backdrop??null;if(layout.wrapperFeedback!==undefined&&(!["glass-toggle","glass-segmented"].includes(layout.kind)||backdrop?.profile!=="control-wrapper"))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
+ const optical=layout.glass[0],backdrop=layout.backdrop??null;
+ const menuClip=layout.regions?.menuClip;
+ if(menuClip&&(!rect(menuClip)||layout.kind!=="dropdown"||optical?.profile!=="menu"||menuClip[0]!==optical.rect[0]||menuClip[2]!==optical.rect[2]||menuClip[1]<optical.rect[1]||menuClip[1]+menuClip[3]>optical.rect[1]+optical.rect[3]))throw RangeError("Invalid menu clip");
+ const paintLayers=layout.kind==="slider"?layout.solid.map(sliderTrackPaint):layout.solid;if(layout.wrapperFeedback!==undefined&&(!["glass-toggle","glass-segmented"].includes(layout.kind)||backdrop?.profile!=="control-wrapper"))throw RangeError("Settled wrapper feedback requires an ordinary glass wrapper");for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
  const src=optical||backdrop?(source??shellSourceFromScene(scene)):null;
  if((optical||backdrop)&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
  // Resolve once per logical frame, not once per output subsample.
@@ -755,7 +785,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    }
    const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
    // The dropdown trigger is below the popup; native popup highlight is above it.
-   const isAbove=l=>l.id==="menu-highlight"||l.id.startsWith("menu-separator-"),below=layout.solid.filter(l=>!isAbove(l)),above=layout.solid.filter(isAbove);
+   const isAbove=l=>l.id==="menu-highlight"||l.id.startsWith("menu-separator-"),below=paintLayers.filter(l=>!isAbove(l)),above=paintLayers.filter(isAbove);
    const solids=async layers=>{
     if(!layers.length)return;
     if(layout.kind==="glass-segmented"||layout.kind==="glass-toggle"){
@@ -800,7 +830,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     }
     if(optical.profile==="menu"&&above.length){
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
-     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu);else await solids([l]);}
+     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip);else await solids([l]);}
     }else await solids(above);
     for(let i=0;i<n;i++)trigger.set(over(Array.from(trigger.subarray(i*4,i*4+4)),Array.from(plane.subarray(i*4,i*4+4)),optical.opacity),i*4);
     plane=trigger;

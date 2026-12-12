@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const performanceRead=p=>readFile(new URL(p,root));
+const v6Read=p=>readFile(new URL(p,root));
+const v6Review=JSON.parse(await v6Read("evidence/control-solid-menu-successor.json"));
+const v6Changes=new Map(v6Review.changes.map(r=>[r.path,r]));
+const performanceRead=p=>v6Read(v6Changes.get(p)?.baselineSource??p);
 const performanceReview=JSON.parse(await performanceRead("evidence/control-package-performance-successor.json"));
 const performanceChanges=new Map(performanceReview.changes.map(r=>[r.path,r]));
 const bindingRead=p=>performanceRead(performanceChanges.get(p)?.baselineSource??p);
@@ -47,6 +50,22 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("solid paint and menu viewport successor preserves the complete historical chain",async()=>{
+ assert.equal(v6Review.parent,"112fdf7d13a86010c400009fcc922ae0f0f1c6d0");
+ assert.equal(v6Review.previousReview,"evidence/control-package-performance-successor.json");
+ assert.deepEqual([...v6Changes.keys()].sort(),["rust/native_controls.rs","types/index.d.mts","web/native-controls.mjs","web/ui.mjs"]);
+ assert.equal(v6Review.changes.length,v6Changes.size);
+ for(const r of v6Review.changes){
+  const prior=performanceReview.changes.find(x=>x.path===r.path);
+  if(prior){assert.equal(r.priorGitBlob,prior.gitBlob);assert.equal(r.baselineSource,prior.reviewedSource);}
+  assert.equal(blob(await v6Read(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await v6Read(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await v6Read(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));
+  assert.equal(r.classification,"bounded-native");assert.ok(r.scope.length>40);
+  assert.ok((await v6Read(r.evidence)).length>0);
+ }
+});
 test("control preparation optimization preserves all preceding reviewed sources",async()=>{
  assert.equal(performanceReview.parent,"60556486f619d625b5ddecb30f2be6add7c27aa8");
  assert.equal(performanceReview.previousReview,"evidence/control-active-feedback-binding-successor.json");

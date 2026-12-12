@@ -1463,7 +1463,50 @@ pub fn appkit_menu_placement(button: Rect, popup: Vec2, screen: Rect, rtl: bool)
     }
     Ok([x, y, w, h])
 }
-pub const DEFAULT_ACCENT: Color = [0., 0.4784314036369324, 1., 1.];
+// Native extended-sRGB accent decoded to linear light.
+pub const DEFAULT_ACCENT: Color = [0., 0.19461785766275264, 1., 1.];
+fn slider_track_paint(l: &Layer) -> Layer {
+    if !matches!(
+        l.id.as_str(),
+        "track"
+            | "fill-0"
+            | "fill-1"
+            | "fill-2"
+            | "fill-3"
+            | "fill-inactive-0"
+            | "fill-inactive-1"
+            | "fill-disabled"
+    ) {
+        return l.clone();
+    }
+    let LayerKind::Solid(c) = l.kind else {
+        return l.clone();
+    };
+    // Native stored paint: half premultiplication, followed by half UNORM8 opacity.
+    let half = |x: f64| {
+        let w = crate::output_color::half_bits(x);
+        let e = ((w >> 10) & 31) as i32;
+        let m = f64::from(w & 1023);
+        if e == 0 {
+            m * 2_f64.powi(-24)
+        } else {
+            (1024. + m) * 2_f64.powi(e - 25)
+        }
+    };
+    let o = half(f64::from((l.opacity as f32 * 255.).round()) / 255.);
+    let a = half(half(c[3]) * o);
+    let rgb = |x| {
+        if a == 0. {
+            0.
+        } else {
+            half(half(x * c[3]) * o) / a
+        }
+    };
+    let mut out = l.clone();
+    out.kind = LayerKind::Solid([rgb(c[0]), rgb(c[1]), rgb(c[2]), a]);
+    out.opacity = 1.;
+    out
+}
 #[derive(Clone, Copy, Debug)]
 pub struct LayoutOptions {
     pub rect: Rect,
@@ -1509,6 +1552,9 @@ pub struct ControlLayout {
     pub rect: Rect,
     pub items: Vec<Rect>,
     pub menu_separators: Vec<(usize, Rect)>,
+    /// Logical clip and host-resolved scroll-arrow slots, not glyph outlines.
+    pub menu_clip: Option<Rect>,
+    pub menu_scroll_arrows: Vec<MenuScrollArrow>,
     pub thumb: Option<Rect>,
     pub track: Option<Rect>,
     pub popup: Option<Rect>,
@@ -1577,9 +1623,23 @@ pub enum AppKitControlGeometry<'a> {
         origin: Option<Vec2>,
         separator_color: Option<Color>,
     },
+    /// Resolved native standard-row viewport, no automatic screen placement.
+    MenuViewport {
+        origin: Vec2,
+        height: f64,
+        offset: f64,
+        up: bool,
+        down: bool,
+    },
     RestingSlider {
         display_scale: f64,
     },
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MenuScrollArrow {
+    pub up: bool,
+    pub rect: Rect,
+    pub glyph: Rect,
 }
 /// AppKit size classes for the bounded public text-only measurement route.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1749,6 +1809,7 @@ fn layout_impl(
     let mut native_items = None;
     let mut native_slider = None;
     let mut native_menu = None;
+    let mut native_menu_viewport = None;
     match geometry {
         Some(AppKitControlGeometry::SegmentWidths(widths)) => {
             let total = widths.iter().sum::<f64>() + widths.len().saturating_sub(1) as f64;
@@ -1808,6 +1869,36 @@ fn layout_impl(
             }
             native_menu = Some((separators, origin, separator_color));
         }
+        Some(AppKitControlGeometry::MenuViewport {
+            origin,
+            height,
+            offset,
+            up,
+            down,
+        }) => {
+            let full = 24. * s.count as f64 + 10.;
+            let clip = height - 24. * (u8::from(up) + u8::from(down)) as f64;
+            if s.kind != Kind::Dropdown
+                || ![16., 20., 24., 28.].contains(&h)
+                || o.row_height != 24.
+                || o.menu_width < 33.
+                || o.menu_width.fract() != 0.
+                || !origin.into_iter().all(f64::is_finite)
+                || !height.is_finite()
+                || height.fract() != 0.
+                || !offset.is_finite()
+                || offset.fract() != 0.
+                || clip <= 0.
+                || offset < 0.
+                || offset + clip > full
+                || up != (offset > 0.)
+                || down != (offset + clip < full)
+            {
+                return Err(Error("unqualified AppKit menu viewport"));
+            }
+            native_menu = Some((&[][..], Some(origin), None));
+            native_menu_viewport = Some((height, offset, up, down, clip));
+        }
         Some(AppKitControlGeometry::RestingSlider { display_scale }) => {
             let (kw, bh) = match h {
                 12. => (16., 4.),
@@ -1846,6 +1937,8 @@ fn layout_impl(
         rect: o.rect,
         items: vec![],
         menu_separators: vec![],
+        menu_clip: None,
+        menu_scroll_arrows: vec![],
         thumb: None,
         track: None,
         popup: None,
@@ -1935,7 +2028,11 @@ fn layout_impl(
             let sw = w / s.count as f64;
             let scale = tk.min(sw / 8.);
             let j_of = |i: usize| if s.rtl { s.count - 1 - i } else { i };
-            let z = if s.enabled { 1. } else { 0.25 };
+            let z = if s.enabled || h == 36. && sw >= 8. {
+                1.
+            } else {
+                0.25
+            };
             let gray = |v: f32| [f64::from(v), f64::from(v), f64::from(v), 1.];
             let fill = gray(if s.scheme == Scheme::Dark {
                 0.13725489377975464
@@ -2322,16 +2419,34 @@ fn layout_impl(
                 let mh = o.row_height * s.count as f64 + 10. - 13. * separators.len() as f64;
                 let [px, py] =
                     origin.unwrap_or([if s.rtl { x + w - mw } else { x }, y + h + o.menu_gap]);
-                let r = [px, py, mw, mh];
+                let visible_h = native_menu_viewport.map_or(mh, |v| v.0);
+                let r = [px, py, mw, visible_h];
                 l.popup = Some(r);
+                if let Some((_, _, up, down, clip)) = native_menu_viewport {
+                    l.menu_clip = Some([px, py + if up { 24. } else { 0. }, mw, clip]);
+                    for (direction, shown, dy) in [(true, up, 0.), (false, down, visible_h - 24.)] {
+                        if shown {
+                            l.menu_scroll_arrows.push(MenuScrollArrow {
+                                up: direction,
+                                rect: [px, py + dy, mw, 24.],
+                                glyph: [px + ((mw - 13.) / 2.).floor(), py + dy + 8., 13., 8.],
+                            });
+                        }
+                    }
+                }
                 l.glass = Some(OpticalLayer {
                     rect: r,
-                    radius: 12_f64.min(mw / 2.).min(mh / 2.),
+                    radius: 12_f64.min(mw / 2.).min(visible_h / 2.),
                     profile: Style::Menu,
                     pressed: false,
                     opacity: p.opacity,
                 });
-                let mut top = py + 5.;
+                let mut top = py
+                    + 5.
+                    + native_menu_viewport.map_or(
+                        0.,
+                        |(_, offset, up, _, _)| if up { 24. - offset } else { -offset },
+                    );
                 for i in 0..s.count {
                     let sep = separators.contains(&i);
                     let rh = if sep { 11. } else { o.row_height };
@@ -2406,7 +2521,12 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
             .items
             .iter()
             .enumerate()
-            .find(|(i, b)| hit(**b) && !l.menu_separators.iter().any(|(j, _)| i == j))
+            .find(|(i, b)| {
+                l.menu_clip.is_none_or(|r| {
+                    p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
+                }) && hit(**b)
+                    && !l.menu_separators.iter().any(|(j, _)| i == j)
+            })
             .map(|(i, _)| i),
         thumb: l.thumb.is_some_and(hit),
         position,
@@ -3449,6 +3569,26 @@ fn render_frame_impl(
     if world * f64::EPSILON * 16. > 1. / rate / 16. {
         return Err(Error("control coordinate precision exhausted"));
     }
+    if let Some(r) = l.menu_clip {
+        if !rect_ok(r)
+            || l.kind != Kind::Dropdown
+            || l.glass.as_ref().is_none_or(|g| {
+                g.profile != Style::Menu
+                    || r[0] != g.rect[0]
+                    || r[2] != g.rect[2]
+                    || r[1] < g.rect[1]
+                    || r[1] + r[3] > g.rect[1] + g.rect[3]
+            })
+        {
+            return Err(Error("invalid menu clip"));
+        }
+    }
+    let paint_layers = if l.kind == Kind::Slider {
+        Some(l.solid.iter().map(slider_track_paint).collect::<Vec<_>>())
+    } else {
+        None
+    };
+    let solid = paint_layers.as_deref().unwrap_or(&l.solid);
     let mut out = vec![[0.; 4]; n];
     let owned = if let Some(g) = &l.glass {
         if binding.is_none() {
@@ -3603,8 +3743,7 @@ fn render_frame_impl(
                 let mut c = background.as_ref().map_or([0.; 4], |b| {
                     b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
                 });
-                for a in l
-                    .solid
+                for a in solid
                     .iter()
                     .filter(|a| a.id != "menu-highlight" && !a.id.starts_with("menu-separator-"))
                 {
@@ -3688,7 +3827,10 @@ fn render_frame_impl(
                         }
                     }
                     for a in l.solid.iter().filter(|a| a.id == "menu-highlight") {
-                        if a.solid_sample(p)?[3] > 0. {
+                        if l.menu_clip.is_none_or(|r| {
+                            p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
+                        }) && a.solid_sample(p)?[3] > 0.
+                        {
                             if let (Some(s), Some(b), LayerKind::Solid(tint)) =
                                 (&menu_surface, b, &a.kind)
                             {

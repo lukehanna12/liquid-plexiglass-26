@@ -23,6 +23,8 @@ jobs:
       - run: npx playwright install chromium
       - run: node scripts/check-ui-browser.mjs
       - run: LP_UI_BACKEND=gpu node scripts/check-ui-browser.mjs
+      - run: node scripts/check-control-solid-menu-browser.mjs
+      - run: LP_UI_BACKEND=gpu node scripts/check-control-solid-menu-browser.mjs
 
   portable-evidence-geometry:
     runs-on: ubuntu-24.04
@@ -763,6 +765,7 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-provider-active-v4/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-slider-endpoint-blend-v2/verify.py
       - run: node native/control-active-feedback-binding-v5/verify.mjs
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-solid-menu-v6/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-writer-shape-lineage-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/control-button-shape-lineage-v1/verify.py
       - run: node native/control-assembly-v1/verify.mjs

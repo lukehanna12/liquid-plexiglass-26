@@ -198,6 +198,10 @@ function mountControl(host,context,initial){
  function resolveLayout(s,origin,time,frameSize,c){
   const options={...c.layout,rect:[...origin,...frameSize],time};
   if(menu(kind)){
+   // Explicit viewport origin is local to the mounted control. Rebase its
+   // full document, glass frame and clip together for world rendering.
+   const g0=options.appKitGeometry;
+   if(g0?.kind==="menu-rows"&&g0.viewport&&g0.origin)options.appKitGeometry={...g0,origin:[origin[0]+g0.origin[0],origin[1]+g0.origin[1]]};
    options.menuWidth??=Math.max(90,Math.ceil(Math.max(...titleAdvances(kind,c,doc))+32));
    const g=mountedMenuGeometry(s,origin,frameSize,c,ui?.root,doc);if(g)Object.assign(options,g);
    if(kind==="command-menu")return nativeCommandMenuLayout(s,options);
@@ -256,7 +260,10 @@ function mountControl(host,context,initial){
   }
   for(let i=0;i<items.length;i++){
    const item=items[i],unavailable=disabled||state.disabledItems.includes(i),b=l.regions.items[i],sep=l.regions.menuSeparators?.some(v=>v.index===i);
-   item.style.visibility=sep?"hidden":"";
+   const clip=l.regions.menuClip;
+   const clipTop=clip&&b?Math.max(0,clip[1]-b[1]):0,clipBottom=clip&&b?Math.max(0,b[1]+b[3]-clip[1]-clip[3]):0;
+   item.style.visibility=sep||clip&&b&&clipTop+clipBottom>=b[3]?"hidden":"";
+   item.style.clipPath=clip&&b?`inset(${clipTop}px 0px ${clipBottom}px 0px)`:"";
    if(item.textContent!==config.items[i])item.textContent=config.items[i];
    item.setAttribute("aria-disabled",String(unavailable));
    if(segments(kind)){item.setAttribute("aria-checked",String(state.selected===i));item.tabIndex=!unavailable&&state.selected===i?0:-1;}
@@ -372,7 +379,7 @@ function mountControl(host,context,initial){
    }
    const captured=state,l=layout([0,0],Math.max(state.time,time),captured),frameSize=size.slice(),frameConfig={...config,layout:{...config.layout}};
    sync(l);
-   const rect=localRect(size),extent=extentOf(rect,[l.regions.popup,l.regions.thumb,...l.solid.map(controlSolidBounds),...l.glass.map(x=>x.rect)],config.outset??0);
+   const rect=localRect(size),extent=extentOf(rect,[l.regions.popup,l.regions.thumb,...l.solid.map(a=>a.id==="menu-highlight"&&l.regions.menuClip?l.regions.menuClip:controlSolidBounds(a)),...l.glass.map(x=>x.rect)],config.outset??0);
    const backend=config.backend??context.backend,options={...config.renderOptions,backend};
    return {rect,extent,key:{layout:l,label:kind==="button"?config.label:null,font:controlFont(config),foreground:config.foreground,foregroundPath:config.foregroundPath,foregroundVector:config.foregroundVector,coverage:config.foregroundCoverage},animate:kind!=="command-menu"&&nativeControlAnimationPending(state,Math.max(state.time,time)),make:(origin,scene)=>{
     const world=resolveLayout(captured,origin,Math.max(captured.time,time),frameSize,frameConfig);
