@@ -1,0 +1,145 @@
+{
+  "baseline": "2fdec7ced06483a8034c03a16707bd2e557527de",
+  "device": "Apple M2",
+  "node": "v24.20.0",
+  "rust": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scope": "Interleaved warm CPU timing on the local M2 while independent qualification jobs were running. No universal speedup claim. The isolated solid stack excludes optical evaluation. Exact output comparisons are separate from timing.",
+  "measurements": {
+    "jsSolid": [
+      {
+        "kind": "slider track/fill only",
+        "frames": 6,
+        "width": 180,
+        "height": 12,
+        "samples": 4,
+        "oldMS": 582.050458,
+        "newMS": 219.1797704999999,
+        "pairs": 8
+      }
+    ],
+    "jsComplete": [
+      {
+        "kind": "button",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 184.98450000000003,
+        "newMS": 174.16095799999994,
+        "pairs": 6
+      },
+      {
+        "kind": "slider",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 47.769958999999744,
+        "newMS": 29.147875000000113,
+        "pairs": 6
+      },
+      {
+        "kind": "glass-segmented",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 257.29562500000065,
+        "newMS": 259.3186659999992,
+        "pairs": 6
+      },
+      {
+        "kind": "dropdown",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 1174.1110410000001,
+        "newMS": 1154.8639170000024,
+        "pairs": 6
+      }
+    ],
+    "rustComplete": [
+      {
+        "kind": "Button",
+        "frames": 4,
+        "samples": 2,
+        "oldMS": 41.840500000000006,
+        "newMS": 25.785375,
+        "pairs": 6
+      },
+      {
+        "kind": "Slider",
+        "frames": 4,
+        "samples": 2,
+        "oldMS": 30.494125,
+        "newMS": 33.085667,
+        "pairs": 6
+      },
+      {
+        "kind": "GlassSegmented",
+        "frames": 4,
+        "samples": 2,
+        "oldMS": 94.286041,
+        "newMS": 26.305,
+        "pairs": 6
+      },
+      {
+        "kind": "GlassToggle",
+        "frames": 4,
+        "samples": 2,
+        "oldMS": 88.240583,
+        "newMS": 52.769667,
+        "pairs": 6
+      },
+      {
+        "kind": "Dropdown",
+        "frames": 4,
+        "samples": 2,
+        "oldMS": 137.969542,
+        "newMS": 135.8375,
+        "pairs": 6
+      }
+    ],
+    "jsCompleteEarlierContended": [
+      {
+        "kind": "button",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 545.246083,
+        "newMS": 619.4809999999998,
+        "pairs": 6
+      },
+      {
+        "kind": "slider",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 295.0326249999998,
+        "newMS": 147.97108299999854,
+        "pairs": 6
+      },
+      {
+        "kind": "glass-segmented",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 1108.4021250000005,
+        "newMS": 1247.8573749999996,
+        "pairs": 6
+      },
+      {
+        "kind": "dropdown",
+        "frames": 4,
+        "samples": 3,
+        "oldMS": 5221.332792000001,
+        "newMS": 5385.538417000003,
+        "pairs": 6
+      }
+    ]
+  },
+  "exactPredecessor": {
+    "jsFrames": 224,
+    "jsFloat32Words": 32256,
+    "rustFrames": 224,
+    "rustFloat64Words": 26880
+  },
+  "sourceSHA256": {
+    "web/native-controls.mjs": "d7bce67bc53d3221c571b2189ca86e1b8f0f8527cb65f35db9311813eeedfc72",
+    "rust/native_controls.rs": "2c8e8acedb0c162821209549f43b4420884092807c7d45d813708b334e6c0ae5",
+    "tests/control-render-performance-v6.test.mjs": "b0cecb996ad31c27fadce29636593f5790d8fb7da34e87597f227a751fbb73a1",
+    "scripts/check-control-render-performance-browser.mjs": "6ca0b5bbe942cf1f651ee7fa31e29c8b4968add4df223c0785246d00402f8bff",
+    "benchmarks/baselines/control-solid-menu-successor/web-native-controls.mjs.reviewed": "2d26e31184fa0c9eec30b4351790e3e8cb781b27be16c5d8e7961a2eebc1377f",
+    "benchmarks/baselines/control-solid-menu-successor/rust-native_controls.rs.reviewed": "ba2159b7a55781deecbaa5c2245c7d56accb733088c6acc819289b65819f1470"
+  }
+}

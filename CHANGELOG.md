@@ -1,5 +1,11 @@
 # Changelog
 
+### Native control v6 and lossless frame preparation
+
+- Retain recovered slider paint and opacity transport, explicit popup viewport clipping and hit testing, and toolbar disabled opacity.
+- Reuse frame-local layer classification, optical preparation and matrix descriptors; preserve scalar compositing and the exact final-sample lattice.
+- Qualify bit-identical predecessor output across CPU and browser GPU paths; retain all native evidence and release gates.
+
 ### Qualified native control fidelity and preparation
 
 - Integrate the recovered continuous slider endpoint blend and native face/shadow appearance transport into the ordinary JS and Rust paths. Preserve the bounded status of the unresolved upstream adaptive notification producer.

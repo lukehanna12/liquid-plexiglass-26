@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const v6Read=p=>readFile(new URL(p,root));
+const renderRead=p=>readFile(new URL(p,root));
+const renderReview=JSON.parse(await renderRead("evidence/control-render-performance-v6-successor.json"));
+const renderChanges=new Map(renderReview.changes.map(r=>[r.path,r]));
+const v6Read=p=>renderRead(renderChanges.get(p)?.baselineSource??p);
 const v6Review=JSON.parse(await v6Read("evidence/control-solid-menu-successor.json"));
 const v6Changes=new Map(v6Review.changes.map(r=>[r.path,r]));
 const performanceRead=p=>v6Read(v6Changes.get(p)?.baselineSource??p);
@@ -61,6 +64,30 @@ const successor=JSON.parse(await read("evidence/control-successor.json"));
 const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("frame-local control optimization retains the v6 native-fidelity source and exact predecessor oracle",async()=>{
+ assert.equal(renderReview.parent,"2fdec7ced06483a8034c03a16707bd2e557527de");
+ assert.equal(renderReview.previousReview,"evidence/control-solid-menu-successor.json");
+ assert.deepEqual([...renderChanges.keys()].sort(),["rust/native_controls.rs","web/native-controls.mjs"]);
+ assert.equal(renderReview.changes.length,renderChanges.size);
+ for(const r of renderReview.changes){
+  const prior=v6Review.changes.find(x=>x.path===r.path);
+  assert.equal(r.priorGitBlob,prior.gitBlob);assert.equal(r.baselineSource,prior.reviewedSource);
+  assert.equal(blob(await renderRead(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await renderRead(r.path);assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await renderRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));
+  assert.equal(r.classification,"lossless-optimization");assert.ok(r.scope.length>40);
+  assert.ok((await renderRead(r.evidence)).length>0);
+ }
+ const old=(await renderRead(renderChanges.get("rust/native_controls.rs").baselineSource)).toString("utf8");
+ const hit=old.slice(old.indexOf("pub fn hit_test("),old.indexOf("fn decode_hex(",old.indexOf("pub fn hit_test("))).replace("pub fn hit_test","pub(super) fn hit_test");
+ const frame=old.slice(old.indexOf("fn render_frame_impl("),old.indexOf("#[cfg(test)]\nmod adaptive_button_face_tests")).replace("fn render_frame_impl","pub(super) fn render_frame_impl");
+ const reviewed=(await renderRead("rust/native_controls.rs")).toString("utf8");
+ const marker="mod control_render_predecessor_test {\n",start=reviewed.indexOf(marker)+marker.length,end=reviewed.indexOf("\n}\n#[cfg(test)]\nmod prepared_render_tests",start);
+ assert.ok(start>=marker.length&&end>start);
+ const extracted=reviewed.slice(start,end).split("\n").map(l=>l.startsWith("    ")?l.slice(4):l).join("\n");
+ assert.equal(extracted.trimEnd(),("// Exact predecessor functions, test-only; source archive verified by JS.\nuse super::*;\n"+hit+frame).trimEnd());
+});
 test("solid paint and menu viewport successor preserves the complete historical chain",async()=>{
  assert.equal(v6Review.parent,"112fdf7d13a86010c400009fcc922ae0f0f1c6d0");
  assert.equal(v6Review.previousReview,"evidence/control-package-performance-successor.json");

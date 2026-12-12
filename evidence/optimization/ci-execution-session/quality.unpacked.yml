@@ -25,6 +25,7 @@ jobs:
       - run: LP_UI_BACKEND=gpu node scripts/check-ui-browser.mjs
       - run: node scripts/check-control-solid-menu-browser.mjs
       - run: LP_UI_BACKEND=gpu node scripts/check-control-solid-menu-browser.mjs
+      - run: LP_UI_BACKEND=gpu node scripts/check-control-render-performance-browser.mjs
 
   portable-evidence-geometry:
     runs-on: ubuntu-24.04

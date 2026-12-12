@@ -71,6 +71,7 @@ logical_got[historical_structural] += logical_got.pop(pinned_structural)
 assert all(logical_got[c] >= n for c,n in want.items()), want-logical_got
 assert got["node scripts/check-control-solid-menu-browser.mjs"]==1
 assert got["LP_UI_BACKEND=gpu node scripts/check-control-solid-menu-browser.mjs"]==1
+assert got["LP_UI_BACKEND=gpu node scripts/check-control-render-performance-browser.mjs"]==1
 assert uploads(old["portable"]) == sum((uploads(new[k]) for k in LANES), Counter())
 # Restore the one-to-one logical group assignment of each original WebGPU
 # command. The only permitted condition changes are the four declared splits.

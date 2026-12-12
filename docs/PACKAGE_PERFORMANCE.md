@@ -135,3 +135,42 @@ claims. See the source-bound receipt at
 The hosted cold browser job retains its original commands and gets a
 30-minute budget after the ten-minute runner limit cancelled the full
 SwiftShader check on Quality run 382.
+
+## Frame-local control rendering (v6)
+
+The post-v6 package retains the new slider paint, toolbar opacity and popup
+viewport findings. It prepares the finite 256-code slider opacity transport
+table using the original half codec (including signed-zero handling); all
+caller colors are still processed on demand. Immutable control layouts reuse
+their ordered solid-layer groups and matrix descriptors within a frame.
+The ordinary package-owned source and immutable optical layout also reuse
+the per-frame optical binding and surface; explicit host bindings retain
+their lookup, and mutable caller inputs retain the prior preparation path.
+
+Clipped menu selection finds the first and last admitted sample coordinates
+by binary search on the original sample lattice. The same half-open clip,
+coverage, row-major query order, Gaussian quadrature and flush boundaries
+are retained. Unclipped and mutable clips continue full scanning. CPU
+solid-stack and final group composition replace temporary four-lane arrays
+with the identical scalar operations and the same final float32 stores.
+No intermediate layer is rounded early.
+
+Rust performs layer classification once per frame, defers each wrapped
+layer's matrix preparation until its first nonzero coverage, and reuses
+the original matrix rows and slider thumb foreground operands. Button
+matrix setup is also frame-local. Hit testing avoids traversing rows
+outside the native clip. The test-only predecessor functions are an exact
+extract of the reviewed v6 source; the provenance checks bind the extract
+to that source. These are ordinary package paths, not site-specific modes.
+No raster, sampled values, arbitrary user inputs or animation frames are
+persistently cached. All previous evidence and gates remain.
+
+The interleaved M2 timing receipt records an isolated slider solid-stack
+reduction from 582.050 ms to 219.180 ms per six frames (62.3%).
+Four complete JavaScript slider frames take 47.770 ms versus 29.148 ms.
+Four Rust glass-segmented frames take 94.286 ms versus 26.305 ms, and
+button and glass-toggle frames also improve. Other routes are neutral or
+mixed under concurrent qualification load; no universal speedup is claimed.
+The exact predecessor comparisons cover 32,256 JS float32 words and
+26,880 Rust float64 words, alongside the native paint/viewport witnesses.
+See `evidence/optimization/control-render-performance-v6/receipt.json`.

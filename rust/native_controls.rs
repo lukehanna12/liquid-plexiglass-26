@@ -2517,17 +2517,17 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         } else {
             hit(l.rect) || l.popup.is_some_and(hit) || l.thumb.is_some_and(hit)
         },
-        index: l
-            .items
-            .iter()
-            .enumerate()
-            .find(|(i, b)| {
-                l.menu_clip.is_none_or(|r| {
-                    p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
-                }) && hit(**b)
-                    && !l.menu_separators.iter().any(|(j, _)| i == j)
-            })
-            .map(|(i, _)| i),
+        index: if l.menu_clip.is_none_or(|r| {
+            p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
+        }) {
+            l.items
+                .iter()
+                .enumerate()
+                .find(|(i, b)| hit(**b) && !l.menu_separators.iter().any(|(j, _)| i == j))
+                .map(|(i, _)| i)
+        } else {
+            None
+        },
         thumb: l.thumb.is_some_and(hit),
         position,
         travel: l.thumb.map(|b| {
@@ -3589,6 +3589,25 @@ fn render_frame_impl(
         None
     };
     let solid = paint_layers.as_deref().unwrap_or(&l.solid);
+    // Frame-local layer classification and native matrix preparation. No
+    // sampled color or host-owned state is cached. Keep matrix errors lazy,
+    // at the same first nonzero coverage that previously decoded the matrix.
+    let wrapped_kind = matches!(l.kind, Kind::GlassSegmented | Kind::GlassToggle);
+    let below: Vec<_> = solid
+        .iter()
+        .filter(|a| a.id != "menu-highlight" && !a.id.starts_with("menu-separator-"))
+        .map(|a| (a, std::cell::OnceCell::new()))
+        .collect();
+    let highlights: Vec<_> = l
+        .solid
+        .iter()
+        .filter(|a| a.id == "menu-highlight")
+        .collect();
+    let separators: Vec<_> = l
+        .solid
+        .iter()
+        .filter(|a| a.id.starts_with("menu-separator-"))
+        .collect();
     let mut out = vec![[0.; 4]; n];
     let owned = if let Some(g) = &l.glass {
         if binding.is_none() {
@@ -3614,6 +3633,35 @@ fn render_frame_impl(
         None
     };
     let b = binding.or(owned.as_ref());
+    let thumb_foreground = l
+        .glass
+        .as_ref()
+        .filter(|g| g.profile == Style::SliderThumb)
+        .map(|g| {
+            slider_thumb_foreground(
+                [g.rect[2], g.rect[3]],
+                source_rect,
+                b.map_or(1., |x| x.uniforms.composite.edr),
+            )
+        });
+    let button_matrices = if l.kind == Kind::Button {
+        l.glass.as_ref().map(|g| {
+            ["tint", "overlay"].map(|role| {
+                let matrix = button_matrix(g.profile, l.scheme, g.pressed, role);
+                let matrix = if role == "overlay" {
+                    match resolved_button {
+                        Some(a) => a.overlay_matrix.and_then(|m| matrix.map(|(_, c)| (m, c))),
+                        None => matrix,
+                    }
+                } else {
+                    matrix
+                };
+                matrix.map(|(m, c)| (native_appearance::matrix_rows(m), c))
+            })
+        })
+    } else {
+        None
+    };
     if l.wrapper_feedback.is_some()
         && (!matches!(l.kind, Kind::GlassToggle | Kind::GlassSegmented)
             || l.backdrop
@@ -3743,22 +3791,24 @@ fn render_frame_impl(
                 let mut c = background.as_ref().map_or([0.; 4], |b| {
                     b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
                 });
-                for a in solid
-                    .iter()
-                    .filter(|a| a.id != "menu-highlight" && !a.id.starts_with("menu-separator-"))
-                {
+                for (a, matrix) in &below {
                     let sample = control_solid_sample(a, p)?;
-                    if matches!(l.kind, Kind::GlassSegmented | Kind::GlassToggle) && sample[3] > 0.
-                    {
-                        if let Some((m, clamp_limit)) =
-                            control_layer_matrix(l.kind, l.scheme, &a.id)?
+                    if wrapped_kind && sample[3] > 0. {
+                        if let Some((m, clamp_limit)) = matrix
+                            .get_or_init(|| {
+                                control_layer_matrix(l.kind, l.scheme, &a.id).map(|m| {
+                                    m.map(|(rows, c)| (native_appearance::matrix_rows(rows), c))
+                                })
+                            })
+                            .as_ref()
+                            .map_err(Clone::clone)?
                         {
                             c = native_appearance::vibrant_color_matrix(Vibrant {
                                 source_alpha: a.opacity,
                                 sampled: c,
                                 destination: c,
-                                matrix: native_appearance::matrix_rows(m),
-                                clamp_limit,
+                                matrix: *m,
+                                clamp_limit: *clamp_limit,
                                 preserve_hue: false,
                             })?;
                             continue;
@@ -3773,11 +3823,7 @@ fn render_frame_impl(
                         let f = s
                             .shape
                             .field([p[0] - s.center[0], p[1] - s.center[1]], s.size)?;
-                        let u = slider_thumb_foreground(
-                            [g.rect[2], g.rect[3]],
-                            source_rect,
-                            b.map_or(1., |x| x.uniforms.composite.edr),
-                        );
+                        let u = thumb_foreground.as_ref().unwrap();
                         if f.distance <= 0. && f.distance >= u.edge_start {
                             let fg = source.evaluate_foreground(
                                 crate::air_foreground::Point {
@@ -3790,43 +3836,30 @@ fn render_frame_impl(
                                     fwidth: 0.,
                                     field_opacity: 1.,
                                 },
-                                &u,
+                                u,
                             )?;
                             q = over(q, fg, 1.);
                         }
                     }
                     if mask.as_ref().unwrap().solid_sample(p)?[3] > 0. && l.kind == Kind::Button {
-                        for role in ["tint", "overlay"] {
-                            let matrix = button_matrix(g.profile, l.scheme, g.pressed, role);
-                            let matrix = if role == "overlay" {
-                                match resolved_button {
-                                    Some(a) => {
-                                        a.overlay_matrix.and_then(|m| matrix.map(|(_, c)| (m, c)))
-                                    }
-                                    None => matrix,
-                                }
-                            } else {
-                                matrix
-                            };
-                            if let Some((m, clamp_limit)) = matrix {
-                                q = native_appearance::vibrant_color_matrix(Vibrant {
-                                    source_alpha: 1.,
-                                    sampled: source.sample(
-                                        [
-                                            (p[0] - source_rect[0]) / source_rect[2],
-                                            (p[1] - source_rect[1]) / source_rect[3],
-                                        ],
-                                        0.,
-                                    )?,
-                                    destination: q,
-                                    matrix: native_appearance::matrix_rows(m),
-                                    clamp_limit,
-                                    preserve_hue: false,
-                                })?;
-                            }
+                        for (m, clamp_limit) in button_matrices.as_ref().unwrap().iter().flatten() {
+                            q = native_appearance::vibrant_color_matrix(Vibrant {
+                                source_alpha: 1.,
+                                sampled: source.sample(
+                                    [
+                                        (p[0] - source_rect[0]) / source_rect[2],
+                                        (p[1] - source_rect[1]) / source_rect[3],
+                                    ],
+                                    0.,
+                                )?,
+                                destination: q,
+                                matrix: *m,
+                                clamp_limit: *clamp_limit,
+                                preserve_hue: false,
+                            })?;
                         }
                     }
-                    for a in l.solid.iter().filter(|a| a.id == "menu-highlight") {
+                    for a in &highlights {
                         if l.menu_clip.is_none_or(|r| {
                             p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
                         }) && a.solid_sample(p)?[3] > 0.
@@ -3840,11 +3873,7 @@ fn render_frame_impl(
                             }
                         }
                     }
-                    for a in l
-                        .solid
-                        .iter()
-                        .filter(|a| a.id.starts_with("menu-separator-"))
-                    {
+                    for a in &separators {
                         q = over(q, a.solid_sample(p)?, 1.);
                     }
                     c = over(c, q, g.opacity);
@@ -3972,6 +4001,620 @@ mod adaptive_button_face_tests {
                     }
                 }
             }
+        }
+    }
+}
+
+#[cfg(test)]
+#[rustfmt::skip]
+mod control_render_predecessor_test {
+    // Exact predecessor functions, test-only; source archive verified by JS.
+    use super::*;
+    pub(super) fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
+        if !p.into_iter().all(f64::is_finite) {
+            return Err(Error("invalid hit point"));
+        }
+        let hit = |b: Rect| p[0] >= b[0] && p[0] <= b[0] + b[2] && p[1] >= b[1] && p[1] <= b[1] + b[3];
+        let position = l.thumb.map(|b| {
+            let edge = if l.kind.is_toggle() { 0. } else { b[2] / 2. };
+            let travel = l.rect[2] - 2. * edge;
+            let v = if travel == 0. {
+                0.5
+            } else {
+                (p[0] - l.rect[0] - edge) / travel
+            };
+            if l.rtl {
+                1. - v
+            } else {
+                v
+            }
+        });
+        if position.is_some_and(|v| !v.is_finite()) {
+            return Err(Error("invalid slider travel"));
+        }
+        Ok(Input {
+            inside: if l.kind.is_toggle() {
+                p[0] >= l.rect[0]
+                    && p[0] < l.rect[0] + l.rect[2]
+                    && p[1] >= l.rect[1]
+                    && p[1] < l.rect[1] + l.rect[3]
+            } else {
+                hit(l.rect) || l.popup.is_some_and(hit) || l.thumb.is_some_and(hit)
+            },
+            index: l
+                .items
+                .iter()
+                .enumerate()
+                .find(|(i, b)| {
+                    l.menu_clip.is_none_or(|r| {
+                        p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
+                    }) && hit(**b)
+                        && !l.menu_separators.iter().any(|(j, _)| i == j)
+                })
+                .map(|(i, _)| i),
+            thumb: l.thumb.is_some_and(hit),
+            position,
+            travel: l.thumb.map(|b| {
+                if l.kind.is_toggle() {
+                    l.rect[2]
+                } else {
+                    l.rect[2] - b[2]
+                }
+            }),
+            value: None,
+            animate: false,
+        })
+    }
+    pub(super) fn render_frame_impl(
+        l: &ControlLayout,
+        source: &MipSource,
+        source_rect: Rect,
+        view: &Viewport,
+        binding: Option<&Binding>,
+        resolved_button: Option<ButtonAppearance>,
+    ) -> Result<Vec<Color>> {
+        let rate = view.density * view.magnification;
+        let n = view
+            .width
+            .checked_mul(view.height)
+            .ok_or(Error("control size overflow"))?;
+        let count = view
+            .samples
+            .checked_mul(view.samples)
+            .ok_or(Error("control size overflow"))?;
+        if n == 0
+            || n > 16_777_216
+            || count == 0
+            || view.samples > 16
+            || !rate.is_finite()
+            || rate <= 0.
+            || n.checked_mul(count)
+                .and_then(|v| {
+                    v.checked_mul(
+                        l.solid.len()
+                            + 2
+                            + usize::from(l.backdrop.is_some())
+                            + if l
+                                .glass
+                                .as_ref()
+                                .is_some_and(|g| g.profile == Style::SliderThumb)
+                            {
+                                7
+                            } else {
+                                0
+                            }
+                            + 24 * l.solid.iter().filter(|l| shadow_sigma(l).is_some()).count()
+                            + 9 * l.solid.iter().filter(|l| l.id == "menu-highlight").count(),
+                    )
+                })
+                .is_none_or(|v| v > 134217728)
+            || l.solid.len() > 512
+            || !rect_ok(source_rect)
+            || !rect_ok(l.rect)
+            || !view.origin.into_iter().all(f64::is_finite)
+        {
+            return Err(Error("invalid control frame"));
+        }
+        let world = l
+            .rect
+            .into_iter()
+            .chain(view.origin)
+            .map(f64::abs)
+            .fold(1., f64::max);
+        if world * f64::EPSILON * 16. > 1. / rate / 16. {
+            return Err(Error("control coordinate precision exhausted"));
+        }
+        if let Some(r) = l.menu_clip {
+            if !rect_ok(r)
+                || l.kind != Kind::Dropdown
+                || l.glass.as_ref().is_none_or(|g| {
+                    g.profile != Style::Menu
+                        || r[0] != g.rect[0]
+                        || r[2] != g.rect[2]
+                        || r[1] < g.rect[1]
+                        || r[1] + r[3] > g.rect[1] + g.rect[3]
+                })
+            {
+                return Err(Error("invalid menu clip"));
+            }
+        }
+        let paint_layers = if l.kind == Kind::Slider {
+            Some(l.solid.iter().map(slider_track_paint).collect::<Vec<_>>())
+        } else {
+            None
+        };
+        let solid = paint_layers.as_deref().unwrap_or(&l.solid);
+        let mut out = vec![[0.; 4]; n];
+        let owned = if let Some(g) = &l.glass {
+            if binding.is_none() {
+                Some(if g.profile == Style::SliderThumb {
+                    slider_thumb_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
+                } else if g.profile == Style::Menu {
+                    menu_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
+                } else {
+                    button_size_optics(
+                        g.profile,
+                        l.scheme,
+                        g.pressed,
+                        [g.rect[2], g.rect[3]],
+                        source_rect,
+                        1.,
+                    )?
+                    .0
+                })
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        let b = binding.or(owned.as_ref());
+        if l.wrapper_feedback.is_some()
+            && (!matches!(l.kind, Kind::GlassToggle | Kind::GlassSegmented)
+                || l.backdrop
+                    .as_ref()
+                    .is_none_or(|g| g.profile != Style::ControlWrapper))
+        {
+            return Err(Error(
+                "settled wrapper feedback requires ordinary glass wrapper",
+            ));
+        }
+        let wrapper = if let Some(g) = &l.backdrop {
+            Some(if let Some(feedback) = l.wrapper_feedback {
+                control_wrapper_feedback_optics(
+                    l.scheme,
+                    ControlWrapperFeedbackContext {
+                        size: [g.rect[2], g.rect[3]],
+                        source_rect,
+                        source_dimensions: source.dimensions().map(|d| d as u32),
+                        edr: 1.,
+                        selected_surface_scale: 0.25,
+                        active: l.window_active,
+                        feedback,
+                    },
+                )?
+                .0
+            } else if g.profile == Style::ToolbarWrapper {
+                toolbar_wrapper_optics([g.rect[2], g.rect[3]], source_rect, 1.)?
+            } else {
+                let mut b = control_wrapper_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?;
+                if !l.window_active {
+                    let effect = Effect::new(
+                        "control-wrapper",
+                        g.rect,
+                        Glass::REGULAR.appearance(l.scheme),
+                        PublicShape::Rounded([g.radius; 4]),
+                    )?;
+                    // Shared inactive branch; compact face selection remains a bounded proxy.
+                    b.uniforms = crate::window_appearance::inactive_window_uniforms(
+                        &effect,
+                        Some(&b.uniforms),
+                        crate::window_appearance::InactiveOptions::new(source_rect),
+                    )?;
+                    b.uniforms.blur_word = f64::from(crate::observed_blur_word(2., 1., 0.25)?);
+                    b.bleed.opacity = 0.;
+                    b.shadow_offset = [0., 0.];
+                    b.bytes.clear();
+                }
+                b
+            })
+        } else {
+            None
+        };
+        for sy in 0..view.samples {
+            for sx in 0..view.samples {
+                let origin = [
+                    view.origin[0] + ((sx as f64 + 0.5) / view.samples as f64 - 0.5) / rate,
+                    view.origin[1] + ((sy as f64 + 0.5) / view.samples as f64 - 0.5) / rate,
+                ];
+                let v = Viewport {
+                    origin,
+                    samples: 1,
+                    ..*view
+                };
+                let background = if let (Some(g), Some(b)) = (&l.backdrop, &wrapper) {
+                    let effect = Effect::new(
+                        "control-wrapper",
+                        g.rect,
+                        Glass::REGULAR.appearance(l.scheme),
+                        PublicShape::Rounded([g.radius; 4]),
+                    )?;
+                    Some(effect.render_air_background_frame(
+                        source,
+                        &b.uniforms,
+                        &v,
+                        source_rect,
+                        b.shadow_offset,
+                        Some(&b.bleed),
+                    )?)
+                } else {
+                    None
+                };
+                let mut menu_surface = None;
+                let optical = if let (Some(g), Some(b)) = (&l.glass, b) {
+                    let glass = if g.profile == Style::Clear {
+                        Glass::CLEAR
+                    } else {
+                        Glass::REGULAR
+                    }
+                    .appearance(l.scheme);
+                    let effect = Effect::new(
+                        "control",
+                        g.rect,
+                        glass,
+                        PublicShape::Rounded([g.radius; 4]),
+                    )?;
+                    if matches!(g.profile, Style::Menu | Style::SliderThumb) {
+                        menu_surface = Some(effect.resolve(crate::Interaction::default())?);
+                    }
+                    Some(effect.render_air_background_frame(
+                        source,
+                        &b.uniforms,
+                        &v,
+                        source_rect,
+                        b.shadow_offset,
+                        Some(&b.bleed),
+                    )?)
+                } else {
+                    None
+                };
+                let mask = if let Some(g) = &l.glass {
+                    Some(Layer::new(
+                        "mask",
+                        g.rect,
+                        g.radius,
+                        l.scheme,
+                        LayerKind::Solid([1.; 4]),
+                        1.,
+                    )?)
+                } else {
+                    None
+                };
+                for i in 0..n {
+                    let p = [
+                        origin[0] + (i % view.width) as f64 / rate + 0.5 / rate,
+                        origin[1] + (i / view.width) as f64 / rate + 0.5 / rate,
+                    ];
+                    let mut c = background.as_ref().map_or([0.; 4], |b| {
+                        b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
+                    });
+                    for a in solid
+                        .iter()
+                        .filter(|a| a.id != "menu-highlight" && !a.id.starts_with("menu-separator-"))
+                    {
+                        let sample = control_solid_sample(a, p)?;
+                        if matches!(l.kind, Kind::GlassSegmented | Kind::GlassToggle) && sample[3] > 0.
+                        {
+                            if let Some((m, clamp_limit)) =
+                                control_layer_matrix(l.kind, l.scheme, &a.id)?
+                            {
+                                c = native_appearance::vibrant_color_matrix(Vibrant {
+                                    source_alpha: a.opacity,
+                                    sampled: c,
+                                    destination: c,
+                                    matrix: native_appearance::matrix_rows(m),
+                                    clamp_limit,
+                                    preserve_hue: false,
+                                })?;
+                                continue;
+                            }
+                        }
+                        c = over(c, sample, 1.);
+                    }
+                    if let (Some(g), Some(f)) = (&l.glass, &optical) {
+                        let mut q = f[i];
+                        if g.profile == Style::SliderThumb {
+                            let s = menu_surface.as_ref().unwrap();
+                            let f = s
+                                .shape
+                                .field([p[0] - s.center[0], p[1] - s.center[1]], s.size)?;
+                            let u = slider_thumb_foreground(
+                                [g.rect[2], g.rect[3]],
+                                source_rect,
+                                b.map_or(1., |x| x.uniforms.composite.edr),
+                            );
+                            if f.distance <= 0. && f.distance >= u.edge_start {
+                                let fg = source.evaluate_foreground(
+                                    crate::air_foreground::Point {
+                                        uv: [
+                                            (p[0] - source_rect[0]) / source_rect[2],
+                                            (p[1] - source_rect[1]) / source_rect[3],
+                                        ],
+                                        normal: f.normal,
+                                        distance: f.distance,
+                                        fwidth: 0.,
+                                        field_opacity: 1.,
+                                    },
+                                    &u,
+                                )?;
+                                q = over(q, fg, 1.);
+                            }
+                        }
+                        if mask.as_ref().unwrap().solid_sample(p)?[3] > 0. && l.kind == Kind::Button {
+                            for role in ["tint", "overlay"] {
+                                let matrix = button_matrix(g.profile, l.scheme, g.pressed, role);
+                                let matrix = if role == "overlay" {
+                                    match resolved_button {
+                                        Some(a) => {
+                                            a.overlay_matrix.and_then(|m| matrix.map(|(_, c)| (m, c)))
+                                        }
+                                        None => matrix,
+                                    }
+                                } else {
+                                    matrix
+                                };
+                                if let Some((m, clamp_limit)) = matrix {
+                                    q = native_appearance::vibrant_color_matrix(Vibrant {
+                                        source_alpha: 1.,
+                                        sampled: source.sample(
+                                            [
+                                                (p[0] - source_rect[0]) / source_rect[2],
+                                                (p[1] - source_rect[1]) / source_rect[3],
+                                            ],
+                                            0.,
+                                        )?,
+                                        destination: q,
+                                        matrix: native_appearance::matrix_rows(m),
+                                        clamp_limit,
+                                        preserve_hue: false,
+                                    })?;
+                                }
+                            }
+                        }
+                        for a in l.solid.iter().filter(|a| a.id == "menu-highlight") {
+                            if l.menu_clip.is_none_or(|r| {
+                                p[0] >= r[0] && p[0] < r[0] + r[2] && p[1] >= r[1] && p[1] < r[1] + r[3]
+                            }) && a.solid_sample(p)?[3] > 0.
+                            {
+                                if let (Some(s), Some(b), LayerKind::Solid(tint)) =
+                                    (&menu_surface, b, &a.kind)
+                                {
+                                    q = menu_selection_color(s, source, b, source_rect, p, *tint)?;
+                                } else {
+                                    q = over(q, a.solid_sample(p)?, 1.);
+                                }
+                            }
+                        }
+                        for a in l
+                            .solid
+                            .iter()
+                            .filter(|a| a.id.starts_with("menu-separator-"))
+                        {
+                            q = over(q, a.solid_sample(p)?, 1.);
+                        }
+                        c = over(c, q, g.opacity);
+                    }
+                    for k in 0..4 {
+                        out[i][k] += c[k] / count as f64;
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+}
+#[cfg(test)]
+mod prepared_render_tests {
+    use super::*;
+    fn source() -> MipSource {
+        MipSource::new(vec![(
+            2,
+            2,
+            vec![
+                [0.1, 0.2, 0.3, 1.],
+                [0.4, 0.2, 0.8, 1.],
+                [0.3, 0.7, 0.1, 1.],
+                [0.8, 0.5, 0.1, 1.],
+            ],
+        )])
+        .unwrap()
+    }
+    fn layouts() -> Vec<ControlLayout> {
+        let mut out = vec![];
+        for scheme in [Scheme::Light, Scheme::Dark] {
+            for kind in [
+                Kind::Button,
+                Kind::Slider,
+                Kind::Toggle,
+                Kind::Segmented,
+                Kind::Dropdown,
+                Kind::GlassToggle,
+                Kind::GlassSegmented,
+                Kind::ToolbarSegmented,
+            ] {
+                for rtl in [false, true] {
+                    let mut s = State::new(kind);
+                    s.scheme = scheme;
+                    s.count = 5;
+                    s.selected = 2;
+                    s.value = if kind.is_toggle() { 1. } else { 0.37 };
+                    s.from = s.value;
+                    s.target = s.value;
+                    s.rtl = rtl;
+                    s.enabled = scheme == Scheme::Light;
+                    let h = if kind == Kind::ToolbarSegmented {
+                        36.
+                    } else if kind == Kind::Slider {
+                        16.
+                    } else {
+                        24.
+                    };
+                    let w = if kind.is_toggle() { 54. } else { 120. };
+                    out.push(
+                        layout_with_window_activity(
+                            &s,
+                            0.,
+                            LayoutOptions::new([-12.5, 8.25, w, h]),
+                            None,
+                            rtl,
+                        )
+                        .unwrap(),
+                    );
+                }
+            }
+            let mut s = State::new(Kind::Dropdown);
+            s.count = 7;
+            s.scheme = scheme;
+            let s = s.advance(Event::Open, 0., Input::default()).unwrap();
+            for (offset, up, down) in [(0., false, true), (48., true, true), (122., true, false)] {
+                for index in [0, 2, 4, 6] {
+                    let s = s
+                        .advance(
+                            Event::Move,
+                            0.,
+                            Input {
+                                index: Some(index),
+                                ..Default::default()
+                            },
+                        )
+                        .unwrap();
+                    let mut o = LayoutOptions::new([0., -30., 90., 24.]);
+                    o.menu_width = 90.;
+                    out.push(
+                        layout_with_appkit_geometry(
+                            &s,
+                            0.,
+                            o,
+                            AppKitControlGeometry::MenuViewport {
+                                origin: [-7.25, 11.5],
+                                height: 80.,
+                                offset,
+                                up,
+                                down,
+                            },
+                        )
+                        .unwrap(),
+                    );
+                }
+            }
+        }
+        out
+    }
+    #[test]
+    fn exact_frame_predecessor_v6() {
+        let src = source();
+        let sr = [-100., -100., 400., 400.];
+        let mut frames = 0;
+        let mut words = 0;
+        for l in layouts() {
+            let r = l.menu_clip.unwrap_or(l.rect);
+            for (origin, density, samples) in [
+                ([r[0] - 0.5, r[1] - 0.5], 1., 2),
+                ([r[0] + r[2] - 3.125, r[1] + r[3] - 2.75], 1.25, 3),
+                ([r[0] + r[2] / 2., r[1] + r[3] / 2.], 1000., 2),
+                ([r[0] - 40., r[1] - 40.], 0.2, 1),
+            ] {
+                let v = Viewport {
+                    width: 6,
+                    height: 5,
+                    origin,
+                    density,
+                    magnification: 1.,
+                    samples,
+                };
+                let a = control_render_predecessor_test::render_frame_impl(
+                    &l, &src, sr, &v, None, None,
+                )
+                .unwrap();
+                let b = render_frame_impl(&l, &src, sr, &v, None, None).unwrap();
+                assert_eq!(
+                    a.iter().map(|c| c.map(f64::to_bits)).collect::<Vec<_>>(),
+                    b.iter().map(|c| c.map(f64::to_bits)).collect::<Vec<_>>(),
+                    "{:?} {v:?}",
+                    l.kind
+                );
+                words += a.len() * 4;
+                frames += 1;
+            }
+            for p in [
+                [r[0], r[1]],
+                [r[0] + r[2], r[1] + r[3]],
+                [r[0] + 1., r[1] + 1.],
+                [r[0] - 1., r[1] - 1.],
+                [r[0] + r[2] / 2., r[1] + r[3] / 2.],
+            ] {
+                assert_eq!(
+                    format!("{:?}", hit_test(&l, p)),
+                    format!("{:?}", control_render_predecessor_test::hit_test(&l, p))
+                );
+            }
+        }
+        println!("V6_RUST_FRAME_WORDS frames={frames} words={words}");
+    }
+    #[test]
+    fn prepared_render_benchmark_v6() {
+        if std::env::var("LP_BENCH").ok().as_deref() != Some("1") {
+            return;
+        }
+        let src = source();
+        let sr = [-100., -100., 400., 400.];
+        let layouts = layouts();
+        for kind in [
+            Kind::Button,
+            Kind::Slider,
+            Kind::GlassSegmented,
+            Kind::GlassToggle,
+            Kind::Dropdown,
+        ] {
+            let l = layouts
+                .iter()
+                .find(|l| l.kind == kind && (kind != Kind::Dropdown || l.menu_clip.is_some()))
+                .unwrap();
+            let r = l.menu_clip.unwrap_or(l.rect);
+            let v = Viewport {
+                width: 64,
+                height: 32,
+                origin: [r[0] + r[2] / 2. - 32., r[1] + r[3] / 2. - 16.],
+                density: 1.,
+                magnification: 1.,
+                samples: 2,
+            };
+            let mut times = [vec![], vec![]];
+            for round in 0..8 {
+                for i in if round % 2 == 0 { [0, 1] } else { [1, 0] } {
+                    let start = std::time::Instant::now();
+                    for _ in 0..4 {
+                        let x = if i == 0 {
+                            control_render_predecessor_test::render_frame_impl(
+                                l, &src, sr, &v, None, None,
+                            )
+                        } else {
+                            render_frame_impl(l, &src, sr, &v, None, None)
+                        };
+                        std::hint::black_box(x.unwrap());
+                    }
+                    if round >= 2 {
+                        times[i].push(start.elapsed().as_secs_f64() * 1000.);
+                    }
+                }
+            }
+            for a in &mut times {
+                a.sort_by(f64::total_cmp);
+            }
+            println!(
+                "V6_RUST_BENCH kind={kind:?} frames=4 samples=2 oldMS={} newMS={} pairs=6",
+                times[0][3], times[1][3]
+            );
         }
     }
 }

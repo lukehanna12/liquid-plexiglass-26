@@ -1,0 +1,30 @@
+{
+  "parent": "2fdec7ced06483a8034c03a16707bd2e557527de",
+  "previousReview": "evidence/control-solid-menu-successor.json",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
+      "priorGitBlob": "9b147379945c583b036d56928730d3669521e379",
+      "baselineSource": "benchmarks/baselines/control-solid-menu-successor/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed",
+      "classification": "lossless-optimization",
+      "scope": "Frame-local preparation and exact scalar compositing; frozen sample-lattice clip search, finite opacity transport and native matrix reuse without changing sample arithmetic.",
+      "evidence": "docs/PACKAGE_PERFORMANCE.md",
+      "line": 711,
+      "anchor": "Identical source-over arithmetic"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "3678b09bbe4904720fd4d7c31cb6180e6af0bbdc",
+      "priorGitBlob": "fd79c64753e7ece6d60868188240e81860d7e185",
+      "baselineSource": "benchmarks/baselines/control-solid-menu-successor/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/control-render-performance-v6-successor/rust-native_controls.rs.reviewed",
+      "classification": "lossless-optimization",
+      "scope": "Frame-local preparation and exact scalar compositing; frozen sample-lattice clip search, finite opacity transport and native matrix reuse without changing sample arithmetic.",
+      "evidence": "docs/PACKAGE_PERFORMANCE.md",
+      "line": 3592,
+      "anchor": "Frame-local layer classification"
+    }
+  ]
+}

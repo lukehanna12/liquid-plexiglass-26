@@ -49,13 +49,15 @@ const accentDefault=Object.freeze([0,decodeSRGB(0.4784314036369324),1,1]);
 // Slider track constituents write premultiplied binary16 color, then multiply
 // by binary16 nearest-UNORM8 layer opacity. Resolve the paint once; analytic
 // coverage, logical geometry and output integration remain continuous.
+// The only cached inputs are the 256 possible opacity transport words.
+const sliderOpacityWords=Object.freeze(Array.from({length:256},(_,i)=>decodeBinary16(binary16Bits(i/255))));
+const sliderPaintHalf=x=>decodeBinary16(binary16Bits(x));
 function sliderTrackPaint(l){
  if(l.id!=="track"&&!/^(fill-[0-3]|fill-inactive-[01]|fill-disabled)$/.test(l.id))return l;
- const half=x=>decodeBinary16(binary16Bits(x));
- const o=half(Math.round(Math.fround(Math.fround(l.opacity)*255))/255);
- const a=half(half(l.color[3])*o);
- const rgb=l.color.slice(0,3).map(c=>a===0?0:half(half(c*l.color[3])*o)/a);
- return {...l,color:[...rgb,a],opacity:1};
+ const code=Math.round(Math.fround(Math.fround(l.opacity)*255)),o=Object.is(code,-0)?-0:sliderOpacityWords[code],alpha=l.color[3];
+ const a=sliderPaintHalf(sliderPaintHalf(alpha)*o);
+ const channel=c=>a===0?0:sliderPaintHalf(sliderPaintHalf(c*alpha)*o)/a;
+ return {...l,color:[channel(l.color[0]),channel(l.color[1]),channel(l.color[2]),a],opacity:1};
 }
 const overlayAlpha=0.09803921729326248,baseAlpha=0.0470588244497776;
 const neutral=(scheme,a)=>scheme==="dark"?[1,1,1,a]:[0,0,0,a];
@@ -706,6 +708,12 @@ export function nativeControlForegroundQuery(layout,layer,operands){
 }
 
 const over=(d,c,opacity=1)=>{const a=c[3]*opacity;return d.map((v,i)=>c[i]*opacity+v*(1-a));};
+// Identical source-over arithmetic with the original single float32 store
+// per channel. No intermediate rounding or transparent-sample shortcut.
+function overPlaneAt(dest,j,src,k,opacity=1){
+ const keep=1-src[k+3]*opacity;
+ for(let c=0;c<4;c++)dest[j+c]=src[k+c]*opacity+dest[j+c]*keep;
+}
 // Oracle row graph: normalized monochrome backdrop, soft-light tint, .75 fill.
 // Three-node Gaussian quadrature per axis, sigma=radius/2, and the standard
 // separable soft-light/luma equations are bounded host approximations.
@@ -714,7 +722,15 @@ function selectionColor(rgb,tint){
  const l=clamp(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]),d=l<=.25?((16*l-12)*l+4)*l:Math.sqrt(l);
  return [...tint.slice(0,3).map(t=>.75*t+.25*(t<=.5?l-(1-2*t)*l*(1-l):l+(2*t-1)*(d-l))),1];
 }
-async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip){
+// Search the exact existing sample lattice, never an inverted coordinate
+// approximation. Only a frozen clip permits skipping excluded rows/columns;
+// mutable caller layouts retain the original per-sample checks.
+function lowerSampleBound(count,coordinate,edge){
+ let lo=0,hi=count;
+ while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(coordinate(mid)<edge)lo=mid+1;else hi=mid;}
+ return lo;
+}
+async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width){
  const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],rows=[];
  let queries=[],tasks=[];
  const flush=async()=>{
@@ -726,8 +742,14 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip){
   }
   queries=[];tasks=[];
  };
- for(let i=0;i<n;i++){
-  const [x,y]=point(i);if(clip&&(x<clip[0]||x>=clip[0]+clip[2]||y<clip[1]||y>=clip[1]+clip[3])||shellSolidSample(l,x,y)[3]===0)continue;
+ // Keep the original increasing row-major sample order and flush thresholds.
+ const bounded=clip&&Object.isFrozen(clip),height=n/width;
+ const x0=bounded?lowerSampleBound(width,j=>point(j)[0],clip[0]):0;
+ const x1=bounded?lowerSampleBound(width,j=>point(j)[0],clip[0]+clip[2]):n;
+ const y0=bounded?lowerSampleBound(height,j=>point(j*width)[1],clip[1]):0;
+ const y1=bounded?lowerSampleBound(height,j=>point(j*width)[1],clip[1]+clip[3]):1;
+ for(let j=y0;j<y1;j++)for(let i=j*width+x0,end=j*width+x1;i<end;i++){
+  const [x,y]=point(i);if(!bounded&&clip&&(x<clip[0]||x>=clip[0]+clip[2]||y<clip[1]||y>=clip[1]+clip[3])||shellSolidSample(l,x,y)[3]===0)continue;
   const row={i,rgb:[0,0,0]};rows.push(row);
   for(let a=0;a<3;a++)for(let c=0;c<3;c++){
    const px=x+rowNodes[a],py=y+rowNodes[c],g=field(surface,px,py),sd=field(surface,px+offset[0],py+offset[1]).distance;
@@ -766,6 +788,16 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    wrapperBinding={...wrapperBinding,uniforms:{...u,blurWord:observedBlurWord(2,1,.25)},bleed:null};
   }
  }
+ // Immutable generated layouts and the privately prepared slider paints
+ // have stable classification throughout the final-sample loop.
+ const isAbove=l=>l.id==="menu-highlight"||l.id.startsWith("menu-separator-");
+ const stablePaint=Object.isFrozen(layout.solid)&&layout.solid.every(Object.isFrozen);
+ const preparedLayers=stablePaint?[paintLayers.filter(l=>!isAbove(l)),paintLayers.filter(isAbove)]:null;
+ const stableOptical=source===null&&optical&&Object.isFrozen(optical)&&Object.isFrozen(optical.rect)&&Object.isFrozen(layout)&&Object.isFrozen(src)&&Object.isFrozen(src.sourceRect);
+ let preparedOpticalBinding,preparedOpticalSurface;
+ const makeBinding=()=>nativeControlOptics(optical.profile,layout.scheme,{sourceRect:src.sourceRect,pressed:optical.pressed,edr:src.edr??1,size:optical.rect.slice(2)});
+ const makeSurface=()=>glassEffect({rect:optical.rect,shape:"rounded-rectangle",radii:[optical.radius,optical.radius,optical.radius,optical.radius],glass:new Glass({style:optical.profile==="clear"?"clear":"regular",scheme:layout.scheme})});
+ const preparedMatrices=stablePaint&&Object.isFrozen(layout)?new Map():null;
  let gpu=null,appearance=null,rowGpu=null;
  try{
   const localScale=Math.max(v.width/v.rate,v.height/v.rate,...[...layout.solid,...layout.glass,...(backdrop?[backdrop]:[])].flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
@@ -785,15 +817,19 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    }
    const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
    // The dropdown trigger is below the popup; native popup highlight is above it.
-   const isAbove=l=>l.id==="menu-highlight"||l.id.startsWith("menu-separator-"),below=paintLayers.filter(l=>!isAbove(l)),above=paintLayers.filter(isAbove);
+   const [below,above]=preparedLayers??[paintLayers.filter(l=>!isAbove(l)),paintLayers.filter(isAbove)];
    const solids=async layers=>{
     if(!layers.length)return;
     if(layout.kind==="glass-segmented"||layout.kind==="glass-toggle"){
      // Native measured matrix/coverage order; current composed logical
      // destination is the portable host-selected sampled backdrop.
      for(const l of layers){
-      const m=controlLayerMatrix(layout.kind,layout.scheme,l.id);
-      if(!m){if(gpu)plane=await gpu.evaluate([l],plane,view);else for(let i=0;i<n;i++){const [x,y]=point(i);plane.set(over(Array.from(plane.subarray(i*4,i*4+4)),controlSolidSample(l,x,y)),i*4);}continue;}
+      let m;
+      if(preparedMatrices){
+       if(!preparedMatrices.has(l))preparedMatrices.set(l,controlLayerMatrix(layout.kind,layout.scheme,l.id));
+       m=preparedMatrices.get(l);
+      }else m=controlLayerMatrix(layout.kind,layout.scheme,l.id);
+      if(!m){if(gpu)plane=await gpu.evaluate([l],plane,view);else for(let i=0;i<n;i++){const [x,y]=point(i);overPlaneAt(plane,i*4,controlSolidSample(l,x,y),0);}continue;}
       let qs=[],indices=[];
       const flush=async()=>{if(!qs.length)return;const a=appearance?await appearance.evaluate(qs):qs.map(q=>({rgba:vibrantColorMatrix(q)}));a.forEach((r,j)=>plane.set(r.rgba,indices[j]*4));qs=[];indices=[];};
       if(gpu&&!appearance)appearance=await createNativeAppearanceEvaluator();
@@ -802,12 +838,19 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      }return;
     }
     if(gpu){plane=await gpu.evaluate(layers,plane,view);return;}
-    for(let i=0;i<n;i++){const [x,y]=point(i);let c=Array.from(plane.subarray(i*4,i*4+4));for(const l of layers)c=over(c,controlSolidSample(l,x,y));plane.set(c,i*4);}
+    // Keep every intermediate layer in binary64 and store only after the
+    // whole ordered solid stack, just as the predecessor's array chain.
+    for(let i=0;i<n;i++){
+     const [x,y]=point(i),j=i*4;
+     let r=plane[j],g=plane[j+1],b=plane[j+2],a=plane[j+3];
+     for(const l of layers){const c=controlSolidSample(l,x,y),keep=1-c[3]*1;r=c[0]*1+r*keep;g=c[1]*1+g*keep;b=c[2]*1+b*keep;a=c[3]*1+a*keep;}
+     plane[j]=r;plane[j+1]=g;plane[j+2]=b;plane[j+3]=a;
+    }
    };
    await solids(below);
    if(optical){
-    const b=bindings[optical.id]??nativeControlOptics(optical.profile,layout.scheme,{sourceRect:src.sourceRect,pressed:optical.pressed,edr:src.edr??1,size:optical.rect.slice(2)});
-    const surface=glassEffect({rect:optical.rect,shape:"rounded-rectangle",radii:[optical.radius,optical.radius,optical.radius,optical.radius],glass:new Glass({style:optical.profile==="clear"?"clear":"regular",scheme:layout.scheme})});
+    const b=bindings[optical.id]??(stableOptical?(preparedOpticalBinding??=makeBinding()):makeBinding());
+    const surface=stableOptical?(preparedOpticalSurface??=makeSurface()):makeSurface();
     const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
     // Optical output is premultiplied. Group opacity is applied once.
     const trigger=plane;plane=f.rgba;
@@ -816,7 +859,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      const sr=b.sourceRect??src.sourceRect;
      let qs=[],indices=[];
      const flush=async()=>{if(!qs.length)return;const result=rowGpu?await rowGpu.evaluateForeground(qs,b.foreground):qs.map(q=>evaluateAirForeground(q,b.foreground,(uv,lod)=>src.source.sample(uv,lod)));
-      result.forEach((c,j)=>plane.set(over(Array.from(plane.subarray(indices[j]*4,indices[j]*4+4)),c),indices[j]*4));qs=[];indices=[];};
+      result.forEach((c,j)=>overPlaneAt(plane,indices[j]*4,c,0));qs=[];indices=[];};
      for(let i=0;i<n;i++){const [x,y]=point(i),g=field(surface,x,y);if(g.distance>0||g.distance<b.foreground.edgeStart)continue;
       qs.push({uv:[(x-sr[0])/sr[2],(y-sr[1])/sr[3]],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,fwidth:0,fieldOpacity:1});indices.push(i);if(qs.length===4096)await flush();}
      await flush();
@@ -830,9 +873,9 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     }
     if(optical.profile==="menu"&&above.length){
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
-     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip);else await solids([l]);}
+     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip,v.width);else await solids([l]);}
     }else await solids(above);
-    for(let i=0;i<n;i++)trigger.set(over(Array.from(trigger.subarray(i*4,i*4+4)),Array.from(plane.subarray(i*4,i*4+4)),optical.opacity),i*4);
+    for(let i=0;i<n;i++)overPlaneAt(trigger,i*4,plane,i*4,optical.opacity);
     plane=trigger;
    }
    for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;
