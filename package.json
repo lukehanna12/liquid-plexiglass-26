@@ -253,6 +253,11 @@
       "types": "./types/extensions/materials/mosaic/index.d.mts",
       "import": "./web/extensions/materials/mosaic/index.mjs",
       "default": "./web/extensions/materials/mosaic/index.mjs"
+    },
+    "./ui": {
+      "types": "./types/ui.d.mts",
+      "import": "./web/ui.mjs",
+      "default": "./web/ui.mjs"
     }
   },
   "engines": {

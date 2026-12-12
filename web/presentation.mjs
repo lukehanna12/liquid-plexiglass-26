@@ -48,13 +48,13 @@ export function presentationRGBA8(frame,width,height){
  }
  return out;
 }
-export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,onError=()=>{}}={}){
+export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,onError=()=>{}}={}){
  if(!host?.ownerDocument||typeof provider!=="function"||typeof onError!=="function")throw TypeError("Presentation host and frame provider required");
  const doc=host.ownerDocument,win=doc.defaultView;
  if(!win||win.getComputedStyle(host).position==="static")throw TypeError("Presentation host must establish a positioned containing block");
  const layer=doc.createElement("div");layer.style.cssText="position:absolute;inset:0;overflow:hidden;pointer-events:none";
  host.append(layer);
- let options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null;
+ let options=null,revision=0,disposed=false,raf=0,running=false,pending=false,lastPlan=null,query=null,waiters=[],observedGeometry=null,committedGeometry=null,committedView=null;
  function snapshot(){
   const b=layer.getBoundingClientRect(),vv=win.visualViewport;
   return {rect:[b.left,b.top,b.width,b.height],clip:vv?[vv.offsetLeft,vv.offsetTop,vv.width,vv.height]:[0,0,win.innerWidth,win.innerHeight],pixelRatio:win.devicePixelRatio*(vv?.scale??1)};
@@ -66,7 +66,10 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
  function invalidate(){
   if(disposed||!options)return;
   observedGeometry=snapshot();
-  revision++;pending=true;lastPlan=null;layer.style.visibility="hidden";
+  revision++;pending=true;lastPlan=null;
+  // Same destination lattice: keep the previous complete frame visible until
+  // its replacement is fully rendered. Geometry changes still hide stale pixels.
+  if(!retainLastFrame||!same(committedGeometry,observedGeometry)||!same(committedView,options))layer.style.visibility="hidden";
   if(!running&&!raf)raf=win.requestAnimationFrame(()=>{raf=0;void run();});
  }
  async function run(){
@@ -87,8 +90,8 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
    }
    if(disposed||generation!==revision)return;
    if(!same(geometry,snapshot())){invalidate();return;}
-   layer.replaceChildren(fragment);layer.style.visibility="visible";lastPlan=plan;settle(null,plan);
-  }catch(error){if(!disposed&&generation===revision){layer.replaceChildren();settle(error);onError(error);}}
+   layer.replaceChildren(fragment);committedGeometry=geometry;committedView=view;layer.style.visibility="visible";lastPlan=plan;settle(null,plan);
+  }catch(error){if(!disposed&&generation===revision){layer.replaceChildren();committedGeometry=null;committedView=null;settle(error);onError(error);}}
   finally{running=false;if(pending&&!disposed&&!raf)raf=win.requestAnimationFrame(()=>{raf=0;void run();});}
  }
  function watchDPR(){query?.removeEventListener("change",watchDPR);query=win.matchMedia("(resolution: "+win.devicePixelRatio+"dppx)");query.addEventListener("change",watchDPR,{once:true});invalidate();}

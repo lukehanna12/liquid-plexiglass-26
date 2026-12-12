@@ -1,0 +1,88 @@
+{
+  "parent": "aa9499d1301a39f6a9083a826bb95616905337e2",
+  "previousReview": "evidence/portable-host-successor.json",
+  "changes": [
+    {
+      "path": "package.json",
+      "gitBlob": "9914a0dfcc9166ed34ef43f5eeffe1c01a4035da",
+      "line": 257,
+      "anchor": "\"./ui\": {",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/package.json.reviewed",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/package.json.prior",
+      "priorGitBlob": "695bd1aea82009736523430f345bb9306fa21aa7"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "11dd2a1d19f171d74033852336d079ec54ebf293",
+      "line": 816,
+      "anchor": "export * from \"./ui.mjs\";",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/types-index.d.mts.reviewed",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/types-index.d.mts.prior",
+      "priorGitBlob": "2986e2c4389ef2a406ee9c10ae41e43b039b5d93"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "99e4c242e30c853c186253eefd9adfecfab609d9",
+      "line": 39,
+      "anchor": "export * from \"./ui.mjs\";",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/web-index.mjs.reviewed",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/web-index.mjs.prior",
+      "priorGitBlob": "882277a4e5038ca5e6f7654c485a9ae7f739dd5b"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "f1f980640edc7b419ea66ca8b9a140a114a74d36",
+      "line": 781,
+      "anchor": "export function nativeControlAnimationPending",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/web-native-controls.mjs.reviewed",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/web-native-controls.mjs.prior",
+      "priorGitBlob": "f396207fba8b2dd811bab6e8f60a2514f9de44fc"
+    },
+    {
+      "path": "web/presentation.mjs",
+      "gitBlob": "46ff8f27084202600f91c6fcf0dd98db7e70eb3e",
+      "line": 51,
+      "anchor": "retainLastFrame=false",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/web-presentation.mjs.reviewed",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/web-presentation.mjs.prior",
+      "priorGitBlob": "f8c16ac071ab0721e476be17377222c124c414eb"
+    }
+  ],
+  "additions": [
+    {
+      "path": "types/ui.d.mts",
+      "gitBlob": "cdb130e91455e904e9938562c6f5810278b0466b",
+      "line": 45,
+      "anchor": "export function createLP26UI",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "portable",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/types-ui.d.mts.reviewed"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "56550ddfd2a295f2341344d9c76327bea68a4373",
+      "line": 504,
+      "anchor": "export function createLP26UI",
+      "scope": "Additive portable DOM integration and scheduling; no new native optical equivalence claimed.",
+      "classification": "portable",
+      "evidence": "docs/TURNKEY_INTERFACE.md",
+      "reviewedSource": "benchmarks/baselines/turnkey-interface-successor/web-ui.mjs.reviewed"
+    }
+  ]
+}

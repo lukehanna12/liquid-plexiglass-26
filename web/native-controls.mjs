@@ -76,8 +76,9 @@ function switchMotion(s,t){
 }
 // Slider lift geometry phase recurrence constrains a bounded material
 // retarget model, calibrated on dark and checked on independent appearances.
+const sliderLiftReleaseEnd=.4;
 function sliderLiftRelease(from,age,t){
- if(t===0)return from;if(t>=.4)return 0;
+ if(t===0)return from;if(t>=sliderLiftReleaseEnd)return 0;
  const a=20.143530263147625,w=16.421831724855004,delay=.004;
  const v=1.25*controlCurve(thumbLift,age,false,true);
  if(t<=delay)return clamp(dampedSpring(from,v,1,t,a,w)[0]);
@@ -774,3 +775,18 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
 }
 import {createControlSolidEvaluator,controlSolidSample} from "./control-gpu.mjs";
 export {CONTROL_EVIDENCE};
+
+// Host scheduling only: derive liveness from the same curves and endpoints
+// as nativeControlPose. No independent animation or optical approximation.
+export function nativeControlAnimationPending(s,time=s.time){
+ checkState(s);
+ if(!Number.isFinite(time)||time<s.time)throw RangeError("Control clock must be monotonic");
+ if(s.phase==="closing"||s.motion!=="none")return true;
+ if(s.reduceMotion||!(isToggle(s.kind)||s.kind==="slider"))return false;
+ const age=time-s.thumbStart,active=thumbActive(s),target=Number(active),sw=isToggle(s.kind);
+ if(s.thumbCarry!==null)return age<(sw?toggleGrow.at(-1)[0]-.02:sliderLiftReleaseEnd);
+ const geometry=sw?(active||!s.thumbSpring?toggleGrow:togglePosition):(active?thumbPressShape:thumbShape);
+ const material=sw?geometry:(active?thumbLift:thumbUnlift);
+ return (s.thumbFrom.some(v=>v!==target)&&age<geometry.at(-1)[0])||
+  (s.thumbMaterialFrom!==target&&age+(sw&&!active?1/60:0)<material.at(-1)[0]);
+}

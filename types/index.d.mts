@@ -547,7 +547,7 @@ export type PresentationFrame=Float32Array|Float64Array|Uint8ClampedArray|{rgba:
 export function planPresentation(options:PresentationPlanOptions):PresentationPlan;
 export function presentationRGBA8(frame:PresentationFrame,width:number,height:number):Uint8ClampedArray;
 export interface FramePresenter {readonly lastPlan:PresentationPlan|null;draw(options:{logicalWidth:number;origin?:Vec2;samples?:number}):Promise<PresentationPlan>;invalidate():void;dispose():void}
-export function createFramePresenter(host:HTMLElement,provider:(viewport:Readonly<Viewport>,context:{revision:number;isCurrent:()=>boolean})=>PresentationFrame|Promise<PresentationFrame>,options?:{tileSize?:number;maxPixels?:number;onError?:(error:unknown)=>void}):FramePresenter;
+export function createFramePresenter(host:HTMLElement,provider:(viewport:Readonly<Viewport>,context:{revision:number;isCurrent:()=>boolean})=>PresentationFrame|Promise<PresentationFrame>,options?:{tileSize?:number;maxPixels?:number;retainLastFrame?:boolean;onError?:(error:unknown)=>void}):FramePresenter;
 
 /** Explicit target analytic SDF prefix; positions are native centered coordinates. */
 export interface NativeSdfPrefix {readonly mode:4|-4|5|-5;readonly halfExtents:Vec2;readonly normalBlend:number;readonly normalMatrix:Vec4;readonly lanes:Vec4}
@@ -812,3 +812,5 @@ export function explicitHalfStorageTruncationV1(word:number):number;
 
 /** Constant 8x4 RGBA16Float identity candidate; null leaves adaptive storage unresolved. */
 export function tryConstantHalfStorageBlockV1(words:Uint16Array):Uint16Array|null;
+
+export * from "./ui.mjs";

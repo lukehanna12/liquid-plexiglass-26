@@ -1,0 +1,295 @@
+{
+  "name": "@dofinances/liquid-plexiglass-26",
+  "version": "0.1.0-rc.6",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.mts",
+      "import": "./web/index.mjs",
+      "default": "./web/index.mjs"
+    },
+    "./reference": {
+      "types": "./types/reference.d.mts",
+      "import": "./web/reference.mjs",
+      "default": "./web/reference.mjs"
+    },
+    "./webgpu": {
+      "types": "./types/webgpu.d.mts",
+      "import": "./web/gpu-evaluator.mjs",
+      "default": "./web/gpu-evaluator.mjs"
+    },
+    "./native-affine": {
+      "types": "./types/native-affine.d.mts",
+      "import": "./web/native-affine.mjs",
+      "default": "./web/native-affine.mjs"
+    },
+    "./glass/material": {
+      "types": "./types/api-glass-material.d.mts",
+      "import": "./web/api-glass-material.mjs",
+      "default": "./web/api-glass-material.mjs"
+    },
+    "./glass/effect": {
+      "types": "./types/api-glass-effect.d.mts",
+      "import": "./web/api-glass-effect.mjs",
+      "default": "./web/api-glass-effect.mjs"
+    },
+    "./glass/container": {
+      "types": "./types/api-glass-container.d.mts",
+      "import": "./web/api-glass-container.mjs",
+      "default": "./web/api-glass-container.mjs"
+    },
+    "./glass/transition": {
+      "types": "./types/api-glass-transition.d.mts",
+      "import": "./web/api-glass-transition.mjs",
+      "default": "./web/api-glass-transition.mjs"
+    },
+    "./geometry/field": {
+      "types": "./types/api-geometry-field.d.mts",
+      "import": "./web/api-geometry-field.mjs",
+      "default": "./web/api-geometry-field.mjs"
+    },
+    "./geometry/svg": {
+      "types": "./types/api-geometry-svg.d.mts",
+      "import": "./web/api-geometry-svg.mjs",
+      "default": "./web/api-geometry-svg.mjs"
+    },
+    "./optics/background": {
+      "types": "./types/api-optics-background.d.mts",
+      "import": "./web/api-optics-background.mjs",
+      "default": "./web/api-optics-background.mjs"
+    },
+    "./optics/foreground": {
+      "types": "./types/api-optics-foreground.d.mts",
+      "import": "./web/api-optics-foreground.mjs",
+      "default": "./web/api-optics-foreground.mjs"
+    },
+    "./optics/refraction": {
+      "types": "./types/api-optics-refraction.d.mts",
+      "import": "./web/api-optics-refraction.mjs",
+      "default": "./web/api-optics-refraction.mjs"
+    },
+    "./optics/blur": {
+      "types": "./types/api-optics-blur.d.mts",
+      "import": "./web/api-optics-blur.mjs",
+      "default": "./web/api-optics-blur.mjs"
+    },
+    "./optics/bindings": {
+      "types": "./types/api-optics-bindings.d.mts",
+      "import": "./web/api-optics-bindings.mjs",
+      "default": "./web/api-optics-bindings.mjs"
+    },
+    "./optics/rendering": {
+      "types": "./types/api-optics-rendering.d.mts",
+      "import": "./web/api-optics-rendering.mjs",
+      "default": "./web/api-optics-rendering.mjs"
+    },
+    "./sampling/scene": {
+      "types": "./types/api-sampling-scene.d.mts",
+      "import": "./web/api-sampling-scene.mjs",
+      "default": "./web/api-sampling-scene.mjs"
+    },
+    "./sampling/mipmaps": {
+      "types": "./types/api-sampling-mipmaps.d.mts",
+      "import": "./web/api-sampling-mipmaps.mjs",
+      "default": "./web/api-sampling-mipmaps.mjs"
+    },
+    "./sampling/half": {
+      "types": "./types/api-sampling-half.d.mts",
+      "import": "./web/api-sampling-half.mjs",
+      "default": "./web/api-sampling-half.mjs"
+    },
+    "./appearance/matrices": {
+      "types": "./types/api-appearance-matrices.d.mts",
+      "import": "./web/api-appearance-matrices.mjs",
+      "default": "./web/api-appearance-matrices.mjs"
+    },
+    "./appearance/tint": {
+      "types": "./types/api-appearance-tint.d.mts",
+      "import": "./web/api-appearance-tint.mjs",
+      "default": "./web/api-appearance-tint.mjs"
+    },
+    "./appearance/vibrancy": {
+      "types": "./types/api-appearance-vibrancy.d.mts",
+      "import": "./web/api-appearance-vibrancy.mjs",
+      "default": "./web/api-appearance-vibrancy.mjs"
+    },
+    "./appearance/highlight": {
+      "types": "./types/api-appearance-highlight.d.mts",
+      "import": "./web/api-appearance-highlight.mjs",
+      "default": "./web/api-appearance-highlight.mjs"
+    },
+    "./compositing/operators": {
+      "types": "./types/api-compositing-operators.d.mts",
+      "import": "./web/api-compositing-operators.mjs",
+      "default": "./web/api-compositing-operators.mjs"
+    },
+    "./compositing/color": {
+      "types": "./types/api-compositing-color.d.mts",
+      "import": "./web/api-compositing-color.mjs",
+      "default": "./web/api-compositing-color.mjs"
+    },
+    "./rendering/precision": {
+      "types": "./types/api-rendering-precision.d.mts",
+      "import": "./web/api-rendering-precision.mjs",
+      "default": "./web/api-rendering-precision.mjs"
+    },
+    "./rendering/reference": {
+      "types": "./types/api-rendering-reference.d.mts",
+      "import": "./web/api-rendering-reference.mjs",
+      "default": "./web/api-rendering-reference.mjs"
+    },
+    "./rendering/frame": {
+      "types": "./types/api-rendering-frame.d.mts",
+      "import": "./web/api-rendering-frame.mjs",
+      "default": "./web/api-rendering-frame.mjs"
+    },
+    "./rendering/webgpu": {
+      "types": "./types/api-rendering-webgpu.d.mts",
+      "import": "./web/api-rendering-webgpu.mjs",
+      "default": "./web/api-rendering-webgpu.mjs"
+    },
+    "./components/controls": {
+      "types": "./types/api-components-controls.d.mts",
+      "import": "./web/api-components-controls.mjs",
+      "default": "./web/api-components-controls.mjs"
+    },
+    "./components/clock": {
+      "types": "./types/api-components-clock.d.mts",
+      "import": "./web/api-components-clock.mjs",
+      "default": "./web/api-components-clock.mjs"
+    },
+    "./components/notifications": {
+      "types": "./types/api-components-notifications.d.mts",
+      "import": "./web/api-components-notifications.mjs",
+      "default": "./web/api-components-notifications.mjs"
+    },
+    "./components/apps": {
+      "types": "./types/api-components-apps.d.mts",
+      "import": "./web/api-components-apps.mjs",
+      "default": "./web/api-components-apps.mjs"
+    },
+    "./components/widgets": {
+      "types": "./types/api-components-widgets.d.mts",
+      "import": "./web/api-components-widgets.mjs",
+      "default": "./web/api-components-widgets.mjs"
+    },
+    "./components/dock": {
+      "types": "./types/api-components-dock.d.mts",
+      "import": "./web/api-components-dock.mjs",
+      "default": "./web/api-components-dock.mjs"
+    },
+    "./components/window": {
+      "types": "./types/api-components-window.d.mts",
+      "import": "./web/api-components-window.mjs",
+      "default": "./web/api-components-window.mjs"
+    },
+    "./metadata": {
+      "types": "./types/api-metadata.d.mts",
+      "import": "./web/api-metadata.mjs",
+      "default": "./web/api-metadata.mjs"
+    },
+    "./components/layers": {
+      "types": "./types/api-components-layers.d.mts",
+      "import": "./web/api-components-layers.mjs",
+      "default": "./web/api-components-layers.mjs"
+    },
+    "./appearance/evaluation": {
+      "types": "./types/api-appearance-evaluation.d.mts",
+      "import": "./web/api-appearance-evaluation.mjs",
+      "default": "./web/api-appearance-evaluation.mjs"
+    },
+    "./glass": {
+      "types": "./types/api-glass.d.mts",
+      "import": "./web/api-glass.mjs",
+      "default": "./web/api-glass.mjs"
+    },
+    "./geometry": {
+      "types": "./types/api-geometry.d.mts",
+      "import": "./web/api-geometry.mjs",
+      "default": "./web/api-geometry.mjs"
+    },
+    "./optics": {
+      "types": "./types/api-optics.d.mts",
+      "import": "./web/api-optics.mjs",
+      "default": "./web/api-optics.mjs"
+    },
+    "./sampling": {
+      "types": "./types/api-sampling.d.mts",
+      "import": "./web/api-sampling.mjs",
+      "default": "./web/api-sampling.mjs"
+    },
+    "./appearance": {
+      "types": "./types/api-appearance.d.mts",
+      "import": "./web/api-appearance.mjs",
+      "default": "./web/api-appearance.mjs"
+    },
+    "./compositing": {
+      "types": "./types/api-compositing.d.mts",
+      "import": "./web/api-compositing.mjs",
+      "default": "./web/api-compositing.mjs"
+    },
+    "./rendering": {
+      "types": "./types/api-rendering.d.mts",
+      "import": "./web/api-rendering.mjs",
+      "default": "./web/api-rendering.mjs"
+    },
+    "./components": {
+      "types": "./types/api-components.d.mts",
+      "import": "./web/api-components.mjs",
+      "default": "./web/api-components.mjs"
+    },
+    "./extensions": {
+      "types": "./types/extensions/index.d.mts",
+      "import": "./web/extensions/index.mjs",
+      "default": "./web/extensions/index.mjs"
+    },
+    "./extensions/materials": {
+      "types": "./types/extensions/materials/index.d.mts",
+      "import": "./web/extensions/materials/index.mjs",
+      "default": "./web/extensions/materials/index.mjs"
+    },
+    "./extensions/materials/mosaic": {
+      "types": "./types/extensions/materials/mosaic/index.d.mts",
+      "import": "./web/extensions/materials/mosaic/index.mjs",
+      "default": "./web/extensions/materials/mosaic/index.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test web/*.test.mjs tests/*.test.mjs tests/extensions/architecture.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "bench": "node scripts/bench.mjs",
+    "check:package": "node scripts/package-check.mjs",
+    "check:parity": "node scripts/parity.mjs && node scripts/optical-parity.mjs && node scripts/air-parity.mjs && node scripts/mip-parity.mjs && node scripts/vector-parity.mjs && node scripts/public-parity.mjs && node scripts/output-parity.mjs && node scripts/air-optics-parity.mjs && node scripts/half-sampler-parity.mjs && node scripts/blur-helper-parity.mjs",
+    "build:browser": "node scripts/build-browser.mjs",
+    "check:types": "node scripts/check-types.mjs",
+    "check:rust-package": "python3 scripts/check-rust-package.py",
+    "build:private-release": "python3 scripts/private-distribution.py",
+    "check:extensions": "node scripts/check-extensions.mjs",
+    "check:extensions:gpu": "node scripts/check-extensions.mjs gpu"
+  },
+  "description": "Native-evidence continuous optical field with independent Rust and WebGPU implementations",
+  "files": [
+    "web",
+    "!web/*.test.mjs",
+    "demo",
+    "README.md",
+    "docs",
+    "scripts/serve.mjs",
+    "scripts/build-browser.mjs",
+    "types",
+    "CHANGELOG.md",
+    "extensions.json",
+    "scripts/extension-layout.mjs",
+    "!web/**/*.test.mjs"
+  ],
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "6.0.3",
+    "playwright": "1.56.1"
+  },
+  "types": "./types/index.d.mts"
+}

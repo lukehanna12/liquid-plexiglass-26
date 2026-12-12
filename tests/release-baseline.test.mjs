@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const liveRead=p=>readFile(new URL(p,root));
+const actualRead=p=>readFile(new URL(p,root));
+const turnkey=JSON.parse(await actualRead("evidence/turnkey-interface-successor.json"));
+const turnkeyChanges=new Map(turnkey.changes.map(r=>[r.path,r]));
+const liveRead=p=>actualRead(turnkeyChanges.get(p)?.baselineSource??p);
 const portableHost=JSON.parse(await liveRead("evidence/portable-host-successor.json"));
 const hostChanges=new Map(portableHost.changes.map(r=>[r.path,r]));
 const rawRead=p=>liveRead(hostChanges.get(p)?.baselineSource??p);
@@ -37,6 +40,22 @@ const successor=JSON.parse(await read("evidence/control-successor.json"));
 const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("turnkey interface successor admits the exact additive host adapter",async()=>{
+ assert.equal(turnkey.parent,"aa9499d1301a39f6a9083a826bb95616905337e2");
+ assert.equal(turnkey.previousReview,"evidence/portable-host-successor.json");
+ assert.deepEqual([...turnkeyChanges.keys()].sort(),["package.json","types/index.d.mts","web/index.mjs","web/native-controls.mjs","web/presentation.mjs"]);
+ assert.deepEqual(turnkey.additions.map(r=>r.path).sort(),["types/ui.d.mts","web/ui.mjs"]);
+ assert.equal(turnkey.changes.length,turnkeyChanges.size);
+ for(const r of [...turnkey.changes,...turnkey.additions]){
+  const bytes=await actualRead(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);
+  assert.deepEqual(bytes,await actualRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));
+  assert.ok(r.scope.length>40);assert.ok((await actualRead(r.evidence)).length>0);
+  assert.equal(r.classification,r.baselineSource?"maintenance":"portable");
+  if(r.baselineSource)assert.equal(blob(await actualRead(r.baselineSource)),r.priorGitBlob,r.path);
+ }
+});
 test("portable host successor admits exact reviewed additive API and preserves preceding reviews",async()=>{
  assert.equal(portableHost.parent,"e079e8544be1dd94803c40686a2be7308331edef");
  assert.equal(portableHost.previousReview,"evidence/control-menu-successor.json");
@@ -123,7 +142,7 @@ test("constituent successor extends rather than replaces historical source bindi
 });
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
- assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions].map(r=>r.path).sort());
+ assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions,...turnkey.additions.filter(r=>r.path.startsWith("web/"))].map(r=>r.path).sort());
  assert.equal(successorChanges.size,successor.changes.length);
  for(const r of [...successor.changes,...successor.additions]){
   const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob,r.path);assert.deepEqual(raw,await read(r.reviewedSource),r.path);

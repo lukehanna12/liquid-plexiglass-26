@@ -23,3 +23,11 @@ never widen admission or bypass a failed exact comparison. See
 `docs/PORTABLE_FRAGMENT_OPTIMIZATION.md`. Do not move application-specific
 layout, lifecycle, retained display pixels, or route ownership into native
 optical operations.
+
+Turnkey browser integration: keep DOM adapters in web/ui.mjs and the
+canonical presentation scheduler in web/presentation.mjs. Preserve the
+existing advanced APIs and native evidence boundaries. All existing native
+control kinds must remain reachable through the UI factory. Run the
+turnkey-interface test, installed-package/type checks and browser smoke
+test when changing this integration. Do not duplicate optical equations or
+use scaled optical rasters as a shortcut. See docs/TURNKEY_INTERFACE.md.
