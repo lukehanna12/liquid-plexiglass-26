@@ -811,7 +811,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    try{gpu=await solidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
    if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint||foregroundCoverage!==undefined)&&gpu)appearance=await appearanceEvaluator();
   }
-  for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++){
+  const renderSample=async(sx,sy)=>{
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
    let plane=new Float32Array(n*4);
    if(backdrop){
@@ -882,8 +882,20 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     for(let i=0;i<n;i++)overPlaneAt(trigger,i*4,plane,i*4,optical.opacity);
     plane=trigger;
    }
-   for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;
-  }
+   return plane;
+  };
+  const accumulate=plane=>{for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;};
+  // Independent exact subsamples; preserve original Float32 accumulation order.
+  // Bound total in-flight raster memory; host callbacks stay strictly serial.
+  const parallel=execution&&gpu&&stablePaint&&Object.isFrozen(layout)&&foregroundCoverage===undefined&&n*16*count<=16*1024*1024;
+  if(parallel){
+   for(let start=0;start<count;start+=4){
+    const jobs=Array.from({length:Math.min(4,count-start)},(_,j)=>{const i=start+j;return renderSample(i%v.samples,Math.floor(i/v.samples));});
+    const done=await Promise.allSettled(jobs);
+    for(const r of done)if(r.status==="rejected")throw r.reason;
+    for(const r of done)accumulate(r.value);
+   }
+  }else for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++)accumulate(await renderSample(sx,sy));
   return out;
  }finally{if(!execution){rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}}
 }

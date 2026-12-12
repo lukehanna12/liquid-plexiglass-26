@@ -17,3 +17,24 @@ test("failed frame drops GPU resources and can reacquire",async()=>{
  await assert.rejects(s.frame(async()=>{await s.get("solid",null,make);throw Error("fault");}),/fault/);
  assert.equal(disposed,1);await s.frame(()=>s.get("solid",null,make));s.dispose();assert.equal(disposed,2);
 });
+test("concurrent immutable source acquisitions share one evaluator and compatible batches",async()=>{
+ const s=createControlExecution(),key={},u={},v={};let created=0,disposed=0;const calls=[];
+ const make=async()=>{created++;await Promise.resolve();return {async evaluate(rows,arg){calls.push([rows.slice(),arg]);return rows.map(x=>x*2);},dispose(){disposed++;}};};
+ await s.frame(async()=>{
+  const [a,b]=await Promise.all([s.get("air",key,make),s.get("air",key,make)]);
+  assert.equal(a,b);assert.equal(created,1);
+  assert.deepEqual(await Promise.all([a.evaluate([1,2],u),b.evaluate([3],u),b.evaluate([4],v)]),[[2,4],[6],[8]]);
+  assert.deepEqual(calls,[[[1,2,3],u],[[4],v]]);
+ });
+ s.dispose();assert.equal(disposed,1);
+});
+test("shared batch failures reject all callers and release the evaluator",async()=>{
+ const s=createControlExecution();let disposed=0;
+ const make=async()=>({async evaluate(){throw Error("batch fault");},dispose(){disposed++;}});
+ await assert.rejects(s.frame(async()=>{
+  const a=await s.get("appearance",null,make);
+  const results=await Promise.allSettled([a.evaluate([1]),a.evaluate([2])]);
+  assert.deepEqual(results.map(r=>r.status),["rejected","rejected"]);throw results[0].reason;
+ }),/batch fault/);
+ assert.equal(disposed,1);
+});

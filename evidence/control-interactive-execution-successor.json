@@ -4,12 +4,12 @@
   "changes": [
     {
       "path": "web/native-controls.mjs",
-      "gitBlob": "db31986771e8b8aa76f7b4d0784ca8404072cb39",
+      "gitBlob": "c537639a050753a3de17c0bf41bbab8200c600bd",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-controls.mjs.reviewed",
       "line": 767,
       "anchor": "export async function renderNativeControlFrame",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
       "baselineSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed"
@@ -64,12 +64,12 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "694103273ef57d61877e62db829626c48548af51",
+      "gitBlob": "742c6aca01ddfe2bac0903dc3013bfe9b82664b7",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.reviewed",
       "line": 21,
       "anchor": "export async function createAirOpticsEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.prior"
@@ -102,12 +102,12 @@
   "additions": [
     {
       "path": "web/control-execution.mjs",
-      "gitBlob": "56b7b28abd585584709daebdab0e125fb3c9b1ef",
+      "gitBlob": "4ec478042b52d5a1472d98c2308dfea77d8a94bb",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-execution.mjs.reviewed",
-      "line": 3,
+      "line": 37,
       "anchor": "export function createControlExecution",
       "classification": "portable",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md"
     }
   ]

@@ -68,10 +68,30 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
     points.forEach((p,i)=>{const q=makeQuery(p);q[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");packed.set(q,i*92);});
     return dispatchPacked(packed,points.length,await executor(entryPoint));
   };
+  // The invariant uniform lanes are identical for every point in this dispatch.
+  // Validate/round them once, then snapshot the eight varying point lanes
+  // directly into the exact original Float32 transport layout.
+  const dispatchUniform=async(points,u,bleed)=>{
+   check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
+   const template=new Float32Array(92);
+   template.set(packAirQuery({uv:[0,0],normal:[0,0],distance:0,shadowDistance:0,coverage:0,shadowShapeOpacity:1},u));
+   if(bleed){template[70]=1;template.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!template.every(Number.isFinite)||template[85]<=0||template[87]!==0&&template[88]===template[89])throw RangeError("Bleed f32 transport exhausted");}
+   template[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");
+   const packed=new Float32Array(points.length*92);
+   points.forEach((p,i)=>{
+    if(!p||!finite(p.uv,2)||!finite(p.normal,2)||![p.distance,p.shadowDistance,p.coverage,p.shadowShapeOpacity].every(Number.isFinite)||p.coverage<0||p.coverage>1||p.shadowShapeOpacity<0||p.shadowShapeOpacity>1)throw RangeError("Invalid AIR point");
+    const off=i*92;packed.set(template,off);
+    packed.set(p.uv,off);packed.set(p.normal,off+2);
+    packed[off+4]=p.distance;packed[off+5]=p.shadowDistance;packed[off+6]=p.coverage;packed[off+7]=p.shadowShapeOpacity;
+    for(let j=0;j<8;j++)if(!Number.isFinite(packed[off+j]))throw RangeError("AIR f32 transport domain");
+   });
+   return dispatchPacked(packed,points.length,await executor("normalizedBackground"));
+  };
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");
+    if(reuse&&finiteBackground===null)return dispatchUniform(points,u,bleed);
     return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}if(finiteBackground!==null){validateFiniteBackground(p,u,bleed,finiteBackground);a[45]=finiteBackground.inverse[0];a[47]=finiteBackground.inverse[1];a[50]=finiteBackground.inverse[2];a[85]=finiteBackground.inverse[3];a[71]=finiteBackground.wide?6:5;}return a;},finiteBackground!==null?finiteEntry("normalizedFiniteBackground"):"normalizedBackground");
    },
    async evaluateBinding(points,bytes,route){
