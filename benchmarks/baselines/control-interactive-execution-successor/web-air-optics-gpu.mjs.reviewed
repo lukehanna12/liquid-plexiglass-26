@@ -35,7 +35,10 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
   try{new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();}catch(e){b.destroy();throw e;}if(track)owned.push(b);return b;
  }
  try{
-  const module=lease.module(await shaderSource());
+  const code=await shaderSource();
+  // Fail closed if the canonical normalized early-return algebra changes.
+  const shadowDiscardSource=code.includes("const EPS:f32=1678.0/16777216.0;")&&code.includes("let d=q.shape.x;let coverage=q.shape.z;")&&code.includes("let t=4.0*sat(.25*q.opacity.x*q.shape.y+.5)-2.0;let z=t*t;\n  let w=((((.0029544830322265625*z-.034454345703125)*z+.168212890625)*z-.560546875)*t+.5)*q.shape.w*q.opacity.w;\n  diag.w=w;\n  if(w<EPS&&coverage==0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(1.0,1.0,0.0,0.0));}");
+  const module=lease.module(code);
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
   const {texels,meta,words}=source[gpuTransport](),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
   async function executor(entryPoint){
@@ -99,12 +102,29 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
   async function evaluateControlRows(rows,u,bleed){
    check();if(!reuse||!(rows instanceof Float32Array)||!rows.length||rows.length%8||rows.length/8>65536||!rows.every(Number.isFinite))throw RangeError("Invalid packed AIR point rows");
    if(bleed!==null)validateAirBleed(bleed);
-   const count=rows.length/8,template=uniformTemplate(u,bleed),packed=new Float32Array(count*92);
+   const count=rows.length/8,template=uniformTemplate(u,bleed),indices=new Uint32Array(count);
+   // At saturated positive shadow distance, the original dyadic polynomial
+   // evaluates exactly to 1/4096 at t=2 (all intermediate values exact).
+   // If shadow opacity <= .4, its weight is strictly below AIR's EPS and
+   // the original normalized shader returns positive zero RGBA. A margin
+   // on the product guarantees saturation regardless of f32 contraction.
+   // This path consumes RGBA only; diagnostics and finite/native paths
+   // always execute their original shader. No nonzero sample is omitted.
+   const scale=template[52],opacity=template[55],canDiscard=shadowDiscardSource&&scale>=2**-124&&opacity>=0&&opacity<=.4;
+   let used=0;
    for(let i=0;i<count;i++){
     const off=i*8;if(rows[off+6]<0||rows[off+6]>1||rows[off+7]<0||rows[off+7]>1)throw RangeError("Invalid AIR point");
-    packed.set(template,i*92);packed.set(rows.subarray(off,off+8),i*92);
+    if(canDiscard&&rows[off+6]===0&&scale*rows[off+5]>=9)continue;
+    indices[used++]=i;
    }
-   return dispatchPacked(packed,count,await executor("normalizedBackground"),true);
+   if(!used)return new Float32Array(count*4);
+   const packed=new Float32Array(used*92);
+   for(let i=0;i<used;i++){const off=indices[i]*8;packed.set(template,i*92);packed.set(rows.subarray(off,off+8),i*92);}
+   const result=await dispatchPacked(packed,used,await executor("normalizedBackground"),true);
+   if(used===count)return result;
+   const out=new Float32Array(count*4);
+   for(let i=0;i<used;i++)out.set(result.subarray(i*4,i*4+4),indices[i]*4);
+   return out;
   }
   return Object.freeze({[controlAirRows]:evaluateControlRows,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){

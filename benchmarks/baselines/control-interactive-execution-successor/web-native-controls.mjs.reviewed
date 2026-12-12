@@ -1,5 +1,5 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
-import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar} from "./control-execution.mjs";
+import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows} from "./control-execution.mjs";
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
 import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
@@ -731,12 +731,20 @@ function lowerSampleBound(count,coordinate,edge){
  while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(coordinate(mid)<edge)lo=mid+1;else hi=mid;}
  return lo;
 }
-async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width){
+async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width,execution){
  const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],rows=[];
+ const packed=execution&&gpu&&typeof gpu[controlAirRows]==="function",batchSize=packed?16384:4096,rowLimit=packed?2048:512;
+ const geometry=(x,y)=>packed?controlOpticalField(surface,x,y,field):field(surface,x,y);
  let queries=[],tasks=[];
  const flush=async()=>{
   if(!queries.length)return;
-  const results=gpu?await gpu.evaluate(queries,b.uniforms,b.bleed):queries.map(p=>evaluateAirBackground(p,b.uniforms,(uv,lod)=>source.sample(uv,lod),b.bleed));
+  let results;
+  if(packed){
+   const input=new Float32Array(queries.length*8);
+   for(let i=0;i<queries.length;i++){const p=queries[i],j=i*8;input.set(p.uv,j);input.set(p.normal,j+2);input[j+4]=p.distance;input[j+5]=p.shadowDistance;input[j+6]=p.coverage;input[j+7]=p.shadowShapeOpacity;}
+   const rgba=await gpu[controlAirRows](input,b.uniforms,b.bleed);
+   results=Array.from({length:queries.length},(_,i)=>({rgba:rgba.subarray(i*4,i*4+4)}));
+  }else results=gpu?await gpu.evaluate(queries,b.uniforms,b.bleed):queries.map(p=>evaluateAirBackground(p,b.uniforms,(uv,lod)=>source.sample(uv,lod),b.bleed));
   for(let i=0;i<results.length;i++){
    const [row,weight]=tasks[i],p=queries[i],c=over(source.sample(p.uv,0),results[i].rgba);
    for(let k=0;k<3;k++)row.rgb[k]+=weight*clamp(c[3]>0?c[k]/c[3]:0);
@@ -753,12 +761,12 @@ async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,width)
   const [x,y]=point(i);if(!bounded&&clip&&(x<clip[0]||x>=clip[0]+clip[2]||y<clip[1]||y>=clip[1]+clip[3])||shellSolidSample(l,x,y)[3]===0)continue;
   const row={i,rgb:[0,0,0]};rows.push(row);
   for(let a=0;a<3;a++)for(let c=0;c<3;c++){
-   const px=x+rowNodes[a],py=y+rowNodes[c],g=field(surface,px,py),sd=field(surface,px+offset[0],py+offset[1]).distance;
+   const px=x+rowNodes[a],py=y+rowNodes[c],g=geometry(px,py),sd=geometry(px+offset[0],py+offset[1]).distance;
    queries.push({uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1});
-   tasks.push([row,rowWeights[a]*rowWeights[c]]);if(queries.length===4096)await flush();
+   tasks.push([row,rowWeights[a]*rowWeights[c]]);if(queries.length===batchSize)await flush();
   }
   // Bound temporary memory independently of output dimensions.
-  if(rows.length===512){await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);rows.length=0;}
+  if(rows.length===rowLimit){await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);rows.length=0;}
  }
  await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);
 }
@@ -964,7 +972,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     }
     if(optical.profile==="menu"&&above.length){
      if(f.backend==="gpu"&&!rowGpu)rowGpu=await airEvaluator();
-     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip,v.width);else await solids([l]);}
+     for(const l of above){if(l.id==="menu-highlight")await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu,menuClip,v.width,execution);else await solids([l]);}
     }else await solids(above);
     for(let i=0;i<n;i++)overPlaneAt(trigger,i*4,plane,i*4,optical.opacity);
     plane=trigger;

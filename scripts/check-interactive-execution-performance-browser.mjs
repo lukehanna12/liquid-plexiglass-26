@@ -10,7 +10,7 @@ try{
  browser=await chromium.launch({channel:"chromium",headless:false});
  const page=await browser.newPage({viewport:{width:800,height:600}});
  await page.goto("http://127.0.0.1:"+server.address().port);
- const result=await page.evaluate(async({sourceSize,iterations,largeSourceOnly,shared})=>{
+ const result=await page.evaluate(async({sourceSize,iterations,largeSourceOnly,shared,allControls,density})=>{
  const m=await import("/web/index.mjs"),{controlExecution,createControlExecution,createControlSourcePool}=await import("/web/control-execution.mjs"),{createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
  const e=await createControlSolidEvaluator(),adapter=e.adapter;e.dispose();if(adapter.vendor!=="apple"||adapter.isFallbackAdapter)throw Error("not physical Apple GPU");
  const [w,h]=sourceSize;
@@ -59,6 +59,38 @@ try{
  }
  const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)];
  const results=[];
+ if(allControls){
+  const {controlSolidBounds}=await import("/web/control-gpu.mjs");
+  const cases=[["button",90,24,"pressed"],["slider",240,16,"rest"],["slider",240,16,"pressed"],["segmented",120,24,"pressed"],["glass-segmented",120,24,"pressed"],["toolbar-segmented",120,36,"pressed"],["toggle",54,24,"pressed"],["glass-toggle",54,24,"pressed"],["dropdown",90,24,"rest"],["dropdown",90,24,"open"],["command-menu",90,24,"rest"],["command-menu",90,24,"open"]];
+  for(const [kind,w,h,phase] of cases){
+   const rect=[0,0,w,h],command=kind==="command-menu";
+   let state=command?m.nativeCommandMenuState({scheme:"dark",count:3}):m.nativeControlState(kind,{scheme:"dark",count:3,selected:1,value:.5});
+   if(phase==="pressed")state=m.advanceNativeControl(state,"down",0,kind==="slider"?{position:.5,thumb:true}:kind.includes("segmented")?{index:1}:{inside:true});
+   if(phase==="open")state=command?m.advanceNativeCommandMenu(m.advanceNativeCommandMenu(state,"open",0),"move",0,{index:1}):m.advanceNativeControl(m.advanceNativeControl(state,"open",0),"move",0,{index:1});
+   const session=createControlExecution(),timings=[];let words=0;
+   const frame=async(time,session)=>{
+    const l=command?m.nativeCommandMenuLayout(state,{rect,menuWidth:90,time}):m.nativeControlLayout(state,{rect,menuWidth:90,time,windowActive:true});
+    const bounds=[rect,l.regions.popup,l.regions.thumb,...l.solid.map(x=>x.id==="menu-highlight"&&l.regions.menuClip?l.regions.menuClip:controlSolidBounds(x)),...l.glass.map(x=>x.rect),l.backdrop?.rect].filter(Boolean);
+    const left=Math.floor(Math.min(...bounds.map(x=>x[0]))*density)/density,top=Math.floor(Math.min(...bounds.map(x=>x[1]))*density)/density;
+    const right=Math.ceil(Math.max(...bounds.map(x=>x[0]+x[2]))*density)/density,bottom=Math.ceil(Math.max(...bounds.map(x=>x[1]+x[3]))*density)/density;
+    const viewport={width:Math.round((right-left)*density),height:Math.round((bottom-top)*density),origin:[left,top],density,samples:2};
+    const f=()=>m.renderNativeControlFrame(l,scene,viewport,{backend:"gpu",...(session?{[controlExecution]:session}:{})});
+    const t=performance.now(),rgba=await(session?session.frame(f):f());
+    return {ms:performance.now()-t,words:new Uint32Array(rgba.buffer),viewport};
+   };
+   try{
+    await frame(.1,session);
+    for(let i=0;i<iterations;i++){
+     const t=.05+i*.025;const a=await frame(t,null),b=await frame(t,session);
+     if(a.words.length!==b.words.length||a.words.some((v,j)=>v!==b.words[j]))throw Error("All-control mismatch "+kind+" "+phase+" "+t);
+     timings.push(b.ms);words+=a.words.length;
+    }
+    const sorted=[...timings].sort((a,b)=>a-b);
+    results.push({kind,phase,density,frames:iterations,words,medianMS:median(timings),maxMS:sorted.at(-1),p95MS:sorted[Math.ceil(sorted.length*.95)-1],allUnder20:timings.every(t=>t<20),timings});
+   }finally{session.dispose();}
+  }
+  return {adapter,sourceSize,results};
+ }
  for(const [kind,rect,samples] of [["button",[0,0,90,24],2],["slider",[0,0,90,16],2],["glass-toggle",[0,0,54,24],2],["glass-segmented",[0,0,90,24],2]]){
  const s=m.nativeControlState(kind,{scheme:"dark",count:3,selected:1,value:kind.includes("toggle")?1:.5});
  const pressed=m.advanceNativeControl(s,"down",0,kind==="slider"?{position:.5,thumb:true}:kind==="glass-segmented"?{index:1}:{inside:true});
@@ -71,6 +103,6 @@ try{
  }finally{exec.dispose();}
  }
  return {adapter,sourceSize,results};
- },{sourceSize:[Number(process.env.LP_BENCH_WIDTH??2),Number(process.env.LP_BENCH_HEIGHT??2)],iterations:Number(process.env.LP_BENCH_ITERATIONS??7),largeSourceOnly:process.env.LP_BENCH_SOURCE_ONLY??false,shared:process.env.LP_BENCH_SHARED==="1"});
+ },{sourceSize:[Number(process.env.LP_BENCH_WIDTH??2),Number(process.env.LP_BENCH_HEIGHT??2)],iterations:Number(process.env.LP_BENCH_ITERATIONS??7),largeSourceOnly:process.env.LP_BENCH_SOURCE_ONLY??false,shared:process.env.LP_BENCH_SHARED==="1",allControls:process.env.LP_BENCH_ALL==="1",density:Number(process.env.LP_BENCH_DENSITY??1)});
  console.log(JSON.stringify(result));
 }finally{await browser?.close();server.close();}

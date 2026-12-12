@@ -1269,8 +1269,8 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
   // coordinates and binary64 field are unchanged; pack point lanes directly.
   if(execution&&gpu&&typeof gpu[controlAirRows]==="function"&&group.length===1&&!group[0].path&&!mapping&&!tintLayers.length&&rawBinding===null&&samples===1){
    const size=width*height;
-   for(let start=0;start<size;start+=4096){
-    const n=Math.min(4096,size-start),rows=new Float32Array(n*8);
+   for(let start=0;start<size;start+=16384){
+    const n=Math.min(16384,size-start),rows=new Float32Array(n*8);
     for(let j=0;j<n;j++){
      const i=start+j,x=i%width,y=Math.floor(i/width),px=origin[0]+(x+.5)/rate,py=origin[1]+(y+.5)/rate;
      const g=geometry(px,py),sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance,normal=g.opticalNormal??g.gradient??[0,0];

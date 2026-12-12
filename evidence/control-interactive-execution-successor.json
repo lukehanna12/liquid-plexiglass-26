@@ -4,12 +4,12 @@
   "changes": [
     {
       "path": "web/native-controls.mjs",
-      "gitBlob": "589e8de6358b245729eaa55dbdbf1bc8ab310b2b",
+      "gitBlob": "d75c9db2ff4816c70f2f0b4b1fb2f546a12de62e",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-controls.mjs.reviewed",
-      "line": 767,
+      "line": 775,
       "anchor": "export async function renderNativeControlFrame",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Exact saturated-shadow early-return elision with source guard and larger bounded typed batches including menu quadrature.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
       "baselineSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed"
@@ -52,24 +52,24 @@
     },
     {
       "path": "web/api-core.mjs",
-      "gitBlob": "44d4607cee5393c3b3d9906a3f8bef31e8983448",
+      "gitBlob": "065554e68eefae9f01822943c65e2ab683dc511a",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.reviewed",
       "line": 1226,
       "anchor": "export async function renderAirUnionFrame",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Exact saturated-shadow early-return elision with source guard and larger bounded typed batches including menu quadrature.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "51dacef27eb858dd502eac56e6fc524667f52025",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.prior"
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "475adc4fa4ebfd365ce594611489df03a8eb504e",
+      "gitBlob": "36ecca87981ac56592739daaba913615bc423373",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.reviewed",
       "line": 22,
       "anchor": "export async function createAirOpticsEvaluator",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Exact scalar optical field projection, packed typed AIR and appearance transport, independent optical sidecar scheduling, GPU-resident ordered wrapper-layer stages with canonical fallback on ambiguity. Exact saturated-shadow early-return elision with source guard and larger bounded typed batches including menu quadrature.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.prior"
