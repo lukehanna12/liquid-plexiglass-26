@@ -15,8 +15,8 @@ import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
 const interactiveRead=p=>readFile(new URL(p,root));
-const interactive=JSON.parse(await interactiveRead("evidence/control-interactive-execution-successor.json"));
-const interactiveChanges=new Map(interactive.changes.map(r=>[r.path,r]));
+const interactiveExecutionReview=JSON.parse(await interactiveRead("evidence/control-interactive-execution-successor.json"));
+const interactiveChanges=new Map(interactiveExecutionReview.changes.map(r=>[r.path,r]));
 const renderRead=p=>interactiveRead(interactiveChanges.get(p)?.baselineSource??p);
 const renderReview=JSON.parse(await renderRead("evidence/control-render-performance-v6-successor.json"));
 const renderChanges=new Map(renderReview.changes.map(r=>[r.path,r]));
@@ -68,12 +68,12 @@ const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
 const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
 test("mounted execution successor preserves and binds exact predecessor and candidate bytes",async()=>{
- assert.equal(interactive.parent,"9d4366469ec102db266171737b1bddc95d0b2ade");
- assert.equal(interactive.previousReview,"evidence/control-render-performance-v6-successor.json");
+ assert.equal(interactiveExecutionReview.parent,"9d4366469ec102db266171737b1bddc95d0b2ade");
+ assert.equal(interactiveExecutionReview.previousReview,"evidence/control-render-performance-v6-successor.json");
  assert.deepEqual([...interactiveChanges.keys()].sort(),["web/air-optics-gpu.mjs","web/api-core.mjs","web/control-gpu.mjs","web/gpu-batch.mjs","web/native-appearance-gpu.mjs","web/native-controls.mjs","web/presentation.mjs","web/ui.mjs"]);
- assert.deepEqual(interactive.additions.map(r=>r.path),["web/control-execution.mjs"]);
- assert.equal(interactive.changes.length,interactiveChanges.size);
- for(const r of [...interactive.changes,...interactive.additions]){
+ assert.deepEqual(interactiveExecutionReview.additions.map(r=>r.path),["web/control-execution.mjs"]);
+ assert.equal(interactiveExecutionReview.changes.length,interactiveChanges.size);
+ for(const r of [...interactiveExecutionReview.changes,...interactiveExecutionReview.additions]){
   const bytes=await interactiveRead(r.path);
   assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await interactiveRead(r.reviewedSource),r.path);
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
@@ -318,7 +318,7 @@ test("constituent successor extends rather than replaces historical source bindi
 });
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
- assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions,...turnkey.additions.filter(r=>r.path.startsWith("web/")),...interactive.additions].map(r=>r.path).sort());
+ assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions,...turnkey.additions.filter(r=>r.path.startsWith("web/")),...interactiveExecutionReview.additions].map(r=>r.path).sort());
  assert.equal(successorChanges.size,successor.changes.length);
  for(const r of [...successor.changes,...successor.additions]){
   const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob,r.path);assert.deepEqual(raw,await read(r.reviewedSource),r.path);
