@@ -1,0 +1,114 @@
+{
+  "parent": "9d4366469ec102db266171737b1bddc95d0b2ade",
+  "previousReview": "evidence/control-render-performance-v6-successor.json",
+  "changes": [
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "db31986771e8b8aa76f7b4d0784ca8404072cb39",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-controls.mjs.reviewed",
+      "line": 767,
+      "anchor": "export async function renderNativeControlFrame",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "078bdbf67d2f025d2126968a08aff5b73006933f",
+      "baselineSource": "benchmarks/baselines/control-render-performance-v6-successor/web-native-controls.mjs.reviewed"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "1307140ac63f709e6a45f43e1ee2c3bf00bbc5c8",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-ui.mjs.reviewed",
+      "line": 188,
+      "anchor": "function mountControl",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "e2eec0b4681e3774fdb1345a51fdcdc7e778d5de",
+      "baselineSource": "benchmarks/baselines/control-solid-menu-successor/web-ui.mjs.reviewed"
+    },
+    {
+      "path": "web/control-gpu.mjs",
+      "gitBlob": "c95a3730b0b32f7f2379f4b35979ef9c8f63629c",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-gpu.mjs.reviewed",
+      "line": 31,
+      "anchor": "export async function createControlSolidEvaluator",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "ede15bc5e00eb2f5315b36c63a256b73832a7d1b",
+      "baselineSource": "benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.reviewed"
+    },
+    {
+      "path": "web/presentation.mjs",
+      "gitBlob": "c1068e2f8976ba1544998007f34fe50acc0bff2e",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-presentation.mjs.reviewed",
+      "line": 51,
+      "anchor": "export function createFramePresenter",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "e0c15308e1f69b8d9097d167595288b6342063ad",
+      "baselineSource": "benchmarks/baselines/turnkey-zoom-successor/web-presentation.mjs.reviewed"
+    },
+    {
+      "path": "web/api-core.mjs",
+      "gitBlob": "f51b078119c8788f1d02a886d22741382bae8869",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.reviewed",
+      "line": 1226,
+      "anchor": "export async function renderAirUnionFrame",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "51dacef27eb858dd502eac56e6fc524667f52025",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-api-core.mjs.prior"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "gitBlob": "694103273ef57d61877e62db829626c48548af51",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.reviewed",
+      "line": 21,
+      "anchor": "export async function createAirOpticsEvaluator",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-air-optics-gpu.mjs.prior"
+    },
+    {
+      "path": "web/gpu-batch.mjs",
+      "gitBlob": "c076cd77e6c0bfafabdf0dec0bcfa4b1a69177a5",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-gpu-batch.mjs.reviewed",
+      "line": 5,
+      "anchor": "export function createBatchExecutor",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-gpu-batch.mjs.prior"
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "gitBlob": "7a0f6599fd2e97b341d64862c9ba380b8cd8577b",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.reviewed",
+      "line": 5,
+      "anchor": "export async function createNativeAppearanceEvaluator",
+      "classification": "lossless-optimization",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
+      "priorGitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
+      "baselineSource": "benchmarks/baselines/control-interactive-execution-successor/web-native-appearance-gpu.mjs.prior"
+    }
+  ],
+  "additions": [
+    {
+      "path": "web/control-execution.mjs",
+      "gitBlob": "56b7b28abd585584709daebdab0e125fb3c9b1ef",
+      "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-execution.mjs.reviewed",
+      "line": 3,
+      "anchor": "export function createControlExecution",
+      "classification": "portable",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission.",
+      "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md"
+    }
+  ]
+}

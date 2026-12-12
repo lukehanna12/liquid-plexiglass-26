@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const renderRead=p=>readFile(new URL(p,root));
+const interactiveRead=p=>readFile(new URL(p,root));
+const interactive=JSON.parse(await interactiveRead("evidence/control-interactive-execution-successor.json"));
+const interactiveChanges=new Map(interactive.changes.map(r=>[r.path,r]));
+const renderRead=p=>interactiveRead(interactiveChanges.get(p)?.baselineSource??p);
 const renderReview=JSON.parse(await renderRead("evidence/control-render-performance-v6-successor.json"));
 const renderChanges=new Map(renderReview.changes.map(r=>[r.path,r]));
 const v6Read=p=>renderRead(renderChanges.get(p)?.baselineSource??p);
@@ -53,6 +56,21 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("mounted execution successor preserves and binds exact predecessor and candidate bytes",async()=>{
+ assert.equal(interactive.parent,"9d4366469ec102db266171737b1bddc95d0b2ade");
+ assert.equal(interactive.previousReview,"evidence/control-render-performance-v6-successor.json");
+ assert.deepEqual([...interactiveChanges.keys()].sort(),["web/air-optics-gpu.mjs","web/api-core.mjs","web/control-gpu.mjs","web/gpu-batch.mjs","web/native-appearance-gpu.mjs","web/native-controls.mjs","web/presentation.mjs","web/ui.mjs"]);
+ assert.deepEqual(interactive.additions.map(r=>r.path),["web/control-execution.mjs"]);
+ assert.equal(interactive.changes.length,interactiveChanges.size);
+ for(const r of [...interactive.changes,...interactive.additions]){
+  const bytes=await interactiveRead(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await interactiveRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.ok(r.scope.length>40);assert.ok((await interactiveRead(r.evidence)).length>0);
+  if(r.baselineSource){assert.equal(blob(await renderRead(r.path)),r.priorGitBlob,r.path);assert.equal(r.classification,"lossless-optimization");}
+  else assert.equal(r.classification,"portable");
+ }
+});
 test("frame-local control optimization retains the v6 native-fidelity source and exact predecessor oracle",async()=>{
  assert.equal(renderReview.parent,"2fdec7ced06483a8034c03a16707bd2e557527de");
  assert.equal(renderReview.previousReview,"evidence/control-solid-menu-successor.json");
@@ -297,7 +315,7 @@ test("all runtime modules and typed entrypoints have exact source-bound assumpti
  for(const r of changes.values())assert.ok(p.modules.some(m=>m.path===r.path),r.path);
  for(const r of added.values())assert.ok(!p.modules.some(m=>m.path===r.path),r.path);
  const expected=["Cargo.toml","Cargo.lock","package.json","extensions.json",...await runtimeFiles(fileURLToPath(root),["web","rust","demo","types"])];
- assert.deepEqual([...p.modules,...successor.additions,...portableHost.additions,...turnkey.additions].map(x=>x.path).sort(),expected.sort());
+ assert.deepEqual([...p.modules,...successor.additions,...portableHost.additions,...turnkey.additions,...interactive.additions].map(x=>x.path).sort(),expected.sort());
  for(const m of p.modules){
   const bytes=await read(changes.get(m.path)?.baselineSource??m.path),lines=bytes.toString("utf8").split("\n");
   assert.equal(blob(bytes),m.gitBlob,m.path);

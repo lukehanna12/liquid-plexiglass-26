@@ -1,0 +1,7 @@
+# Mounted interactive execution successor
+
+The candidate retains a serial, view-owned solid, AIR and appearance evaluator; the AIR source is identified by immutable source identity. All native numeric operands, final sample density, precision checks and f64 ambiguous-edge corrections remain unchanged. The ordinary one-shot API retains its original cold execution path. Two exact-sized batch slots and two shader entry executors bound retained working storage. Solid scratch is bounded to 16 MiB. Detached presentation scratch is bounded to 64 canvases and 4,194,304 pixels.
+
+Mounted control presentation separates desired extent measurement from the committed display host. A complete frame remains at its original destination lattice while the next frame is rendered, never stretched or moved; external movement or pixel-ratio change hides stale pixels. The newly committed host must match the planned geometry exactly. The redundant second animation-frame wait is removed for mounted controls.
+
+Qualification: existing independent cold/predecessor Float32 comparisons, added warm/cold word equality including lifted slider states, lifecycle tests and stalled-extent continuity tests. These changes are candidates until CI and physical hardware qualification finish. Historical native evidence remains tied to exact archived predecessor sources; no new native evidence or speed measurements are claimed.
