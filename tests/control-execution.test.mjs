@@ -38,3 +38,21 @@ test("shared batch failures reject all callers and release the evaluator",async(
  }),/batch fault/);
  assert.equal(disposed,1);
 });
+test("mounted views share one immutable AIR source, then retire it only after the final lease",async()=>{
+ const {createControlSourcePool}=await import("../web/control-execution.mjs");
+ const pool=createControlSourcePool(),a=createControlExecution(pool),b=createControlExecution(pool),key={};let made=0,disposed=0;
+ const make=async()=>{made++;return {dispose(){disposed++;}};};
+ const [x,y]=await Promise.all([a.frame(()=>a.get("air",key,make)),b.frame(()=>b.get("air",key,make))]);
+ assert.equal(x,y);assert.equal(made,1);a.dispose();await Promise.resolve();assert.equal(disposed,0);
+ b.dispose();await Promise.resolve();assert.equal(disposed,1);
+});
+test("failed shared source is retired without destroying another mounted view's lease",async()=>{
+ const {createControlSourcePool}=await import("../web/control-execution.mjs");
+ const pool=createControlSourcePool(),a=createControlExecution(pool),b=createControlExecution(pool),key={};let made=0,disposed=0;
+ const make=async()=>{made++;return {dispose(){disposed++;}};};
+ const old=await b.frame(()=>b.get("air",key,make));
+ await assert.rejects(a.frame(async()=>{assert.equal(await a.get("air",key,make),old);throw Error("fault");}),/fault/);
+ assert.equal(disposed,0);
+ const next=await b.frame(()=>b.get("air",key,make));assert.notEqual(next,old);assert.equal(made,2);
+ await Promise.resolve();assert.equal(disposed,1);a.dispose();b.dispose();await Promise.resolve();assert.equal(disposed,2);
+});

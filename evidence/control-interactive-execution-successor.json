@@ -16,12 +16,12 @@
     },
     {
       "path": "web/ui.mjs",
-      "gitBlob": "42bb2831ce19b6e6c6da8cfed757de573d4b4847",
+      "gitBlob": "3c3be7abf3c69e66e77339d67bc924325d94e098",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-ui.mjs.reviewed",
       "line": 188,
       "anchor": "function mountControl",
       "classification": "lossless-optimization",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Share immutable AIR source GPU allocation within a UI context; reference-counted retirement and failure isolation.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md",
       "priorGitBlob": "e2eec0b4681e3774fdb1345a51fdcdc7e778d5de",
       "baselineSource": "benchmarks/baselines/control-solid-menu-successor/web-ui.mjs.reviewed"
@@ -102,12 +102,12 @@
   "additions": [
     {
       "path": "web/control-execution.mjs",
-      "gitBlob": "c532d7ab1c8139c4217e175a3510eea7e1becd96",
+      "gitBlob": "1573889431a5aaab2409d62bcaa5fd046f41b1c1",
       "reviewedSource": "benchmarks/baselines/control-interactive-execution-successor/web-control-execution.mjs.reviewed",
-      "line": 41,
+      "line": 65,
       "anchor": "export function createControlExecution",
       "classification": "portable",
-      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits.",
+      "scope": "Mounted control execution lifetime, immutable source transport and exact destination lattice reuse; no changes to the optical equations, sample arithmetic, native timing, or precision admission. Bounded parallel independent subsamples, compatible query coalescing and invariant Float32 lane packing preserve ordered accumulation. Independent solid and optical branches, bounded concurrent scratch reuse, packed color/flag readback, trusted glyph coverage concurrency, and exact adapter-admitted source binding limits. Share immutable AIR source GPU allocation within a UI context; reference-counted retirement and failure isolation.",
       "evidence": "docs/CONTROL_INTERACTIVE_EXECUTION.md"
     }
   ]

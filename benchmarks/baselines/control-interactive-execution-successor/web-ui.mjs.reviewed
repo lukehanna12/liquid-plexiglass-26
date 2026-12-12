@@ -6,7 +6,7 @@ import {contourField} from "./vector-field.mjs";
 import {controlSolidBounds} from "./control-gpu.mjs";
 import {validateViewport} from "./precision.mjs";
 import {createFramePresenter} from "./presentation.mjs";
-import {controlExecution,createControlExecution,markControlCoverage} from "./control-execution.mjs";
+import {controlExecution,createControlExecution,createControlSourcePool,markControlCoverage} from "./control-execution.mjs";
 import {nativeControlState,nativeControlPose,nativeButtonRadius,advanceNativeControl,advanceNativeFocusedControlKey,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,nativeAppKitMenuPlacement,renderNativeControlFrame} from "./native-controls.mjs";
 import {SHELL_EVIDENCE,desktopWidget,nativeSquareWidgetHost,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,nativeNotificationIntrinsic} from "./shell-notifications.mjs";
@@ -295,7 +295,7 @@ function mountControl(host,context,initial){
    while((i+=dir)>=0&&i<state.count)if(!state.disabledItems.includes(i)){dispatch("move",{index:i});break;}
   }
  }
- const execution=createControlExecution();
+ const execution=createControlExecution(context.controlSources);
  const mounted=mountView(host,context,config,{
   immediateDraw:true,atomicPresentation:true,
   dispose(){execution.dispose();},
@@ -790,7 +790,7 @@ function mountDock(host,context,initial={}){
 // is the real source scene; all mounting and interaction machinery is owned
 // here. Existing lower-level APIs remain unchanged and usable alongside it.
 export function createLP26UI(options){
- const context={scene:snapshotScene(options?.scene),coordinateRoot:options.coordinateRoot??null,scheme:options.scheme??"dark",backend:options.backend??"auto",samples:options.samples??2,presentation:options.presentation??{},views:new Set()};
+ const context={scene:snapshotScene(options?.scene),coordinateRoot:options.coordinateRoot??null,scheme:options.scheme??"dark",backend:options.backend??"auto",samples:options.samples??2,presentation:options.presentation??{},views:new Set(),controlSources:createControlSourcePool()};
  if(!["light","dark"].includes(context.scheme)||!["auto","cpu","gpu"].includes(context.backend))throw RangeError("Invalid LP26 host settings");
  let disposed=false;
  const call=(f,...args)=>{if(disposed)throw Error("LP26 UI disposed");return f(...args);};

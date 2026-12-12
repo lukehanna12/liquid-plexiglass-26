@@ -10,8 +10,8 @@ try{
  browser=await chromium.launch({channel:"chromium",headless:false});
  const page=await browser.newPage({viewport:{width:800,height:600}});
  await page.goto("http://127.0.0.1:"+server.address().port);
- const result=await page.evaluate(async({sourceSize,iterations,largeSourceOnly})=>{
- const m=await import("/web/index.mjs"),{controlExecution,createControlExecution}=await import("/web/control-execution.mjs"),{createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
+ const result=await page.evaluate(async({sourceSize,iterations,largeSourceOnly,shared})=>{
+ const m=await import("/web/index.mjs"),{controlExecution,createControlExecution,createControlSourcePool}=await import("/web/control-execution.mjs"),{createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
  const e=await createControlSolidEvaluator(),adapter=e.adapter;e.dispose();if(adapter.vendor!=="apple"||adapter.isFallbackAdapter)throw Error("not physical Apple GPU");
  const [w,h]=sourceSize;
  const values=new Float64Array(w*h*4);
@@ -43,6 +43,20 @@ try{
   }finally{large.dispose();}
  }
  const scene=w===2&&h===2?new m.ContinuousScene(2,2,[.1,.2,.3,1,.4,.2,.8,.75,.3,.7,.1,1,.8,.5,.1,.5],{origin:[-50,-20],step:[100,100]}):new m.ContinuousScene(w,h,values,{origin:[-50,-20],step:[200/w,200/h]});
+ if(shared){
+  const pool=createControlSourcePool(),sessions=[createControlExecution(pool),createControlExecution(pool)];
+  const layouts=["button","slider"].map(kind=>m.nativeControlLayout(m.advanceNativeControl(m.nativeControlState(kind,{scheme:"dark",value:.5}),"down",0,kind==="slider"?{position:.5,thumb:true}:{inside:true}),{rect:[0,0,90,kind==="slider"?16:24],time:.1}));
+  const view={width:98,height:40,origin:[-4,-8],samples:2};
+  const frame=(l,session)=>m.renderNativeControlFrame(l,scene,view,{backend:"gpu",...(session?{[controlExecution]:session}:{})});
+  const cold=await Promise.all(layouts.map(l=>frame(l,null)));
+  const t=performance.now(),warm=await Promise.all(layouts.map((l,i)=>sessions[i].frame(()=>frame(l,sessions[i]))));
+  const sharedMS=performance.now()-t;
+  for(let i=0;i<cold.length;i++){const a=new Uint32Array(cold[i].buffer),b=new Uint32Array(warm[i].buffer);if(a.some((v,j)=>v!==b[j]))throw Error("Shared source parity");}
+  sessions[0].dispose();
+  const later=await sessions[1].frame(()=>frame(layouts[1],sessions[1]));
+  if(new Uint32Array(later.buffer).some((v,j)=>v!==new Uint32Array(cold[1].buffer)[j]))throw Error("Shared source disposal parity");
+  sessions[1].dispose();return {adapter,sourceSize,sharedMS,frames:3,words:3*view.width*view.height*4,repeatExact:true};
+ }
  const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)];
  const results=[];
  for(const [kind,rect,samples] of [["button",[0,0,90,24],2],["slider",[0,0,90,16],2],["glass-toggle",[0,0,54,24],2],["glass-segmented",[0,0,90,24],2]]){
@@ -57,6 +71,6 @@ try{
  }finally{exec.dispose();}
  }
  return {adapter,sourceSize,results};
- },{sourceSize:[Number(process.env.LP_BENCH_WIDTH??2),Number(process.env.LP_BENCH_HEIGHT??2)],iterations:Number(process.env.LP_BENCH_ITERATIONS??7),largeSourceOnly:process.env.LP_BENCH_SOURCE_ONLY??false});
+ },{sourceSize:[Number(process.env.LP_BENCH_WIDTH??2),Number(process.env.LP_BENCH_HEIGHT??2)],iterations:Number(process.env.LP_BENCH_ITERATIONS??7),largeSourceOnly:process.env.LP_BENCH_SOURCE_ONLY??false,shared:process.env.LP_BENCH_SHARED==="1"});
  console.log(JSON.stringify(result));
 }finally{await browser?.close();server.close();}
