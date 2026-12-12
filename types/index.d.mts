@@ -814,3 +814,6 @@ export function explicitHalfStorageTruncationV1(word:number):number;
 export function tryConstantHalfStorageBlockV1(words:Uint16Array):Uint16Array|null;
 
 export * from "./ui.mjs";
+/** UIKit free-sliding model geometry, qualified at 48pt control height; not C2 presentation. */
+export function segmentLensTargetV1(input:{centers:readonly number[];widths:readonly number[];initial:number;target:number;offset:number;lifted:boolean}):Readonly<{center:Vec2;size:Vec2;radius:number}>;
+export const segmentLensV1Parameters:Readonly<{edgeLimit:12;edgeCoefficient:0.55;restInset:4;liftX:12;liftY:8;controlHeight:48;trackingResponse:0.2;settlingResponse:0.4;selectionDampingRatio:0.85;liftResponse:0.25;liftDampingRatio:1;hangTime:0.22;backdropDisplacement:9;contentDisplacement:-17.5}>;

@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const liftOptRead=p=>readFile(new URL(p,root));
+const lensRead=p=>readFile(new URL(p,root));
+const lensReview=JSON.parse(await lensRead("evidence/control-segment-lens-v1-successor.json"));
+const lensChanges=new Map(lensReview.changes.map(r=>[r.path,r]));
+const liftOptRead=p=>lensRead(lensChanges.get(p)?.baselineSource??p);
 const liftOptReview=JSON.parse(await liftOptRead("evidence/control-lift-portal-optimization.json"));
 const liftOptChanges=new Map(liftOptReview.changes.map(r=>[r.path,r]));
 const liftV3Read=p=>liftOptRead(liftOptChanges.get(p)?.baselineSource??p);
@@ -330,7 +333,7 @@ test("constituent successor extends rather than replaces historical source bindi
 });
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
- assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions,...turnkey.additions.filter(r=>r.path.startsWith("web/")),...interactiveExecutionReview.additions].map(r=>r.path).sort());
+ assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/")),...portableHost.additions,...turnkey.additions.filter(r=>r.path.startsWith("web/")),...interactiveExecutionReview.additions,...lensReview.additions].map(r=>r.path).sort());
  assert.equal(successorChanges.size,successor.changes.length);
  for(const r of [...successor.changes,...successor.additions]){
   const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob,r.path);assert.deepEqual(raw,await read(r.reviewedSource),r.path);
@@ -1086,5 +1089,19 @@ test("LiftPortal optimization retains exact predecessor and reviewed sources",as
   assert.equal(blob(old),r.priorGitBlob,r.path);assert.equal(blob(candidate),r.gitBlob,r.path);
   assert.deepEqual(candidate,await liftOptRead(r.reviewedSource),r.path);
   assert.ok(candidate.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.equal(r.classification,"lossless-optimization");
+ }
+});
+
+test("UIKit lens V1 binds exact predecessors and bounded native additions",async()=>{
+ assert.equal(lensReview.parent,"1575bc06567b8d65d734b4ca05eacf75b714875a");
+ assert.equal(lensReview.previousReview,"evidence/control-lift-portal-optimization.json");
+ assert.deepEqual([...lensChanges.keys()].sort(),["rust/lib.rs","types/api-components-controls.d.mts","types/index.d.mts","web/api-components-controls.mjs","web/index.mjs"]);
+ assert.deepEqual(lensReview.additions.map(r=>r.path).sort(),["rust/segment_lens_v1.rs","web/segment-lens-v1.mjs"]);
+ for(const r of [...lensReview.changes,...lensReview.additions]){
+  const bytes=await lensRead(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await lensRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  if(r.baselineSource)assert.equal(blob(await liftOptRead(r.path)),r.priorGitBlob,r.path);
+  assert.equal(r.classification,"bounded-native");assert.ok((await lensRead(r.evidence)).length>0);
  }
 });

@@ -1,0 +1,88 @@
+{
+  "parent": "1575bc06567b8d65d734b4ca05eacf75b714875a",
+  "previousReview": "evidence/control-lift-portal-optimization.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "37aa28473627d57e8cb671e24541d52281e715ee",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/rust-lib.rs.reviewed",
+      "line": 1655,
+      "anchor": "pub mod segment_lens_v1;",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md",
+      "priorGitBlob": "68676f65c30bf56019bd324435a54e22bc95c1c5",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v1/rust-lib.rs.prior"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "c70d6134beb78f1d46229cda01f80e851a4abb48",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/types-api-components-controls.d.mts.reviewed",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md",
+      "priorGitBlob": "f35e3e052ce633015936eedfb16429e3c0e5cbbd",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v1/types-api-components-controls.d.mts.prior"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "208d521feb69a62b88b5f95d9f7c8017d03f230b",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/types-index.d.mts.reviewed",
+      "line": 818,
+      "anchor": "export function segmentLensTargetV1(input:{centers:readonly number[];widths:readonly number[];initial:number;target:number;offset:number;lifted:boolean}):Readonly<{center:Vec2;size:Vec2;radius:number}>;",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md",
+      "priorGitBlob": "c53ba99ac3f341cf045a914b8d24335704a02fae",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v1/types-index.d.mts.prior"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "a2c395652ed203d91bccbe3f7ace16d0a4515278",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/web-api-components-controls.mjs.reviewed",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md",
+      "priorGitBlob": "b204c39730fa65a83cd30d3cc670f55d981e8112",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v1/web-api-components-controls.mjs.prior"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "bedcd3c27292e512d42cd788f3d358e7682822b2",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/web-index.mjs.reviewed",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md",
+      "priorGitBlob": "99e4c242e30c853c186253eefd9adfecfab609d9",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v1/web-index.mjs.prior"
+    }
+  ],
+  "additions": [
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "063172693d9558583c805c53bf72124619461d25",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/rust-segment_lens_v1.rs.reviewed",
+      "line": 5,
+      "anchor": "pub struct SegmentLensTargetV1 {",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "a8eecc85dd3e38c97435c7c8c8db99267b47d330",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v1/web-segment-lens-v1.mjs.reviewed",
+      "line": 10,
+      "anchor": "export function segmentLensTargetV1({centers,widths,initial,target,offset,lifted}){",
+      "classification": "bounded-native",
+      "scope": "Additive evidence-bounded UIKit lens target geometry; existing macOS picker behavior and optical evaluator unchanged.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V1.md"
+    }
+  ]
+}

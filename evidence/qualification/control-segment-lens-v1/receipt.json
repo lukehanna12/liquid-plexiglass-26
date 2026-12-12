@@ -1,0 +1,2365 @@
+{
+  "scope": "macOS 26.5 Apple M2, active owned Catalyst native UIKit glass control, explicit force-glass and single native provider-method substitution; not an unmodified iOS device or complete portable optics",
+  "source": {
+    "lens-machine.jsonl": "0b0e0766e39e7d48c967d0367f74a54b8a5000fbab25f3f49b3f39e930b4ba3a",
+    "lens-unequal.jsonl": "2a9882a4358c16aad7a2ac227c4cd192ff9c362234c98a9dc07abfdfbe30c51d",
+    "lens-rtl.jsonl": "1f8241005d51b69e27f77bd6ccdd827c78d5f2540f7d94c6a3c13798847d59f1",
+    "lens-disabled.jsonl": "f2c39451602116678fb75dceda9c56469919f62b99cf286b064924b5217b9c9f",
+    "lens-free.jsonl": "1d1dc7db0e88141b96e9ec068774ea1a4256b3d701b61a1b53cd335fff6d3a60",
+    "lens-force-glass.jsonl": "a56521cb753c993fdeaefc3e653e2b2cd2f1571bd89b5d41f17c216ca658a7e3",
+    "lens-glass-host.jsonl": "1eec205ce4bef6a4424e71910284e1a5184306a611c0479b33d8e5359d4601a0",
+    "launch.jsonl": "7a65ed7d460b37060aa590cf04ad1ef4cc5a4dc038b5aae51208f5a975bc26c5"
+  },
+  "providerPolicies": [
+    {
+      "class": "UISegmentedControlDefaultStyleProvider",
+      "kind": "provider-policy",
+      "values": {
+        "animateSlidingSelectionByDefault": true
+      }
+    },
+    {
+      "class": "UISegmentedControlGlassStyleProvider",
+      "kind": "provider-policy",
+      "values": {
+        "allowFreeSelectionSliding": true,
+        "alwaysUseConcentricCornerRadius": true,
+        "animateSlidingSelectionByDefault": true,
+        "useC2Animation": true,
+        "useLensView": true
+      }
+    },
+    {
+      "class": "UISegmentedControlMacGlassStyleProvider",
+      "kind": "provider-policy",
+      "values": {
+        "allowFreeSelectionSliding": false,
+        "alwaysUseConcentricCornerRadius": true,
+        "animateSlidingSelectionByDefault": true,
+        "useC2Animation": true,
+        "useLensView": true
+      }
+    },
+    {
+      "class": "UISegmentedControlTabStyleProvider",
+      "kind": "provider-policy",
+      "values": {
+        "animateSlidingSelectionByDefault": true
+      }
+    }
+  ],
+  "code": {
+    "selector": "_updateSelectionToSegment:highlight:shouldAnimate:sameSegment:",
+    "image": "/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore",
+    "imageOffset": 13211248,
+    "literals": [
+      {
+        "bits": "bfe199999999999a",
+        "offset": 764,
+        "targetOffset": 28758632,
+        "value": -0.55
+      },
+      {
+        "bits": "3fe199999999999a",
+        "offset": 864,
+        "targetOffset": 28750480,
+        "value": 0.55
+      }
+    ],
+    "disassembly": "00000000000002d4\tb.eq\t0x38c\n00000000000002d8\tfadd\td0, d10, d11\n00000000000002dc\tcmp\tw0, #0x2\n00000000000002e0\tb.eq\t0x34c\n00000000000002e4\tcbnz\tw0, 0x388\n00000000000002e8\tfcmp\td9, d0\n00000000000002ec\tfcsel\td1, d0, d9, mi\n00000000000002f0\tfsub\td0, d0, d1\n00000000000002f4\tfmov\td2, #12.00000000\n00000000000002f8\tfdiv\td0, d0, d2\n00000000000002fc\tadrp\tx8, 3796 ; 0xed4000\n0000000000000300\tldr\td3, [x8, #0x268]\n0000000000000304\tfmul\td0, d0, d3\n0000000000000308\tfmov\td3, #1.00000000\n000000000000030c\tfadd\td0, d0, d3\n0000000000000310\tfdiv\td0, d3, d0\n0000000000000314\tfsub\td0, d3, d0\n0000000000000318\tfmul\td0, d0, d2\n000000000000031c\tfsub\td9, d1, d0\n0000000000000320\tb\t0x38c\n0000000000000324\tmovi.2d\tv0, #0000000000000000\n0000000000000328\tstr\tq0, [sp, #0x840]\n000000000000032c\tstr\tq0, [sp, #0x830]\n0000000000000330\tstr\tq0, [sp, #0x820]\n0000000000000334\tstr\tq0, [sp, #0x810]\n0000000000000338\tstr\tq0, [sp, #0x800]\n000000000000033c\tstr\tq0, [sp, #0x7f0]\n0000000000000340\tstr\tq0, [sp, #0x7e0]\n0000000000000344\tstr\tq0, [sp, #0x7d0]\n0000000000000348\tb\t0x12c\n000000000000034c\tfcmp\td9, d0\n0000000000000350\tfcsel\td1, d9, d0, mi\n0000000000000354\tfsub\td0, d0, d1\n0000000000000358\tfmov\td2, #12.00000000\n000000000000035c\tfdiv\td0, d0, d2\n0000000000000360\tadrp\tx8, 3794 ; 0xed2000\n0000000000000364\tldr\td3, [x8, #0x290]\n0000000000000368\tfmul\td0, d0, d3\n000000000000036c\tfmov\td3, #1.00000000\n0000000000000370\tfadd\td0, d0, d3\n0000000000000374\tfdiv\td0, d3, d0\n0000000000000378\tfsub\td0, d3, d0"
+  },
+  "lensSpec": {
+    "class": "UIKit._UILiquidLensViewLargeVariantSpec",
+    "id": "0xa5da108c0",
+    "ivars": {
+      "__isObservingChildren": 0,
+      "__isObservingProperties": 0,
+      "__observationEnabled": 0,
+      "contentWrapperDisplacement": -17.5,
+      "innerShadowOffsetY": 7,
+      "innerShadowOpacity": 0.12,
+      "innerShadowRadius": 3,
+      "lensHangTime": 0.22,
+      "liftedDisplacement": 9,
+      "tryMe": 0,
+      "unliftedBlurRadius": 0,
+      "unliftedDisplacement": 0
+    },
+    "liftSpring": {
+      "__isObservingChildren": 0,
+      "__isObservingProperties": 0,
+      "__observationEnabled": 0,
+      "_behaviorType": 2,
+      "_dampingRatio": 1,
+      "_dampingRatioSmoothing": 0,
+      "_deceleration": 0.998,
+      "_inertialProjectionDeceleration": 0,
+      "_inertialTargetSmoothingRatio": 0,
+      "_response": 0.25,
+      "_responseSmoothing": 0,
+      "_retargetImpulse": 0,
+      "_smoothingAndProjectionEnabled": 0,
+      "_trackingDampingRatio": 0.86,
+      "_trackingDampingRatioSmoothing": 0,
+      "_trackingResponse": 0.15,
+      "_trackingResponseSmoothing": 0,
+      "_trackingRetargetImpulse": 0
+    },
+    "unLiftSpring": {
+      "__isObservingChildren": 0,
+      "__isObservingProperties": 0,
+      "__observationEnabled": 0,
+      "_behaviorType": 2,
+      "_dampingRatio": 1,
+      "_dampingRatioSmoothing": 0,
+      "_deceleration": 0.998,
+      "_inertialProjectionDeceleration": 0,
+      "_inertialTargetSmoothingRatio": 0,
+      "_response": 0.25,
+      "_responseSmoothing": 0,
+      "_retargetImpulse": 0,
+      "_smoothingAndProjectionEnabled": 0,
+      "_trackingDampingRatio": 0.86,
+      "_trackingDampingRatioSmoothing": 0,
+      "_trackingResponse": 0.15,
+      "_trackingResponseSmoothing": 0,
+      "_trackingRetargetImpulse": 0
+    }
+  },
+  "springBehaviors": [
+    {
+      "className": "UIViewSpringAnimationBehaviorSettings",
+      "tracking": false,
+      "damping": 1,
+      "response": 0.25,
+      "count": 6
+    },
+    {
+      "className": "UIViewSpringAnimationBehavior",
+      "tracking": false,
+      "damping": 0.85,
+      "response": 0.2,
+      "count": 35
+    },
+    {
+      "className": "UIViewSpringAnimationBehavior",
+      "tracking": false,
+      "damping": 0.85,
+      "response": 0.4,
+      "count": 10
+    }
+  ],
+  "heldLayers": [
+    {
+      "path": "0/0/0/0/0/0/0/4/0",
+      "class": "CALayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          175,
+          24
+        ],
+        "radius": "nan",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputAmount": 1
+            },
+            "type": "opacityPair"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/0",
+      "class": "CABackdropLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": "nan",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputAmount": 9,
+              "inputSourceSublayerName": "warpSDF"
+            },
+            "type": "displacementMap"
+          },
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputRadius": 0
+            },
+            "type": "gaussianBlur"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/0/0",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFGlassDisplacementEffect",
+          "values": {
+            "angle": 0,
+            "curvature": 1,
+            "height": 36,
+            "maskOffset": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/0/0/0",
+      "class": "CASDFElementLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": "nan",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "contentsOneValueDistance": 1,
+        "contentsZeroValueDistance": 0,
+        "mode": "__NSCFConstantString",
+        "operation": "__NSCFConstantString"
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/1/0",
+      "class": "CABackdropLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 28,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputRadius": 2
+            },
+            "type": "gaussianBlur"
+          },
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputColorMatrix": "{CAColorMatrix=ffffffffffffffffffff}"
+            },
+            "type": "colorMatrix"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/0/0",
+      "class": "CALayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputAmount": -17.5,
+              "inputSourceSublayerName": "warpSDF"
+            },
+            "type": "displacementMap"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/0/0/0",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFGlassDisplacementEffect",
+          "values": {
+            "angle": 0,
+            "curvature": 1,
+            "height": 11.2,
+            "maskOffset": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/0/0/0/0",
+      "class": "CASDFElementLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": "nan",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "contentsOneValueDistance": 1,
+        "contentsZeroValueDistance": 0,
+        "mode": "__NSCFConstantString",
+        "operation": "__NSCFConstantString"
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/0/0/1",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": "nan",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": false,
+        "matchesOpacity": true,
+        "matchesPosition": true,
+        "matchesTransform": true,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb2815ade0"
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/0",
+      "class": "CABackdropLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputBleedAmount": 0,
+              "inputBleedBlurRadius": 0,
+              "inputBleedColorMatrixBlack": 0,
+              "inputBleedColorMatrixFillColor": "__NSCFType",
+              "inputBleedColorMatrixSaturation": 1,
+              "inputBleedColorMatrixWhite": 1,
+              "inputBleedDarkenBlend": 0,
+              "inputBleedDistance0": 1,
+              "inputBleedDistance1": 0,
+              "inputBleedHeight": 0,
+              "inputBleedOpacity": 0,
+              "inputBlurDistance0": -10,
+              "inputBlurDistance1": 0,
+              "inputBlurDistance2": 0,
+              "inputBlurDistance3": 0,
+              "inputBlurDistance4": 0,
+              "inputBlurOpacity0": 0,
+              "inputBlurOpacity1": 0,
+              "inputBlurOpacity2": 0,
+              "inputBlurOpacity3": 0,
+              "inputBlurOpacity4": 0,
+              "inputBlurRadius": 0,
+              "inputFaceColorMatrixBlack": 0,
+              "inputFaceColorMatrixFillColor": "__NSCFType",
+              "inputFaceColorMatrixSaturation": 1,
+              "inputFaceColorMatrixWhite": 1,
+              "inputFaceOpacity": 1,
+              "inputInnerRefractionAmount": -14,
+              "inputInnerRefractionHeight": 5.6000000000000005,
+              "inputMaxHeadroom": 9999,
+              "inputOuterRefractionAmount": 0,
+              "inputOuterRefractionHeight": 0,
+              "inputRefractionDistance0": -1,
+              "inputRefractionDistance1": -0.5,
+              "inputRefractionOpacity": 0,
+              "inputSDRGradientDistance0": -1,
+              "inputSDRGradientDistance1": -0.5,
+              "inputSDRHoldingToneEnabled": 1,
+              "inputSDRHoldingToneWhite": 0.9700000286102295,
+              "inputSDRShadowOpacity": 0.09142857044935226,
+              "inputShadowAmount": 14,
+              "inputShadowBlurRadius": 0,
+              "inputShadowColorMatrixBlack": 0,
+              "inputShadowColorMatrixFillColor": "__NSCFType",
+              "inputShadowColorMatrixSaturation": 1,
+              "inputShadowColorMatrixWhite": 1,
+              "inputShadowDistanceOffset": 0,
+              "inputShadowHeight": 0,
+              "inputShadowOffset": [
+                0,
+                7
+              ],
+              "inputShadowOpacity": 0.10000000149011612,
+              "inputShadowRadius": 8,
+              "inputShadowVibrancyContribution": 0,
+              "inputSourceSublayerName": "@0"
+            },
+            "type": "glassBackground"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/0/0",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFOutputEffect",
+          "values": {
+            "maximum": 9.214245141273075,
+            "minimum": -10000
+          }
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/0/0/0/0",
+      "class": "CASDFElementLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          0,
+          0
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "contentsOneValueDistance": 1,
+        "contentsZeroValueDistance": 0,
+        "mode": "__NSCFConstantString",
+        "operation": "__NSCFConstantString"
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/1",
+      "class": "CALayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputAmount": -14,
+              "inputSourceSublayerName": "@0"
+            },
+            "type": "displacementMap"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/1/0",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFGlassDisplacementEffect",
+          "values": {
+            "angle": 0,
+            "curvature": 1,
+            "height": 11.200000000000001,
+            "maskOffset": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/1/0/0",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          92,
+          40
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          46,
+          20
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": false,
+        "matchesOpacity": false,
+        "matchesPosition": false,
+        "matchesTransform": false,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb272c6e40"
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/1/1",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          92,
+          40
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          46,
+          20
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": true,
+        "matchesOpacity": true,
+        "matchesPosition": true,
+        "matchesTransform": true,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb2820e860"
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/2",
+      "class": "CABackdropLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputAberrationAmount": 2.9473683834075928,
+              "inputAberrationAngle": -0.2617993877991494,
+              "inputAberrationHeight": 0,
+              "inputAberrationOffset": 31.11111068725586,
+              "inputEdgeEnd": 0,
+              "inputEdgeOpacityEnd": 0,
+              "inputEdgeOpacityStart": 1,
+              "inputEdgeStart": -11.199999809265137,
+              "inputRefractionAmount": 0,
+              "inputRefractionHeight": 0,
+              "inputRefractionOffset": 0,
+              "inputSourceSublayerName": "@0"
+            },
+            "type": "glassForeground"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/2/0",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFOutputEffect",
+          "values": {
+            "maximum": 1,
+            "minimum": -10000
+          }
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/2/0/0",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          92,
+          40
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          46,
+          20
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": false,
+        "matchesOpacity": false,
+        "matchesPosition": false,
+        "matchesTransform": false,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb272c6e40"
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/3",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          116,
+          56
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          58,
+          28
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFKeyFillHighlightEffect",
+          "values": {
+            "curvature": 0.8,
+            "fillAmount": 0.5,
+            "fillAngle": 2.356194490192345,
+            "fillHeight": 1,
+            "fillHeightOffset": 0,
+            "fillHeightScale": 1,
+            "fillSpread": 1.5707963267948966,
+            "fillSpreadOffset": 0,
+            "fillSpreadScale": 1,
+            "global": false,
+            "keyAmount": 0.5,
+            "keyAngle": -0.7853981633974483,
+            "keyHeight": 1,
+            "keyHeightOffset": 0,
+            "keyHeightScale": 1,
+            "keySpread": 1.5707963267948966,
+            "keySpreadOffset": 0,
+            "keySpreadScale": 1
+          }
+        },
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputClamp": 1,
+              "inputClampPreserveHue": 0,
+              "inputColorMatrix": "{CAColorMatrix=ffffffffffffffffffff}"
+            },
+            "type": "vibrantColorMatrix"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/0/0/2/1/0/0/3/0",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          92,
+          40
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          46,
+          20
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": false,
+        "matchesOpacity": false,
+        "matchesPosition": false,
+        "matchesTransform": false,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb272c6e40"
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/1/0/0",
+      "class": "_UIMultiLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          50,
+          19
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          50,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputBackdropAware": 1,
+              "inputClamp": 1,
+              "inputClampPreserveHue": 0,
+              "inputColorMatrix": "{CAColorMatrix=ffffffffffffffffffff}"
+            },
+            "type": "vibrantColorMatrix"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/1/1/0",
+      "class": "_UIMultiLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          37,
+          19
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          50,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputBackdropAware": 1,
+              "inputClamp": 1,
+              "inputClampPreserveHue": 0,
+              "inputColorMatrix": "{CAColorMatrix=ffffffffffffffffffff}"
+            },
+            "type": "vibrantColorMatrix"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/0/4/1/2/0",
+      "class": "_UIMultiLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          54,
+          19
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          50,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputBackdropAware": 1,
+              "inputClamp": 1,
+              "inputClampPreserveHue": 0,
+              "inputColorMatrix": "{CAColorMatrix=ffffffffffffffffffff}"
+            },
+            "type": "vibrantColorMatrix"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/1/0/0/0",
+      "class": "CABackdropLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          300,
+          48
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          150,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputBleedAmount": 16.799999999999997,
+              "inputBleedBlurRadius": 0,
+              "inputBleedColorMatrixBlack": 0,
+              "inputBleedColorMatrixSaturation": 1,
+              "inputBleedColorMatrixWhite": 0.5,
+              "inputBleedDarkenBlend": 0,
+              "inputBleedDistance0": 1,
+              "inputBleedDistance1": 0,
+              "inputBleedHeight": 16.799999999999997,
+              "inputBleedOpacity": 0,
+              "inputBlurDistance0": -24,
+              "inputBlurDistance1": -1,
+              "inputBlurDistance2": 0,
+              "inputBlurDistance3": 0,
+              "inputBlurDistance4": 9.600000000000001,
+              "inputBlurOpacity0": 1,
+              "inputBlurOpacity1": 0.5,
+              "inputBlurOpacity2": 0.5,
+              "inputBlurOpacity3": 1,
+              "inputBlurOpacity4": 1,
+              "inputBlurRadius": 1.3333333333333333,
+              "inputClamp": 1,
+              "inputClampPreserveHue": 0,
+              "inputFaceColorMatrixBlack": 0.46290323138237,
+              "inputFaceColorMatrixFillColor": "__NSCFType",
+              "inputFaceColorMatrixSaturation": 1,
+              "inputFaceColorMatrixWhite": 0.8999999761581421,
+              "inputFaceOpacity": 1,
+              "inputInnerRefractionAmount": -38.400000000000006,
+              "inputInnerRefractionHeight": 12,
+              "inputMaxHeadroom": 9999,
+              "inputOuterRefractionAmount": 9.600000000000001,
+              "inputOuterRefractionHeight": 6,
+              "inputRefractionDistance0": -1,
+              "inputRefractionDistance1": -0.5,
+              "inputRefractionOpacity": 0.30000001192092896,
+              "inputSDRGradientDistance0": -1,
+              "inputSDRGradientDistance1": -0.5,
+              "inputSDRHoldingToneEnabled": 1,
+              "inputSDRHoldingToneWhite": 0.9700000286102295,
+              "inputSDRShadowOpacity": 0.07999999821186066,
+              "inputShadowAmount": 30,
+              "inputShadowBlurRadius": 0,
+              "inputShadowColorMatrixBlack": 0,
+              "inputShadowColorMatrixSaturation": 1,
+              "inputShadowColorMatrixWhite": 0.5,
+              "inputShadowDistanceOffset": 0,
+              "inputShadowHeight": 19.200000000000003,
+              "inputShadowOffset": [
+                0,
+                8
+              ],
+              "inputShadowOpacity": 0.4000000059604645,
+              "inputShadowRadius": 24,
+              "inputShadowVibrancyContribution": 0,
+              "inputSourceSublayerName": "@0"
+            },
+            "type": "glassBackground"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/1/0/0/0/0",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          300,
+          48
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          150,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFOutputEffect",
+          "values": {
+            "maximum": 37.902799307294735,
+            "minimum": -10000
+          }
+        }
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/1/0/0/0/0/0/0",
+      "class": "CASDFElementLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          0,
+          0
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "contentsOneValueDistance": 1,
+        "contentsZeroValueDistance": 0,
+        "mode": "__NSCFConstantString",
+        "operation": "__NSCFConstantString"
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/1/0/0/1",
+      "class": "CASDFLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          300,
+          48
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          150,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "effect": {
+          "class": "CASDFKeyFillHighlightEffect",
+          "values": {
+            "curvature": 0.7,
+            "fillAmount": 0.5,
+            "fillAngle": 2.356194490192345,
+            "fillHeight": 1,
+            "fillHeightOffset": 0,
+            "fillHeightScale": 1,
+            "fillSpread": 1.5707963267948966,
+            "fillSpreadOffset": 0,
+            "fillSpreadScale": 1,
+            "global": false,
+            "keyAmount": 0.5,
+            "keyAngle": -0.7853981633974483,
+            "keyHeight": 1,
+            "keyHeightOffset": 0,
+            "keyHeightScale": 1,
+            "keySpread": 1.5707963267948966,
+            "keySpreadOffset": 0,
+            "keySpreadScale": 1
+          }
+        },
+        "filters": [
+          {
+            "class": "CAFilter",
+            "inputs": {
+              "inputClamp": 1,
+              "inputClampPreserveHue": 0,
+              "inputColorMatrix": "{CAColorMatrix=ffffffffffffffffffff}"
+            },
+            "type": "vibrantColorMatrix"
+          }
+        ]
+      }
+    },
+    {
+      "path": "0/0/0/0/0/0/1/0/0/1/0",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          216,
+          48
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          108,
+          24
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": false,
+        "matchesOpacity": false,
+        "matchesPosition": false,
+        "matchesTransform": false,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb2820ca20"
+        }
+      }
+    },
+    {
+      "path": "0/1",
+      "class": "CAPortalLayer",
+      "model": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hidden": false,
+        "opacity": 1,
+        "position": [
+          0,
+          0
+        ],
+        "radius": 0,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "optical": {
+        "hidesSourceLayer": false,
+        "matchesOpacity": false,
+        "matchesPosition": true,
+        "matchesTransform": true,
+        "sourceLayer": {
+          "class": "CALayer",
+          "id": "0xb2820e7c0"
+        }
+      }
+    }
+  ],
+  "disabledPolicy": "negative fixture: movement freezes when a disabled middle segment is encountered; full disabled transition not qualified",
+  "capture": {
+    "rest": {
+      "sha256": "7fb759536414564dbed49cc4e4cf84f162a246dc9ba176458aac448880e42e8b",
+      "baselineSha256": "7fb759536414564dbed49cc4e4cf84f162a246dc9ba176458aac448880e42e8b",
+      "exact": true,
+      "frameBytes": 833600,
+      "eventSha256": "93754a3188750fdc65d2e72f816be64b71cbcc7fc81d85bea02d1455c73067a0",
+      "snapshots": 8,
+      "bindings": [
+        {
+          "seq": 51,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AAAWQwAAwEEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj17N9iyhKXeMxGsFDWHpd4zEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 56,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AAAWQwAAwEEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj17N9iyhKXeMxGsFDWHpd4zEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 61,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AAAWQwAAwEEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj17N9iyhKXeMxGsFDWHpd4zEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        }
+      ],
+      "nativePasses": [
+        {
+          "seq": 5,
+          "encoder": 4,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+          "fragment": "A2Xhfcu"
+        },
+        {
+          "seq": 15,
+          "encoder": 9,
+          "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+          "fragment": "downsample_4_frag_lph"
+        },
+        {
+          "seq": 28,
+          "encoder": 12,
+          "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+          "fragment": null
+        },
+        {
+          "seq": 33,
+          "encoder": 12,
+          "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+          "fragment": null
+        },
+        {
+          "seq": 41,
+          "encoder": 16,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+          "fragment": "glass_background_sdf_no_bleed_lph"
+        },
+        {
+          "seq": 64,
+          "encoder": 16,
+          "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+          "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+        },
+        {
+          "seq": 70,
+          "encoder": 16,
+          "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+          "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+        },
+        {
+          "seq": 75,
+          "encoder": 16,
+          "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+          "fragment": "inplace_copy_lph"
+        },
+        {
+          "seq": 84,
+          "encoder": 25,
+          "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+          "fragment": "downsample_4_frag_lph"
+        },
+        {
+          "seq": 98,
+          "encoder": 28,
+          "label": "com.apple.coreanimation.PRGhAXm_Tsb3A2Xhf_Isrc",
+          "fragment": "single_pass_blur_3_lph"
+        },
+        {
+          "seq": 108,
+          "encoder": 28,
+          "label": "com.apple.coreanimation.PRGhAXm_Tc3sA2Xhfcu_Idst",
+          "fragment": "Tc3sA2Xhfcu_Idst"
+        },
+        {
+          "seq": 116,
+          "encoder": 31,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        }
+      ]
+    },
+    "held": {
+      "sha256": "ae1fd9c196f6e33d62bff08d615407c47f5d86c7ca267dd895704e54a440c06a",
+      "baselineSha256": "ae1fd9c196f6e33d62bff08d615407c47f5d86c7ca267dd895704e54a440c06a",
+      "exact": true,
+      "frameBytes": 833600,
+      "eventSha256": "bfe95306ca7e675b748d440f5fdfff6a047428a2b6881f314b7ec1006c7e2127",
+      "snapshots": 32,
+      "bindings": [
+        {
+          "seq": 71,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AAAWQwAAwEEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj17N9iyhKXeMxGsFDWHpd4zEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 76,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AAAWQwAAwEEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj17N9iyhKXeMxGsFDWHpd4zEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 81,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AAAWQwAAwEEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj17N9iyhKXeMxGsFDWHpd4zEqzXshM43jMmO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 307,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AABoQgAA4EEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAAAAAPAAAAAAAAAAAAACAPAAAYMFu2zY+AAAAAAAAgH8AAIC/AAAAvwAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAIAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLPwAAAAAAAAAAAMkAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 312,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AABoQgAA4EEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAAAAAPAAAAAAAAAAAAACAPAAAYMFu2zY+AAAAAAAAgH8AAIC/AAAAvwAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAIAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLPwAAAAAAAAAAAMkAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 317,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AABoQgAA4EEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAAAAAPAAAAAAAAAAAAACAPAAAYMFu2zY+AAAAAAAAgH8AAIC/AAAAvwAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAIAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLPwAAAAAAAAAAAMkAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 441,
+          "fragment": "glass_foreground_sdf_lph",
+          "length": 128,
+          "base64": "AABoQgAA4EEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAzcxMOwAAAAAAAAAAAACAOwAAAAAAAIB/AAAAAK+hPEAAAIB/juP4QepGdz/ug4S+MzMzwQAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAA=",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 446,
+          "fragment": "glass_foreground_sdf_lph",
+          "length": 128,
+          "base64": "AABoQgAA4EEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAzcxMOwAAAAAAAAAAAACAOwAAAAAAAIB/AAAAAK+hPEAAAIB/juP4QepGdz/ug4S+MzMzwQAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAA=",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 776,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AABoQgAA4EEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAAAAAPAAAAAAAAAAAAACAPAAAYMFu2zY+AAAAAAAAgH8AAIC/AAAAvwAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAAAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLPwAAAAAAAAAAAMkAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 781,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AABoQgAA4EEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAAAAAPAAAAAAAAAAAAACAPAAAYMFu2zY+AAAAAAAAgH8AAIC/AAAAvwAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAAAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLPwAAAAAAAAAAAMkAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 786,
+          "fragment": "glass_background_sdf_no_bleed_lph",
+          "length": 264,
+          "base64": "AABoQgAA4EEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAAAAAPAAAAAAAAAAAAACAPAAAYMFu2zY+AAAAAAAAgH8AAIC/AAAAvwAAAAAAAAAAAAAAAAAAgH8AAGBBAACAfwAAAAAAAODAAAAAAAAAAD4APNyE3AQAAFkAADxwgQAAZINlAwA8AAAAPNyE3AQAAFkAADxwgQAAZINlAwA8AADarXIAcoAAAAiA2q0iAACATwBPgNqtAAAAAAAA7rOLPwAAAAAAAAAAAMkAAAAAAAAAPAAAAAAAPAC8ADwAAGYuAAAAPAC8ALgAAAAAwzsAAAA8AAAAAAAA",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 1055,
+          "fragment": "glass_foreground_sdf_lph",
+          "length": 128,
+          "base64": "AABoQgAA4EEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAzcxMOwAAAAAAAAAAAACAOwAAAAAAAIB/AAAAAK+hPEAAAIB/juP4QepGdz/ug4S+MzMzwQAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAA=",
+          "edrBase64": "ADw="
+        },
+        {
+          "seq": 1060,
+          "fragment": "glass_foreground_sdf_lph",
+          "length": 128,
+          "base64": "AABoQgAA4EEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAA4EEAAAAAzcxMOwAAAAAAAAAAAACAOwAAAAAAAIB/AAAAAK+hPEAAAIB/juP4QepGdz/ug4S+MzMzwQAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAA=",
+          "edrBase64": "ADw="
+        }
+      ],
+      "nativePasses": [
+        {
+          "seq": 5,
+          "encoder": 5,
+          "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+          "fragment": "Ts1aA2Xhfcun_Ialp"
+        },
+        {
+          "seq": 17,
+          "encoder": 5,
+          "label": "com.apple.coreanimation.PRGhABdinXm_TimgA2Xhfcu_Icir",
+          "fragment": "TimgA2Xhfcu_Icir"
+        },
+        {
+          "seq": 25,
+          "encoder": 13,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+          "fragment": "A2Xhfcu"
+        },
+        {
+          "seq": 35,
+          "encoder": 17,
+          "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+          "fragment": "downsample_4_frag_lph"
+        },
+        {
+          "seq": 48,
+          "encoder": 19,
+          "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+          "fragment": null
+        },
+        {
+          "seq": 53,
+          "encoder": 19,
+          "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+          "fragment": null
+        },
+        {
+          "seq": 61,
+          "encoder": 23,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+          "fragment": "glass_background_sdf_no_bleed_lph"
+        },
+        {
+          "seq": 84,
+          "encoder": 23,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 124,
+          "encoder": 23,
+          "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+          "fragment": "inplace_copy_lph"
+        },
+        {
+          "seq": 138,
+          "encoder": 38,
+          "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+          "fragment": "TimgA2Xhfcu_Isrc"
+        },
+        {
+          "seq": 153,
+          "encoder": 42,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 201,
+          "encoder": 45,
+          "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+          "fragment": "displacement_map_lph"
+        },
+        {
+          "seq": 217,
+          "encoder": 47,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 254,
+          "encoder": 50,
+          "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+          "fragment": "TimgA2Xhfcu_Isrc"
+        },
+        {
+          "seq": 265,
+          "encoder": 50,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 297,
+          "encoder": 51,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+          "fragment": "glass_background_sdf_no_bleed_lph"
+        },
+        {
+          "seq": 324,
+          "encoder": 54,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 372,
+          "encoder": 55,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+          "fragment": "displacement_map_lph"
+        },
+        {
+          "seq": 388,
+          "encoder": 59,
+          "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+          "fragment": "TimgA2Xhfcu_Isrc"
+        },
+        {
+          "seq": 399,
+          "encoder": 59,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 431,
+          "encoder": 60,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+          "fragment": "glass_foreground_sdf_lph"
+        },
+        {
+          "seq": 449,
+          "encoder": 60,
+          "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+          "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+        },
+        {
+          "seq": 455,
+          "encoder": 60,
+          "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+          "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+        },
+        {
+          "seq": 464,
+          "encoder": 66,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 640,
+          "encoder": 70,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 690,
+          "encoder": 73,
+          "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+          "fragment": "TimgA2Xhfcu_Isrc"
+        },
+        {
+          "seq": 705,
+          "encoder": 74,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+          "fragment": "TdgdA2Xhfcu_Iscd"
+        },
+        {
+          "seq": 712,
+          "encoder": 74,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+          "fragment": "TdgdA2Xhfcu_Irsd"
+        },
+        {
+          "seq": 720,
+          "encoder": 79,
+          "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+          "fragment": "displacement_map_lph"
+        },
+        {
+          "seq": 736,
+          "encoder": 80,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+          "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+        },
+        {
+          "seq": 751,
+          "encoder": 84,
+          "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+          "fragment": "TimgA2Xhfcu_Isrc"
+        },
+        {
+          "seq": 766,
+          "encoder": 85,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+          "fragment": "glass_background_sdf_no_bleed_lph"
+        },
+        {
+          "seq": 793,
+          "encoder": 86,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 918,
+          "encoder": 89,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+          "fragment": "TdgdA2Xhfcu_Iscd"
+        },
+        {
+          "seq": 925,
+          "encoder": 89,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+          "fragment": "TdgdA2Xhfcu_Irsd"
+        },
+        {
+          "seq": 933,
+          "encoder": 92,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+          "fragment": "displacement_map_lph"
+        },
+        {
+          "seq": 945,
+          "encoder": 92,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 975,
+          "encoder": 92,
+          "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+          "fragment": "Ts1aA2Xhfcun_Ialp"
+        },
+        {
+          "seq": 982,
+          "encoder": 92,
+          "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+          "fragment": "A2Xghfc"
+        },
+        {
+          "seq": 999,
+          "encoder": 93,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+          "fragment": "TdgdA2Xhfcu_Iscd"
+        },
+        {
+          "seq": 1006,
+          "encoder": 93,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+          "fragment": "TdgdA2Xhfcu_Irsd"
+        },
+        {
+          "seq": 1014,
+          "encoder": 94,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+          "fragment": "displacement_map_lph"
+        },
+        {
+          "seq": 1030,
+          "encoder": 97,
+          "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+          "fragment": "TimgA2Xhfcu_Isrc"
+        },
+        {
+          "seq": 1045,
+          "encoder": 98,
+          "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+          "fragment": "glass_foreground_sdf_lph"
+        },
+        {
+          "seq": 1063,
+          "encoder": 98,
+          "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+          "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+        },
+        {
+          "seq": 1069,
+          "encoder": 98,
+          "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+          "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+        }
+      ]
+    }
+  }
+}
