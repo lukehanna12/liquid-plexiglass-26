@@ -1,0 +1,302 @@
+[
+  {
+    "id": "SwiftUI.Glass.type",
+    "route": "glassEffect",
+    "operand": "Glass"
+  },
+  {
+    "id": "SwiftUI.Glass.regular",
+    "route": "glassEffect",
+    "operand": "Glass.regular"
+  },
+  {
+    "id": "SwiftUI.Glass.clear",
+    "route": "glassEffect",
+    "operand": "Glass.clear"
+  },
+  {
+    "id": "SwiftUI.Glass.identity",
+    "route": "glassEffect",
+    "operand": "Glass.identity"
+  },
+  {
+    "id": "SwiftUI.Glass.tint",
+    "route": "glassEffect",
+    "operand": "Glass.prototype.tint"
+  },
+  {
+    "id": "SwiftUI.Glass.interactive",
+    "route": "glassEffect",
+    "operand": "Glass.prototype.interactive"
+  },
+  {
+    "id": "SwiftUI.Glass.equality",
+    "route": "glassEffect",
+    "operand": "Glass.prototype.equals"
+  },
+  {
+    "id": "SwiftUI.View.glassEffect",
+    "route": "glassEffect",
+    "operand": "defaultGlassEffect"
+  },
+  {
+    "id": "SwiftUI.DefaultGlassEffectShape.type",
+    "route": "glassEffect",
+    "operand": "DefaultGlassEffectShape"
+  },
+  {
+    "id": "SwiftUI.DefaultGlassEffectShape.init",
+    "route": "glassEffect",
+    "operand": "DefaultGlassEffectShape"
+  },
+  {
+    "id": "SwiftUI.DefaultGlassEffectShape.path",
+    "route": "glassEffect",
+    "operand": "DefaultGlassEffectShape.path"
+  },
+  {
+    "id": "SwiftUI.DefaultGlassEffectShape.role",
+    "route": "glassEffect",
+    "operand": "DefaultGlassEffectShape.role"
+  },
+  {
+    "id": "SwiftUI.DefaultGlassEffectShape.layoutDirectionBehavior",
+    "route": "glassEffect",
+    "operand": "DefaultGlassEffectShape.layoutDirectionBehavior"
+  },
+  {
+    "id": "SwiftUI.DefaultGlassEffectShape.sizeThatFits",
+    "route": "glassEffect",
+    "operand": "DefaultGlassEffectShape.sizeThatFits"
+  },
+  {
+    "id": "SwiftUI.GlassEffectTransition.type",
+    "route": "glassEffect",
+    "operand": "GlassEffectTransition"
+  },
+  {
+    "id": "SwiftUI.GlassEffectTransition.matchedGeometry",
+    "route": "glassEffect",
+    "operand": "GlassEffectTransition.matchedGeometry"
+  },
+  {
+    "id": "SwiftUI.GlassEffectTransition.materialize",
+    "route": "glassEffect",
+    "operand": "GlassEffectTransition.materialize"
+  },
+  {
+    "id": "SwiftUI.GlassEffectTransition.identity",
+    "route": "glassEffect",
+    "operand": "GlassEffectTransition.identity"
+  },
+  {
+    "id": "SwiftUI.View.glassEffectTransition",
+    "route": "glassEffect",
+    "operand": "glassEffectTransition"
+  },
+  {
+    "id": "SwiftUI.View.glassEffectID",
+    "route": "glassEffect",
+    "operand": "glassEffectID"
+  },
+  {
+    "id": "SwiftUI.View.glassEffectUnion",
+    "route": "glassEffectContainer",
+    "operand": "glassEffectUnion"
+  },
+  {
+    "id": "SwiftUI.GlassEffectContainer.type",
+    "route": "glassEffectContainer",
+    "operand": "GlassEffectContainer"
+  },
+  {
+    "id": "SwiftUI.GlassEffectContainer.init",
+    "route": "glassEffectContainer",
+    "operand": "GlassEffectContainer"
+  },
+  {
+    "id": "SwiftUI.GlassEffectContainer.body",
+    "route": "glassEffectContainer",
+    "operand": "GlassEffectContainer.prototype.add"
+  },
+  {
+    "id": "SwiftUI.GlassButtonStyle.type",
+    "route": "glassButton",
+    "operand": "glassButtonStyle"
+  },
+  {
+    "id": "SwiftUI.GlassButtonStyle.init",
+    "route": "glassButton",
+    "operand": "glassButtonStyle"
+  },
+  {
+    "id": "SwiftUI.GlassButtonStyle.makeBody",
+    "route": "glassButton",
+    "operand": "glassButtonStyle"
+  },
+  {
+    "id": "SwiftUI.GlassProminentButtonStyle.type",
+    "route": "glassProminentButton",
+    "operand": "glassProminentButtonStyle"
+  },
+  {
+    "id": "SwiftUI.GlassProminentButtonStyle.init",
+    "route": "glassProminentButton",
+    "operand": "glassProminentButtonStyle"
+  },
+  {
+    "id": "SwiftUI.GlassProminentButtonStyle.makeBody",
+    "route": "glassProminentButton",
+    "operand": "glassProminentButtonStyle"
+  },
+  {
+    "id": "SwiftUI.GlassButtonStyle.init(Glass)",
+    "route": "glassButton",
+    "operand": "glassButtonStyle"
+  },
+  {
+    "id": "SwiftUI.PrimitiveButtonStyle.glass",
+    "route": "glassButton",
+    "operand": "glassButtonStyle"
+  },
+  {
+    "id": "SwiftUI.PrimitiveButtonStyle.glass(Glass)",
+    "route": "glassButton",
+    "operand": "glassButtonStyle"
+  },
+  {
+    "id": "SwiftUI.PrimitiveButtonStyle.glassProminent",
+    "route": "glassProminentButton",
+    "operand": "glassProminentButtonStyle"
+  },
+  {
+    "id": "SwiftUI.ToolbarContent.sharedBackgroundVisibility",
+    "route": "toolbar",
+    "operand": "sharedBackgroundVisibility"
+  },
+  {
+    "id": "SwiftUI.CustomizableToolbarContent.sharedBackgroundVisibility",
+    "route": "toolbar",
+    "operand": "sharedBackgroundVisibility"
+  },
+  {
+    "id": "SwiftUI.ToolbarSpacer.type",
+    "route": "toolbar",
+    "operand": "toolbarSpacer"
+  },
+  {
+    "id": "SwiftUI.ToolbarSpacer.init",
+    "route": "toolbar",
+    "operand": "toolbarSpacer"
+  },
+  {
+    "id": "SwiftUI.SpacerSizing.type",
+    "route": "toolbar",
+    "operand": "toolbarSpacer"
+  },
+  {
+    "id": "SwiftUI.SpacerSizing.flexible",
+    "route": "toolbar",
+    "operand": "toolbarSpacer"
+  },
+  {
+    "id": "SwiftUI.SpacerSizing.fixed",
+    "route": "toolbar",
+    "operand": "toolbarSpacer"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.type",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.contentView",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.cornerRadius",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.tintColor",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.style",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.Style.type",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.Style.regular",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.Style.clear",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectContainerView.type",
+    "route": "glassEffectContainerView",
+    "operand": "GlassEffectContainerView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectContainerView.contentView",
+    "route": "glassEffectContainerView",
+    "operand": "GlassEffectContainerView"
+  },
+  {
+    "id": "AppKit.NSGlassEffectContainerView.spacing",
+    "route": "glassEffectContainerView",
+    "operand": "GlassEffectContainerView"
+  },
+  {
+    "id": "AppKit.NSButton.BezelStyle.glass",
+    "route": "appKitGlassButton",
+    "operand": "appKitGlassBezelStyle"
+  },
+  {
+    "id": "AppKit.NSToolbarItem.Style.type",
+    "route": "toolbar",
+    "operand": "appKitToolbarItemAppearance"
+  },
+  {
+    "id": "AppKit.NSToolbarItem.Style.plain",
+    "route": "toolbar",
+    "operand": "appKitToolbarItemAppearance"
+  },
+  {
+    "id": "AppKit.NSToolbarItem.Style.prominent",
+    "route": "toolbar",
+    "operand": "appKitToolbarItemAppearance"
+  },
+  {
+    "id": "AppKit.NSToolbarItem.style",
+    "route": "toolbar",
+    "operand": "appKitToolbarItemAppearance"
+  },
+  {
+    "id": "AppKit.NSToolbarItem.backgroundTintColor",
+    "route": "toolbar",
+    "operand": "appKitToolbarItemAppearance"
+  },
+  {
+    "id": "AppKit.NSToolbarItem.bordered",
+    "route": "toolbar",
+    "operand": "appKitToolbarItemAppearance"
+  },
+  {
+    "id": "AppKit.NSGlassEffectView.effectIsInteractive",
+    "route": "glassEffectView",
+    "operand": "glassEffectView"
+  }
+]

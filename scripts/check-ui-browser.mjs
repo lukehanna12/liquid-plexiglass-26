@@ -94,10 +94,74 @@ try{
    if(kind==="window"){view.setActive(false);await view.whenIdle();check(!view.state.committedActive,"window inactive");await exact(view,v=>render(view,v),"inactive window");}
    timings.push({kind,initialMS,directMS});view.dispose();results.push(kind);
   }
+  // Exercise the audited public SDK families through the mounted interface,
+  // not just the generic frame escape hatch.
+  const rect=[0,0,48,24],size=rect.slice(2),base={size,origin:[0,0],interaction:{}};
+  const rd=(surface,state={})=>v=>m.render(surface,scene,v,state,{backend});
+  async function mounted(name,config,renderer,checkView){
+   const start=performance.now(),view=ui[name](host,{...base,...config});
+   try{await view.whenIdle();}catch(error){throw Error(name+" "+JSON.stringify(config,(k,v)=>typeof v==="symbol"?String(v):v)+" "+error.stack);}
+   const initialMS=performance.now()-start;
+   const directMS=await exact(view,renderer,name);await checkView?.(view);
+   timings.push({kind:name,initialMS,directMS});view.dispose();results.push(name);
+  }
+  for(const glass of [m.Glass.regular,m.Glass.clear,m.Glass.identity,m.Glass.regular.tint([.1,.3,.8,.4]),m.Glass.clear.interactive(),m.Glass.regular.tint(null).interactive(false)]){
+   await mounted("glassEffect",{glass},rd(m.defaultGlassEffect({rect,glass})));
+  }
+  await mounted("glassEffect",{glassOptions:{shape:"circle"}},rd(m.defaultGlassEffect({rect,shape:"circle"})));
+  const path=m.prepareVectorPath([[[[-8,-8],[8,-8]],[[8,-8],[8,8]],[[8,8],[-8,8]],[[-8,8],[-8,-8]]]]);
+  // The canonical precision plan rejects this particular original path in
+  // forced f32 mode. Exercise lossless auto fallback, and prove forced GPU
+  // still rejects rather than silently changing the precision contract.
+  const pathSurface=m.defaultGlassEffect({rect,shape:"path",path});
+  await mounted("glassEffect",{backend:"auto",glassOptions:{shape:"path",path}},v=>m.render(pathSurface,scene,v,{}, {backend:"auto"}));
+  if(backend==="gpu"){let rejected=false;try{await m.render(pathSurface,scene,{width:4,height:4,samples:1},{},{backend:"gpu"});}catch(error){rejected=/GPU coordinate precision exhausted/.test(String(error));}check(rejected,"forced GPU vector precision guard");}
+  const identity=Symbol("id"),ns=Symbol("namespace");
+  const from=m.glassEffectID(m.defaultGlassEffect({rect}),identity,ns),to=m.glassEffect({...from,rect:[2,0,40,24]});
+  for(const style of Object.values(m.GlassEffectTransition)){
+   const renderPose=async v=>{const pose=m.glassEffectTransition(from,to,.5,style),a=await m.render(pose.surface,scene,v,{}, {backend});if(pose.opacity!==1)for(let i=0;i<a.length;i++)a[i]*=pose.opacity;return a;};
+   await mounted("glassEffect",{transition:{from,to,progress:.5,style}},renderPose);
+   const presence=async v=>{const pose=m.glassEffectPresence(from,.5,{appearing:false,style}),a=await m.render(pose.surface,scene,v,{}, {backend});if(pose.opacity!==1)for(let i=0;i<a.length;i++)a[i]*=pose.opacity;return a;};
+   await mounted("glassEffect",{surface:from,presence:{progress:.5,appearing:false,style}},presence);
+  }
+  const unionKey=Symbol("union"),u=m.glassEffectUnion(from,7,unionKey),w=m.glassEffectUnion(m.glassEffectID(to,Symbol("second"),ns),7,unionKey),members=[u,w];
+  await mounted("glassEffectContainer",{spacing:null,members},v=>m.renderContainer(new m.GlassEffectContainer({spacing:null}).add(u).add(w),scene,v,{}, {backend}));
+  const content=document.createElement("span");content.textContent="Content";
+  const appKit={style:"clear",cornerRadius:6,tintColor:[.2,.4,.5,.3],effectIsInteractive:true,content};
+  await mounted("glassEffectView",appKit,rd(m.glassEffectView({...appKit,rect}).surface),view=>check(view.element.contains(content),"AppKit content"));
+  const av=m.glassEffectView({rect,style:"regular"}),bv=m.glassEffectView({rect:[24,0,24,24],style:"clear"});
+  await mounted("glassEffectContainerView",{members:[av,bv]},v=>m.renderContainer(new m.GlassEffectContainerView().addView(av).addView(bv),scene,v,{}, {backend}));
+  let invoked=0;
+  const explicit=m.Glass.clear.tint([.2,.4,.6,.5]);
+  await mounted("glassButton",{glass:explicit,onAction:()=>invoked++},rd(m.defaultGlassEffect({rect,glass:m.glassButtonStyle(explicit)})),async view=>{view.element.querySelector("button").click();check(invoked===1,"public glass button action");view.update({enabled:false});view.element.querySelector("button").click();check(invoked===1,"disabled glass button action");await view.whenIdle();});
+  await mounted("glassProminentButton",{},rd(m.defaultGlassEffect({rect,glass:m.glassProminentButtonStyle()})));
+  const radii=[6,6,6,6];
+  await mounted("appKitGlassButton",{radii},rd(m.appKitGlassButtonEffect({rect,radii})));
+  const entries=[
+   {kind:"item",id:"a",group:"g",eligible:true,automaticVisible:true},
+   m.sharedBackgroundVisibility({kind:"item",id:"b",group:"g",eligible:true,automaticVisible:false},"visible"),
+   m.toolbarSpacer("fixed","automatic"),
+   m.sharedBackgroundVisibility({kind:"item",id:"c",group:"g",eligible:true,automaticVisible:true},"hidden"),
+   m.toolbarSpacer("flexible","automatic"),
+   {kind:"item",id:"d",group:"g",eligible:true,automaticVisible:true,appearance:m.appKitToolbarItemAppearance({style:"prominent",bordered:true,backgroundTintColor:[.2,.4,.9,.5]})}
+  ],groups={a:{rect:[0,0,24,24],radii},d:{rect:[32,0,16,24],radii}};
+  const plan=m.toolbarBackgroundPlan(entries),toolbarContainer=new m.GlassEffectContainer({spacing:0});
+  for(const g of plan)if(g.visible)toolbarContainer.add(m.toolbarGlassBackground(g,groups[g.ids[0]]));
+  await mounted("toolbar",{entries,groups},v=>m.renderContainer(toolbarContainer,scene,v,{}, {backend}),view=>check(JSON.stringify(view.backgroundPlan)===JSON.stringify(plan),"toolbar group semantics"));
+  // Automatic pointer feedback, explicit origin and no optical substitute.
+  const interactive=m.Glass.regular.interactive(),view=ui.glassEffect(host,{size,origin:[0,0],glass:interactive});
+  await view.whenIdle();
+  const box=view.element.getBoundingClientRect(),x=box.left+8,y=box.top+6;
+  view.element.dispatchEvent(new PointerEvent("pointerenter",{clientX:x,clientY:y,pointerId:9}));
+  view.element.dispatchEvent(new PointerEvent("pointerdown",{clientX:x,clientY:y,pointerId:9,button:0,bubbles:true}));
+  await exact(view,rd(m.defaultGlassEffect({rect,glass:interactive}),{pointer:[8,6,0,0],hover:1,press:1}),"interactive surface pressed");
+  document.dispatchEvent(new PointerEvent("pointerup",{clientX:x,clientY:y,pointerId:9}));
+  await exact(view,rd(m.defaultGlassEffect({rect,glass:interactive}),{pointer:[8,6,0,0],hover:1,press:0}),"interactive surface released");
+  view.dispose();results.push("glassEffect-interaction");
   ui.dispose();return {adapter,components:results,timings,comparison};
  },{backend,native});
- assert.equal(result.components.length,22);
- assert.ok(result.comparison.frames>=23&&result.comparison.channels>1000);
+ assert.equal(result.components.length,44);
+ assert.ok(result.comparison.frames>=45&&result.comparison.channels>1000);
  const report={browser:"passed",backend,native,...result,pixels:"byte-exact versus same backend canonical renderer",sameScene:"no redraw",disposal:"passed"};
  if(process.env.LP_UI_RECEIPT){await mkdir(resolve(process.env.LP_UI_RECEIPT,".."),{recursive:true});await writeFile(process.env.LP_UI_RECEIPT,JSON.stringify(report,null,2)+"\n");}
  console.log(JSON.stringify(report));

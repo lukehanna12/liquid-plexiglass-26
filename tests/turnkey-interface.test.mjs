@@ -28,3 +28,21 @@ test("idle state never starts animation; engine owns all animation liveness",()=
   if(poses.some(p=>JSON.stringify(p)!==JSON.stringify(poses[0])))assert.equal(nativeControlAnimationPending(state,.01),true);
  }
 });
+test("every audited portable SDK row has an assembled route or canonical value operand",()=>{
+ const inventory=JSON.parse(readFileSync(new URL("../evidence/qualification/public-sdk-audit/inventory.json",import.meta.url),"utf8"));
+ const mapping=JSON.parse(readFileSync(new URL("../evidence/turnkey-public-interface.json",import.meta.url),"utf8"));
+ const rows=inventory.rows.filter(r=>r.web!==null);
+ assert.deepEqual(mapping.map(r=>r.id),rows.map(r=>r.id));
+ const ui=createLP26UI({scene:new ContinuousScene(1,1,[0,0,0,1])});
+ for(const row of mapping){assert.equal(typeof ui[row.route],"function",row.id);assert.ok(row.operand);}
+ ui.dispose();
+});
+test("the original manifest entrypoints and root declarations are preserved additively",()=>{
+ const get=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+ const before=JSON.parse(get("benchmarks/baselines/turnkey-interface-successor/package.json.prior")),after=JSON.parse(get("package.json"));
+ for(const [name,entry] of Object.entries(before.exports))assert.deepEqual(after.exports[name],entry,name);
+ const strip=x=>x.replace(/\nexport \* from "\.\/ui\.mjs";\n$/,"").replace("maxPixels?:number;retainLastFrame?:boolean;","maxPixels?:number;");
+ for(const path of ["web/index.mjs","types/index.d.mts"])assert.equal(strip(get(path)),get("benchmarks/baselines/turnkey-interface-successor/"+path.replaceAll("/","-")+".prior"));
+ const native=get("web/native-controls.mjs").split("\n// Host scheduling only:")[0].replace("const sliderLiftReleaseEnd=.4;\n","").replace("t>=sliderLiftReleaseEnd","t>=.4");
+ assert.equal(native,get("benchmarks/baselines/turnkey-interface-successor/web-native-controls.mjs.prior"));
+});

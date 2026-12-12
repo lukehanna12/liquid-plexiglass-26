@@ -108,10 +108,15 @@ jobs:
           assert.equal(pkg.lp26Qualification.workflowRun,expected.workflowRun);
           const pack=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/npm-pack.json"))[0];
           for(const f of pack.files)assert.deepEqual(readFileSync(root+f.path),readFileSync(process.env.RUNNER_TEMP+"/lp26-npm/"+f.path),f.path);
-          for(const name of ["Glass","glassEffect","ContinuousScene","render","createCanvasRenderer"]){
+          for(const name of ["Glass","glassEffect","ContinuousScene","render","createCanvasRenderer","createLP26UI"]){
             assert.equal(typeof library[name],"function");assert.equal(typeof browser[name],"function");
           }
           assert.deepEqual(Object.keys(library).sort(),Object.keys(browser).sort());
+          const uiEntry=await import("@lukehanna12/liquid-plexiglass-26/ui");
+          assert.equal(uiEntry.createLP26UI,library.createLP26UI);
+          const ui=uiEntry.createLP26UI({scene:new library.ContinuousScene(1,1,[0,0,0,1])});
+          for(const name of ["glassEffect","glassEffectContainer","glassEffectView","glassEffectContainerView","glassButton","glassProminentButton","appKitGlassButton","toolbar"])assert.equal(typeof ui[name],"function",name);
+          ui.dispose();
           const compact=await import("./node_modules/@lukehanna12/liquid-plexiglass-26/browser/portable-fragment-kernels.mjs");
           const shaders=["air-optics.wgsl","native-appearance.wgsl"].map(f=>readFileSync(root+"browser/"+f,"utf8"));
           assert.deepEqual(compact.general,library.linkPortableFragmentKernels(...shaders));

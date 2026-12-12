@@ -1,4 +1,4 @@
-import type {ContinuousScene,Glass,Surface,SurfaceOptions,Interaction,GlassEffectContainer,UnionOptions,Transition,Rect,Vec2,Scheme,Backend,Viewport,PresentationFrame,PresentationPlan,NativeControlKind,NativeControlOptions,NativeControlState,NativeCommandMenuState,NativeControlLayout,IntrinsicControlSize,NativeControlEvent,ShellLayout,ClockRun,ClockGlassVariant,NotificationState,NotificationEvent,NotificationCause,NotificationStyle,AppsOptions,DockOrientation,ShellNativeSource,WindowActivation} from "./index.mjs";
+import type {ContinuousScene,Glass,Surface,SurfaceOptions,Interaction,GlassEffectContainer,UnionOptions,Transition,Rect,Vec2,Scheme,Backend,Viewport,PresentationFrame,PresentationPlan,NativeControlKind,NativeControlOptions,NativeControlState,NativeCommandMenuState,NativeControlLayout,IntrinsicControlSize,NativeControlEvent,ShellLayout,ClockRun,ClockGlassVariant,NotificationState,NotificationEvent,NotificationCause,NotificationStyle,AppsOptions,DockOrientation,ShellNativeSource,WindowActivation,OpticalStyle,Key,Vec4,GlassView,ToolbarItem,ToolbarSpacer,ToolbarBackgroundGroup} from "./index.mjs";
 import type {nativeControlLayout,renderNativeControlFrame,renderShellFrame,desktopWidget,dockLayout,notificationLayout,clockFontRequest,clockGlassPlan,nativeWindowCapturedBinding,renderWindowGlassFrame} from "./index.mjs";
 export const LP26_CONTROL_KINDS: readonly ["button","segmented","glass-segmented","toolbar-segmented","slider","dropdown","toggle","glass-toggle","command-menu"];
 export type LP26ControlKind=NativeControlKind|"command-menu";
@@ -10,7 +10,13 @@ export interface LP26ControlOptions extends LP26ViewOptions,Omit<NativeControlOp
 export interface LP26MountedControl extends LP26Mounted<LP26ControlOptions> {readonly state:NativeControlState|NativeCommandMenuState;readonly layout:NativeControlLayout;setValue(value:number|boolean,options?:{animate?:boolean}):void;setSelected(index:number):void;setEnabled(enabled:boolean):void;focus():void}
 export interface LP26FrameContext {origin:Vec2;rect:Rect;scene:ContinuousScene;backend:Backend}
 export interface LP26FrameOptions extends LP26ViewOptions {size:Vec2;content?:Node;frame:(context:LP26FrameContext)=>(viewport:Viewport)=>PresentationFrame|Promise<PresentationFrame>}
-export interface LP26GlassOptions extends LP26ViewOptions {size:Vec2;content?:Node;glass?:Glass;surface?:Surface|((rect:Rect)=>Surface);glassOptions?:Partial<SurfaceOptions>;interaction?:Interaction;container?:GlassEffectContainer;union?:readonly Surface[];unionOptions?:UnionOptions;transition?:{from:Surface;to:Surface;progress:number;style?:Transition}}
+export interface LP26GlassOptions extends LP26ViewOptions {size:Vec2;content?:Node;glass?:Glass;surface?:Surface|((rect:Rect)=>Surface);glassOptions?:Partial<SurfaceOptions>;interaction?:Interaction;container?:GlassEffectContainer;union?:readonly Surface[];unionOptions?:UnionOptions;transition?:{from:Surface;to:Surface;progress:number;style?:Transition};presence?:{progress:number;appearing?:boolean;style?:Transition}}
+export interface LP26AppKitGlassOptions extends LP26ViewOptions {size:Vec2;content?:Node;style?:OpticalStyle;cornerRadius?:number;tintColor?:Vec4|null;id?:Key|null;namespace?:Key;effectIsInteractive?:boolean;interaction?:Interaction}
+export interface LP26PublicContainerOptions extends LP26ViewOptions {size:Vec2;content?:Node;spacing?:number|null;members?:readonly Surface[];interaction?:Interaction}
+export interface LP26AppKitContainerOptions extends Omit<LP26PublicContainerOptions,"members"|"spacing"> {members?:readonly (Surface|GlassView<unknown>)[];spacing?:number}
+export interface LP26PublicButtonOptions extends LP26ViewOptions {size:Vec2;label?:string;ariaLabel?:string;enabled?:boolean;glass?:Glass;glassOptions?:Partial<SurfaceOptions>;scheme?:Scheme;tintColor?:Vec4|null;interaction?:Interaction;onAction?:()=>void}
+export interface LP26AppKitButtonOptions extends LP26PublicButtonOptions {radii:Vec4}
+export interface LP26ToolbarOptions extends LP26ViewOptions {size:Vec2;entries:readonly ((ToolbarItem&{rect?:Rect;content?:Node})|ToolbarSpacer)[];groups:Readonly<Record<string,{rect:Rect;radii:Vec4}>>;scheme?:Scheme;accentColor?:Vec4|null}
 type ShellRenderOptions=Omit<NonNullable<Parameters<typeof renderShellFrame>[3]>,"backend">;
 export interface LP26ShellOptions extends LP26ViewOptions {content?:Node;layout:ShellLayout<object>|((origin:Vec2)=>ShellLayout<object>);renderOptions?:ShellRenderOptions}
 export interface LP26WidgetOptions extends LP26ViewOptions {content?:Node;scheme?:Scheme;widget?:Parameters<typeof desktopWidget>[0];renderOptions?:ShellRenderOptions}
@@ -34,6 +40,14 @@ export interface LP26UI {
  commandMenu(host:HTMLElement,config:LP26ControlOptions):LP26MountedControl;
  frame(host:HTMLElement,config:LP26FrameOptions):LP26Mounted<LP26FrameOptions>;
  glass(host:HTMLElement,config:LP26GlassOptions):LP26Mounted<LP26GlassOptions>;
+ glassEffect(host:HTMLElement,config:LP26GlassOptions):LP26Mounted<LP26GlassOptions>;
+ glassEffectView(host:HTMLElement,config:LP26AppKitGlassOptions):LP26Mounted<LP26AppKitGlassOptions>;
+ glassEffectContainer(host:HTMLElement,config:LP26PublicContainerOptions):LP26Mounted<LP26PublicContainerOptions>;
+ glassEffectContainerView(host:HTMLElement,config:LP26AppKitContainerOptions):LP26Mounted<LP26AppKitContainerOptions>;
+ glassButton(host:HTMLElement,config:LP26PublicButtonOptions):LP26Mounted<LP26PublicButtonOptions>;
+ glassProminentButton(host:HTMLElement,config:LP26PublicButtonOptions):LP26Mounted<LP26PublicButtonOptions>;
+ appKitGlassButton(host:HTMLElement,config:LP26AppKitButtonOptions):LP26Mounted<LP26AppKitButtonOptions>;
+ toolbar(host:HTMLElement,config:LP26ToolbarOptions):LP26Mounted<LP26ToolbarOptions>&{readonly backgroundPlan:readonly ToolbarBackgroundGroup[]};
  shell(host:HTMLElement,config:LP26ShellOptions):LP26Mounted<LP26ShellOptions>&{readonly layout:ShellLayout<object>};
  widget(host:HTMLElement,config?:LP26WidgetOptions):LP26Mounted<LP26WidgetOptions>;
  apps(host:HTMLElement,config?:LP26AppsOptions):LP26Mounted<LP26AppsOptions>;

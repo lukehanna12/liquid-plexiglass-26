@@ -1,0 +1,30 @@
+{
+  "parent": "5d78cbf790fafea2ae20be46fdf6978d2b5d747d",
+  "previousReview": "evidence/turnkey-interface-successor.json",
+  "changes": [
+    {
+      "path": "types/ui.d.mts",
+      "gitBlob": "f5ed64f753e144c3625fe12f8f8c6174b3c4f14f",
+      "priorGitBlob": "cdb130e91455e904e9938562c6f5810278b0466b",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/types-ui.d.mts.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-public-successor/types-ui.d.mts.reviewed",
+      "line": 59,
+      "anchor": "export function createLP26UI",
+      "scope": "Mounted public SDK host adapters; canonical descriptor operations and precision guards retained; authored browser input and layout, no new native fidelity claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    },
+    {
+      "path": "web/ui.mjs",
+      "gitBlob": "c5479703e7d6427486f657dfe3d99d7cb0401f16",
+      "priorGitBlob": "56550ddfd2a295f2341344d9c76327bea68a4373",
+      "baselineSource": "benchmarks/baselines/turnkey-interface-successor/web-ui.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/turnkey-public-successor/web-ui.mjs.reviewed",
+      "line": 604,
+      "anchor": "export function createLP26UI",
+      "scope": "Mounted public SDK host adapters; canonical descriptor operations and precision guards retained; authored browser input and layout, no new native fidelity claim.",
+      "classification": "maintenance",
+      "evidence": "docs/TURNKEY_INTERFACE.md"
+    }
+  ]
+}

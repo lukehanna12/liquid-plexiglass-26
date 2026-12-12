@@ -98,3 +98,40 @@ same-backend presentation comparisons, not native framebuffer equivalence.
 Timings in evidence/qualification/turnkey-interface/apple-metal3.json are
 observed single-run end-to-end milliseconds, not latency guarantees or
 proof that all routes achieve display-refresh throughput.
+
+## Full audited public Liquid Glass interface
+
+The 26.5 SDK inventory is unchanged: 59 portable target declarations,
+seven framework/type witnesses and one explicit forward compatibility
+property. The mounted API accepts canonical Glass values and their
+equality/tint/interactive operations, shape descriptors and identity/union
+keys without reimplementing them. The row-by-row mounted route map is
+in evidence/turnkey-public-interface.json.
+
+- ui.glassEffect: native default capsule, supplied shapes including
+  original vector paths, optional identity/namespace and union/namespace,
+  material values, transition and presence modes, automatic pointer
+  dispatch or explicit Interaction. ui.glass retains the older rounded
+  rectangle default. Host sizing can use DefaultGlassEffectShape.
+- ui.glassEffectContainer: members and optional SwiftUI spacing, including nil.
+- ui.glassEffectView, ui.glassEffectContainerView: AppKit-style
+  descriptors, content, radius, tint, regular/clear and zero-default spacing;
+  effectIsInteractive remains a forward compatibility property.
+- ui.glassButton, ui.glassProminentButton, ui.appKitGlassButton:
+  public style constructors including explicit Glass overload, accessible
+  host button actions, and explicit resolved AppKit bezel radii.
+  ui.button retains the specialized native-control implementation.
+- ui.toolbar: canonical shared-background visibility, fixed/flexible
+  spacer boundaries, plain/prominent appearance, bordered flag and tint
+  descriptors. Ordered entries and geometry of each visible group
+  (keyed by its first item ID) are explicit host inputs. Content is a
+  host DOM node. This does not recover native toolbar placement, accent
+  resolution or generic SwiftUI framework behavior.
+
+The augmented browser suite compares 44 mounted cases and 47 tiles
+(516,384 RGBA channel bytes) on both canonical CPU and WebGPU routes.
+The particular test vector path requires canonical precision-safe
+automatic fallback; forced GPU rejects it. No fallback is used to bypass
+shader/device errors. The hardware witness is preserved separately from
+the earlier 22-case witness. The new source successor preserves both
+prior reviews and the original source baseline.

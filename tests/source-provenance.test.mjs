@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const actualRead=p=>readFile(new URL(p,root));
+const currentRead=p=>readFile(new URL(p,root));
+const publicUI=JSON.parse(await currentRead("evidence/turnkey-public-successor.json"));
+const publicChanges=new Map(publicUI.changes.map(r=>[r.path,r]));
+const actualRead=p=>currentRead(publicChanges.get(p)?.baselineSource??p);
 const turnkey=JSON.parse(await actualRead("evidence/turnkey-interface-successor.json"));
 const turnkeyChanges=new Map(turnkey.changes.map(r=>[r.path,r]));
 const liveRead=p=>actualRead(turnkeyChanges.get(p)?.baselineSource??p);
@@ -29,6 +32,21 @@ const constituentChanges=new Map(constituent.changes.map(r=>[r.path,r]));
 const read=p=>preMotionRead(constituentChanges.get(p)?.baselineSource??p);
 const json=async p=>JSON.parse(await read(p));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+test("public mounted interface successor preserves the first turnkey review",async()=>{
+ assert.equal(publicUI.parent,"5d78cbf790fafea2ae20be46fdf6978d2b5d747d");
+ assert.equal(publicUI.previousReview,"evidence/turnkey-interface-successor.json");
+ assert.deepEqual([...publicChanges.keys()].sort(),["types/ui.d.mts","web/ui.mjs"]);
+ assert.equal(publicUI.changes.length,publicChanges.size);
+ for(const r of publicUI.changes){
+  const previous=turnkey.additions.find(x=>x.path===r.path);
+  assert.equal(r.priorGitBlob,previous.gitBlob);assert.equal(r.baselineSource,previous.reviewedSource);
+  assert.equal(blob(await currentRead(r.baselineSource)),r.priorGitBlob,r.path);
+  const bytes=await currentRead(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await currentRead(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor));assert.ok(r.scope.length>40);
+  assert.equal(r.classification,"maintenance");assert.ok((await currentRead(r.evidence)).length>0);
+ }
+});
 test("turnkey successor covers exactly the new host modules and reviewed updates",async()=>{
  assert.equal(turnkey.parent,"aa9499d1301a39f6a9083a826bb95616905337e2");
  assert.equal(turnkey.previousReview,"evidence/portable-host-successor.json");

@@ -1,6 +1,7 @@
 // Additive DOM host adapters. Every optical sample, state transition and
 // logical geometry comes from the existing package; no CSS glass substitute.
-import {ContinuousScene,Glass,glassEffect,render,renderUnion,renderContainer,glassEffectTransition} from "./api-core.mjs";
+import {ContinuousScene,Glass,glassEffect,render,renderUnion,renderContainer,glassEffectTransition,glassEffectPresence,defaultGlassEffect,glassEffectView,GlassEffectContainer,GlassEffectContainerView,glassButtonStyle,glassProminentButtonStyle} from "./api-core.mjs";
+import {appKitGlassButtonEffect,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
 import {createFramePresenter} from "./presentation.mjs";
 import {nativeControlState,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,renderNativeControlFrame} from "./native-controls.mjs";
 import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
@@ -335,18 +336,117 @@ function mountFrame(host,context,initial){
  view.update=patch=>{if(view.disposed)throw Error("LP26 view disposed");if(Object.hasOwn(patch,"content")&&patch.content!==config.content){config.content?.remove?.();if(patch.content)view.element.append(patch.content);}Object.assign(config,patch);view.invalidate();};
  return view;
 }
-function mountGlass(host,context,initial){
- const config={...initial};
- const frame=({rect,scene,backend})=>{
-  const surface=typeof config.surface==="function"?config.surface(rect):config.surface??glassEffect({...config.glassOptions,rect,glass:config.glass??Glass.regular});
-  const transition=config.transition;
-  if(transition){const p=glassEffectTransition(transition.from,transition.to,transition.progress,transition.style);return async v=>{const a=await render(p.surface,scene,v,config.interaction,{backend});if(p.opacity!==1)for(let i=0;i<a.length;i++)a[i]*=p.opacity;return a;};}
-  if(config.container)return v=>renderContainer(config.container,scene,v,config.interaction,{backend});
-  if(config.union)return v=>renderUnion(config.union,scene,v,{...config.unionOptions,backend,state:config.interaction});
-  return v=>render(surface,scene,v,config.interaction,{backend});
+// All descriptor variants use the same canonical renderer and input adapter.
+function mountGlass(host,context,initial,resolveSurface=glassEffect){
+ const config={...initial};let env,content,hover=0,press=0,point=[0,0],active=null;
+ const view=mountView(host,context,config,{
+  mount(e){
+   env=e;const {root,on,doc}=e;
+   content=config.content;if(content)root.append(content);
+   const locate=event=>{const b=root.getBoundingClientRect();point=[(event.clientX-b.left)*config.size[0]/b.width,(event.clientY-b.top)*config.size[1]/b.height];};
+   const change=event=>{if(config.interaction!==undefined)return;locate(event);e.invalidate();};
+   on(root,"pointerenter",event=>{hover=1;change(event);});
+   on(root,"pointermove",change);
+   on(root,"pointerleave",event=>{hover=0;change(event);});
+   on(root,"pointerdown",event=>{if(event.button!==0)return;active=event.pointerId;press=1;change(event);});
+   const end=event=>{if(event.pointerId!==active)return;active=null;press=0;change(event);};
+   on(doc,"pointerup",end,true);on(doc,"pointercancel",end,true);
+   on(root,"keydown",event=>{if([" ","Enter"].includes(event.key)){press=1;e.invalidate();}});
+   on(root,"keyup",event=>{if([" ","Enter"].includes(event.key)){press=0;e.invalidate();}});
+   on(root,"focusout",event=>{if(!root.contains(event.relatedTarget)){press=0;e.invalidate();}});
+   on(e.win,"blur",()=>{active=null;hover=press=0;e.invalidate();});
+  },
+  sample(){
+   const c={...config},rect=localRect(c.size),capturedPoint=point.slice(),h=hover,p=press;
+   const resolve=r=>typeof c.surface==="function"?c.surface(r):c.surface??resolveSurface({...c.glassOptions,rect:r,glass:c.glass??c.glassOptions?.glass??Glass.regular});
+   const local=resolve(rect);
+   const interaction=c.interaction??(local.glass.isInteractive||c.container?.surfaces.some(s=>s.glass.isInteractive)||c.union?.some(s=>s.glass.isInteractive)?{pointer:[...capturedPoint,0,0],hover:h,press:p}:{});
+   const pose=s=>c.transition?glassEffectTransition(c.transition.from,c.transition.to,c.transition.progress,c.transition.style):c.presence?glassEffectPresence(s,c.presence.progress,c.presence):null;
+   // Preserve the existing glass destination policy; new descriptor presence
+   // can opt into additional extent using the same logical outset.
+   const extent=extentOf(rect,[],c.outset??0);
+   return {rect,extent,key:{surface:local,container:c.container,union:c.union,unionOptions:c.unionOptions,transition:c.transition,presence:c.presence,interaction},make:(origin,scene)=>{
+    const surface=resolve(translated(rect,origin)),backend=c.backend??context.backend;
+    const state=c.interaction??(interaction.pointer?{...interaction,pointer:[capturedPoint[0]+origin[0],capturedPoint[1]+origin[1],0,0]}:interaction);
+    const q=pose(surface);
+    if(q)return async v=>{const a=await render(q.surface,scene,v,state,{backend});if(q.opacity!==1)for(let i=0;i<a.length;i++)a[i]*=q.opacity;return a;};
+    if(c.container)return v=>renderContainer(c.container,scene,v,state,{backend});
+    if(c.union)return v=>renderUnion(c.union,scene,v,{...c.unionOptions,backend,state});
+    return v=>render(surface,scene,v,state,{backend});
+   }};
+  }
+ });
+ view.update=patch=>{
+  if(view.disposed)throw Error("LP26 view disposed");
+  if(Object.hasOwn(patch,"content")&&patch.content!==content){content?.remove?.();content=patch.content;if(content)env.root.append(content);}
+  Object.assign(config,patch);view.invalidate();
  };
- const view=mountFrame(host,context,{...config,frame});
- const update=view.update;view.update=patch=>{Object.assign(config,patch);update(patch);};
+ return view;
+}
+function mountAppKitGlass(host,context,initial){
+ const c={...initial};
+ const resolve=rect=>glassEffectView({...c,rect,contentView:c.content}).surface;
+ const view=mountGlass(host,context,{...c,surface:resolve});
+ const update=view.update;view.update=patch=>{Object.assign(c,patch);update(patch);};
+ return view;
+}
+function mountPublicContainer(host,context,initial,appKit=false){
+ const c={...initial};const build=()=>{
+  const container=appKit?new GlassEffectContainerView({spacing:c.spacing,contentView:c.content}):new GlassEffectContainer({spacing:c.spacing});
+  for(const member of c.members??[]){if(appKit&&member.surface)container.addView(member);else container.add(member);}
+  return container;
+ };
+ const view=mountGlass(host,context,{...c,container:build()});
+ const update=view.update;view.update=patch=>{Object.assign(c,patch);update({...patch,container:build()});};
+ return view;
+}
+// Explicit public Glass overload and AppKit bezel keep the caller-resolved
+// geometry; native controls retain their existing, more specific route.
+function mountPublicButton(host,context,initial,variant){
+ const c={label:"Button",enabled:true,...initial},doc=checkHost(host),button=element(doc,"button",labelStyle+"inset:0;width:100%;height:100%;cursor:pointer;");
+ button.type="button";
+ const sync=()=>{button.disabled=!c.enabled;button.textContent=c.label;button.setAttribute("aria-label",c.ariaLabel??c.label);};
+ sync();button.onclick=()=>c.onAction?.();
+ const resolve=rect=>{
+  if(variant==="appkit")return appKitGlassButtonEffect({rect,radii:c.radii,scheme:c.scheme??context.scheme,tintColor:c.tintColor??null});
+  const glass=variant==="prominent"?glassProminentButtonStyle(c.tintColor??null):glassButtonStyle(c.glass??false,c.tintColor??null);
+  return defaultGlassEffect({...c.glassOptions,rect,glass:glass.appearance(c.scheme??glass.scheme)});
+ };
+ const view=mountGlass(host,context,{...c,surface:resolve,content:button});
+ const update=view.update;view.update=patch=>{Object.assign(c,patch);sync();update(patch);};
+ return view;
+}
+// The SDK explicitly leaves toolbar item order, automatic visibility, rects,
+// radii and accent resolution to the host. The canonical group planner owns
+// visibility and grouping; no new optical algorithm or native layout claim.
+function mountToolbar(host,context,initial){
+ const c={...initial},doc=checkHost(host),overlay=element(doc,"div","position:absolute;inset:0;");
+ overlay.setAttribute("role","toolbar");
+ const build=origin=>{
+  const plan=toolbarBackgroundPlan(c.entries);
+  const container=new GlassEffectContainer({spacing:0});
+  for(const group of plan){
+   const bounds=c.groups[group.ids[0]];
+   if(!group.visible)continue;
+   if(!bounds)throw RangeError("Missing host-resolved toolbar group geometry: "+group.ids[0]);
+   const surface=toolbarGlassBackground(group,{...bounds,rect:translated(bounds.rect,origin),scheme:c.scheme??context.scheme,accentColor:c.accentColor??null});
+   if(surface)container.add(surface);
+  }
+  return {plan,container};
+ };
+ const refresh=()=>{
+  overlay.replaceChildren();
+  for(const entry of c.entries){
+   if(entry.kind!=="item"||!entry.content)continue;
+   if(!validRect(entry.rect))throw RangeError("Missing toolbar item geometry");
+   const holder=element(doc,"div","position:absolute;box-sizing:border-box;");
+   holder.append(entry.content);setBox(holder,entry.rect);overlay.append(holder);
+  }
+ };
+ const view=mountFrame(host,context,{...c,content:overlay,frame:({origin,scene,backend})=>{const {container}=build(origin);return v=>renderContainer(container,scene,v,{}, {backend});}});
+ Object.defineProperty(view,"backgroundPlan",{get:()=>toolbarBackgroundPlan(c.entries)});
+ const update=view.update;view.update=patch=>{Object.assign(c,patch);refresh();update(patch);};
+ try{refresh();}catch(error){view.dispose();throw error;}
  return view;
 }
 function mountShell(host,context,initial,makeLayout){
@@ -512,6 +612,14 @@ export function createLP26UI(options){
   control:(host,config)=>call(mountControl,host,context,config),
   frame:(host,config)=>call(mountFrame,host,context,config),
   glass:(host,config)=>call(mountGlass,host,context,config),
+  glassEffect:(host,config)=>call(mountGlass,host,context,config,defaultGlassEffect),
+  glassEffectView:(host,config)=>call(mountAppKitGlass,host,context,config),
+  glassEffectContainer:(host,config)=>call(mountPublicContainer,host,context,config),
+  glassEffectContainerView:(host,config)=>call(mountPublicContainer,host,context,config,true),
+  glassButton:(host,config)=>call(mountPublicButton,host,context,config,"regular"),
+  glassProminentButton:(host,config)=>call(mountPublicButton,host,context,config,"prominent"),
+  appKitGlassButton:(host,config)=>call(mountPublicButton,host,context,config,"appkit"),
+  toolbar:(host,config)=>call(mountToolbar,host,context,config),
   shell:(host,config)=>call(mountShell,host,context,config,(origin,c)=>typeof c.layout==="function"?c.layout(origin):c.layout),
   widget:(host,config={})=>call(mountShell,host,context,{scheme:context.scheme,...config},(origin,c)=>desktopWidget({...c.widget,origin,scheme:c.scheme,size:c.size?.[0]??c.widget?.size})),
   apps:(host,config)=>call(mountApps,host,context,config),
