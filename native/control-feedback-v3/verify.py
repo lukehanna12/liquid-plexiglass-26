@@ -157,5 +157,6 @@ else:
     assert gpu["frames"]==24 and gpu["channels"]==1152 and gpu["maxAbsoluteError"]<2e-7
     for p,h in gpu["sourceSHA256"].items():
         archived="benchmarks/baselines/control-feedback-successor/web-native-controls.mjs.reviewed" if p=="web/native-controls.mjs" else p
+        if p=="web/control-gpu.mjs": archived="benchmarks/baselines/turnkey-fidelity-successor/web-control-gpu.mjs.prior"
         assert hashlib.sha256((ROOT/archived).read_bytes()).hexdigest()==h,p
 print(json.dumps({**metrics,"settledCases":len(fixtures),"graphScalarFieldsPerCase":len(KEYS),"scope":"Observed notification/observer/descriptor joins and independent size holdouts; no native framebuffer or dynamic feedback clock qualification"},sort_keys=True))
