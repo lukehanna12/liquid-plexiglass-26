@@ -2,14 +2,14 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {appearanceQueryLanes} from "./native-appearance.mjs";
-export async function createNativeAppearanceEvaluator(){
+export async function createNativeAppearanceEvaluator({reuse=false}={}){
  let shaderSource;
  const acquisition=acquireGpuExecutionDevice("appearance",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./native-appearance.wgsl",import.meta.url));if(!response.ok)throw Error("Appearance shader unavailable");return response.text();});});
- const lease=await acquisition,{adapter,device}=lease,errors=[];let disposed=false,lost=false,batch=null,entry="main";const pipelines=new Map();
+ const lease=await acquisition,{adapter,device}=lease,errors=[];let disposed=false,lost=false,batch=null,entry="main";const pipelines=new Map(),retained=new Map();
  const onError=e=>errors.push(e.error?.message??"GPU error");
  device.addEventListener("uncapturederror",onError);device.lost.then(()=>{lost=true;});
  const check=()=>{lease.check();if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Appearance evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();lease.release();}};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();for(const ex of retained.values())ex.dispose();retained.clear();lease.release();}};
  const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize);
  try{
   const module=lease.module(await shaderSource()),info=await module.getCompilationInfo();
@@ -18,7 +18,12 @@ export async function createNativeAppearanceEvaluator(){
    check();let pending=pipelines.get(name);
    if(!pending){pending=lease.pipeline(module,name);pipelines.set(name,pending);}
    const pipeline=await pending;check();
-   if(!batch||entry!==name){batch?.dispose();batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check);entry=name;}
+   if(reuse){
+     let ex=retained.get(name);
+     if(!ex){if(retained.size===2){const first=retained.keys().next().value;retained.get(first).dispose();retained.delete(first);}ex=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check,{retainSlots:2});retained.set(name,ex);}
+     return ex;
+    }
+    if(!batch||entry!==name){batch?.dispose();batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check);entry=name;}
    return batch;
   }
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},

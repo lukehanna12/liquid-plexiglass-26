@@ -77,7 +77,7 @@ function mountView(host,context,config,spec){
   }
   const v={...viewport,origin:[viewport.origin[0]+prepared.world[0],viewport.origin[1]+prepared.world[1]]};
   return prepared.render(v);
- },{retainLastFrame:true,trackGeometry:true,...context.presentation,...config.presentation,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
+ },{retainLastFrame:true,trackGeometry:true,immediateDraw:spec.immediateDraw??false,...context.presentation,...config.presentation,onError:e=>{error=e;try{config.onError?.(e);}catch{} }});
  const cleanups=[];
  function on(el,type,fn,options){el.addEventListener(type,fn,options);cleanups.push(()=>el.removeEventListener(type,fn,options));}
  function settle(){if(running||queued||raf)return;const ws=waiters;waiters=[];for(const w of ws)error?w.reject(error):presenter.whenIdle().then(w.resolve,w.reject);}
@@ -295,6 +295,7 @@ function mountControl(host,context,initial){
  }
  const execution=createControlExecution();
  const mounted=mountView(host,context,config,{
+  immediateDraw:true,
   dispose(){execution.dispose();},
   mount(env){
    ui=env;serial++;

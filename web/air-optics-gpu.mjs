@@ -18,15 +18,15 @@ export function packAirQuery(p,u){
  for(let i=0;i<3;i++)if(a[40+i]===a[41+i]&&a[37+i]!==0&&!(i===2&&windowBlurStep(u)))throw RangeError("AIR f32 blur interval exhausted");
  return a;
 }
-export async function createAirOpticsEvaluator(source){
+export async function createAirOpticsEvaluator(source,{reuse=false}={}){
  if(!(source instanceof AirMipSource))throw TypeError("Explicit AirMipSource required");
  let shaderSource;
  const acquisition=acquireGpuExecutionDevice("air",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});});
- const lease=await acquisition,{adapter,device}=lease,owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map();let batchEntry=null;
+ const lease=await acquisition,{adapter,device}=lease,owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map(),retained=new Map();let batchEntry=null;
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});
  const check=()=>{lease.check();if(disposed||lost||errors.length)throw Error(errors.join("; ")||"AIR evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();pipelines.clear();lease.release();}};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();for(const ex of retained.values())ex.dispose();retained.clear();pipelines.clear();lease.release();}};
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
  function buffer(a,usage,track=true){
   if(a.byteLength>limit)throw RangeError("AIR GPU buffer budget");
@@ -41,7 +41,12 @@ export async function createAirOpticsEvaluator(source){
     check();let pending=pipelines.get(entryPoint);
     if(!pending){pending=lease.pipeline(module,entryPoint);pipelines.set(entryPoint,pending);}
     const pipeline=await pending;check();
-    if(batchEntry!==entryPoint){batch?.dispose();batch=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);batchEntry=entryPoint;}
+    if(reuse){
+      let ex=retained.get(entryPoint);
+      if(!ex){if(retained.size===2){const first=retained.keys().next().value;retained.get(first).dispose();retained.delete(first);}ex=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check,{retainSlots:2});retained.set(entryPoint,ex);}
+      return ex;
+     }
+     if(batchEntry!==entryPoint){batch?.dispose();batch=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);batchEntry=entryPoint;}
     return batch;
   }
   check();

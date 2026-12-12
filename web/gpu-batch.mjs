@@ -1,9 +1,9 @@
 // Exact-size, device-owned scratch reuse for sequential compute dispatches.
-// Never share an in-flight or mapped buffer, never retain more than one idle
-// batch, and cap retained storage independent of the admitted batch size.
+// Never share in-flight or mapped buffers. A bounded interactive cache also
+// retains the common full batch and its differently sized remainder.
 const RETAIN_BYTES=4*1024*1024;
-export function createBatchExecutor(device,pipeline,bindings,check){
- let idle=null,closed=false;
+export function createBatchExecutor(device,pipeline,bindings,check,{retainSlots=1}={}){
+ let idle=[],closed=false;const bytes=s=>s.inputBytes+2*s.size;
  const destroy=s=>{if(s){s.input?.destroy();s.out?.destroy();s.read?.destroy();}};
  function allocate(data,size){
   const s={inputBytes:data.byteLength,size};
@@ -16,17 +16,16 @@ export function createBatchExecutor(device,pipeline,bindings,check){
    return s;
   }catch(e){destroy(s);throw e;}
  }
- function dispose(){closed=true;destroy(idle);idle=null;}
+ function dispose(){closed=true;for(const s of idle)destroy(s);idle=[];}
  async function run(data,size,groups,decode){
   check();
   const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
   if(data.byteLength>limit||size>limit)throw RangeError("GPU batch exceeds binding budget");
   let s=null,ok=false;
   try{
-   if(idle){
-    s=idle;idle=null;
-    if(s.inputBytes!==data.byteLength||s.size!==size){destroy(s);s=null;}
-   }
+   const index=idle.findIndex(x=>x.inputBytes===data.byteLength&&x.size===size);
+   if(index>=0)s=idle.splice(index,1)[0];
+   else if(retainSlots===1&&idle.length)destroy(idle.pop());
    if(s)device.queue.writeBuffer(s.input,0,data);
    else s=allocate(data,size);
    const encoder=device.createCommandEncoder(),pass=encoder.beginComputePass();
@@ -38,8 +37,10 @@ export function createBatchExecutor(device,pipeline,bindings,check){
    check();ok=true;return result;
   }finally{
    if(s){
-    if(ok&&!closed&&!idle&&s.inputBytes+2*s.size<=RETAIN_BYTES)idle=s;
-    else destroy(s);
+    if(ok&&!closed&&bytes(s)<=RETAIN_BYTES&&!idle.some(x=>x.inputBytes===s.inputBytes&&x.size===s.size)){
+     idle.push(s);
+     while(idle.length>retainSlots||idle.reduce((n,x)=>n+bytes(x),0)>RETAIN_BYTES)destroy(idle.shift());
+    }else destroy(s);
    }
   }
  }

@@ -48,7 +48,7 @@ export function presentationRGBA8(frame,width,height){
  }
  return out;
 }
-export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,trackGeometry=false,onError=()=>{}}={}){
+export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_554_432,retainLastFrame=false,trackGeometry=false,immediateDraw=false,onError=()=>{}}={}){
  if(!host?.ownerDocument||typeof provider!=="function"||typeof onError!=="function")throw TypeError("Presentation host and frame provider required");
  const doc=host.ownerDocument,win=doc.defaultView;
  if(!win||win.getComputedStyle(host).position==="static")throw TypeError("Presentation host must establish a positioned containing block");
@@ -116,7 +116,10 @@ export function createFramePresenter(host,provider,{tileSize=256,maxPixels=33_55
  return Object.freeze({
   get lastPlan(){return lastPlan;},
   draw(next){if(disposed)return Promise.reject(Error("Presenter disposed"));if(!next||!positive(next.logicalWidth))return Promise.reject(RangeError("Logical width required"));
-   options={logicalWidth:next.logicalWidth,origin:(next.origin??[0,0]).slice(),samples:next.samples??2};invalidate();return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
+   options={logicalWidth:next.logicalWidth,origin:(next.origin??[0,0]).slice(),samples:next.samples??2};
+   const promise=new Promise((resolve,reject)=>waiters.push({resolve,reject}));invalidate();
+   // Mounted controls already enter from their own rAF; avoid a second display interval.
+   if(immediateDraw&&!running&&raf){win.cancelAnimationFrame(raf);raf=0;void run();}return promise;},
   invalidate,
   whenIdle(){if(disposed)return Promise.reject(Error("Presenter disposed"));geometryChanged();if(!running&&!pending&&!raf)return lastError?Promise.reject(lastError):Promise.resolve(lastPlan);return new Promise((resolve,reject)=>waiters.push({resolve,reject}));},
   dispose(){if(disposed)return;disposed=true;revision++;pending=false;win.cancelAnimationFrame(raf);win.cancelAnimationFrame(geometryRAF);observer.disconnect();mutations.disconnect();query?.removeEventListener("change",watchDPR);

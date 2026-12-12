@@ -53,8 +53,18 @@ try{
    const r=l.regions.menuClip;
    await compare(l,{width:5,height:4,origin:[r[0]+r[2]/2,r[1]+r[3]-2],density:1.25,samples:2});
   }
-  session.dispose();return {backend,native,adapter,frames,words,verification:"exact predecessor float32 words"};
+  // Exercise the foreground/background entry-point transition on a real lifted thumb.
+  const slider=m.advanceNativeControl(m.nativeControlState("slider",{scheme:"dark",value:.5}),"down",0,{position:.5,thumb:true});
+  for(const time of [.05,.1,.205]){
+   const l=m.nativeControlLayout(slider,{rect:[-10,4,90,16],time});
+   if(!l.glass.length)throw Error("Expected lifted optical slider");
+   const v={width:13,height:9,origin:[l.regions.thumb[0],l.regions.thumb[1]],samples:2};
+   const cold=await m.renderNativeControlFrame(l,scene,v,{backend});
+   const warm=await session.frame(()=>m.renderNativeControlFrame(l,scene,v,{backend,[controlExecution]:session}));
+   if(new Uint32Array(cold.buffer).some((n,j)=>n!==new Uint32Array(warm.buffer)[j]))throw Error("Lifted slider reuse parity");
+  }
+  session.dispose();return {backend,native,adapter,frames,words,liftedSliderFrames:3,verification:"exact predecessor float32 words"};
  },{backend,native});
- assert.equal(result.frames,11);assert.equal(result.words,880);
+ assert.equal(result.frames,11);assert.equal(result.words,880);assert.equal(result.liftedSliderFrames,3);
  console.log(JSON.stringify(result));
 }finally{await browser?.close();server.close();}

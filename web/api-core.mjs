@@ -1251,7 +1251,7 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  if(backend==="gpu"&&!useGPU)throw new WebGPUUnavailableError();
  const out=new Float32Array(width*height*4),count=samples*samples;
  let gpu=null;
- if(useGPU)try{gpu=await (execution?execution.get("air",source,()=>createAirOpticsEvaluator(source)):createAirOpticsEvaluator(source));}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+ if(useGPU)try{gpu=await (execution?execution.get("air",source,()=>createAirOpticsEvaluator(source,{reuse:true})):createAirOpticsEvaluator(source));}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
 
  const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
  const appearance=(c,p,x,y)=>{

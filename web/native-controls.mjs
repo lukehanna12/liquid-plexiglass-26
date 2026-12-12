@@ -801,8 +801,8 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  const preparedMatrices=stablePaint&&Object.isFrozen(layout)?new Map():null;
  let gpu=null,appearance=null,rowGpu=null;
  const solidEvaluator=()=>execution?execution.get("solid",null,()=>createControlSolidEvaluator({reuse:true})):createControlSolidEvaluator();
- const appearanceEvaluator=()=>execution?execution.get("appearance",null,createNativeAppearanceEvaluator):createNativeAppearanceEvaluator();
- const airEvaluator=()=>execution?execution.get("air",src.source,()=>createAirOpticsEvaluator(src.source)):createAirOpticsEvaluator(src.source);
+ const appearanceEvaluator=()=>execution?execution.get("appearance",null,()=>createNativeAppearanceEvaluator({reuse:true})):createNativeAppearanceEvaluator();
+ const airEvaluator=()=>execution?execution.get("air",src.source,()=>createAirOpticsEvaluator(src.source,{reuse:true})):createAirOpticsEvaluator(src.source);
  try{
   const localScale=Math.max(v.width/v.rate,v.height/v.rate,...[...layout.solid,...layout.glass,...(backdrop?[backdrop]:[])].flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
   const gpuPrecision=localScale*2**-23*16<=v.pixel/16;
