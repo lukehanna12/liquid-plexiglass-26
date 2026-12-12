@@ -70,7 +70,7 @@ const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest(
 test("mounted execution successor preserves and binds exact predecessor and candidate bytes",async()=>{
  assert.equal(interactiveExecutionReview.parent,"9d4366469ec102db266171737b1bddc95d0b2ade");
  assert.equal(interactiveExecutionReview.previousReview,"evidence/control-render-performance-v6-successor.json");
- assert.deepEqual([...interactiveChanges.keys()].sort(),["web/air-optics-gpu.mjs","web/api-core.mjs","web/control-gpu.mjs","web/gpu-batch.mjs","web/native-appearance-gpu.mjs","web/native-controls.mjs","web/presentation.mjs","web/shell-native-material.mjs","web/ui.mjs"]);
+ assert.deepEqual([...interactiveChanges.keys()].sort(),["web/air-mip-source.mjs","web/air-optics-gpu.mjs","web/api-core.mjs","web/control-gpu.mjs","web/gpu-batch.mjs","web/native-appearance-gpu.mjs","web/native-controls.mjs","web/presentation.mjs","web/shell-native-material.mjs","web/ui.mjs"]);
  assert.deepEqual(interactiveExecutionReview.additions.map(r=>r.path),["web/control-execution.mjs"]);
  assert.equal(interactiveExecutionReview.changes.length,interactiveChanges.size);
  for(const r of [...interactiveExecutionReview.changes,...interactiveExecutionReview.additions]){

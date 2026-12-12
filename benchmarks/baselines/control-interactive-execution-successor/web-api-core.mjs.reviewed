@@ -22,7 +22,7 @@ export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 export {evaluateAirForeground,validateAirForeground,decodeAirForegroundUniforms} from "./air-foreground.mjs";
 export {AirMipSource};
 import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
-import {controlExecution,controlOpticalField,controlAirRows,controlAirSidecar,controlAirDiscardScale,controlOpticalOutside,controlOpticalGrid} from "./control-execution.mjs";
+import {controlExecution,controlOpticalField,controlAirRows,controlAirSidecar,controlAirDiscardScale,controlOpticalOutside,controlOpticalGrid,controlOpticalDistance,prepareControlOpticalAxes,controlAirPaintRows,controlAirPaintPlan} from "./control-execution.mjs";
 export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
@@ -1223,7 +1223,7 @@ export function renderAirFrame(surface,source,uniforms,viewport,options){
  }
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null,[controlExecution]:execution=null,[controlAirSidecar]:sidecar=null}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null,[controlExecution]:execution=null,[controlAirSidecar]:sidecar=null,[controlAirPaintPlan]:paint=null}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
@@ -1268,7 +1268,21 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
   // Mounted generated controls consume only normalized RGBA. The canonical
   // coordinates and binary64 field are unchanged; pack point lanes directly.
   if(execution&&gpu&&typeof gpu[controlAirRows]==="function"&&group.length===1&&!group[0].path&&!mapping&&!tintLayers.length&&rawBinding===null&&samples===1){
-   const size=width*height,surface=group[0],discardScale=gpu[controlAirDiscardScale]?.(uniforms,bleed)??0;
+   const size=width*height,surface=group[0];
+   if(paint&&typeof gpu[controlAirPaintRows]==="function"&&size<=16384){
+    const rows=new Float32Array(size*20),xs=Float64Array.from({length:width},(_,i)=>origin[0]+(i+.5)/rate),ys=Float64Array.from({length:height},(_,i)=>origin[1]+(i+.5)/rate);
+    const axes=prepareControlOpticalAxes(surface,xs,ys,field),offsetAxes=shadowOffset[0]===0&&shadowOffset[1]===0?axes:prepareControlOpticalAxes(surface,xs.map(x=>x+shadowOffset[0]),ys.map(y=>y+shadowOffset[1]),field);
+    const fill=paint.prepare(xs,ys);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+     const i=y*width+x,px=xs[x],py=ys[y],g=axes?axes.field(x,y):geometry(px,py);
+     const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:offsetAxes?offsetAxes.distance(x,y):controlOpticalDistance(surface,px+shadowOffset[0],py+shadowOffset[1],field),normal=g.opticalNormal??g.gradient??[0,0],off=i*20;
+     rows[off]=(px-left)/w;rows[off+1]=(py-top)/h;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;
+     fill(i,x,y,px,py,rows,off+8);
+    }
+    const rgba=await gpu[controlAirPaintRows](rows,uniforms,bleed,paint.templates);
+    return {rgba,backend:"gpu",precision:plan,painted:true,...await sidecarResult()};
+   }
+   const discardScale=gpu[controlAirDiscardScale]?.(uniforms,bleed)??0;
    const threshold=discardScale?2.25/discardScale:Infinity;
    const face=discardScale?controlOpticalGrid(surface,view):null,shadow=discardScale?controlOpticalGrid(surface,view,threshold,shadowOffset):null;
    // Both coordinate axes are monotone, so finite Float32 endpoint UVs
@@ -1283,17 +1297,20 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
     used=0;
    };
    const bounded=face&&shadow;
+   const xs=Float64Array.from({length:width},(_,i)=>origin[0]+(i+.5)/rate),ys=Float64Array.from({length:height},(_,i)=>origin[1]+(i+.5)/rate);
+   const axes=prepareControlOpticalAxes(surface,xs,ys,field);
+   const offsetAxes=shadowOffset[0]===0&&shadowOffset[1]===0?axes:prepareControlOpticalAxes(surface,xs.map(x=>x+shadowOffset[0]),ys.map(y=>y+shadowOffset[1]),field);
    const y0=bounded?Math.min(face[1],shadow[1]):0,y1=bounded?Math.max(face[3],shadow[3]):height;
    for(let y=y0;y<y1;y++){
     const fy=bounded&&y>=face[1]&&y<face[3],sy=bounded&&y>=shadow[1]&&y<shadow[3];
     if(bounded&&!fy&&!sy)continue;
     const x0=bounded?Math.min(fy?face[0]:width,sy?shadow[0]:width):0,x1=bounded?Math.max(fy?face[2]:0,sy?shadow[2]:0):width;
-    const py=origin[1]+(y+.5)/rate,v=(py-top)/h;
+    const py=ys[y],v=(py-top)/h;
     for(let x=x0;x<x1;x++){
      if(bounded&&!(fy&&x>=face[0]&&x<face[2])&&!(sy&&x>=shadow[0]&&x<shadow[2]))continue;
-     const i=y*width+x,px=origin[0]+(x+.5)/rate,u=(px-left)/w;
+     const i=y*width+x,px=xs[x],u=(px-left)/w;
      if(!bounded&&discardScale&&controlOpticalOutside(surface,px,py)&&controlOpticalOutside(surface,px+shadowOffset[0],py+shadowOffset[1],threshold))continue;
-     const g=geometry(px,py),sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance,normal=g.opticalNormal??g.gradient??[0,0];
+     const g=axes?axes.field(x,y):geometry(px,py),sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:offsetAxes?offsetAxes.distance(x,y):controlOpticalDistance(surface,px+shadowOffset[0],py+shadowOffset[1],field),normal=g.opticalNormal??g.gradient??[0,0];
      const off=used*8;rows[off]=u;rows[off+1]=v;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;indices[used++]=i;
      if(used===capacity)await flushPacked();
     }

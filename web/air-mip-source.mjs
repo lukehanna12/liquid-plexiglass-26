@@ -4,6 +4,7 @@ import {NativeHalfTexture,NativeHalfMipTexture,copyHalfTransport,sampleHalfRGBA}
 import {sampleBGRA8MipRGBA} from "./bgra8-sampler.mjs";
 const MAX_TEXELS=16_777_216;
 export const gpuTransport=Symbol("internal AIR GPU transport");
+export const prepareSourceLattice=Symbol("internal binary64 source lattice");
 const halfInput=Symbol("validated native half input");
 const finite=(a,n)=>a?.length===n&&Array.from(a).every(Number.isFinite);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -68,6 +69,24 @@ export class AirMipSource{
    return [0,1,2,3].map(c=>mix(mix(at(ix,iy,c),at(jx,iy,c),u),mix(at(ix,jy,c),at(jx,jy,c),u),v));
   };
   const x=sampleLevel(a);if(a===b||t===0)return x;const y=sampleLevel(b);return x.map((v,i)=>mix(v,y[i],t));
+ }
+ // Prepare only separable level-zero footprint operands. No texels or
+ // sampled results leave the immutable source; the caller provides output.
+ [prepareSourceLattice](xs,ys){
+  if(this.sampling!=="continuous"||!xs.every(Number.isFinite)||!ys.every(Number.isFinite))return null;
+  const l=this.#levels[0],axis=(coords,n,stride)=>{
+   const out=new Float64Array(coords.length*3);
+   for(let i=0;i<coords.length;i++){
+    const x=clamp(coords[i]*n-.5,0,n-1),a=Math.floor(x),b=Math.min(a+1,n-1);
+    out[i*3]=a*stride;out[i*3+1]=b*stride;out[i*3+2]=x-a;
+   }
+   return out;
+  };
+  const ax=axis(xs,l.width,4),ay=axis(ys,l.height,l.width*4),v=l.values;
+  return (i,j,out,offset)=>{
+   const p=i*3,q=j*3,a=ax[p]+ay[q],b=ax[p+1]+ay[q],c=ax[p]+ay[q+1],d=ax[p+1]+ay[q+1],x=ax[p+2],y=ay[q+2];
+   for(let k=0;k<4;k++)out[offset+k]=mix(mix(v[a+k],v[b+k],x),mix(v[c+k],v[d+k],x),y);
+  };
  }
  // Explicit public Float32 encoded BGRA8 return. The AIR sample method
  // still uses native half-return compatibility arithmetic.

@@ -33,11 +33,11 @@ export async function createControlSolidEvaluator({reuse=false}={}){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
  const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./control-solids.wgsl",import.meta.url));if(!response.ok)throw Error("Control shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,idle=[];
+ const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,idle=[],readIdle=[];
  const listener=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",listener);device.lost.then(()=>lost=true);
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Control GPU unavailable");};
  const release=s=>{if(s)for(const b of s.buffers)b.destroy();};
- const dispose=()=>{if(!disposed){disposed=true;idle.forEach(release);idle=[];device.removeEventListener("uncapturederror",listener);device.destroy();}};
+ const dispose=()=>{if(!disposed){disposed=true;idle.forEach(release);idle=[];readIdle.forEach(x=>x.buffer.destroy());readIdle=[];device.removeEventListener("uncapturederror",listener);device.destroy();}};
  try{
   const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
@@ -51,6 +51,47 @@ export async function createControlSolidEvaluator({reuse=false}={}){
     submitScheduled=false;const jobs=pendingSubmits;pendingSubmits=[];
     try{check();device.queue.submit(jobs.flatMap(j=>j.commands));for(const j of jobs)j.resolve();}
     catch(error){for(const j of jobs)j.reject(error);}
+   });
+  });
+  // One staging allocation and mapping for independently issued solid
+  // planes. Copy ranges and original kernel invocations remain disjoint.
+  let readJobs=[],readScheduled=false;
+  const readTogether=(encoder,out,flags,size,decode)=>new Promise((resolve,reject)=>{
+   readJobs.push({encoder,out,flags,size,decode,resolve,reject});
+   if(readScheduled)return;readScheduled=true;
+   queueMicrotask(()=>{
+    readScheduled=false;const jobs=readJobs;readJobs=[];let groups=[],group=[],bytes=0;
+    for(const job of jobs){
+     const length=job.size+job.size/4;
+     if(group.length&&bytes+length>device.limits.maxBufferSize){groups.push({group,bytes});group=[];bytes=0;}
+     group.push({...job,offset:bytes});bytes+=length;
+    }
+    if(group.length)groups.push({group,bytes});
+    for(const {group,bytes} of groups)void (async()=>{
+     let buffer,ok=false,mapped=false;
+     try{
+      check();const i=readIdle.findIndex(x=>x.bytes===bytes);
+      buffer=i<0?device.createBuffer({size:bytes,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ}):readIdle.splice(i,1)[0].buffer;
+      const commands=group.map(j=>{
+       j.encoder.copyBufferToBuffer(j.out,0,buffer,j.offset,j.size);
+       j.encoder.copyBufferToBuffer(j.flags,0,buffer,j.offset+j.size,j.size/4);
+       return j.encoder.finish();
+      });
+      device.queue.submit(commands);
+      await buffer.mapAsync(GPUMapMode.READ);mapped=true;check();
+      const data=buffer.getMappedRange();
+      // Decode synchronously, before unmapping; every return is owned.
+      const results=group.map(j=>j.decode(data,j.offset));
+      buffer.unmap();mapped=false;check();ok=true;
+      group.forEach((j,i)=>j.resolve(results[i]));
+     }catch(e){for(const j of group)j.reject(e);}
+     finally{
+      if(buffer){if(mapped)buffer.unmap();
+       if(ok&&!disposed&&bytes<=8*1024*1024){readIdle.push({buffer,bytes});while(readIdle.length>2||readIdle.reduce((n,x)=>n+x.bytes,0)>8*1024*1024)readIdle.shift().buffer.destroy();}
+       else buffer.destroy();
+      }
+     }
+    })();
    });
   });
   let chainPending=null;
@@ -175,18 +216,18 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
       const make=(bytes,usage)=>{const b=device.createBuffer({size:bytes.byteLength,usage:usage|(reuse?GPUBufferUsage.COPY_DST:0),mappedAtCreation:true});buffers.push(b);new Uint8Array(b.getMappedRange()).set(new Uint8Array(bytes.buffer??bytes,bytes.byteOffset??0,bytes.byteLength));b.unmap();return b;};
       const alloc=(size,usage)=>{const b=device.createBuffer({size,usage});buffers.push(b);return b;};
       const src=make(plane,GPUBufferUsage.STORAGE),ls=make(data,GPUBufferUsage.STORAGE),h=make(head,GPUBufferUsage.UNIFORM);
-      const out=alloc(size,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),read=alloc(combined?size+size/4:size,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
-      const flags=alloc(size/4,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),flagRead=combined?read:alloc(size/4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+      const out=alloc(size,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),read=combined?null:alloc(size,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+      const flags=alloc(size/4,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),flagRead=combined?null:alloc(size/4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
       const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[src,ls,h,out,flags].map((buffer,binding)=>({binding,resource:{buffer}}))});
       Object.assign(scratch,{src,ls,h,out,read,flags,flagRead,bind});
      }
      const {out,read,flags,flagRead,bind}=scratch;
-     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,combined?size:0,size/4);if(reuse)await submit([enc.finish()]);else device.queue.submit([enc.finish()]);
-     if(combined)await read.mapAsync(GPUMapMode.READ);else await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
-     const mapped=read.getMappedRange(),result=new Float32Array(mapped,0,size/4).slice(),uncertain=new Uint32Array(combined?mapped:flagRead.getMappedRange(),combined?size:0,size/16);
+     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();
+     const decode=(mapped,offset,flagsMapped,flagsOffset)=>{
+     const result=new Float32Array(mapped,offset,size/4).slice(),uncertain=new Uint32Array(flagsMapped,flagsOffset,size/16);
      // A grouped wrapper stack must fall back to individual stages if any
      // stage is ambiguous; its original per-layer repair cannot be fused.
-     if(strictGrouped&&uncertain.some(v=>v!==0)){read.unmap();if(!combined)flagRead.unmap();check();ok=true;return null;}
+     if(strictGrouped&&uncertain.some(v=>v!==0))return null;
      // Resolve only f32-near-boundary samples in logical f64, preserving exact
      // source-over order. No cached raster, no approximate coverage threshold.
      for(let i=0;i<uncertain.length;i++)if(uncertain[i]){
@@ -195,7 +236,16 @@ fn finite(v:vec4<f32>)->bool{return all(abs(v)<=vec4<f32>(3.4028234663852886e38)
       for(const l of layers){const p=controlSolidSample(l,x,y);c=c.map((d,k)=>p[k]+d*(1-p[3]));}
       result.set(c,i*4);
      }
-     read.unmap();if(!combined)flagRead.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");ok=true;return result;
+     if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");return result;
+     };
+     let result;
+     if(combined)result=await readTogether(enc,out,flags,size,(mapped,offset)=>decode(mapped,offset,mapped,offset+size));
+     else{
+      enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,0,size/4);device.queue.submit([enc.finish()]);
+      await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
+      try{result=decode(read.getMappedRange(),0,flagRead.getMappedRange(),0);}finally{read.unmap();flagRead.unmap();}
+     }
+     check();ok=true;return result;
     }finally{if(reuse&&ok&&!disposed&&size*3.5+data.byteLength+16<=16*1024*1024){idle.push(scratch);while(idle.length>4||idle.reduce((n,s)=>n+s.size*3.5+s.dataSize+16,0)>16*1024*1024)release(idle.shift());}else release(scratch);}
    }
   });

@@ -1,4 +1,4 @@
-import {controlAirRows,controlAirDiscardScale} from "./control-execution.mjs";
+import {controlAirRows,controlAirDiscardScale,controlAirPaintRows} from "./control-execution.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
@@ -75,9 +75,9 @@ export async function createAirOpticsEvaluator(source,{reuse=false}={}){
   // A separate integer-copy bridge expands the invariant operands into the
   // original 23-vec4 Query records. The optical module and entry point
   // remain unmodified; even signed-zero words reach the canonical kernel.
-  const compactLayout=code.includes("struct Query { point:vec4<f32>, shape:vec4<f32>, normalMatrix:vec4<f32>,\n face0:vec4<f32>,face1:vec4<f32>,face2:vec4<f32>,shadow0:vec4<f32>,shadow1:vec4<f32>,shadow2:vec4<f32>,\n weights:vec4<f32>,distances:vec4<f32>,lens:vec4<f32>,blurShadow:vec4<f32>,\n opacity:vec4<f32>,outer:vec4<f32>,holding:vec4<f32>,output:vec4<f32>,flags:vec4<f32>,bleed0:vec4<f32>,bleed1:vec4<f32>,bleed2:vec4<f32>,bleedParameters:vec4<f32>,bleedEdge:vec4<f32> }");
+  const compactLayout=code.includes("struct Result {rgba:vec4<f32>,diagnostics:vec4<f32>,status:vec4<f32>}")&&code.includes("struct Query { point:vec4<f32>, shape:vec4<f32>, normalMatrix:vec4<f32>,\n face0:vec4<f32>,face1:vec4<f32>,face2:vec4<f32>,shadow0:vec4<f32>,shadow1:vec4<f32>,shadow2:vec4<f32>,\n weights:vec4<f32>,distances:vec4<f32>,lens:vec4<f32>,blurShadow:vec4<f32>,\n opacity:vec4<f32>,outer:vec4<f32>,holding:vec4<f32>,output:vec4<f32>,flags:vec4<f32>,bleed0:vec4<f32>,bleed1:vec4<f32>,bleed2:vec4<f32>,bleedParameters:vec4<f32>,bleedEdge:vec4<f32> }");
   let compactPipeline=null;
-  const compactBytes=x=>x.count*(32+368+48*2)+368;
+  const compactBytes=x=>x.count*(32+368+48+16*2)+376;
   const releaseCompact=x=>x?.buffers.forEach(b=>b.destroy());
   const bridge=()=>compactPipeline??=(async()=>{
    const bridgeModule=device.createShaderModule({code:`
@@ -89,13 +89,26 @@ fn expand(@builtin(global_invocation_id) id:vec3<u32>){
  let start=i*23u;output[start]=input[23u+i*2u];output[start+1u]=input[24u+i*2u];
  for(var k=2u;k<23u;k++){output[start+k]=input[k];}
 }
+@group(0) @binding(2) var<storage,read> resultWords:array<vec4<u32>>;
+@group(0) @binding(3) var<storage,read_write> rgbaWords:array<vec4<u32>>;
+@group(0) @binding(4) var<storage,read_write> invalid:atomic<u32>;
+fn finiteWords(v:vec4<u32>)->bool{return all((v&vec4<u32>(0x7f800000u))!=vec4<u32>(0x7f800000u));}
+@compute @workgroup_size(64)
+fn packResults(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&rgbaWords)){return;}
+ let k=i*3u;let a=resultWords[k];let b=resultWords[k+1u];let c=resultWords[k+2u];
+ if(!finiteWords(a)||!finiteWords(b)||!finiteWords(c)){atomicOr(&invalid,1u);}
+ if(c.y!=0x3f800000u){atomicOr(&invalid,2u);}
+ rgbaWords[i]=a;
+}
 `});
-   return device.createComputePipelineAsync({layout:"auto",compute:{module:bridgeModule,entryPoint:"expand"}});
+   const make=entryPoint=>device.createComputePipelineAsync({layout:"auto",compute:{module:bridgeModule,entryPoint}});
+   return Promise.all([make("expand"),make("packResults")]);
   })();
   async function dispatchCompact(template,rows,indices,count){
    const input=new Float32Array(92+count*8);input.set(template);
    for(let i=0;i<count;i++){const j=indices[i]*8;input.set(rows.subarray(j,j+8),92+i*8);}
-   const [expand,pipeline]=await Promise.all([bridge(),pipelineFor("normalizedBackground")]);check();
+   const [[expand,packResults],pipeline]=await Promise.all([bridge(),pipelineFor("normalizedBackground")]);check();
    const idx=compactIdle.findIndex(x=>x.count===count);
    let scratch=idx<0?null:compactIdle.splice(idx,1)[0],ok=false;
    try{
@@ -103,31 +116,131 @@ fn expand(@builtin(global_invocation_id) id:vec3<u32>){
     else{
      const buffers=[];scratch={buffers,count};
      const alloc=(size,usage)=>{const b=device.createBuffer({size,usage});buffers.push(b);return b;};
-     const src=alloc(input.byteLength,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST),queries=alloc(count*368,GPUBufferUsage.STORAGE),out=alloc(count*48,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),read=alloc(count*48,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
-     const bind=(pipe,bs)=>device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:bs.map((buffer,binding)=>({binding,resource:{buffer}}))});
-     Object.assign(scratch,{input:src,queries,out,read,expand:bind(expand,[src,queries]),evaluate:bind(pipeline,[queries,values,levels,out])});
+     const src=alloc(input.byteLength,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST),queries=alloc(count*368,GPUBufferUsage.STORAGE),out=alloc(count*48,GPUBufferUsage.STORAGE),rgba=alloc(count*16,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC),fault=alloc(4,GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC|GPUBufferUsage.COPY_DST),read=alloc(count*16+4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+     const bind=(pipe,bs,base=0)=>device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:bs.map((buffer,binding)=>({binding:binding+base,resource:{buffer}}))});
+     Object.assign(scratch,{input:src,queries,out,rgba,fault,read,expand:bind(expand,[src,queries]),evaluate:bind(pipeline,[queries,values,levels,out]),pack:bind(packResults,[out,rgba,fault],2)});
      device.queue.writeBuffer(src,0,input);
     }
+    device.queue.writeBuffer(scratch.fault,0,new Uint32Array(1));
     const encoder=device.createCommandEncoder(),groups=Math.ceil(count/64);
-    for(const [pipe,bind] of [[expand,scratch.expand],[pipeline,scratch.evaluate]]){
+    for(const [pipe,bind] of [[expand,scratch.expand],[pipeline,scratch.evaluate],[packResults,scratch.pack]]){
      const pass=encoder.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(groups);pass.end();
     }
-    encoder.copyBufferToBuffer(scratch.out,0,scratch.read,0,count*48);device.queue.submit([encoder.finish()]);
+    encoder.copyBufferToBuffer(scratch.rgba,0,scratch.read,0,count*16);encoder.copyBufferToBuffer(scratch.fault,0,scratch.read,count*16,4);device.queue.submit([encoder.finish()]);
     await scratch.read.mapAsync(GPUMapMode.READ);
     let result;
     try{
-     check();const data=new Float32Array(scratch.read.getMappedRange());
-     if(!data.every(Number.isFinite))throw Error("Nonfinite AIR GPU result");
-     result=new Float32Array(count*4);
-     for(let i=0;i<count;i++){const k=i*12;if(data[k+9]!==1)throw RangeError("AIR GPU operand outside validated domain");result.set(data.subarray(k,k+4),i*4);}
+     check();const data=scratch.read.getMappedRange(),fault=new Uint32Array(data,count*16,1)[0];
+     if(fault&1)throw Error("Nonfinite AIR GPU result");
+     if(fault&2)throw RangeError("AIR GPU operand outside validated domain");
+     result=new Float32Array(data,0,count*4).slice();
     }finally{scratch.read.unmap();}
     check();ok=true;return result;
    }finally{
     if(scratch){
-     if(ok&&!disposed&&compactBytes(scratch)<=24*1024*1024){compactIdle.push(scratch);while(compactIdle.length>4||compactIdle.reduce((n,x)=>n+compactBytes(x),0)>24*1024*1024)releaseCompact(compactIdle.shift());}
+     if(ok&&!disposed&&compactBytes(scratch)<=40*1024*1024){compactIdle.push(scratch);while(compactIdle.length>4||compactIdle.reduce((n,x)=>n+compactBytes(x),0)>40*1024*1024)releaseCompact(compactIdle.shift());}
      else releaseCompact(scratch);
     }
    }
+  }
+  let paintPipeline=null;
+  const paintPipelines=()=>paintPipeline??=(async()=>{
+   const response=await fetch(new URL("./native-appearance.wgsl",import.meta.url));
+   if(!response.ok)throw Error("Control appearance shader unavailable");
+   const app=device.createShaderModule({code:await response.text()});
+   const bridgeModule=device.createShaderModule({code:`
+@group(0) @binding(0) var<storage,read> src:array<vec4<u32>>;
+@group(0) @binding(1) var<storage,read> paint:array<vec4<u32>>;
+@group(0) @binding(2) var<storage,read> queryTemplate:array<vec4<u32>>;
+@group(0) @binding(3) var<storage,read_write> queries:array<vec4<u32>>;
+@group(0) @binding(4) var<storage,read> results:array<vec4<u32>>;
+@group(0) @binding(5) var<storage,read_write> dst:array<vec4<u32>>;
+@group(0) @binding(6) var<storage,read_write> fault:atomic<u32>;
+fn finiteWords(v:vec4<u32>)->bool{return all((v&vec4<u32>(0x7f800000u))!=vec4<u32>(0x7f800000u));}
+@compute @workgroup_size(64)
+fn normalizeZero(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&src)){return;}
+ let v=src[i];dst[i]=select(v,vec4<u32>(0u),(v&vec4<u32>(0x7fffffffu))==vec4<u32>(0u));
+}
+@compute @workgroup_size(64)
+fn paintPack(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&src)){return;}
+ let role=queryTemplate[10].x;let covered=paint[3u*i+2u][role]!=0u;
+ var c=src[i];var sampled=paint[3u*i];var a=paint[3u*i+1u][role];
+ if(!covered){c=vec4<u32>(0u);sampled=vec4<u32>(0u);a=0u;}
+ else{let d=bitcast<vec4<f32>>(c);if(!finiteWords(c)||!all(abs(d)<=vec4<f32>(65504.0))||d.a<0.0||d.a>1.0){atomicOr(&fault,4u);c=vec4<u32>(0u);}}
+ let start=i*10u;var head=queryTemplate[0];head.y=a;
+ queries[start]=head;queries[start+1u]=sampled;queries[start+2u]=c;
+ for(var k=3u;k<10u;k++){queries[start+k]=queryTemplate[k];}
+}
+@compute @workgroup_size(64)
+fn paintScatter(@builtin(global_invocation_id) id:vec3<u32>){
+ let i=id.x;if(i>=arrayLength(&src)){return;}
+ let role=queryTemplate[10].x;
+ if(paint[3u*i+2u][role]==0u){dst[i]=src[i];return;}
+ let c=results[i*2u];let flags=results[i*2u+1u];
+ if(!finiteWords(c)||!finiteWords(flags)||bitcast<f32>(flags.x)<0.0){atomicOr(&fault,8u);}
+ dst[i]=c;
+}
+`});
+   for(const m of [app,bridgeModule]){
+    const errors=(await m.getCompilationInfo()).messages.filter(x=>x.type==="error");
+    if(errors.length)throw Error(errors.map(x=>x.message).join("; "));
+   }
+   const make=(module,entryPoint)=>device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});
+   return Promise.all([make(app,"main"),make(bridgeModule,"normalizeZero"),make(bridgeModule,"paintPack"),make(bridgeModule,"paintScatter")]);
+  })();
+  async function evaluatePaintRows(rows,u,bleed,templates){
+   check();
+   if(!reuse||!compactLayout||!(rows instanceof Float32Array)||!rows.length||rows.length%20||rows.length/20>65536||!rows.every(Number.isFinite)||!Array.isArray(templates)||templates.length<1||templates.length>3)throw RangeError("Invalid optical appearance rows");
+   if(bleed!==null)validateAirBleed(bleed);
+   const count=rows.length/20,template=uniformTemplate(u,bleed),input=new Float32Array(92+count*8),paint=new Float32Array(count*12);
+   input.set(template);
+   for(let i=0;i<count;i++){
+    const off=i*20;
+    if(rows[off+6]<0||rows[off+6]>1||rows[off+7]<0||rows[off+7]>1)throw RangeError("Invalid AIR point");
+    input.set(rows.subarray(off,off+8),92+i*8);paint.set(rows.subarray(off+8,off+20),i*12);
+   }
+   const [[expand,packResults],pipeline,[app,normalizeZero,paintPack,paintScatter]]=await Promise.all([bridge(),pipelineFor("normalizedBackground"),paintPipelines()]);check();
+   const owned=[],storage=GPUBufferUsage.STORAGE,copySrc=GPUBufferUsage.COPY_SRC;
+   const alloc=(bytes,usage,data)=>{
+    const buf=device.createBuffer({size:bytes,usage,mappedAtCreation:!!data});owned.push(buf);
+    if(data){new Uint8Array(buf.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buf.unmap();}
+    return buf;
+   };
+   try{
+    const srcInput=alloc(input.byteLength,storage,input),optical=alloc(count*368,storage),result=alloc(count*48,storage);
+    const paintBuffer=alloc(paint.byteLength,storage,paint),fault=alloc(4,storage|copySrc,new Uint32Array(1)),read=alloc(count*16+4,GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ);
+    let src=alloc(count*16,storage|copySrc),dst=alloc(count*16,storage|copySrc);
+    const q=alloc(count*160,storage),r=alloc(count*32,storage);
+    const enc=device.createCommandEncoder(),groups=Math.ceil(count/64);
+    const dispatch=(pipe,entries)=>{
+     const bind=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:entries.map(([binding,buffer])=>({binding,resource:{buffer}}))});
+     const pass=enc.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(groups);pass.end();
+    };
+    dispatch(expand,[[0,srcInput],[1,optical]]);
+    dispatch(pipeline,[[0,optical],[1,values],[2,levels],[3,result]]);
+    dispatch(packResults,[[2,result],[3,src],[4,fault]]);
+    dispatch(normalizeZero,[[0,src],[5,dst]]);[src,dst]=[dst,src];
+    for(let j=0;j<templates.length;j++){
+     const words=new Uint32Array(44);words.set(new Uint32Array(templates[j].buffer,templates[j].byteOffset,40));words[40]=j;
+     const t=alloc(176,storage,words);
+     dispatch(paintPack,[[0,src],[1,paintBuffer],[2,t],[3,q],[6,fault]]);
+     dispatch(app,[[0,q],[1,r]]);
+     dispatch(paintScatter,[[0,src],[1,paintBuffer],[2,t],[4,r],[5,dst],[6,fault]]);
+     [src,dst]=[dst,src];
+    }
+    enc.copyBufferToBuffer(src,0,read,0,count*16);enc.copyBufferToBuffer(fault,0,read,count*16,4);device.queue.submit([enc.finish()]);
+    await read.mapAsync(GPUMapMode.READ);
+    try{
+     check();const data=read.getMappedRange(),f=new Uint32Array(data,count*16,1)[0];
+     if(f&1)throw Error("Nonfinite AIR GPU result");
+     if(f&2)throw RangeError("AIR GPU operand outside validated domain");
+     if(f&4)throw RangeError("Invalid vibrant operands");
+     if(f&8)throw Error("Nonfinite appearance GPU result");
+     return new Float32Array(data,0,count*4).slice();
+    }finally{read.unmap();}
+   }finally{owned.forEach(b=>b.destroy());}
   }
   const finiteSource=source.sampling==="native-half"||source.sampling==="native-bgra8";
   const finiteEntry=name=>source.sampling==="native-bgra8"?name+"BGRA8":name;
@@ -197,7 +310,7 @@ fn expand(@builtin(global_invocation_id) id:vec3<u32>){
    for(let i=0;i<used;i++)out.set(result.subarray(i*4,i*4+4),indices[i]*4);
    return out;
   }
-  return Object.freeze({[controlAirRows]:evaluateControlRows,[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+  return Object.freeze({[controlAirRows]:evaluateControlRows,...(reuse&&compactLayout?{[controlAirPaintRows]:evaluatePaintRows}:{}),[controlAirDiscardScale]:discardScale,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");

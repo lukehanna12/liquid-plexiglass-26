@@ -103,3 +103,30 @@ test("conservative optical grid omits only points outside the proved support",as
   }
  }
 });
+test("prepared optical axes and distance-only shadow projection match canonical binary64 lanes",async()=>{
+ const {prepareControlOpticalAxes,controlOpticalDistance}=await import("../web/control-execution.mjs");
+ const {mode4Field}=await import("../web/native-field.mjs");
+ for(const [w,h,r] of [[90,24,12],[240,16,8],[31.25,19.75,2.5],[25.5,28.25,3.75]]){
+  const left=-17.125,top=4.375,surface={rect:[left,top,w,h],geometry:{nativeMode:4,radius:r}};
+  const xs=Float64Array.from({length:131},(_,i)=>left+(i-43)*w/41),ys=Float64Array.from({length:109},(_,i)=>top+(i-39)*h/31);
+  const fallback=()=>{throw Error("Unexpected fallback");},axes=prepareControlOpticalAxes(surface,xs,ys,fallback);
+  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){
+   const a=mode4Field(xs[i]-left-w/2,ys[j]-top-h/2,w,h,r),b=axes.field(i,j);
+   assert.equal(b.distance,a.distance);assert.deepEqual(b.opticalNormal,a.opticalNormal);
+   assert.equal(axes.distance(i,j),a.distance);
+   assert.equal(controlOpticalDistance(surface,xs[i],ys[j],fallback),a.distance);
+  }
+ }
+});
+test("level-zero prepared source lattice preserves every binary64 interpolation word",async()=>{
+ const {AirMipSource,prepareSourceLattice}=await import("../web/air-mip-source.mjs");
+ for(const [w,h] of [[1,1],[17,13],[63,47]]){
+  const v=Float64Array.from({length:w*h*4},(_,i)=>i%4===3?(i%19)/18:i%13===0?-0:((i*113)%997-450)/997);
+  const s=new AirMipSource([{width:w,height:h,values:v}]);
+  const xs=Float64Array.from({length:101},(_,i)=>(i-11)/79),ys=Float64Array.from({length:73},(_,i)=>(i-7)/61);
+  const f=s[prepareSourceLattice](xs,ys),out=new Float64Array(4);
+  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){
+   f(i,j,out,0);assert.deepEqual(Array.from(out),s.sample([xs[i],ys[j]],0));
+  }
+ }
+});

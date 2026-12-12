@@ -1,11 +1,11 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
-import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows,controlOpticalOutside,controlOpticalGrid} from "./control-execution.mjs";
+import {controlExecution,isControlCoverage,controlOpticalField,controlAppearanceRows,controlAirSidecar,controlAirRows,controlOpticalOutside,controlOpticalGrid,controlOpticalDistance,prepareControlOpticalAxes,controlAirPaintPlan} from "./control-execution.mjs";
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
 import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
 import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
-import {AirMipSource} from "./air-mip-source.mjs";
+import {AirMipSource,prepareSourceLattice} from "./air-mip-source.mjs";
 import {vibrantColorMatrix} from "./native-appearance.mjs";
 import {nativeAffineMatrix,nativeWindowAffineMatrix} from "./native-affine.mjs";
 import {decodeSRGB} from "./output-color.mjs";
@@ -740,6 +740,11 @@ async function packedMenuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,
  const x1=bounded?lowerSampleBound(width,j=>point(j)[0],clip[0]+clip[2]):width;
  const y0=bounded?lowerSampleBound(height,j=>point(j*width)[1],clip[1]):0;
  const y1=bounded?lowerSampleBound(height,j=>point(j*width)[1],clip[1]+clip[3]):height;
+ const xs=Float64Array.from({length:(x1-x0)*3},(_,i)=>point(x0+Math.floor(i/3))[0]+rowNodes[i%3]);
+ const ys=Float64Array.from({length:(y1-y0)*3},(_,i)=>point((y0+Math.floor(i/3))*width)[1]+rowNodes[i%3]);
+ const axes=prepareControlOpticalAxes(surface,xs,ys,field);
+ const us=xs.map(x=>(x-left)/w),vs=ys.map(y=>(y-top)/h),sampleSource=source[prepareSourceLattice](us,vs);
+ const shadowAxes=offset[0]===0&&offset[1]===0?axes:prepareControlOpticalAxes(surface,xs.map(x=>x+offset[0]),ys.map(y=>y+offset[1]),field);
  const capacity=16380,rows=new Float32Array(capacity*8),sourceRows=new Float64Array(capacity*4),weights=new Float64Array(capacity);
  const indices=new Uint32Array(capacity/9),out=new Float64Array(capacity/9*3);
  let used=0,rowCount=0;
@@ -758,10 +763,10 @@ async function packedMenuSelection(plane,l,point,n,surface,source,b,sr,gpu,clip,
   if(!bounded&&clip&&(x<clip[0]||x>=clip[0]+clip[2]||y<clip[1]||y>=clip[1]+clip[3])||shellSolidSample(l,x,y)[3]===0)continue;
   indices[rowCount++]=i;
   for(let a=0;a<3;a++)for(let c=0;c<3;c++){
-   const px=x+rowNodes[a],py=y+rowNodes[c],g=controlOpticalField(surface,px,py,field),sd=controlOpticalField(surface,px+offset[0],py+offset[1],field).distance;
-   const u=(px-left)/w,v=(py-top)/h,normal=g.opticalNormal??g.gradient??[0,0],off=used*8;
+   const xi=(i%width-x0)*3+a,yi=(j-y0)*3+c,px=xs[xi],py=ys[yi],g=axes?axes.field(xi,yi):controlOpticalField(surface,px,py,field),sd=offset[0]===0&&offset[1]===0?g.distance:shadowAxes?shadowAxes.distance(xi,yi):controlOpticalDistance(surface,px+offset[0],py+offset[1],field);
+   const u=us[xi],v=vs[yi],normal=g.opticalNormal??g.gradient??[0,0],off=used*8;
    rows[off]=u;rows[off+1]=v;rows[off+2]=normal[0];rows[off+3]=normal[1];rows[off+4]=g.distance;rows[off+5]=sd;rows[off+6]=Number(g.distance<=0);rows[off+7]=1;
-   sourceRows.set(source.sample([u,v],0),used*4);weights[used++]=rowWeights[a]*rowWeights[c];
+   if(sampleSource)sampleSource(xi,yi,sourceRows,used*4);else sourceRows.set(source.sample([u,v],0),used*4);weights[used++]=rowWeights[a]*rowWeights[c];
   }
   if(used===capacity)await flush();
  }
@@ -844,6 +849,12 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  const makeBinding=()=>nativeControlOptics(optical.profile,layout.scheme,{sourceRect:src.sourceRect,pressed:optical.pressed,edr:src.edr??1,size:optical.rect.slice(2)});
  const makeSurface=()=>glassEffect({rect:optical.rect,shape:"rounded-rectangle",radii:[optical.radius,optical.radius,optical.radius,optical.radius],glass:new Glass({style:optical.profile==="clear"?"clear":"regular",scheme:layout.scheme})});
  const preparedMatrices=stablePaint&&Object.isFrozen(layout)?new Map():null;
+ const paintRoles=layout.kind==="button"&&execution&&stableOptical&&stablePaint&&!bindings[optical.id]&&n<=16384&&(foregroundCoverage===undefined||isControlCoverage(foregroundCoverage))?(foregroundCoverage===undefined?["tint","overlay"]:["tint","overlay","text"]).filter(role=>layout.appearance?.[role]):[];
+ const paintTemplates=paintRoles.length&&paintRoles.every(role=>Object.isFrozen(layout.appearance[role])&&Object.isFrozen(layout.appearance[role].matrix))?paintRoles.map(role=>{
+  const m=layout.appearance[role],t=new Float32Array(40),limit=m.clampLimit===undefined?0:m.clampLimit;
+  vibrantColorMatrix({sourceAlpha:1,sampled:[0,0,0,0],destination:[0,0,0,0],matrix:m.matrix,clampLimit:limit});
+  t[2]=limit;t.set(m.matrix,12);return t;
+ }):null;
  let gpu=null,appearance=null,rowGpu=null;
  const solidEvaluator=()=>execution?execution.get("solid",null,()=>createControlSolidEvaluator({reuse:true})):createControlSolidEvaluator();
  const appearanceEvaluator=()=>execution?execution.get("appearance",null,()=>createNativeAppearanceEvaluator({reuse:true})):createNativeAppearanceEvaluator();
@@ -893,7 +904,27 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      }
      return {menuLayers:layers};
     }:null;
-    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed,[controlExecution]:execution,[controlAirSidecar]:sidecar});
+    const l=paintTemplates?shellLayer("button-overlay",optical.rect,optical.radius,layout.scheme,"solid",[1,1,1,1]):null;
+    const paint=paintTemplates?{templates:paintTemplates,prepare(xs,ys){
+     const [rx,ry,rw,rh]=src.sourceRect,us=xs.map(x=>(x-rx)/rw),vs=ys.map(y=>(y-ry)/rh),sample=src.source[prepareSourceLattice](us,vs),sampled=new Float64Array(4);
+     const [lx,ly,lw,lh]=l.rect,r=l.radius,qx=xs.map(x=>Math.abs(x-lx-lw/2)-lw/2+r),qy=ys.map(y=>Math.abs(y-ly-lh/2)-lh/2+r);
+     return (i,xi,yi,x,y,rows,off)=>{
+     const a=qx[xi],b=qy[yi],d=Math.hypot(Math.max(0,a),Math.max(0,b))+Math.min(Math.max(a,b),0)-r;
+     if(d>0)return;
+     let active=false;
+     for(let j=0;j<paintRoles.length;j++){
+      const alpha=paintRoles[j]==="text"?foregroundCoverage(x,y,i,sx,sy):1;
+      if(!unit(alpha))throw RangeError("Invalid host foreground coverage");
+      if(alpha===0)continue;
+      rows[off+4+j]=alpha;rows[off+8+j]=1;active=true;
+     }
+     if(active){
+      if(sample)sample(xi,yi,sampled,0);else sampled.set(src.source.sample([us[xi],vs[yi]],0));
+      if(!sampled.every(v=>Number.isFinite(v)&&Math.abs(v)<=65504)||!unit(sampled[3]))throw RangeError("Invalid vibrant operands");
+      rows.set(sampled,off);
+     }
+    };}}:null;
+    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed,[controlExecution]:execution,[controlAirSidecar]:sidecar,[controlAirPaintPlan]:paint});
     return {b,surface,f};
    };
    let earlyOptical=null;
@@ -987,7 +1018,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      await flush();}
     }
 
-    for(const role of foregroundCoverage===undefined?["tint","overlay"]:["tint","overlay","text"]){if(!layout.appearance?.[role])continue;
+    for(const role of f.painted?[]:foregroundCoverage===undefined?["tint","overlay"]:["tint","overlay","text"]){if(!layout.appearance?.[role])continue;
      const l=shellLayer("button-overlay",optical.rect,optical.radius,layout.scheme,"solid",[1,1,1,1]);
      const m=layout.appearance[role];
      if(execution&&appearance&&stablePaint&&Object.isFrozen(m)&&Object.isFrozen(m.matrix)&&typeof appearance[controlAppearanceRows]==="function"){
