@@ -1,0 +1,24 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "outputs": [
+    {
+      "name": "wide",
+      "outputWords": 416800,
+      "sha256": "5ff563759aeff17964a074ad276e1ed299e63a9dd8a96107cda11362d02f68a7"
+    },
+    {
+      "name": "dark",
+      "outputWords": 416800,
+      "sha256": "bfe32fc585b1c0634dc27fa937f50ccd3c528710ca1a0c2aac084523effbdf71"
+    },
+    {
+      "name": "light",
+      "outputWords": 416800,
+      "sha256": "a6ef5dac404157e9885ca7b67ac0858c01f49062b013155e02865a626e1b8b0a"
+    }
+  ]
+}
