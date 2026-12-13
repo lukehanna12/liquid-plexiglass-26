@@ -851,3 +851,6 @@ export function segmentLensOpacityPairV1(input:{rgba:readonly [number,number,num
 
 /** Explicit held lens half highlight composition with caller-supplied coverage. */
 export function segmentLensHeldHighlightV1(input:{sourceAlpha:number;destination:readonly [number,number,number,number]}):readonly number[];
+
+/** Aligned native half-word capture, compact defined rectangle only. */
+export function segmentLensSourceCaptureV1(input:{size:readonly [number,number];definedRect:readonly [number,number,number,number];draws:readonly {sourceSize:readonly [number,number];sourceOrigin:readonly [number,number];targetRect:readonly [number,number,number,number];operation:"copy"|"over";words:Uint16Array}[]}):Readonly<{size:readonly number[];definedRect:readonly number[];words:Uint16Array}>;

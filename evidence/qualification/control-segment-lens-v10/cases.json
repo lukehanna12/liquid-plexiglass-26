@@ -1,0 +1,818 @@
+[
+  {
+    "encoder": 38,
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "draws": [
+      {
+        "source": "original-38-source-0.bin",
+        "sourceSize": [
+          125,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          125,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 147,
+        "nativeTexture": 1,
+        "sourceSnapshot": 131,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          219,
+          64
+        ],
+        "originalTargetRect": [
+          -9,
+          -9,
+          134,
+          74
+        ],
+        "sourceSHA256": "f8e5c9727c33fa0738315b05e9ad415d38ef66baa32beac9472a3836c1430f5e"
+      }
+    ],
+    "expected": "original-38-expected-defined.bin",
+    "definedWords": 32768,
+    "undefinedWords": 0,
+    "sha256": "3b801397e76d120d9d42153c693bc78a47aca8fc88747800484768b3c5b65277",
+    "scope": "original"
+  },
+  {
+    "encoder": 50,
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "draws": [
+      {
+        "source": "original-50-source-0.bin",
+        "sourceSize": [
+          126,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          126,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 264,
+        "nativeTexture": 1,
+        "sourceSnapshot": 131,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          218,
+          70
+        ],
+        "originalTargetRect": [
+          -10,
+          -3,
+          136,
+          76
+        ],
+        "sourceSHA256": "1fc972217e780a98f028262e403a3c671813a78c003a170dcc0c481621414623"
+      },
+      {
+        "source": "original-50-source-1.bin",
+        "sourceSize": [
+          126,
+          48
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          4,
+          126,
+          48
+        ],
+        "operation": "over",
+        "nativeDraw": 292,
+        "nativeTexture": 33,
+        "sourceSnapshot": 252,
+        "originalSourceSize": [
+          320,
+          64
+        ],
+        "originalSourceOrigin": [
+          93,
+          0
+        ],
+        "originalTargetRect": [
+          -10,
+          4,
+          136,
+          48
+        ],
+        "sourceSHA256": "3105b7eb52fd4acbcd8940e3ef30b4e97a94b2d0ca69cbc4ed3486f9f2006b99"
+      }
+    ],
+    "expected": "original-50-expected-defined.bin",
+    "definedWords": 32768,
+    "undefinedWords": 0,
+    "sha256": "e0703b79f7899a05671b24db442735a5fd7a1b0e1d52da83d2efe46684afedd8",
+    "scope": "original"
+  },
+  {
+    "encoder": 59,
+    "size": [
+      320,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      320,
+      217
+    ],
+    "draws": [
+      {
+        "source": "original-59-source-0.bin",
+        "sourceSize": [
+          319,
+          200
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          319,
+          200
+        ],
+        "operation": "copy",
+        "nativeDraw": 399,
+        "nativeTexture": 1,
+        "sourceSnapshot": 131,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          125,
+          0
+        ],
+        "originalTargetRect": [
+          -3,
+          0,
+          322,
+          200
+        ],
+        "sourceSHA256": "5d859d017f59b621d0f739f7df8a6fc75b0c50a4d3c5d50bca1fe218194c3853"
+      },
+      {
+        "source": "original-59-source-1.bin",
+        "sourceSize": [
+          283,
+          48
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          77,
+          283,
+          48
+        ],
+        "operation": "over",
+        "nativeDraw": 427,
+        "nativeTexture": 33,
+        "sourceSnapshot": 387,
+        "originalSourceSize": [
+          320,
+          64
+        ],
+        "originalSourceOrigin": [
+          0,
+          0
+        ],
+        "originalTargetRect": [
+          -3,
+          77,
+          286,
+          48
+        ],
+        "sourceSHA256": "c0d244d4828b1de3263eca4392a4e1dd517cd04685b7f9760824f3d507adb80a"
+      }
+    ],
+    "expected": "original-59-expected-defined.bin",
+    "definedWords": 277760,
+    "undefinedWords": 49920,
+    "sha256": "725c6c5dd2721584e67ff7ec44565d01f14010954be04b3659ebf0817c61fec8",
+    "scope": "original"
+  },
+  {
+    "encoder": 73,
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "draws": [
+      {
+        "source": "original-73-source-0.bin",
+        "sourceSize": [
+          125,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          125,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 701,
+        "nativeTexture": 1,
+        "sourceSnapshot": 689,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          219,
+          64
+        ],
+        "originalTargetRect": [
+          -9,
+          -9,
+          134,
+          74
+        ],
+        "sourceSHA256": "481cd6d80ca82b3bf93ec88f77de1ba3a359f82d1ad8f673b14dd5d7a01737a9"
+      }
+    ],
+    "expected": "original-73-expected-defined.bin",
+    "definedWords": 32768,
+    "undefinedWords": 0,
+    "sha256": "a92896a1dbeacd8c94698b9b7dd5fe2321394498862295b05bf6f4f558042a03",
+    "scope": "original"
+  },
+  {
+    "encoder": 84,
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "draws": [
+      {
+        "source": "original-84-source-0.bin",
+        "sourceSize": [
+          126,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          126,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 765,
+        "nativeTexture": 1,
+        "sourceSnapshot": 753,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          218,
+          70
+        ],
+        "originalTargetRect": [
+          -10,
+          -3,
+          136,
+          76
+        ],
+        "sourceSHA256": "fa6cd9ef99307259760d849e3776e8b297bfca17242af9af1f5954bcf25ed5b6"
+      }
+    ],
+    "expected": "original-84-expected-defined.bin",
+    "definedWords": 32768,
+    "undefinedWords": 0,
+    "sha256": "e684a250b6e2c1e9f42805e4d2f94fc12d50d03f67265e69469dee3ba7951311",
+    "scope": "original"
+  },
+  {
+    "encoder": 97,
+    "size": [
+      320,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      320,
+      217
+    ],
+    "draws": [
+      {
+        "source": "original-97-source-0.bin",
+        "sourceSize": [
+          319,
+          200
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          319,
+          200
+        ],
+        "operation": "copy",
+        "nativeDraw": 1050,
+        "nativeTexture": 1,
+        "sourceSnapshot": 1038,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          125,
+          0
+        ],
+        "originalTargetRect": [
+          -3,
+          0,
+          322,
+          200
+        ],
+        "sourceSHA256": "b1c1ded4256a1e5c29f6da72081c7596d69bb87c4937c78b03e39001beaeeba5"
+      }
+    ],
+    "expected": "original-97-expected-defined.bin",
+    "definedWords": 277760,
+    "undefinedWords": 49920,
+    "sha256": "9731790105a524b79b7536c2b0010792e2218ffc9f360e5cb7f454a315a304d6",
+    "scope": "original"
+  },
+  {
+    "encoder": 39,
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "draws": [
+      {
+        "source": "dark-rtl-39-source-0.bin",
+        "sourceSize": [
+          157,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          157,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 177,
+        "nativeTexture": 1,
+        "sourceSnapshot": 161,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          186,
+          64
+        ],
+        "originalTargetRect": [
+          -9,
+          -9,
+          166,
+          74
+        ],
+        "sourceSHA256": "1f1e757445dcff8682e15743ee8c63e4a6195e988dc917e66ee7f97fbee63314"
+      }
+    ],
+    "expected": "dark-rtl-39-expected-defined.bin",
+    "definedWords": 42240,
+    "undefinedWords": 6912,
+    "sha256": "47cc908f4952be0c97a36e3ee69ff20f38cd2a1df69422311806693e24a0f713",
+    "scope": "dark-rtl"
+  },
+  {
+    "encoder": 51,
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "draws": [
+      {
+        "source": "dark-rtl-51-source-0.bin",
+        "sourceSize": [
+          158,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          158,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 294,
+        "nativeTexture": 1,
+        "sourceSnapshot": 161,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          185,
+          70
+        ],
+        "originalTargetRect": [
+          -10,
+          -3,
+          168,
+          76
+        ],
+        "sourceSHA256": "ceba6701e31980fa9ddb7734b4906886870fe4c89a0bfcc9b9ae1de07a904706"
+      },
+      {
+        "source": "dark-rtl-51-source-1.bin",
+        "sourceSize": [
+          158,
+          48
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          4,
+          158,
+          48
+        ],
+        "operation": "over",
+        "nativeDraw": 322,
+        "nativeTexture": 34,
+        "sourceSnapshot": 282,
+        "originalSourceSize": [
+          320,
+          64
+        ],
+        "originalSourceOrigin": [
+          74,
+          0
+        ],
+        "originalTargetRect": [
+          -10,
+          4,
+          168,
+          48
+        ],
+        "sourceSHA256": "60931e6749f35b9d6426d67c68c64502d5f1cb383b961cde20e4637e516ffc99"
+      }
+    ],
+    "expected": "dark-rtl-51-expected-defined.bin",
+    "definedWords": 42240,
+    "undefinedWords": 6912,
+    "sha256": "66b94ac3dca9ed6717fddea8c1c69ef1972390d62a6e6c15bab7d711b9a36aa7",
+    "scope": "dark-rtl"
+  },
+  {
+    "encoder": 60,
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      365,
+      217
+    ],
+    "draws": [
+      {
+        "source": "dark-rtl-60-source-0.bin",
+        "sourceSize": [
+          351,
+          200
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          351,
+          200
+        ],
+        "operation": "copy",
+        "nativeDraw": 429,
+        "nativeTexture": 1,
+        "sourceSnapshot": 161,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          92,
+          0
+        ],
+        "originalTargetRect": [
+          -3,
+          0,
+          354,
+          200
+        ],
+        "sourceSHA256": "79e9c946f0c4f500aa7c27885392cd92ad6257509af6753c0667f766cee88ca8"
+      },
+      {
+        "source": "dark-rtl-60-source-1.bin",
+        "sourceSize": [
+          300,
+          48
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          16,
+          77,
+          300,
+          48
+        ],
+        "operation": "over",
+        "nativeDraw": 457,
+        "nativeTexture": 34,
+        "sourceSnapshot": 417,
+        "originalSourceSize": [
+          320,
+          64
+        ],
+        "originalSourceOrigin": [
+          0,
+          0
+        ],
+        "originalTargetRect": [
+          16,
+          77,
+          300,
+          48
+        ],
+        "sourceSHA256": "7e8dd5ae460c5f219e9fc964faed2b4591200f25040aa1886d247a60491f6866"
+      }
+    ],
+    "expected": "dark-rtl-60-expected-defined.bin",
+    "definedWords": 316820,
+    "undefinedWords": 76396,
+    "sha256": "da7a86f220c1decf3f383c88d986a1afe2edfb614025c1403c091002c9bf7e05",
+    "scope": "dark-rtl"
+  },
+  {
+    "encoder": 74,
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "draws": [
+      {
+        "source": "dark-rtl-74-source-0.bin",
+        "sourceSize": [
+          157,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          157,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 731,
+        "nativeTexture": 1,
+        "sourceSnapshot": 719,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          186,
+          64
+        ],
+        "originalTargetRect": [
+          -9,
+          -9,
+          166,
+          74
+        ],
+        "sourceSHA256": "0eadee511c7cd6bf2dde86982a18cb036b8847a93e098463bbcc29617010308c"
+      }
+    ],
+    "expected": "dark-rtl-74-expected-defined.bin",
+    "definedWords": 42240,
+    "undefinedWords": 6912,
+    "sha256": "614b796ba16fd84ee7ef1a86c7d4265901401bccaf53873ea7f863734a0e0d2f",
+    "scope": "dark-rtl"
+  },
+  {
+    "encoder": 84,
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "draws": [
+      {
+        "source": "dark-rtl-84-source-0.bin",
+        "sourceSize": [
+          158,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          158,
+          64
+        ],
+        "operation": "copy",
+        "nativeDraw": 817,
+        "nativeTexture": 1,
+        "sourceSnapshot": 805,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          185,
+          70
+        ],
+        "originalTargetRect": [
+          -10,
+          -3,
+          168,
+          76
+        ],
+        "sourceSHA256": "ca22470075f2ce24ee270f6e95752b459cec310156c39c791ff07a78ddb30215"
+      }
+    ],
+    "expected": "dark-rtl-84-expected-defined.bin",
+    "definedWords": 42240,
+    "undefinedWords": 6912,
+    "sha256": "58779994066fdc952ec17be4945a3921bd16176e9140ba64b76f3027de3676c8",
+    "scope": "dark-rtl"
+  },
+  {
+    "encoder": 99,
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      365,
+      217
+    ],
+    "draws": [
+      {
+        "source": "dark-rtl-99-source-0.bin",
+        "sourceSize": [
+          351,
+          200
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          0,
+          0,
+          351,
+          200
+        ],
+        "operation": "copy",
+        "nativeDraw": 1060,
+        "nativeTexture": 1,
+        "sourceSnapshot": 1048,
+        "originalSourceSize": [
+          521,
+          200
+        ],
+        "originalSourceOrigin": [
+          92,
+          0
+        ],
+        "originalTargetRect": [
+          -3,
+          0,
+          354,
+          200
+        ],
+        "sourceSHA256": "e4752246ead5bcd89331bcd419959d3f03bdf98e41d1da5d978fcdf56661ee59"
+      }
+    ],
+    "expected": "dark-rtl-99-expected-defined.bin",
+    "definedWords": 316820,
+    "undefinedWords": 76396,
+    "sha256": "e88263013e33062b687961dec486a5560c38ab7a49d330bcc21e52ac652508ee",
+    "scope": "dark-rtl"
+  }
+]

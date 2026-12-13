@@ -243,3 +243,35 @@ const heldHighlightMatrix=Object.freeze(Array.from({length:20},(_,i)=>decodeBina
 export function segmentLensHeldHighlightV1({sourceAlpha,destination}){
  return Object.freeze(vibrantColorMatrix({sourceAlpha,sampled:destination,destination,matrix:heldHighlightMatrix,clampLimit:1,preserveHue:false,nativeFiniteAppearance:true}));
 }
+
+// Exact integer-coordinate native atlas copy and half source-over. The
+// returned words cover only the cleared/defined subrectangle, not the
+// allocation's unreachable or stale padding.
+export function segmentLensSourceCaptureV1({size,definedRect,draws}){
+ const ints=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isSafeInteger);
+ const validSize=v=>ints(v,2)&&v.every(x=>x>0&&x<=4096);
+ if(!validSize(size)||!ints(definedRect,4)||definedRect[0]<0||definedRect[1]<0||definedRect[2]<=0||definedRect[3]<=0||definedRect[0]+definedRect[2]>size[0]||definedRect[1]+definedRect[3]>size[1]||!Array.isArray(draws)||draws.length<1||draws.length>16||draws[0]?.operation!=="copy")throw RangeError("Invalid lens capture domain");
+ const [sx,sy,sw,sh]=definedRect;
+ if(sw*sh*draws.length>16777216)throw RangeError("Lens capture budget exceeded");
+ const words=new Uint16Array(sw*sh*4),half=x=>decodeBinary16(binary16Bits(x));
+ const finiteWord=w=>(w&0x7c00)!==0x7c00,alphaWord=w=>w<=0x3c00||w===0x8000;
+ for(const d of draws){
+  if(!d||!validSize(d.sourceSize)||!ints(d.sourceOrigin,2)||!ints(d.targetRect,4)||d.targetRect[2]<=0||d.targetRect[3]<=0||![...d.sourceOrigin,...d.targetRect].every(x=>Math.abs(x)<=2**24)||!["copy","over"].includes(d.operation)||!(d.words instanceof Uint16Array)||d.words.length!==d.sourceSize[0]*d.sourceSize[1]*4)throw RangeError("Invalid lens capture draw");
+  const [x,y,w,h]=d.targetRect,[u,v]=d.sourceOrigin,[tw,th]=d.sourceSize;
+  const x0=Math.max(sx,x),y0=Math.max(sy,y),x1=Math.min(sx+sw,x+w),y1=Math.min(sy+sh,y+h);
+  if(x0>=x1||y0>=y1)continue;
+  if(u+x0-x<0||v+y0-y<0||u+x1-x>tw||v+y1-y>th)throw RangeError("Lens capture source outside defined bounds");
+  for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+   const from=((v+j-y)*tw+u+i-x)*4,to=((j-sy)*sw+i-sx)*4;
+   if(!alphaWord(d.words[from+3])||!d.words.subarray(from,from+4).every(finiteWord))throw RangeError("Invalid reachable capture words");
+   if(d.operation==="copy"){words.set(d.words.subarray(from,from+4),to);continue;}
+   const keep=half(1-decodeBinary16(d.words[from+3]));
+   for(let c=0;c<4;c++){
+    const w=binary16Bits(decodeBinary16(d.words[from+c])+keep*decodeBinary16(words[to+c]));
+    if(!finiteWord(w)||(c===3&&!alphaWord(w)))throw RangeError("Lens capture arithmetic overflow");
+    words[to+c]=w;
+   }
+  }
+ }
+ return Object.freeze({size:Object.freeze(size.slice()),definedRect:Object.freeze(definedRect.slice()),words});
+}

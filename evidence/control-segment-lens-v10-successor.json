@@ -1,0 +1,91 @@
+{
+  "parent": "cbe3c125c660f9f0685942c5edf36b44327736fb",
+  "previousReview": "evidence/control-segment-lens-v9-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "c7d98b45c512e9e9612246ee291d31dd2993be56",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/rust-lib.rs.reviewed",
+      "priorGitBlob": "5eec5afec08f886ab1ad0a9ef8e422015f99df7d",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/rust-lib.rs.prior",
+      "line": 2048,
+      "anchor": "segment_lens_optical_phase_v1, segment_lens_source_capture_v1, segment_lens_spring_v1,",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "78b8a187758932ee04e26b01fa974d8378d0e9d8",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "38388f524ad64b6dbd6d4879f59165ef4b22b020",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/rust-segment_lens_v1.rs.prior",
+      "line": 1014,
+      "anchor": "pub fn segment_lens_source_capture_v1(",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "69fda9aa6bd26377ff2d9372c4811a1394795729",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "4a6258e2fd663b7f0db23deae663d03ca505ebe0",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "4f78cfd93062a99ac4588e6d50e6b390c7e0ab73",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/types-index.d.mts.reviewed",
+      "priorGitBlob": "493af33c72cc84dd7d7a38112948a33addd2a31f",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/types-index.d.mts.prior",
+      "line": 856,
+      "anchor": "export function segmentLensSourceCaptureV1(input:{size:readonly [number,number];definedRect:readonly [number,number,number,number];draws:readonly {sourceSize:readonly [number,number];sourceOrigin:readonly [number,number];targetRect:readonly [number,number,number,number];operation:\"copy\"|\"over\";words:Uint16Array}[]}):Readonly<{size:readonly number[];definedRect:readonly number[];words:Uint16Array}>;",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "89c9a71377ace4927ed12fda38b520bb4ada9b2c",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "d666ce3e72828a73becbc75b1a524cee6cc3328d",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "a66feb705cf740f8ad3686c2bd4e21a8af5a1898",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/web-index.mjs.reviewed",
+      "priorGitBlob": "00116cee73cfa01e9161a335cdc4bb14945a6110",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "c0331fe7c577079839b9968fdba7b88bcd2c07f6",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v10/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "c270a62ec106c031f68256ef68f8e2823ee36532",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v10/web-segment-lens-v1.mjs.prior",
+      "line": 250,
+      "anchor": "export function segmentLensSourceCaptureV1({size,definedRect,draws}){",
+      "classification": "bounded-native",
+      "scope": "Aligned source capture; defined region only; no automatic allocation or upstream framebuffer closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V10.md"
+    }
+  ],
+  "additions": []
+}

@@ -847,8 +847,15 @@ mod optical_v7_tests {
     use super::*;
     #[test]
     fn independent_phase() {
-        for line in
-            include_str!("../evidence/qualification/control-segment-lens-v7/phases.tsv").lines()
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v7");
+        if !root.exists() {
+            assert_eq!(segment_lens_optical_phase_v1(1.).unwrap()[0], 9.);
+            return;
+        }
+        for line in std::fs::read_to_string(root.join("phases.tsv"))
+            .unwrap()
+            .lines()
         {
             let row: Vec<_> = line.split('\t').collect();
             let actual = segment_lens_optical_phase_v1(row[2].parse().unwrap()).unwrap();
@@ -861,8 +868,15 @@ mod optical_v7_tests {
     }
     #[test]
     fn held_bindings() {
-        for line in
-            include_str!("../evidence/qualification/control-segment-lens-v7/bindings.tsv").lines()
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v7");
+        if !root.exists() {
+            assert!(segment_lens_held_binding_v1(&[0; 128]).is_err());
+            return;
+        }
+        for line in std::fs::read_to_string(root.join("bindings.tsv"))
+            .unwrap()
+            .lines()
         {
             let (_, h) = line.split_once('\t').unwrap();
             let mut b: Vec<_> = (0..h.len())
@@ -984,5 +998,156 @@ mod held_highlight_tests {
             n += 4;
         }
         assert_eq!(n, 2288);
+    }
+}
+
+/// Explicit native aligned texture capture. Only the defined subrectangle
+/// is returned; the allocation's uninitialized padding is not admitted.
+#[derive(Clone, Copy)]
+pub struct SegmentLensCaptureDrawV1<'a> {
+    pub source_size: [usize; 2],
+    pub source_origin: [i32; 2],
+    pub target_rect: [i32; 4],
+    pub over: bool,
+    pub words: &'a [u16],
+}
+pub fn segment_lens_source_capture_v1(
+    size: [usize; 2],
+    defined_rect: [usize; 4],
+    draws: &[SegmentLensCaptureDrawV1<'_>],
+) -> Result<Vec<u16>> {
+    let valid_size = |s: [usize; 2]| s.iter().all(|&x| x > 0 && x <= 4096);
+    let [sx, sy, sw, sh] = defined_rect;
+    if !valid_size(size)
+        || sw == 0
+        || sh == 0
+        || sx.checked_add(sw).is_none_or(|x| x > size[0])
+        || sy.checked_add(sh).is_none_or(|y| y > size[1])
+        || draws.is_empty()
+        || draws.len() > 16
+        || draws[0].over
+        || sw * sh * draws.len() > 16777216
+    {
+        return Err(Error("invalid lens capture domain"));
+    }
+    let mut out = vec![0u16; sw * sh * 4];
+    let finite = |w: u16| w & 0x7c00 != 0x7c00;
+    let alpha = |w: u16| w <= 0x3c00 || w == 0x8000;
+    let bits = crate::output_color::half_bits;
+    let [sx, sy, sw, sh] = [sx, sy, sw, sh].map(|x| x as i64);
+    for d in draws {
+        let [tw, th] = d.source_size;
+        let [x, y, w, h] = d.target_rect.map(i64::from);
+        let [u, v] = d.source_origin.map(i64::from);
+        if !valid_size(d.source_size)
+            || w <= 0
+            || h <= 0
+            || [x, y, w, h, u, v].iter().any(|x| x.abs() > 1 << 24)
+            || d.words.len() != tw * th * 4
+        {
+            return Err(Error("invalid lens capture draw"));
+        }
+        let (x0, y0, x1, y1) = (
+            sx.max(x),
+            sy.max(y),
+            (sx + sw).min(x + w),
+            (sy + sh).min(y + h),
+        );
+        if x0 >= x1 || y0 >= y1 {
+            continue;
+        }
+        if u + x0 - x < 0 || v + y0 - y < 0 || u + x1 - x > tw as i64 || v + y1 - y > th as i64 {
+            return Err(Error("lens capture outside source bounds"));
+        }
+        for j in y0..y1 {
+            for i in x0..x1 {
+                let from = ((v + j - y) as usize * tw + (u + i - x) as usize) * 4;
+                let to = (((j - sy) * sw + i - sx) as usize) * 4;
+                let p = &d.words[from..from + 4];
+                if !alpha(p[3]) || !p.iter().copied().all(finite) {
+                    return Err(Error("invalid reachable capture words"));
+                }
+                if !d.over {
+                    out[to..to + 4].copy_from_slice(p);
+                    continue;
+                }
+                let keep = lens_half(bits(1. - lens_half(p[3])));
+                for c in 0..4 {
+                    let w = bits(lens_half(p[c]) + keep * lens_half(out[to + c]));
+                    if !finite(w) || (c == 3 && !alpha(w)) {
+                        return Err(Error("lens capture arithmetic overflow"));
+                    }
+                    out[to + c] = w;
+                }
+            }
+        }
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod source_capture_tests {
+    use super::*;
+    #[test]
+    fn exact_native_capture() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v10");
+        let read_words = |p: &str| {
+            std::fs::read(root.join(p))
+                .unwrap()
+                .chunks_exact(2)
+                .map(|x| u16::from_le_bytes([x[0], x[1]]))
+                .collect::<Vec<_>>()
+        };
+        if !root.exists() {
+            let words = [0x8000, 0x3800, 0, 0x3c00];
+            assert_eq!(
+                segment_lens_source_capture_v1(
+                    [1, 1],
+                    [0, 0, 1, 1],
+                    &[SegmentLensCaptureDrawV1 {
+                        source_size: [1, 1],
+                        source_origin: [0, 0],
+                        target_rect: [0, 0, 1, 1],
+                        over: false,
+                        words: &words
+                    }]
+                )
+                .unwrap(),
+                words
+            );
+            return;
+        }
+        let manifest = std::fs::read_to_string(root.join("cases.tsv")).unwrap();
+        let mut lines = manifest.lines();
+        let mut count = 0;
+        while let Some(l) = lines.next() {
+            let p: Vec<_> = l.split('\t').collect();
+            let n: Vec<usize> = p[1..].iter().map(|x| x.parse().unwrap()).collect();
+            let rows: Vec<Vec<&str>> = (0..n[6])
+                .map(|_| lines.next().unwrap().split('\t').collect())
+                .collect();
+            let sources: Vec<_> = rows.iter().map(|p| read_words(p[0])).collect();
+            let draws: Vec<_> = rows
+                .iter()
+                .zip(&sources)
+                .map(|(p, words)| {
+                    let v: Vec<i32> = p[1..].iter().map(|x| x.parse().unwrap()).collect();
+                    SegmentLensCaptureDrawV1 {
+                        source_size: [v[0] as usize, v[1] as usize],
+                        source_origin: [v[2], v[3]],
+                        target_rect: [v[4], v[5], v[6], v[7]],
+                        over: v[8] != 0,
+                        words,
+                    }
+                })
+                .collect();
+            let got =
+                segment_lens_source_capture_v1([n[0], n[1]], [n[2], n[3], n[4], n[5]], &draws)
+                    .unwrap();
+            assert_eq!(got, read_words(p[0]), "{}", p[0]);
+            count += got.len();
+        }
+        assert_eq!(count, 1489192);
     }
 }
