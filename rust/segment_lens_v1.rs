@@ -1749,3 +1749,159 @@ mod held_capture_plan_tests {
         assert_eq!(count, 48);
     }
 }
+
+/// Generated held content-corner mesh, with its independent clip scissor.
+#[derive(Clone, Debug, PartialEq)]
+pub struct SegmentLensHeldCornerPlanV1 {
+    pub size: [usize; 2],
+    pub scissor: [usize; 4],
+    pub vertices: [[f32; 8]; 16],
+    pub matrix: [f32; 16],
+    pub tex: [f32; 8],
+    pub indices: [u16; 24],
+}
+pub fn segment_lens_held_corner_plan_v1(rect: [f64; 4]) -> Result<SegmentLensHeldCornerPlanV1> {
+    let f = segment_lens_held_field_plan_v1(rect, SegmentLensFieldStageV1::Content)?;
+    let [x, y, w, h] = rect.map(|v| v as f32);
+    let r = x + w;
+    let b = y + h;
+    let phase = x - x.floor();
+    let p = |x, y, u, v, s: f32, t| [x, y, 0., 1., u, v, s + phase, t];
+    let a = p(x, y, -1., -1., 1., 1.);
+    let c = p(x + 28., y, 0., -1., 29., 1.);
+    let d = p(x, y + 28., -1., 0., 1., 29.);
+    let e = p(r - 28., y, 0., -1., 31., 1.);
+    let g = p(r, y, -1., -1., 59., 1.);
+    let j = p(r, y + 28., -1., 0., 59., 29.);
+    let k = p(x, y + 28., -1., 0., 1., 31.);
+    let l = p(x + 28., b, 0., -1., 29., 59.);
+    let m = p(x, b, -1., -1., 1., 59.);
+    let n = p(r, y + 28., -1., 0., 59., 31.);
+    let o = p(r, b, -1., -1., 59., 59.);
+    let q = p(r - 28., b, 0., -1., 31., 59.);
+    Ok(SegmentLensHeldCornerPlanV1 {
+        size: f.size,
+        scissor: [18, 18, w as usize, h as usize],
+        vertices: [a, c, d, d, e, g, j, e, k, l, l, m, n, n, o, q],
+        matrix: f.matrix,
+        tex: [
+            1.,
+            1.,
+            0.,
+            0.,
+            1. / f.size[0] as f32,
+            1. / f.size[1] as f32,
+            0.,
+            0.,
+        ],
+        indices: std::array::from_fn(|i| [0, 1, 2, 2, 3, 0][i % 6] + 4 * (i / 6) as u16),
+    })
+}
+/// Two half FMA operations with explicit per-pixel half coverage.
+pub fn segment_lens_corner_mix_v1(
+    before: &[u16],
+    after: &[u16],
+    coverage: &[u16],
+) -> Result<Vec<u16>> {
+    if before.len() != after.len()
+        || coverage.len().checked_mul(4) != Some(before.len())
+        || before.is_empty()
+        || before.len() > 16777216
+    {
+        return Err(Error("invalid corner mix surfaces"));
+    }
+    let finite = |w: u16| w & 0x7c00 != 0x7c00;
+    let mut out = Vec::with_capacity(before.len());
+    for (i, &t) in coverage.iter().enumerate() {
+        let t = lens_half(t);
+        if !t.is_finite() || !(0. ..=1.).contains(&t) {
+            return Err(Error("invalid corner coverage"));
+        }
+        for c in 0..4 {
+            let a = before[i * 4 + c];
+            let b = after[i * 4 + c];
+            if !finite(a) || !finite(b) {
+                return Err(Error("invalid corner mix word"));
+            }
+            if t == 1. {
+                out.push(b);
+                continue;
+            }
+            let x = lens_half(a);
+            let y = lens_half(b);
+            let bits = crate::output_color::half_bits;
+            let word = bits(lens_half(bits(x - x * t)) + y * t);
+            if !finite(word) {
+                return Err(Error("corner mix overflow"));
+            }
+            out.push(word);
+        }
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod held_corner_tests {
+    use super::*;
+    #[test]
+    fn generated_corner_mesh_matches_native() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v18");
+        if !root.exists() {
+            return;
+        }
+        let hex = |v: &[u8]| v.iter().map(|x| format!("{x:02x}")).collect::<String>();
+        let floats = |v: &[f32]| v.iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<_>>();
+        let words = |v: &[u16]| v.iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<_>>();
+        let mut count = 0;
+        for line in std::fs::read_to_string(root.join("mesh.tsv"))
+            .unwrap()
+            .lines()
+        {
+            let p: Vec<_> = line.split('\t').collect();
+            let r: Vec<f64> = p[1].split(',').map(|x| x.parse().unwrap()).collect();
+            let a = segment_lens_held_corner_plan_v1(r.try_into().unwrap()).unwrap();
+            let parse = |s: &str| {
+                s.split(',')
+                    .map(|x| x.parse::<usize>().unwrap())
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(a.size.to_vec(), parse(p[2]));
+            assert_eq!(a.scissor.to_vec(), parse(p[3]));
+            let v = a
+                .vertices
+                .iter()
+                .flat_map(|v| {
+                    let mut b = floats(v);
+                    b.extend(words(&[15360; 4]));
+                    b
+                })
+                .collect::<Vec<_>>();
+            assert_eq!(hex(&v), p[4]);
+            assert_eq!(hex(&floats(&a.matrix)), p[5]);
+            assert_eq!(hex(&floats(&a.tex)), p[6]);
+            assert_eq!(hex(&words(&a.indices)), p[7]);
+            count += 1;
+        }
+        assert_eq!(count, 8);
+    }
+    #[test]
+    fn two_half_fma_mix_matches_active_native_pixels() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v18/active.bin");
+        if !path.exists() {
+            return;
+        }
+        let data = std::fs::read(path).unwrap();
+        assert_eq!(data.len(), 2376 * 26);
+        for p in data.chunks_exact(26) {
+            let w = |i| u16::from_le_bytes([p[i], p[i + 1]]);
+            let a = [w(0), w(2), w(4), w(6)];
+            let b = [w(8), w(10), w(12), w(14)];
+            assert_eq!(
+                segment_lens_corner_mix_v1(&a, &b, &[w(16)]).unwrap(),
+                [w(18), w(20), w(22), w(24)]
+            );
+        }
+    }
+}

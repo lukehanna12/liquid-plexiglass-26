@@ -1,0 +1,90 @@
+{
+  "parent": "f4db69f4959ea471ee0e852fa5ea33cde4495d08",
+  "previousReview": "evidence/control-segment-lens-v17-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "8fa1889fa24d97efd85922c1f03e92798e522f45",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/rust-lib.rs.reviewed",
+      "priorGitBlob": "3338d5f7efbbc0e5afb57fb8414ad6bbc4b1ae8c",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/rust-lib.rs.prior",
+      "line": 2048,
+      "anchor": "segment_lens_held_corner_plan_v1, segment_lens_held_field_plan_v1,",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "9e16635c3fa1eec7384f7fb1a0a5126ac54fae25",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "336577a5060c26e8bf40194efa5b93291a4e5d76",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/rust-segment_lens_v1.rs.prior",
+      "line": 1763,
+      "anchor": "pub fn segment_lens_held_corner_plan_v1(rect: [f64; 4]) -> Result<SegmentLensHeldCornerPlanV1> {",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "881d6b6898e36015f1bc144b32c797a535c2e168",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "5b81ff79dd40f68fba91ef9c8c1b47d40e442ae3",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1,segmentLensHeldCornerPlanV1,segmentLensCornerMixV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "19a49497abfd40cd901652b0fb0992f64d56de25",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/types-index.d.mts.reviewed",
+      "priorGitBlob": "d10aff1119a23b9976a901b875f78002c5fe1fd4",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/types-index.d.mts.prior",
+      "line": 866,
+      "anchor": "export function segmentLensHeldCornerPlanV1(input:{rect:readonly [number,number,number,56]}):Readonly<{size:readonly [number,number];scissor:readonly [number,number,number,number];vertices:readonly (readonly number[])[];matrix:readonly number[];tex:readonly number[];indices:readonly number[]}>;",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "d48b429a89528097df26d58a16f9c9644f34c3be",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "ddc6c13c02d67cb38f7e77314676bd711823f7e6",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1,segmentLensHeldCornerPlanV1,segmentLensCornerMixV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "f746891375a9ba9f827b85b9c64b73a55e58ebc1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/web-index.mjs.reviewed",
+      "priorGitBlob": "dd574dc4133dcd1046dc05a2da46ce187d5ddfb4",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1,segmentLensHeldCornerPlanV1,segmentLensCornerMixV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "99beaf980035ec3b43b5a6515973587d7ecfb92c",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v18/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "9c70ee05d78045755c8c972eed7086b607dc7a58",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v18/web-segment-lens-v1.mjs.prior",
+      "line": 353,
+      "anchor": "export function segmentLensHeldCornerPlanV1({rect}){",
+      "classification": "bounded-native",
+      "scope": "Generated held corner geometry and exact explicit coverage half mix; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V18.md"
+    }
+  ]
+}

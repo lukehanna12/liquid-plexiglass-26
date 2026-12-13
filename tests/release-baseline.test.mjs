@@ -14,7 +14,10 @@ import {specializeInteriorPoint} from "../benchmarks/interior-point-specializati
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
-const lensV17Read=p=>readFile(new URL(p,root));
+const lensV18Read=p=>readFile(new URL(p,root));
+const lensV18Review=JSON.parse(await lensV18Read("evidence/control-segment-lens-v18-successor.json"));
+const lensV18Changes=new Map(lensV18Review.changes.map(r=>[r.path,r]));
+const lensV17Read=p=>lensV18Read(lensV18Changes.get(p)?.baselineSource??p);
 const lensV17Review=JSON.parse(await lensV17Read("evidence/control-segment-lens-v17-successor.json"));
 const lensV17Changes=new Map(lensV17Review.changes.map(r=>[r.path,r]));
 const lensV16Read=p=>lensV17Read(lensV17Changes.get(p)?.baselineSource??p);
@@ -1311,5 +1314,18 @@ test("UIKit lens V17 binds generated held capture plans",async()=>{
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
   assert.equal(blob(await lensV16Read(r.path)),r.priorGitBlob,r.path);
   assert.equal(r.classification,"bounded-native");assert.ok((await lensV17Read(r.evidence)).length>0);
+ }
+});
+
+test("UIKit lens V18 binds generated held corner and mix",async()=>{
+ assert.equal(lensV18Review.parent,"f4db69f4959ea471ee0e852fa5ea33cde4495d08");
+ assert.equal(lensV18Review.previousReview,"evidence/control-segment-lens-v17-successor.json");
+ assert.deepEqual([...lensV18Changes.keys()].sort(),["rust/lib.rs", "rust/segment_lens_v1.rs", "types/api-components-controls.d.mts", "types/index.d.mts", "web/api-components-controls.mjs", "web/index.mjs", "web/segment-lens-v1.mjs"]);
+ for(const r of lensV18Review.changes){
+  const bytes=await lensV18Read(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await lensV18Read(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(blob(await lensV17Read(r.path)),r.priorGitBlob,r.path);
+  assert.equal(r.classification,"bounded-native");assert.ok((await lensV18Read(r.evidence)).length>0);
  }
 });

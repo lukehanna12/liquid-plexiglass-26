@@ -347,3 +347,35 @@ export function segmentLensHeldCapturePlanV1({rect,stage,rootSize,label=null}){
  }
  return Object.freeze({size:Object.freeze(size),origin:Object.freeze(origin),definedRect:Object.freeze(definedRect),draws:Object.freeze(draws)});
 }
+
+// Held content-corner triangle mesh. Secondary atlas coordinates carry
+// the horizontal half-point offset, independent of the circle UVs.
+export function segmentLensHeldCornerPlanV1({rect}){
+ const f=segmentLensHeldFieldPlanV1({rect,stage:"content"});
+ const [x,y,w,h]=rect,r=x+w,b=y+h,phase=x-Math.floor(x);
+ const p=(x,y,u,v,s,t)=>Object.freeze([x,y,0,1,u,v,s+phase,t]);
+ const a=p(x,y,-1,-1,1,1),c=p(x+28,y,0,-1,29,1),d=p(x,y+28,-1,0,1,29);
+ const e=p(r-28,y,0,-1,31,1),g=p(r,y,-1,-1,59,1),j=p(r,y+28,-1,0,59,29);
+ const k=p(x,y+28,-1,0,1,31),l=p(x+28,b,0,-1,29,59),m=p(x,b,-1,-1,1,59);
+ const n=p(r,y+28,-1,0,59,31),o=p(r,b,-1,-1,59,59),q=p(r-28,b,0,-1,31,59);
+ return Object.freeze({size:f.size,scissor:Object.freeze([18,18,w,h]),vertices:Object.freeze([a,c,d,d,e,g,j,e,k,l,l,m,n,n,o,q]),matrix:f.matrix,tex:Object.freeze([1,1,0,0,Math.fround(1/f.size[0]),Math.fround(1/f.size[1]),0,0]),indices:Object.freeze(Array.from({length:4},(_,i)=>[0,1,2,2,3,0].map(v=>v+4*i)).flat())});
+}
+
+// Native half mix lowered to two half FMA operations. Coverage is explicit;
+// its generation by portable rasterization is a separate problem.
+export function segmentLensCornerMixV1({before,after,coverage}){
+ if(!(before instanceof Uint16Array)||!(after instanceof Uint16Array)||!(coverage instanceof Uint16Array)||before.length!==after.length||before.length!==4*coverage.length||before.length===0||before.length>16777216)throw RangeError("Invalid corner mix surfaces");
+ const out=new Uint16Array(before.length),finite=w=>(w&0x7c00)!==0x7c00;
+ for(let i=0;i<coverage.length;i++){
+  const t=decodeBinary16(coverage[i]);if(!Number.isFinite(t)||t<0||t>1)throw RangeError("Invalid corner coverage");
+  for(let c=0;c<4;c++){
+   const k=4*i+c,a=before[k],b=after[k];
+   if(!finite(a)||!finite(b))throw RangeError("Invalid corner mix word");
+   if(t===1){out[k]=b;continue;}
+   const x=decodeBinary16(a),y=decodeBinary16(b);
+   const word=binary16Bits(decodeBinary16(binary16Bits(x-x*t))+y*t);
+   if(!finite(word))throw RangeError("Corner mix overflow");out[k]=word;
+  }
+ }
+ return out;
+}

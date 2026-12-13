@@ -2043,16 +2043,17 @@ pub mod components {
         pub use crate::public_sdk::ToolbarVisibility;
         pub use crate::public_sdk::APPKIT_GLASS_BEZEL_STYLE;
         pub use crate::segment_lens_v1::{
-            segment_lens_displacement_profile_v1, segment_lens_held_binding_v1,
-            segment_lens_held_capture_plan_v1, segment_lens_held_field_plan_v1,
+            segment_lens_corner_mix_v1, segment_lens_displacement_profile_v1,
+            segment_lens_held_binding_v1, segment_lens_held_capture_plan_v1,
+            segment_lens_held_corner_plan_v1, segment_lens_held_field_plan_v1,
             segment_lens_held_highlight_v1, segment_lens_held_material_v1,
             segment_lens_hit_test_v1, segment_lens_opacity_pair_v1, segment_lens_optical_phase_v1,
             segment_lens_source_capture_v1, segment_lens_spring_v1, segment_lens_target_v1,
             segment_lens_warp_sample_v1, segment_lens_warp_uniforms_v1, SegmentLensCaptureDrawV1,
             SegmentLensCapturePlanDrawV1, SegmentLensCaptureStageV1, SegmentLensEventV1,
             SegmentLensFieldPartV1, SegmentLensFieldStageV1, SegmentLensHeldBindingV1,
-            SegmentLensHeldCapturePlanV1, SegmentLensHeldFieldPlanV1, SegmentLensInputV1,
-            SegmentLensLabelCaptureV1, SegmentLensModelV1, SegmentLensTargetV1,
+            SegmentLensHeldCapturePlanV1, SegmentLensHeldCornerPlanV1, SegmentLensHeldFieldPlanV1,
+            SegmentLensInputV1, SegmentLensLabelCaptureV1, SegmentLensModelV1, SegmentLensTargetV1,
             SegmentLensWarpUniformsV1,
         };
     }
