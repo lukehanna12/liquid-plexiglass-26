@@ -1,0 +1,206 @@
+[
+  {
+    "name": "original",
+    "case": {
+      "name": "original",
+      "width": 192,
+      "height": 128,
+      "scissor": [
+        18,
+        18,
+        116,
+        56
+      ],
+      "vertex/1": "AABkQwAAkkIAAAAAAACAPwAAgL8AAIC/AACAPwAAgD8APAA8ADwAPAAAgEMAAJJCAAAAAAAAgD8AAAAAAACAvwAA6EEAAIA/ADwAPAA8ADwAAGRDAADKQgAAAAAAAIA/AACAvwAAAAAAAIA/AADoQQA8ADwAPAA8AABkQwAAykIAAAAAAACAPwAAgL8AAAAAAACAPwAA6EEAPAA8ADwAPAAAnkMAAJJCAAAAAAAAgD8AAAAAAACAvwAA+EEAAIA/ADwAPAA8ADwAAKxDAACSQgAAAAAAAIA/AACAvwAAgL8AAGxCAACAPwA8ADwAPAA8AACsQwAAykIAAAAAAACAPwAAgL8AAAAAAABsQgAA6EEAPAA8ADwAPAAAnkMAAJJCAAAAAAAAgD8AAAAAAACAvwAA+EEAAIA/ADwAPAA8ADwAAGRDAADKQgAAAAAAAIA/AACAvwAAAAAAAIA/AAD4QQA8ADwAPAA8AACAQwAAAUMAAAAAAACAPwAAAAAAAIC/AADoQQAAbEIAPAA8ADwAPAAAgEMAAAFDAAAAAAAAgD8AAAAAAACAvwAA6EEAAGxCADwAPAA8ADwAAGRDAAABQwAAAAAAAIA/AACAvwAAgL8AAIA/AABsQgA8ADwAPAA8AACsQwAAykIAAAAAAACAPwAAgL8AAAAAAABsQgAA+EEAPAA8ADwAPAAArEMAAMpCAAAAAAAAgD8AAIC/AAAAAAAAbEIAAPhBADwAPAA8ADwAAKxDAAABQwAAAAAAAIA/AACAvwAAgL8AAGxCAABsQgA8ADwAPAA8AACeQwAAAUMAAAAAAACAPwAAAAAAAIC/AAD4QQAAbEIAPAA8ADwAPA==",
+      "vertex/2": "q6oqPAAAAAAAAAAAAAAAAAAAAAAAAIC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMwAAA7j8AAAAAAACAPw==",
+      "vertex/3": "AACAPwAAgD8AAAAAAAAAAKuqqjsAAAA8AAAAAAAAAAA=",
+      "indices": "AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwA"
+    },
+    "words": 98304,
+    "generatedSHA256": "f58bb9436e0971e24704ca12af46e5ef57027107042867e09ae83ba1c621ab46",
+    "inputs": {
+      "before": {
+        "file": "original-before.bin.gz",
+        "sha256": "f1550f135e69bd6ecfe50c5fa65c440a61bab7a589e9964a2afb6a2c095d5314"
+      },
+      "after": {
+        "file": "original-after.bin.gz",
+        "sha256": "3c9714c41cd513934c6b9db2dc34cee7b2466e4a1b32c727ce93df75ca7b3c07"
+      },
+      "native": {
+        "file": "original-native.bin.gz",
+        "sha256": "f58bb9436e0971e24704ca12af46e5ef57027107042867e09ae83ba1c621ab46"
+      },
+      "coverage": {
+        "file": "original-coverage.bin.gz",
+        "sha256": "9896ba3cbd054811fdda290bdd065063fbec4b531c9a43be0161af774bc4dc85"
+      }
+    },
+    "upstream": [
+      {
+        "file": "pass-24.bin",
+        "hashes": [
+          "0f639a3813ce48d13f92816fa0a4016deff4ff80c663761ff102e05893b08fff",
+          "0f639a3813ce48d13f92816fa0a4016deff4ff80c663761ff102e05893b08fff",
+          "0f639a3813ce48d13f92816fa0a4016deff4ff80c663761ff102e05893b08fff"
+        ],
+        "signedZeroOnly": 0
+      },
+      {
+        "file": "pass-25.bin",
+        "hashes": [
+          "c8fabe6c5c4387ad2a2bc5f9d54d88b97dffb8d731dcb8f29945a879a693d789",
+          "c8fabe6c5c4387ad2a2bc5f9d54d88b97dffb8d731dcb8f29945a879a693d789",
+          "c8fabe6c5c4387ad2a2bc5f9d54d88b97dffb8d731dcb8f29945a879a693d789"
+        ],
+        "signedZeroOnly": 0
+      },
+      {
+        "file": "pass-26.bin",
+        "hashes": [
+          "0a0c66853d950181e3559d6fff79ba3811cc844ba76e18e7906e5d12e0d696b8",
+          "0a0c66853d950181e3559d6fff79ba3811cc844ba76e18e7906e5d12e0d696b8",
+          "0a0c66853d950181e3559d6fff79ba3811cc844ba76e18e7906e5d12e0d696b8"
+        ],
+        "signedZeroOnly": 0
+      }
+    ],
+    "clipChangedWords": 3008
+  },
+  {
+    "name": "rtl",
+    "case": {
+      "name": "rtl",
+      "width": 192,
+      "height": 128,
+      "scissor": [
+        18,
+        18,
+        148,
+        56
+      ],
+      "vertex/1": "AABDQwAAkkIAAAAAAACAPwAAgL8AAIC/AACAPwAAgD8APAA8ADwAPAAAX0MAAJJCAAAAAAAAgD8AAAAAAACAvwAA6EEAAIA/ADwAPAA8ADwAAENDAADKQgAAAAAAAIA/AACAvwAAAAAAAIA/AADoQQA8ADwAPAA8AABDQwAAykIAAAAAAACAPwAAgL8AAAAAAACAPwAA6EEAPAA8ADwAPACAnUMAAJJCAAAAAAAAgD8AAAAAAACAvwAA+EEAAIA/ADwAPAA8ADwAgKtDAACSQgAAAAAAAIA/AACAvwAAgL8AAGxCAACAPwA8ADwAPAA8AICrQwAAykIAAAAAAACAPwAAgL8AAAAAAABsQgAA6EEAPAA8ADwAPACAnUMAAJJCAAAAAAAAgD8AAAAAAACAvwAA+EEAAIA/ADwAPAA8ADwAAENDAADKQgAAAAAAAIA/AACAvwAAAAAAAIA/AAD4QQA8ADwAPAA8AABfQwAAAUMAAAAAAACAPwAAAAAAAIC/AADoQQAAbEIAPAA8ADwAPAAAX0MAAAFDAAAAAAAAgD8AAAAAAACAvwAA6EEAAGxCADwAPAA8ADwAAENDAAABQwAAAAAAAIA/AACAvwAAgL8AAIA/AABsQgA8ADwAPAA8AICrQwAAykIAAAAAAACAPwAAgL8AAAAAAABsQgAA+EEAPAA8ADwAPACAq0MAAMpCAAAAAAAAgD8AAIC/AAAAAAAAbEIAAPhBADwAPAA8ADwAgKtDAAABQwAAAAAAAIA/AACAvwAAgL8AAGxCAABsQgA8ADwAPAA8AICdQwAAAUMAAAAAAACAPwAAAAAAAIC/AAD4QQAAbEIAPAA8ADwAPA==",
+      "vertex/2": "q6oqPAAAAAAAAAAAAAAAAAAAAAAAAIC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2wAAA7j8AAAAAAACAPw==",
+      "vertex/3": "AACAPwAAgD8AAAAAAAAAAKuqqjsAAAA8AAAAAAAAAAA=",
+      "indices": "AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwA"
+    },
+    "words": 98304,
+    "generatedSHA256": "cae3297a918e52131646174a36432aeeb3cdf69bb9111209f5336bc537550c05",
+    "inputs": {
+      "before": {
+        "file": "rtl-before.bin.gz",
+        "sha256": "1e9b85c07697dde7c6c373bb15ec4b27a6981b1edb434d80ef0eefc6f3ee716d"
+      },
+      "after": {
+        "file": "rtl-after.bin.gz",
+        "sha256": "577450530137c8bc7506c5b11b37d615878401aafec1a3b15d1523fe9f4d6413"
+      },
+      "native": {
+        "file": "rtl-native.bin.gz",
+        "sha256": "cae3297a918e52131646174a36432aeeb3cdf69bb9111209f5336bc537550c05"
+      },
+      "coverage": {
+        "file": "rtl-coverage.bin.gz",
+        "sha256": "53c5d0666b3a299f51429f76d7fa20198ae3f04618a64909e0772561454ec47b"
+      }
+    },
+    "upstream": [
+      {
+        "file": "pass-24.bin",
+        "hashes": [
+          "fc8a968b8cfd5ab781051e541e839b220a9bcf51a728d2bc3f8932c4a32a25b1",
+          "fc8a968b8cfd5ab781051e541e839b220a9bcf51a728d2bc3f8932c4a32a25b1",
+          "fc8a968b8cfd5ab781051e541e839b220a9bcf51a728d2bc3f8932c4a32a25b1"
+        ],
+        "signedZeroOnly": 0
+      },
+      {
+        "file": "pass-25.bin",
+        "hashes": [
+          "18fec272ff28c567e005de50db892a2e0b5819fcbe428d833a69502e4b92904e",
+          "18fec272ff28c567e005de50db892a2e0b5819fcbe428d833a69502e4b92904e",
+          "18fec272ff28c567e005de50db892a2e0b5819fcbe428d833a69502e4b92904e"
+        ],
+        "signedZeroOnly": 0
+      },
+      {
+        "file": "pass-26.bin",
+        "hashes": [
+          "28f53f9ba2fce9f847897a7d3e4f7b91d6a2c71a4e26811fc64bceeb664323ec",
+          "28f53f9ba2fce9f847897a7d3e4f7b91d6a2c71a4e26811fc64bceeb664323ec",
+          "b92b044bb6e6112d51715876f3b1262ebef9c2d52d1f35637ebe18847c699797"
+        ],
+        "signedZeroOnly": 2108
+      }
+    ],
+    "clipChangedWords": 3006
+  },
+  {
+    "name": "wide",
+    "case": {
+      "name": "wide",
+      "width": 256,
+      "height": 128,
+      "scissor": [
+        18,
+        18,
+        180,
+        56
+      ],
+      "vertex/1": "AAAfQwAAkkIAAAAAAACAPwAAgL8AAIC/AACAPwAAgD8APAA8ADwAPAAAO0MAAJJCAAAAAAAAgD8AAAAAAACAvwAA6EEAAIA/ADwAPAA8ADwAAB9DAADKQgAAAAAAAIA/AACAvwAAAAAAAIA/AADoQQA8ADwAPAA8AAAfQwAAykIAAAAAAACAPwAAgL8AAAAAAACAPwAA6EEAPAA8ADwAPACAm0MAAJJCAAAAAAAAgD8AAAAAAACAvwAA+EEAAIA/ADwAPAA8ADwAgKlDAACSQgAAAAAAAIA/AACAvwAAgL8AAGxCAACAPwA8ADwAPAA8AICpQwAAykIAAAAAAACAPwAAgL8AAAAAAABsQgAA6EEAPAA8ADwAPACAm0MAAJJCAAAAAAAAgD8AAAAAAACAvwAA+EEAAIA/ADwAPAA8ADwAAB9DAADKQgAAAAAAAIA/AACAvwAAAAAAAIA/AAD4QQA8ADwAPAA8AAA7QwAAAUMAAAAAAACAPwAAAAAAAIC/AADoQQAAbEIAPAA8ADwAPAAAO0MAAAFDAAAAAAAAgD8AAAAAAACAvwAA6EEAAGxCADwAPAA8ADwAAB9DAAABQwAAAAAAAIA/AACAvwAAgL8AAIA/AABsQgA8ADwAPAA8AICpQwAAykIAAAAAAACAPwAAgL8AAAAAAABsQgAA+EEAPAA8ADwAPACAqUMAAMpCAAAAAAAAgD8AAIC/AAAAAAAAbEIAAPhBADwAPAA8ADwAgKlDAAABQwAAAAAAAIA/AACAvwAAgL8AAGxCAABsQgA8ADwAPAA8AICbQwAAAUMAAAAAAACAPwAAAAAAAIC/AAD4QQAAbEIAPAA8ADwAPA==",
+      "vertex/2": "AAAAPAAAAAAAAAAAAAAAAAAAAAAAAIC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAGwAAA7j8AAAAAAACAPw==",
+      "vertex/3": "AACAPwAAgD8AAAAAAAAAAAAAgDsAAAA8AAAAAAAAAAA=",
+      "indices": "AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwA"
+    },
+    "words": 131072,
+    "generatedSHA256": "c5b5299cb3e2073c50044ca5b77fa11243f955643e9dac8848d60d9142efd0f6",
+    "inputs": {
+      "before": {
+        "file": "wide-before.bin.gz",
+        "sha256": "eec8624d27e57a7992bde120fb7baad25bf428014f6c6e1f55025760c4ac6bfe"
+      },
+      "after": {
+        "file": "wide-after.bin.gz",
+        "sha256": "c77e9f859769af5accf9026ca701e8f472864644092ec887f217a1a29bb0b2a9"
+      },
+      "native": {
+        "file": "wide-native.bin.gz",
+        "sha256": "c5b5299cb3e2073c50044ca5b77fa11243f955643e9dac8848d60d9142efd0f6"
+      },
+      "coverage": {
+        "file": "wide-coverage.bin.gz",
+        "sha256": "bd461a10ab53a1afc5fee40dfde0f4f830690e2b86cefdd77833dd24bafb30d8"
+      }
+    },
+    "upstream": [
+      {
+        "file": "pass-24.bin",
+        "hashes": [
+          "198935806c4daad7b6cb0ff5decae7897b515d7284caa8dac84a5e46e87d4b10",
+          "198935806c4daad7b6cb0ff5decae7897b515d7284caa8dac84a5e46e87d4b10",
+          "198935806c4daad7b6cb0ff5decae7897b515d7284caa8dac84a5e46e87d4b10"
+        ],
+        "signedZeroOnly": 0
+      },
+      {
+        "file": "pass-25.bin",
+        "hashes": [
+          "902cc3e7f9d69258ff5527a69bb94890f48fdb5109af4c174e73fdd895144d78",
+          "902cc3e7f9d69258ff5527a69bb94890f48fdb5109af4c174e73fdd895144d78",
+          "902cc3e7f9d69258ff5527a69bb94890f48fdb5109af4c174e73fdd895144d78"
+        ],
+        "signedZeroOnly": 0
+      },
+      {
+        "file": "pass-26.bin",
+        "hashes": [
+          "8e67bdb4fa04da6ef2729c76ff1734b8119ca762c3b3dd76301d5adc6fa6510e",
+          "8e67bdb4fa04da6ef2729c76ff1734b8119ca762c3b3dd76301d5adc6fa6510e",
+          "25c9c56c73fc55641835324422c3f8e944b0c4f2eaa111add21b77837ec54f8c"
+        ],
+        "signedZeroOnly": 3196
+      }
+    ],
+    "clipChangedWords": 3006
+  }
+]
