@@ -324,3 +324,26 @@ export function segmentLensHeldFieldPlanV1({rect,stage}){
  return Object.freeze({size:Object.freeze(p.size),origin:Object.freeze(p.origin),definedRect:Object.freeze(p.definedRect),
   vertices:Object.freeze(vertices),matrix:Object.freeze(matrix),parts:Object.freeze(parts),profile:Object.freeze([p.height,1,0,0,1,0,0,0])});
 }
+
+// Held source capture geometry, not label rasterization or storage selection.
+// The vertical capture regime is bounded to the observed 200pt root.
+export function segmentLensHeldCapturePlanV1({rect,stage,rootSize,label=null}){
+ if(!Array.isArray(rect)||rect.length!==4||!rect.every(Number.isFinite)||!Array.isArray(rootSize)||rootSize.length!==2||!rootSize.every(Number.isSafeInteger))throw RangeError("Invalid held capture geometry");
+ const [x,y,w,h]=rect,[rw,rh]=rootSize;
+ if(!Number.isSafeInteger(x*2)||!Number.isSafeInteger(y)||!Number.isSafeInteger(w)||w<86||w>3840||h!==56||rw>4096||rh!==200||x<103||x+w+103>rw||y<41||y>103||!["backdrop","background","foreground"].includes(stage))throw RangeError("Unqualified held capture geometry");
+ const small=stage!=="foreground",ceil64=x=>Math.ceil(x/64)*64;
+ const origin=small?[Math.ceil(x),y]:[Math.floor(x)-100,0];
+ const size=small?[ceil64(w),64]:[ceil64(w+200),ceil64(rh+17)];
+ const definedRect=[0,0,small?Math.min(size[0],Math.floor(x+w+17)-Math.ceil(x)):Math.min(size[0],w+217),small?64:rh+17];
+ const b=stage==="backdrop"?[Math.floor(x-9),y-9,Math.ceil(x+w+9),y+h+9]:stage==="background"?[Math.ceil(x-10),y-3,Math.floor(x+w+10),y+h+17]:[Math.floor(x-103),0,Math.ceil(x+w+103),rh];
+ const draw=(r,s,u,operation)=>Object.freeze({sourceSize:Object.freeze([...s]),sourceOrigin:Object.freeze(u),targetRect:Object.freeze([r[0]-origin[0],r[1]-origin[1],r[2]-r[0],r[3]-r[1]]),operation});
+ const draws=[draw(b,rootSize,b.slice(0,2),"copy")];
+ if(label!==null){
+  if(stage==="backdrop"||!Array.isArray(label?.rect)||label.rect.length!==4||!label.rect.every(Number.isSafeInteger)||!Array.isArray(label.size)||label.size.length!==2||!label.size.every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096))throw RangeError("Invalid held label capture");
+  const [lx,ly,lw,lh]=label.rect;
+  if(lx<0||ly<0||lw<=0||lh!==48||lw>label.size[0]||lh>label.size[1]||lx+lw>rw||ly+lh>rh||ly!==y+4)throw RangeError("Unqualified held label capture");
+  const r=[Math.max(b[0],lx),Math.max(b[1],ly),Math.min(b[2],lx+lw),Math.min(b[3],ly+lh)];
+  if(r[2]>r[0]&&r[3]>r[1])draws.push(draw(r,label.size,[r[0]-lx,r[1]-ly],"over"));
+ }
+ return Object.freeze({size:Object.freeze(size),origin:Object.freeze(origin),definedRect:Object.freeze(definedRect),draws:Object.freeze(draws)});
+}

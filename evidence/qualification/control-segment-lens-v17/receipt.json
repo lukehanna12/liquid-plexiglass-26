@@ -1,0 +1,4412 @@
+[
+  {
+    "scope": "trace",
+    "encoder": 38,
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          219,
+          64
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          134,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "7c98dcec8b2f10b101fb110f5f3429eaa7811baf6d73f2931fd7529747d70960.bin.gz",
+          "sha256": "7c98dcec8b2f10b101fb110f5f3429eaa7811baf6d73f2931fd7529747d70960"
+        },
+        "worldRect": [
+          219,
+          64,
+          134,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "3b801397e76d120d9d42153c693bc78a47aca8fc88747800484768b3c5b65277.bin.gz",
+      "sha256": "3b801397e76d120d9d42153c693bc78a47aca8fc88747800484768b3c5b65277"
+    },
+    "expectedWords": 32768
+  },
+  {
+    "scope": "trace",
+    "encoder": 50,
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          218,
+          70
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          136,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "7c98dcec8b2f10b101fb110f5f3429eaa7811baf6d73f2931fd7529747d70960.bin.gz",
+          "sha256": "7c98dcec8b2f10b101fb110f5f3429eaa7811baf6d73f2931fd7529747d70960"
+        },
+        "worldRect": [
+          218,
+          70,
+          136,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          93,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          136,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "8cf2b1fa2ab24f21d5841e2c96ad9298e58126a074363c27281a0fe5d827ace3.bin.gz",
+          "sha256": "8cf2b1fa2ab24f21d5841e2c96ad9298e58126a074363c27281a0fe5d827ace3"
+        },
+        "worldRect": [
+          218,
+          77,
+          136,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        125,
+        77,
+        286,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "e0703b79f7899a05671b24db442735a5fd7a1b0e1d52da83d2efe46684afedd8.bin.gz",
+      "sha256": "e0703b79f7899a05671b24db442735a5fd7a1b0e1d52da83d2efe46684afedd8"
+    },
+    "expectedWords": 32768
+  },
+  {
+    "scope": "trace",
+    "encoder": 59,
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "size": [
+      320,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      320,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          125,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          322,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "7c98dcec8b2f10b101fb110f5f3429eaa7811baf6d73f2931fd7529747d70960.bin.gz",
+          "sha256": "7c98dcec8b2f10b101fb110f5f3429eaa7811baf6d73f2931fd7529747d70960"
+        },
+        "worldRect": [
+          125,
+          0,
+          322,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          -3,
+          77,
+          286,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "348b7bef704e9e17c82113017d07e1856b61f5a0133c14eb93731e0f144d162f.bin.gz",
+          "sha256": "348b7bef704e9e17c82113017d07e1856b61f5a0133c14eb93731e0f144d162f"
+        },
+        "worldRect": [
+          125,
+          77,
+          286,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        125,
+        77,
+        286,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "725c6c5dd2721584e67ff7ec44565d01f14010954be04b3659ebf0817c61fec8.bin.gz",
+      "sha256": "725c6c5dd2721584e67ff7ec44565d01f14010954be04b3659ebf0817c61fec8"
+    },
+    "expectedWords": 277760
+  },
+  {
+    "scope": "trace",
+    "encoder": 73,
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          219,
+          64
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          134,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "3dd93bcc86d5ee258ab5fcea38a72c17be5ebdbd50c5ef73be24995a26a323bd.bin.gz",
+          "sha256": "3dd93bcc86d5ee258ab5fcea38a72c17be5ebdbd50c5ef73be24995a26a323bd"
+        },
+        "worldRect": [
+          219,
+          64,
+          134,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "a92896a1dbeacd8c94698b9b7dd5fe2321394498862295b05bf6f4f558042a03.bin.gz",
+      "sha256": "a92896a1dbeacd8c94698b9b7dd5fe2321394498862295b05bf6f4f558042a03"
+    },
+    "expectedWords": 32768
+  },
+  {
+    "scope": "trace",
+    "encoder": 84,
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          218,
+          70
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          136,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "c16474a85d5fafb42c79152788dc5a1e0c6e971546800b78ec990e1cc96c8cbc.bin.gz",
+          "sha256": "c16474a85d5fafb42c79152788dc5a1e0c6e971546800b78ec990e1cc96c8cbc"
+        },
+        "worldRect": [
+          218,
+          70,
+          136,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "e684a250b6e2c1e9f42805e4d2f94fc12d50d03f67265e69469dee3ba7951311.bin.gz",
+      "sha256": "e684a250b6e2c1e9f42805e4d2f94fc12d50d03f67265e69469dee3ba7951311"
+    },
+    "expectedWords": 32768
+  },
+  {
+    "scope": "trace",
+    "encoder": 97,
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "size": [
+      320,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      320,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          125,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          322,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "ecc86ef0d70610dcdb103423aee9b3e82778b81a3838360caf5fb6ba60480117.bin.gz",
+          "sha256": "ecc86ef0d70610dcdb103423aee9b3e82778b81a3838360caf5fb6ba60480117"
+        },
+        "worldRect": [
+          125,
+          0,
+          322,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "9731790105a524b79b7536c2b0010792e2218ffc9f360e5cb7f454a315a304d6.bin.gz",
+      "sha256": "9731790105a524b79b7536c2b0010792e2218ffc9f360e5cb7f454a315a304d6"
+    },
+    "expectedWords": 277760
+  },
+  {
+    "scope": "rtl-trace",
+    "encoder": 39,
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          186,
+          64
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          166,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "19003c766d6f9986e45458a956639794a76ca0e7c5ebf4b40b40d39fe191e0f0.bin.gz",
+          "sha256": "19003c766d6f9986e45458a956639794a76ca0e7c5ebf4b40b40d39fe191e0f0"
+        },
+        "worldRect": [
+          186,
+          64,
+          166,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "47cc908f4952be0c97a36e3ee69ff20f38cd2a1df69422311806693e24a0f713.bin.gz",
+      "sha256": "47cc908f4952be0c97a36e3ee69ff20f38cd2a1df69422311806693e24a0f713"
+    },
+    "expectedWords": 42240
+  },
+  {
+    "scope": "rtl-trace",
+    "encoder": 51,
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          185,
+          70
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          168,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "19003c766d6f9986e45458a956639794a76ca0e7c5ebf4b40b40d39fe191e0f0.bin.gz",
+          "sha256": "19003c766d6f9986e45458a956639794a76ca0e7c5ebf4b40b40d39fe191e0f0"
+        },
+        "worldRect": [
+          185,
+          70,
+          168,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          74,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          168,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "3a08d39109625d86d9647e70280073c96192c641b717cceee9bf65e381341fed.bin.gz",
+          "sha256": "3a08d39109625d86d9647e70280073c96192c641b717cceee9bf65e381341fed"
+        },
+        "worldRect": [
+          185,
+          77,
+          168,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        111,
+        77,
+        300,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "66b94ac3dca9ed6717fddea8c1c69ef1972390d62a6e6c15bab7d711b9a36aa7.bin.gz",
+      "sha256": "66b94ac3dca9ed6717fddea8c1c69ef1972390d62a6e6c15bab7d711b9a36aa7"
+    },
+    "expectedWords": 42240
+  },
+  {
+    "scope": "rtl-trace",
+    "encoder": 60,
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      365,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          92,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          354,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "19003c766d6f9986e45458a956639794a76ca0e7c5ebf4b40b40d39fe191e0f0.bin.gz",
+          "sha256": "19003c766d6f9986e45458a956639794a76ca0e7c5ebf4b40b40d39fe191e0f0"
+        },
+        "worldRect": [
+          92,
+          0,
+          354,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          16,
+          77,
+          300,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "c377c350e004f28fee55786ea2cd47f1ddcbeb4a3fa283a1fc2a4110e63f9678.bin.gz",
+          "sha256": "c377c350e004f28fee55786ea2cd47f1ddcbeb4a3fa283a1fc2a4110e63f9678"
+        },
+        "worldRect": [
+          111,
+          77,
+          300,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        111,
+        77,
+        300,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "da7a86f220c1decf3f383c88d986a1afe2edfb614025c1403c091002c9bf7e05.bin.gz",
+      "sha256": "da7a86f220c1decf3f383c88d986a1afe2edfb614025c1403c091002c9bf7e05"
+    },
+    "expectedWords": 316820
+  },
+  {
+    "scope": "rtl-trace",
+    "encoder": 74,
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          186,
+          64
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          166,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "f287052eaef4e177e9eecae33aaa7937197695654087b4950a452773cae40166.bin.gz",
+          "sha256": "f287052eaef4e177e9eecae33aaa7937197695654087b4950a452773cae40166"
+        },
+        "worldRect": [
+          186,
+          64,
+          166,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "614b796ba16fd84ee7ef1a86c7d4265901401bccaf53873ea7f863734a0e0d2f.bin.gz",
+      "sha256": "614b796ba16fd84ee7ef1a86c7d4265901401bccaf53873ea7f863734a0e0d2f"
+    },
+    "expectedWords": 42240
+  },
+  {
+    "scope": "rtl-trace",
+    "encoder": 83,
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      165,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          185,
+          70
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          168,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "27032a0cf19ee377221dfba8b24cdc819cf92c864df7061bdf909e7f7cefe398.bin.gz",
+          "sha256": "27032a0cf19ee377221dfba8b24cdc819cf92c864df7061bdf909e7f7cefe398"
+        },
+        "worldRect": [
+          185,
+          70,
+          168,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "58779994066fdc952ec17be4945a3921bd16176e9140ba64b76f3027de3676c8.bin.gz",
+      "sha256": "58779994066fdc952ec17be4945a3921bd16176e9140ba64b76f3027de3676c8"
+    },
+    "expectedWords": 42240
+  },
+  {
+    "scope": "rtl-trace",
+    "encoder": 98,
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      365,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          92,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          354,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "4842192f3779de4015a191401bc68ee4a804d32a1ba08ed767c39e71c419df36.bin.gz",
+          "sha256": "4842192f3779de4015a191401bc68ee4a804d32a1ba08ed767c39e71c419df36"
+        },
+        "worldRect": [
+          92,
+          0,
+          354,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "e88263013e33062b687961dec486a5560c38ab7a49d330bcc21e52ac652508ee.bin.gz",
+      "sha256": "e88263013e33062b687961dec486a5560c38ab7a49d330bcc21e52ac652508ee"
+    },
+    "expectedWords": 316820
+  },
+  {
+    "scope": "wide-trace",
+    "encoder": 39,
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      192,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          150,
+          64
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          198,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "45b6f4063437c659f457aba7db91ea07423cfc9b939cda1d9af44577126fa4b2.bin.gz",
+          "sha256": "45b6f4063437c659f457aba7db91ea07423cfc9b939cda1d9af44577126fa4b2"
+        },
+        "worldRect": [
+          150,
+          64,
+          198,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "b696082da11765c4e9e525ab307d2703aa6d07f9a004b01fd0273cd102e1fadd.bin.gz",
+      "sha256": "b696082da11765c4e9e525ab307d2703aa6d07f9a004b01fd0273cd102e1fadd"
+    },
+    "expectedWords": 49152
+  },
+  {
+    "scope": "wide-trace",
+    "encoder": 51,
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      192,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          149,
+          70
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          200,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "45b6f4063437c659f457aba7db91ea07423cfc9b939cda1d9af44577126fa4b2.bin.gz",
+          "sha256": "45b6f4063437c659f457aba7db91ea07423cfc9b939cda1d9af44577126fa4b2"
+        },
+        "worldRect": [
+          149,
+          70,
+          200,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          384,
+          64
+        ],
+        "sourceOrigin": [
+          58,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          200,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "e819a2d629dc3f4881bbf2af098e07eb8f308eeb5a57436c84439f91c740b6e1.bin.gz",
+          "sha256": "e819a2d629dc3f4881bbf2af098e07eb8f308eeb5a57436c84439f91c740b6e1"
+        },
+        "worldRect": [
+          149,
+          77,
+          200,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        91,
+        77,
+        340,
+        48
+      ],
+      "size": [
+        384,
+        64
+      ]
+    },
+    "expected": {
+      "file": "0f5b914b084b7f07ec55e94b82d91a39c8553da2752faa4c64e3e13fa9e3ae0f.bin.gz",
+      "sha256": "0f5b914b084b7f07ec55e94b82d91a39c8553da2752faa4c64e3e13fa9e3ae0f"
+    },
+    "expectedWords": 49152
+  },
+  {
+    "scope": "wide-trace",
+    "encoder": 60,
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      384,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          56,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          386,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "45b6f4063437c659f457aba7db91ea07423cfc9b939cda1d9af44577126fa4b2.bin.gz",
+          "sha256": "45b6f4063437c659f457aba7db91ea07423cfc9b939cda1d9af44577126fa4b2"
+        },
+        "worldRect": [
+          56,
+          0,
+          386,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          384,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          32,
+          77,
+          340,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "7e3a0c9c2a88c0f35e36671b1581559018aab50d6c95749e8970daaf8ab6c52e.bin.gz",
+          "sha256": "7e3a0c9c2a88c0f35e36671b1581559018aab50d6c95749e8970daaf8ab6c52e"
+        },
+        "worldRect": [
+          91,
+          77,
+          340,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        91,
+        77,
+        340,
+        48
+      ],
+      "size": [
+        384,
+        64
+      ]
+    },
+    "expected": {
+      "file": "d14d26b24abc02fcbbd0e1f815d384efb3a581c832f537355315b6ed5d968eb0.bin.gz",
+      "sha256": "d14d26b24abc02fcbbd0e1f815d384efb3a581c832f537355315b6ed5d968eb0"
+    },
+    "expectedWords": 333312
+  },
+  {
+    "scope": "wide-trace",
+    "encoder": 74,
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      192,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          150,
+          64
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          198,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "901587006746ef314043c165a9d08e6a422f2f1c2976e828b567d22892424525.bin.gz",
+          "sha256": "901587006746ef314043c165a9d08e6a422f2f1c2976e828b567d22892424525"
+        },
+        "worldRect": [
+          150,
+          64,
+          198,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "b696082da11765c4e9e525ab307d2703aa6d07f9a004b01fd0273cd102e1fadd.bin.gz",
+      "sha256": "b696082da11765c4e9e525ab307d2703aa6d07f9a004b01fd0273cd102e1fadd"
+    },
+    "expectedWords": 49152
+  },
+  {
+    "scope": "wide-trace",
+    "encoder": 83,
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      192,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          149,
+          70
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          200,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "97a5cd954a720beba1f7dc10f85571ec30385ffb4a4e2ff273bd64b22129bad7.bin.gz",
+          "sha256": "97a5cd954a720beba1f7dc10f85571ec30385ffb4a4e2ff273bd64b22129bad7"
+        },
+        "worldRect": [
+          149,
+          70,
+          200,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "31ea63816f3ccb3b2fa9a04f1a166d4b13d46064d7d749608f0836dccb786ea2.bin.gz",
+      "sha256": "31ea63816f3ccb3b2fa9a04f1a166d4b13d46064d7d749608f0836dccb786ea2"
+    },
+    "expectedWords": 49152
+  },
+  {
+    "scope": "wide-trace",
+    "encoder": 96,
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      384,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          56,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          386,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "7497de4550c2a09a1861158427867484cb76cbff25f20d8e49c5e8ebced7b811.bin.gz",
+          "sha256": "7497de4550c2a09a1861158427867484cb76cbff25f20d8e49c5e8ebced7b811"
+        },
+        "worldRect": [
+          56,
+          0,
+          386,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "666b3e9844f6ed4465b99e4896d056cf89c863337d817ce8c9becf63eab1aeee.bin.gz",
+      "sha256": "666b3e9844f6ed4465b99e4896d056cf89c863337d817ce8c9becf63eab1aeee"
+    },
+    "expectedWords": 333312
+  },
+  {
+    "scope": "middle-112",
+    "encoder": 39,
+    "rect": [
+      180,
+      68,
+      128,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 1,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          171,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          146,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "04ebecdbb68f418517f9275f7401b534ffcdf6245293880d087216bc6998b90a.bin.gz",
+          "sha256": "04ebecdbb68f418517f9275f7401b534ffcdf6245293880d087216bc6998b90a"
+        },
+        "worldRect": [
+          171,
+          59,
+          146,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "5f4adce0c5dca8847ec68e78b3bda92ef811b5feb3ed22db681f639719b9dcb5.bin.gz",
+      "sha256": "5f4adce0c5dca8847ec68e78b3bda92ef811b5feb3ed22db681f639719b9dcb5"
+    },
+    "expectedWords": 32768,
+    "nativeStorageSHA256": "5f4adce0c5dca8847ec68e78b3bda92ef811b5feb3ed22db681f639719b9dcb5",
+    "preStorage": {
+      "file": "5f4adce0c5dca8847ec68e78b3bda92ef811b5feb3ed22db681f639719b9dcb5.bin.gz",
+      "sha256": "5f4adce0c5dca8847ec68e78b3bda92ef811b5feb3ed22db681f639719b9dcb5"
+    }
+  },
+  {
+    "scope": "middle-112",
+    "encoder": 51,
+    "rect": [
+      180,
+      68,
+      128,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 1,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          170,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          148,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "04ebecdbb68f418517f9275f7401b534ffcdf6245293880d087216bc6998b90a.bin.gz",
+          "sha256": "04ebecdbb68f418517f9275f7401b534ffcdf6245293880d087216bc6998b90a"
+        },
+        "worldRect": [
+          170,
+          65,
+          148,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          46,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          148,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "95c0155eadfe746f443f715d00a850f3df107cc64c5c725c372dabb94c0ad482.bin.gz",
+          "sha256": "95c0155eadfe746f443f715d00a850f3df107cc64c5c725c372dabb94c0ad482"
+        },
+        "worldRect": [
+          170,
+          72,
+          148,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        124,
+        72,
+        287,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "3760a44537c82a9119246619f641b9db84532ef2e1d19dca80734204f91ebb86.bin.gz",
+      "sha256": "3760a44537c82a9119246619f641b9db84532ef2e1d19dca80734204f91ebb86"
+    },
+    "expectedWords": 32768,
+    "nativeStorageSHA256": "3760a44537c82a9119246619f641b9db84532ef2e1d19dca80734204f91ebb86",
+    "preStorage": {
+      "file": "30e7ea9b997174543f07e6a61fea1557496c5255ea5fda7142c1a131306c0c61.bin.gz",
+      "sha256": "30e7ea9b997174543f07e6a61fea1557496c5255ea5fda7142c1a131306c0c61"
+    }
+  },
+  {
+    "scope": "middle-112",
+    "encoder": 62,
+    "rect": [
+      180,
+      68,
+      128,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      345,
+      217
+    ],
+    "compression": 1,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          77,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          334,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "04ebecdbb68f418517f9275f7401b534ffcdf6245293880d087216bc6998b90a.bin.gz",
+          "sha256": "04ebecdbb68f418517f9275f7401b534ffcdf6245293880d087216bc6998b90a"
+        },
+        "worldRect": [
+          77,
+          0,
+          334,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          44,
+          72,
+          287,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "aefc065846716d827a1d697e3324e55e67dfd0d6fafb00bf0e4665e4bb4a4e92.bin.gz",
+          "sha256": "aefc065846716d827a1d697e3324e55e67dfd0d6fafb00bf0e4665e4bb4a4e92"
+        },
+        "worldRect": [
+          124,
+          72,
+          287,
+          48
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": true,
+          "dstAlpha": 5,
+          "dstRGB": 5,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        124,
+        72,
+        287,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "3690c91d3274876edf264e591c13549c74dbff8f9de32c80417df866256a9188.bin.gz",
+      "sha256": "3690c91d3274876edf264e591c13549c74dbff8f9de32c80417df866256a9188"
+    },
+    "expectedWords": 299460,
+    "nativeStorageSHA256": "3690c91d3274876edf264e591c13549c74dbff8f9de32c80417df866256a9188",
+    "preStorage": {
+      "file": "614b02c8a4273794b427af74fb4980a4ac3cfa2d1de96d475db809d17c4b5a03.bin.gz",
+      "sha256": "614b02c8a4273794b427af74fb4980a4ac3cfa2d1de96d475db809d17c4b5a03"
+    }
+  },
+  {
+    "scope": "middle-112",
+    "encoder": 78,
+    "rect": [
+      180,
+      68,
+      128,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 1,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          171,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          146,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "7110d8642ef1c5d1d10848a75ff0ca8a298c5c2397dd6b5688f33ea688cf0f3d.bin.gz",
+          "sha256": "7110d8642ef1c5d1d10848a75ff0ca8a298c5c2397dd6b5688f33ea688cf0f3d"
+        },
+        "worldRect": [
+          171,
+          59,
+          146,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "97d83e3f318f8b832620294b4473ed1e55a636d903832619dd21538e30773795.bin.gz",
+      "sha256": "97d83e3f318f8b832620294b4473ed1e55a636d903832619dd21538e30773795"
+    },
+    "expectedWords": 32768,
+    "nativeStorageSHA256": "97d83e3f318f8b832620294b4473ed1e55a636d903832619dd21538e30773795",
+    "preStorage": {
+      "file": "97d83e3f318f8b832620294b4473ed1e55a636d903832619dd21538e30773795.bin.gz",
+      "sha256": "97d83e3f318f8b832620294b4473ed1e55a636d903832619dd21538e30773795"
+    }
+  },
+  {
+    "scope": "middle-112",
+    "encoder": 87,
+    "rect": [
+      180,
+      68,
+      128,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      128,
+      64
+    ],
+    "compression": 1,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          170,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          148,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "a07300948e37607bea7b8e761827303dab0e1569cccc7a28aadbd9b1cbb351bb.bin.gz",
+          "sha256": "a07300948e37607bea7b8e761827303dab0e1569cccc7a28aadbd9b1cbb351bb"
+        },
+        "worldRect": [
+          170,
+          65,
+          148,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "8a979b7f4821a7f5abc59fa8c9686ad0d9706096fd3b3dd6a9ecb016667aa2c4.bin.gz",
+      "sha256": "8a979b7f4821a7f5abc59fa8c9686ad0d9706096fd3b3dd6a9ecb016667aa2c4"
+    },
+    "expectedWords": 32768,
+    "nativeStorageSHA256": "8a979b7f4821a7f5abc59fa8c9686ad0d9706096fd3b3dd6a9ecb016667aa2c4",
+    "preStorage": {
+      "file": "55e5f11f50125bfff5cf6fa008be4af25506950a2d274402d684d46e8b0124de.bin.gz",
+      "sha256": "55e5f11f50125bfff5cf6fa008be4af25506950a2d274402d684d46e8b0124de"
+    }
+  },
+  {
+    "scope": "middle-112",
+    "encoder": 100,
+    "rect": [
+      180,
+      68,
+      128,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      345,
+      217
+    ],
+    "compression": 1,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          77,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          334,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "7ea6dcbed7128a1fdead20888842829986b0220db7ba0138477eabc5da6981ae.bin.gz",
+          "sha256": "7ea6dcbed7128a1fdead20888842829986b0220db7ba0138477eabc5da6981ae"
+        },
+        "worldRect": [
+          77,
+          0,
+          334,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "08e9014c8d95d6070aa6a42232dc330b0811f2e117581733f93d8ba0b726cc06.bin.gz",
+      "sha256": "08e9014c8d95d6070aa6a42232dc330b0811f2e117581733f93d8ba0b726cc06"
+    },
+    "expectedWords": 299460,
+    "nativeStorageSHA256": "08e9014c8d95d6070aa6a42232dc330b0811f2e117581733f93d8ba0b726cc06",
+    "preStorage": {
+      "file": "58f3bea5888163274e4e1bce861a149f34e187d16b43737c4993cba188670eaf.bin.gz",
+      "sha256": "58f3bea5888163274e4e1bce861a149f34e187d16b43737c4993cba188670eaf"
+    }
+  },
+  {
+    "scope": "middle-114",
+    "encoder": 39,
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      147,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          169,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          148,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "bda9beb7d6d906df8faa8b1a55518a67ddc658765f501360072de44804a72265.bin.gz",
+          "sha256": "bda9beb7d6d906df8faa8b1a55518a67ddc658765f501360072de44804a72265"
+        },
+        "worldRect": [
+          169,
+          59,
+          148,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "196417cb781e2501802ae0eb344bf722677a6f8e16c424e916e7522cda4291c0.bin.gz",
+      "sha256": "196417cb781e2501802ae0eb344bf722677a6f8e16c424e916e7522cda4291c0"
+    },
+    "expectedWords": 37632
+  },
+  {
+    "scope": "middle-114",
+    "encoder": 51,
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      147,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          168,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          150,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "bda9beb7d6d906df8faa8b1a55518a67ddc658765f501360072de44804a72265.bin.gz",
+          "sha256": "bda9beb7d6d906df8faa8b1a55518a67ddc658765f501360072de44804a72265"
+        },
+        "worldRect": [
+          168,
+          65,
+          150,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          45,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          150,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "c01ef87652313418d54697fa1d752fa787666b53424cc249555c4acc0159d688.bin.gz",
+          "sha256": "c01ef87652313418d54697fa1d752fa787666b53424cc249555c4acc0159d688"
+        },
+        "worldRect": [
+          168,
+          72,
+          150,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        123,
+        72,
+        288,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "2378e7ce396dc86a0c759396d3c10a937b6932cd61d7cccea742d4b69316b06e.bin.gz",
+      "sha256": "2378e7ce396dc86a0c759396d3c10a937b6932cd61d7cccea742d4b69316b06e"
+    },
+    "expectedWords": 37632
+  },
+  {
+    "scope": "middle-114",
+    "encoder": 60,
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      347,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          75,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          336,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "bda9beb7d6d906df8faa8b1a55518a67ddc658765f501360072de44804a72265.bin.gz",
+          "sha256": "bda9beb7d6d906df8faa8b1a55518a67ddc658765f501360072de44804a72265"
+        },
+        "worldRect": [
+          75,
+          0,
+          336,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          45,
+          72,
+          288,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "862573238ec0521c43c9fa2298ddf5ef8a78de35e2e9e201dd3e1422ff6ab255.bin.gz",
+          "sha256": "862573238ec0521c43c9fa2298ddf5ef8a78de35e2e9e201dd3e1422ff6ab255"
+        },
+        "worldRect": [
+          123,
+          72,
+          288,
+          48
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": true,
+          "dstAlpha": 5,
+          "dstRGB": 5,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        123,
+        72,
+        288,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "22a5be82be5cb3dfd97d966ad025d9b59094e0f37e23968938d608fe1deb990b.bin.gz",
+      "sha256": "22a5be82be5cb3dfd97d966ad025d9b59094e0f37e23968938d608fe1deb990b"
+    },
+    "expectedWords": 301196
+  },
+  {
+    "scope": "middle-114",
+    "encoder": 78,
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      147,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          169,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          148,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "3f17bac8491776a449a6bcaa934b9576a028ec5326a01182122f82ce0880b759.bin.gz",
+          "sha256": "3f17bac8491776a449a6bcaa934b9576a028ec5326a01182122f82ce0880b759"
+        },
+        "worldRect": [
+          169,
+          59,
+          148,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "0a3b77e0996430494f8d7a4b35f44891713f4624640efa6aec6a6f738f4a8d70.bin.gz",
+      "sha256": "0a3b77e0996430494f8d7a4b35f44891713f4624640efa6aec6a6f738f4a8d70"
+    },
+    "expectedWords": 37632
+  },
+  {
+    "scope": "middle-114",
+    "encoder": 87,
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      147,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          168,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          150,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "0ab6fe501c09ef517b6a54120b722655080244ac7c37f385c455c819d8d2afdc.bin.gz",
+          "sha256": "0ab6fe501c09ef517b6a54120b722655080244ac7c37f385c455c819d8d2afdc"
+        },
+        "worldRect": [
+          168,
+          65,
+          150,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "7454ef3913ad3ab4a60f4419eb7443078e5ed4d2d0ca1b1f71430994e69e42d9.bin.gz",
+      "sha256": "7454ef3913ad3ab4a60f4419eb7443078e5ed4d2d0ca1b1f71430994e69e42d9"
+    },
+    "expectedWords": 37632
+  },
+  {
+    "scope": "middle-114",
+    "encoder": 102,
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      347,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          75,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          336,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "4d8e0de69285711c5878a8b20ebf45cda3e5e31f69ae999c018d49cbd7344fe1.bin.gz",
+          "sha256": "4d8e0de69285711c5878a8b20ebf45cda3e5e31f69ae999c018d49cbd7344fe1"
+        },
+        "worldRect": [
+          75,
+          0,
+          336,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "07d0eeb2ae20397d246a94abd7798ffec2ac4bacf09561c6dfa3822da317b365.bin.gz",
+      "sha256": "07d0eeb2ae20397d246a94abd7798ffec2ac4bacf09561c6dfa3822da317b365"
+    },
+    "expectedWords": 301196
+  },
+  {
+    "scope": "middle-141",
+    "encoder": 39,
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      173,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          141,
+          59
+        ],
+        "targetRect": [
+          -10,
+          -9,
+          176,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "5ab25ec7a9664e859e77b3cf55be6ab8392286ceb8fbc914f5c1e7e039d6189a.bin.gz",
+          "sha256": "5ab25ec7a9664e859e77b3cf55be6ab8392286ceb8fbc914f5c1e7e039d6189a"
+        },
+        "worldRect": [
+          141,
+          59,
+          176,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "c25052a78806aac3a79ba842f88fe00ea3f3757086a0d2e77c25706f106aa9ab.bin.gz",
+      "sha256": "c25052a78806aac3a79ba842f88fe00ea3f3757086a0d2e77c25706f106aa9ab"
+    },
+    "expectedWords": 44288
+  },
+  {
+    "scope": "middle-141",
+    "encoder": 51,
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      173,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          141,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          176,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "5ab25ec7a9664e859e77b3cf55be6ab8392286ceb8fbc914f5c1e7e039d6189a.bin.gz",
+          "sha256": "5ab25ec7a9664e859e77b3cf55be6ab8392286ceb8fbc914f5c1e7e039d6189a"
+        },
+        "worldRect": [
+          141,
+          65,
+          176,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          32,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          176,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "d8c476d46b3e1eadb0f33ac92f0cda6703e6df7981009e4c4a52021339c607f1.bin.gz",
+          "sha256": "d8c476d46b3e1eadb0f33ac92f0cda6703e6df7981009e4c4a52021339c607f1"
+        },
+        "worldRect": [
+          141,
+          72,
+          176,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        109,
+        72,
+        301,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "9966337fe8c7a3be19bbb3889a7e4b40e88080c44bc820b48a0346b48a7f5449.bin.gz",
+      "sha256": "9966337fe8c7a3be19bbb3889a7e4b40e88080c44bc820b48a0346b48a7f5449"
+    },
+    "expectedWords": 44288
+  },
+  {
+    "scope": "middle-141",
+    "encoder": 60,
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      374,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          47,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          364,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "5ab25ec7a9664e859e77b3cf55be6ab8392286ceb8fbc914f5c1e7e039d6189a.bin.gz",
+          "sha256": "5ab25ec7a9664e859e77b3cf55be6ab8392286ceb8fbc914f5c1e7e039d6189a"
+        },
+        "worldRect": [
+          47,
+          0,
+          364,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          59,
+          72,
+          301,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "719541a8a298fa04cade0a41ee7f26d5e50b1f632490ca273140b50f00fbe54c.bin.gz",
+          "sha256": "719541a8a298fa04cade0a41ee7f26d5e50b1f632490ca273140b50f00fbe54c"
+        },
+        "worldRect": [
+          109,
+          72,
+          301,
+          48
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": true,
+          "dstAlpha": 5,
+          "dstRGB": 5,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        109,
+        72,
+        301,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "611ce192707f2e47366d59ad38630318ff7ad58588da8b1d9ee576cb14721854.bin.gz",
+      "sha256": "611ce192707f2e47366d59ad38630318ff7ad58588da8b1d9ee576cb14721854"
+    },
+    "expectedWords": 324632
+  },
+  {
+    "scope": "middle-141",
+    "encoder": 79,
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      173,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          141,
+          59
+        ],
+        "targetRect": [
+          -10,
+          -9,
+          176,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "0f234c3309740db041b490c932dd546075db9441d35bb7dd87ca177b7b987068.bin.gz",
+          "sha256": "0f234c3309740db041b490c932dd546075db9441d35bb7dd87ca177b7b987068"
+        },
+        "worldRect": [
+          141,
+          59,
+          176,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "25ecf58194bbd19b17da97b8ac4f02aa572e6960d6700c68cc8e10148c3139f0.bin.gz",
+      "sha256": "25ecf58194bbd19b17da97b8ac4f02aa572e6960d6700c68cc8e10148c3139f0"
+    },
+    "expectedWords": 44288
+  },
+  {
+    "scope": "middle-141",
+    "encoder": 88,
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      173,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          141,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          176,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "1ec03d3a0195aab5917bf304a7380e859588e596fb73afa981225a95c66fecc7.bin.gz",
+          "sha256": "1ec03d3a0195aab5917bf304a7380e859588e596fb73afa981225a95c66fecc7"
+        },
+        "worldRect": [
+          141,
+          65,
+          176,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "c74b97b95a2002bbb3b2bcce94191ef8ee37daaefea1420fb5287f5e6ddcd6c0.bin.gz",
+      "sha256": "c74b97b95a2002bbb3b2bcce94191ef8ee37daaefea1420fb5287f5e6ddcd6c0"
+    },
+    "expectedWords": 44288
+  },
+  {
+    "scope": "middle-141",
+    "encoder": 102,
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      374,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          47,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          364,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "934ec5e7928d198eebf2f4299762f7efc36635017bd921ec95167567c25f0f4a.bin.gz",
+          "sha256": "934ec5e7928d198eebf2f4299762f7efc36635017bd921ec95167567c25f0f4a"
+        },
+        "worldRect": [
+          47,
+          0,
+          364,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "e17f1be76b3b24001f4aae37b52b32df5b464ba47c5d4aa96347c4b17b381a8e.bin.gz",
+      "sha256": "e17f1be76b3b24001f4aae37b52b32df5b464ba47c5d4aa96347c4b17b381a8e"
+    },
+    "expectedWords": 324632
+  },
+  {
+    "scope": "middle-142",
+    "encoder": 39,
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      175,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          141,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          176,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "6a17bf19c86736149f87edb3f0fbe3485fef191fa55319015c099eae05752427.bin.gz",
+          "sha256": "6a17bf19c86736149f87edb3f0fbe3485fef191fa55319015c099eae05752427"
+        },
+        "worldRect": [
+          141,
+          59,
+          176,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "ca6250ac306ca006368c8ccecb11cf6edb86372ae345c9c3c1fa12e792818c92.bin.gz",
+      "sha256": "ca6250ac306ca006368c8ccecb11cf6edb86372ae345c9c3c1fa12e792818c92"
+    },
+    "expectedWords": 44800
+  },
+  {
+    "scope": "middle-142",
+    "encoder": 51,
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      175,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          140,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          178,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "6a17bf19c86736149f87edb3f0fbe3485fef191fa55319015c099eae05752427.bin.gz",
+          "sha256": "6a17bf19c86736149f87edb3f0fbe3485fef191fa55319015c099eae05752427"
+        },
+        "worldRect": [
+          140,
+          65,
+          178,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          31,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          178,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "e1c3e22132fd44f66f5e3d621589f4924fb7a41d83857553146c1ce5447c239d.bin.gz",
+          "sha256": "e1c3e22132fd44f66f5e3d621589f4924fb7a41d83857553146c1ce5447c239d"
+        },
+        "worldRect": [
+          140,
+          72,
+          178,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        109,
+        72,
+        302,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "6b61034ee8be072a02680e7716b0e5e6ac9ab8687458eb166d41a855aa799b39.bin.gz",
+      "sha256": "6b61034ee8be072a02680e7716b0e5e6ac9ab8687458eb166d41a855aa799b39"
+    },
+    "expectedWords": 44800
+  },
+  {
+    "scope": "middle-142",
+    "encoder": 60,
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      375,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          47,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          364,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "6a17bf19c86736149f87edb3f0fbe3485fef191fa55319015c099eae05752427.bin.gz",
+          "sha256": "6a17bf19c86736149f87edb3f0fbe3485fef191fa55319015c099eae05752427"
+        },
+        "worldRect": [
+          47,
+          0,
+          364,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          59,
+          72,
+          302,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "0be5706ef0b24a177d7a1238a127a93768136a589349d39062dcb94cfe0a2f6d.bin.gz",
+          "sha256": "0be5706ef0b24a177d7a1238a127a93768136a589349d39062dcb94cfe0a2f6d"
+        },
+        "worldRect": [
+          109,
+          72,
+          302,
+          48
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": true,
+          "dstAlpha": 5,
+          "dstRGB": 5,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        109,
+        72,
+        302,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "23da17a9afb8eeb5f64fa63e5960166c56b8fcf85b3abf260292850e16b64750.bin.gz",
+      "sha256": "23da17a9afb8eeb5f64fa63e5960166c56b8fcf85b3abf260292850e16b64750"
+    },
+    "expectedWords": 325500
+  },
+  {
+    "scope": "middle-142",
+    "encoder": 79,
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      175,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          141,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          176,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "400c0b6636a3273d74cc02d13a425167cccfacbfe08febfaad3e2c93e8696300.bin.gz",
+          "sha256": "400c0b6636a3273d74cc02d13a425167cccfacbfe08febfaad3e2c93e8696300"
+        },
+        "worldRect": [
+          141,
+          59,
+          176,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "672346381fcc34cd7635ee5106095aced93c64129fc2a333c9785cbc4b25648b.bin.gz",
+      "sha256": "672346381fcc34cd7635ee5106095aced93c64129fc2a333c9785cbc4b25648b"
+    },
+    "expectedWords": 44800
+  },
+  {
+    "scope": "middle-142",
+    "encoder": 88,
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      175,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          140,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          178,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "386e4d1e06e98db3ce9b10e02472f569283b3f0a7774e6839b28a782d5af71cb.bin.gz",
+          "sha256": "386e4d1e06e98db3ce9b10e02472f569283b3f0a7774e6839b28a782d5af71cb"
+        },
+        "worldRect": [
+          140,
+          65,
+          178,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "0fd39dbc9405d37306a4e8a91ebc83bed439943f6e7ef72884b7359b5945fef6.bin.gz",
+      "sha256": "0fd39dbc9405d37306a4e8a91ebc83bed439943f6e7ef72884b7359b5945fef6"
+    },
+    "expectedWords": 44800
+  },
+  {
+    "scope": "middle-142",
+    "encoder": 101,
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      375,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          47,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          364,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "f8ebeec3061e8a4a7f088f5c26084d2fe5a2479a6479eb9327f8c0fae308484a.bin.gz",
+          "sha256": "f8ebeec3061e8a4a7f088f5c26084d2fe5a2479a6479eb9327f8c0fae308484a"
+        },
+        "worldRect": [
+          47,
+          0,
+          364,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "468a6277a89a1668a629f4acaf481e9a09586d2a3e6218033665175fbff13a0c.bin.gz",
+      "sha256": "468a6277a89a1668a629f4acaf481e9a09586d2a3e6218033665175fbff13a0c"
+    },
+    "expectedWords": 325500
+  },
+  {
+    "scope": "middle-84",
+    "encoder": 39,
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      117,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          199,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          118,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "87574a5a030e277a22d8c682d0467a98ed11df033a5fbcfa4d8c552de72b5340.bin.gz",
+          "sha256": "87574a5a030e277a22d8c682d0467a98ed11df033a5fbcfa4d8c552de72b5340"
+        },
+        "worldRect": [
+          199,
+          59,
+          118,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "9577fc83e8ca093f7722963d1263ead13c8986ec0b2b3f774af44bafef716ba4.bin.gz",
+      "sha256": "9577fc83e8ca093f7722963d1263ead13c8986ec0b2b3f774af44bafef716ba4"
+    },
+    "expectedWords": 29952
+  },
+  {
+    "scope": "middle-84",
+    "encoder": 51,
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      117,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          198,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          120,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "87574a5a030e277a22d8c682d0467a98ed11df033a5fbcfa4d8c552de72b5340.bin.gz",
+          "sha256": "87574a5a030e277a22d8c682d0467a98ed11df033a5fbcfa4d8c552de72b5340"
+        },
+        "worldRect": [
+          198,
+          65,
+          120,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          60,
+          0
+        ],
+        "targetRect": [
+          -10,
+          4,
+          120,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "e5d2815b933b413f4e8ce3a9abdc23a466ee45083139bbe8ad271f65d25737ca.bin.gz",
+          "sha256": "e5d2815b933b413f4e8ce3a9abdc23a466ee45083139bbe8ad271f65d25737ca"
+        },
+        "worldRect": [
+          198,
+          72,
+          120,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        138,
+        72,
+        260,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "18de8d688b8c92addc591e611fc6c6d82dafcf4d8c5f3b1d51d1e98c3799d402.bin.gz",
+      "sha256": "18de8d688b8c92addc591e611fc6c6d82dafcf4d8c5f3b1d51d1e98c3799d402"
+    },
+    "expectedWords": 29952
+  },
+  {
+    "scope": "middle-84",
+    "encoder": 60,
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "size": [
+      320,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      317,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          105,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          306,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "87574a5a030e277a22d8c682d0467a98ed11df033a5fbcfa4d8c552de72b5340.bin.gz",
+          "sha256": "87574a5a030e277a22d8c682d0467a98ed11df033a5fbcfa4d8c552de72b5340"
+        },
+        "worldRect": [
+          105,
+          0,
+          306,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      },
+      {
+        "sourceSize": [
+          320,
+          64
+        ],
+        "sourceOrigin": [
+          0,
+          0
+        ],
+        "targetRect": [
+          30,
+          72,
+          260,
+          48
+        ],
+        "operation": "over",
+        "source": {
+          "file": "8a9e0e573f471c31b19c9ceb95cd2556cb79b3b5377c7289dab579b1fbe09697.bin.gz",
+          "sha256": "8a9e0e573f471c31b19c9ceb95cd2556cb79b3b5377c7289dab579b1fbe09697"
+        },
+        "worldRect": [
+          138,
+          72,
+          260,
+          48
+        ],
+        "nativeFragment": "A2Xghfc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        },
+        "nativeGenericConfig": "0000000000000000000000000101ff000000000000000000000000000000ff000001030001000100000000010000000000000000"
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": {
+      "rect": [
+        138,
+        72,
+        260,
+        48
+      ],
+      "size": [
+        320,
+        64
+      ]
+    },
+    "expected": {
+      "file": "9d4ca6b3b3f4cc04dab76be414aa5042fb7c3afbf203f867c52e61bdf5fa7537.bin.gz",
+      "sha256": "9d4ca6b3b3f4cc04dab76be414aa5042fb7c3afbf203f867c52e61bdf5fa7537"
+    },
+    "expectedWords": 275156
+  },
+  {
+    "scope": "middle-84",
+    "encoder": 74,
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      117,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          199,
+          59
+        ],
+        "targetRect": [
+          -9,
+          -9,
+          118,
+          74
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "2fddfdc641b6fcbeb0014f780367f6f6584807a43ab518e8cd48c89a3b47d41d.bin.gz",
+          "sha256": "2fddfdc641b6fcbeb0014f780367f6f6584807a43ab518e8cd48c89a3b47d41d"
+        },
+        "worldRect": [
+          199,
+          59,
+          118,
+          74
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "backdrop",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "9577fc83e8ca093f7722963d1263ead13c8986ec0b2b3f774af44bafef716ba4.bin.gz",
+      "sha256": "9577fc83e8ca093f7722963d1263ead13c8986ec0b2b3f774af44bafef716ba4"
+    },
+    "expectedWords": 29952
+  },
+  {
+    "scope": "middle-84",
+    "encoder": 83,
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "definedRect": [
+      0,
+      0,
+      117,
+      64
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          198,
+          65
+        ],
+        "targetRect": [
+          -10,
+          -3,
+          120,
+          76
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "18a2aaa3602ee92af336e88af52576f110c4fc2f8c83be261bbee152059b163f.bin.gz",
+          "sha256": "18a2aaa3602ee92af336e88af52576f110c4fc2f8c83be261bbee152059b163f"
+        },
+        "worldRect": [
+          198,
+          65,
+          120,
+          76
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "background",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "c7816d31670f2bad7580ebbce3544474deced3c4bf83ae848e585fdf3a004da0.bin.gz",
+      "sha256": "c7816d31670f2bad7580ebbce3544474deced3c4bf83ae848e585fdf3a004da0"
+    },
+    "expectedWords": 29952
+  },
+  {
+    "scope": "middle-84",
+    "encoder": 96,
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "size": [
+      320,
+      256
+    ],
+    "definedRect": [
+      0,
+      0,
+      317,
+      217
+    ],
+    "compression": 0,
+    "draws": [
+      {
+        "sourceSize": [
+          521,
+          200
+        ],
+        "sourceOrigin": [
+          105,
+          0
+        ],
+        "targetRect": [
+          -3,
+          0,
+          306,
+          200
+        ],
+        "operation": "copy",
+        "source": {
+          "file": "f91139d5af6a6ae2dc1db38ed66560de099ef20bb891b53168d2c503f8e063ed.bin.gz",
+          "sha256": "f91139d5af6a6ae2dc1db38ed66560de099ef20bb891b53168d2c503f8e063ed"
+        },
+        "worldRect": [
+          105,
+          0,
+          306,
+          200
+        ],
+        "nativeFragment": "TimgA2Xhfcu_Isrc",
+        "nativeBlend": {
+          "alphaOperation": 0,
+          "blend": false,
+          "dstAlpha": 0,
+          "dstRGB": 0,
+          "format": 115,
+          "rgbOperation": 0,
+          "slot": 0,
+          "srcAlpha": 1,
+          "srcRGB": 1,
+          "writeMask": 15
+        }
+      }
+    ],
+    "stage": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "expected": {
+      "file": "c4b385d5f5d046e08048c756dd62bbeab033b2b1641aece12825ab4a016042fa.bin.gz",
+      "sha256": "c4b385d5f5d046e08048c756dd62bbeab033b2b1641aece12825ab4a016042fa"
+    },
+    "expectedWords": 275156
+  }
+]

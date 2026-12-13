@@ -1543,3 +1543,209 @@ mod held_field_plan_tests {
         assert_eq!(count, 40);
     }
 }
+
+/// Held source capture geometry in the observed 200pt root regime.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SegmentLensCaptureStageV1 {
+    Backdrop,
+    Background,
+    Foreground,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SegmentLensLabelCaptureV1 {
+    pub rect: [i32; 4],
+    pub size: [usize; 2],
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SegmentLensCapturePlanDrawV1 {
+    pub source_size: [usize; 2],
+    pub source_origin: [i32; 2],
+    pub target_rect: [i32; 4],
+    pub over: bool,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SegmentLensHeldCapturePlanV1 {
+    pub size: [usize; 2],
+    pub origin: [i32; 2],
+    pub defined_rect: [usize; 4],
+    pub draws: Vec<SegmentLensCapturePlanDrawV1>,
+}
+pub fn segment_lens_held_capture_plan_v1(
+    rect: [f64; 4],
+    stage: SegmentLensCaptureStageV1,
+    root_size: [usize; 2],
+    label: Option<SegmentLensLabelCaptureV1>,
+) -> Result<SegmentLensHeldCapturePlanV1> {
+    let [x, y, w, h] = rect;
+    let [rw, rh] = root_size;
+    if !rect.iter().all(|v| v.is_finite())
+        || (x * 2.).fract() != 0.
+        || y.fract() != 0.
+        || w.fract() != 0.
+        || !(86. ..=3840.).contains(&w)
+        || h != 56.
+        || rw > 4096
+        || rh != 200
+        || x < 103.
+        || x + w + 103. > rw as f64
+        || !(41. ..=103.).contains(&y)
+    {
+        return Err(Error("unqualified held capture geometry"));
+    }
+    use SegmentLensCaptureStageV1::*;
+    let y = y as i32;
+    let wi = w as usize;
+    let small = stage != Foreground;
+    let ceil64 = |n: usize| n.div_ceil(64) * 64;
+    let origin = if small {
+        [x.ceil() as i32, y]
+    } else {
+        [x.floor() as i32 - 100, 0]
+    };
+    let size = if small {
+        [ceil64(wi), 64]
+    } else {
+        [ceil64(wi + 200), ceil64(rh + 17)]
+    };
+    let defined_rect = [
+        0,
+        0,
+        if small {
+            size[0].min(((x + w + 17.).floor() - x.ceil()) as usize)
+        } else {
+            size[0].min(wi + 217)
+        },
+        if small { 64 } else { rh + 17 },
+    ];
+    let b = match stage {
+        Backdrop => [
+            (x - 9.).floor() as i32,
+            y - 9,
+            (x + w + 9.).ceil() as i32,
+            y + 65,
+        ],
+        Background => [
+            (x - 10.).ceil() as i32,
+            y - 3,
+            (x + w + 10.).floor() as i32,
+            y + 73,
+        ],
+        Foreground => [
+            (x - 103.).floor() as i32,
+            0,
+            (x + w + 103.).ceil() as i32,
+            rh as i32,
+        ],
+    };
+    let draw = |r: [i32; 4], source_size, source_origin, over| SegmentLensCapturePlanDrawV1 {
+        source_size,
+        source_origin,
+        target_rect: [r[0] - origin[0], r[1] - origin[1], r[2] - r[0], r[3] - r[1]],
+        over,
+    };
+    let mut draws = vec![draw(b, root_size, [b[0], b[1]], false)];
+    if let Some(label) = label {
+        let [lx, ly, lw, lh] = label.rect;
+        if stage == Backdrop
+            || label.size.iter().any(|&v| v == 0 || v > 4096)
+            || lx < 0
+            || ly < 0
+            || lw <= 0
+            || lh != 48
+            || lw as usize > label.size[0]
+            || lh as usize > label.size[1]
+            || lx as i64 + lw as i64 > rw as i64
+            || ly as i64 + lh as i64 > rh as i64
+            || ly != y + 4
+        {
+            return Err(Error("unqualified held label capture"));
+        }
+        let r = [
+            b[0].max(lx),
+            b[1].max(ly),
+            b[2].min(lx + lw),
+            b[3].min(ly + lh),
+        ];
+        if r[2] > r[0] && r[3] > r[1] {
+            draws.push(draw(r, label.size, [r[0] - lx, r[1] - ly], true));
+        }
+    }
+    Ok(SegmentLensHeldCapturePlanV1 {
+        size,
+        origin,
+        defined_rect,
+        draws,
+    })
+}
+
+#[cfg(test)]
+mod held_capture_plan_tests {
+    use super::*;
+    #[test]
+    fn generated_capture_geometry_matches_native_draws() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v17/plans.tsv");
+        if !path.exists() {
+            return;
+        }
+        let parse = |s: &str| {
+            s.split(',')
+                .map(|x| x.parse::<i32>().unwrap())
+                .collect::<Vec<_>>()
+        };
+        let mut count = 0;
+        for line in std::fs::read_to_string(path).unwrap().lines() {
+            let p: Vec<_> = line.split('\t').collect();
+            let rect: Vec<f64> = p[2].split(',').map(|x| x.parse().unwrap()).collect();
+            let root: Vec<usize> = parse(p[3]).into_iter().map(|v| v as usize).collect();
+            let stage = match p[1] {
+                "backdrop" => SegmentLensCaptureStageV1::Backdrop,
+                "background" => SegmentLensCaptureStageV1::Background,
+                "foreground" => SegmentLensCaptureStageV1::Foreground,
+                _ => panic!("bad stage"),
+            };
+            let label = if p[6] == "-" {
+                None
+            } else {
+                Some(SegmentLensLabelCaptureV1 {
+                    rect: parse(p[6]).try_into().unwrap(),
+                    size: parse(p[7])
+                        .into_iter()
+                        .map(|v| v as usize)
+                        .collect::<Vec<_>>()
+                        .try_into()
+                        .unwrap(),
+                })
+            };
+            let out = segment_lens_held_capture_plan_v1(
+                rect.try_into().unwrap(),
+                stage,
+                root.try_into().unwrap(),
+                label,
+            )
+            .unwrap();
+            assert_eq!(out.size.map(|v| v as i32).to_vec(), parse(p[4]), "{}", p[0]);
+            assert_eq!(
+                out.defined_rect.map(|v| v as i32).to_vec(),
+                parse(p[5]),
+                "{}",
+                p[0]
+            );
+            assert_eq!(out.draws.len(), p[8].parse::<usize>().unwrap(), "{}", p[0]);
+            for (i, d) in out.draws.iter().enumerate() {
+                let j = 9 + i * 4;
+                assert_eq!(
+                    d.source_size.map(|v| v as i32).to_vec(),
+                    parse(p[j]),
+                    "{}",
+                    p[0]
+                );
+                assert_eq!(d.source_origin.to_vec(), parse(p[j + 1]), "{}", p[0]);
+                assert_eq!(d.target_rect.to_vec(), parse(p[j + 2]), "{}", p[0]);
+                assert_eq!(d.over, p[j + 3] == "1", "{}", p[0]);
+            }
+            count += 1;
+        }
+        assert_eq!(count, 48);
+    }
+}

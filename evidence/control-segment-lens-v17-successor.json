@@ -1,0 +1,90 @@
+{
+  "parent": "3ae7ff242f9322368e83e1418eec7ef885a8e5fa",
+  "previousReview": "evidence/control-segment-lens-v16-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "3338d5f7efbbc0e5afb57fb8414ad6bbc4b1ae8c",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/rust-lib.rs.reviewed",
+      "priorGitBlob": "f9427a578524166d780f435a26bf982dcda45cbf",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "segment_lens_held_capture_plan_v1, segment_lens_held_field_plan_v1,",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "336577a5060c26e8bf40194efa5b93291a4e5d76",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "970bd8dbf5e630651221a3de799411fac9fe1d85",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/rust-segment_lens_v1.rs.prior",
+      "line": 1573,
+      "anchor": "pub fn segment_lens_held_capture_plan_v1(",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "5b81ff79dd40f68fba91ef9c8c1b47d40e442ae3",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "4a50832be87af8bc3cce302d119fc449a981bd23",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "d10aff1119a23b9976a901b875f78002c5fe1fd4",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/types-index.d.mts.reviewed",
+      "priorGitBlob": "724806f55742457c2ae5f2c4ecff73b23eba451c",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/types-index.d.mts.prior",
+      "line": 864,
+      "anchor": "export function segmentLensHeldCapturePlanV1(input:{rect:readonly [number,number,number,56];stage:\"backdrop\"|\"background\"|\"foreground\";rootSize:readonly [number,200];label?:Readonly<{rect:readonly [number,number,number,48];size:readonly [number,number]}>|null}):Readonly<{size:readonly [number,number];origin:readonly [number,number];definedRect:readonly [number,number,number,number];draws:readonly Readonly<{sourceSize:readonly [number,number];sourceOrigin:readonly [number,number];targetRect:readonly [number,number,number,number];operation:\"copy\"|\"over\"}>[]}>;",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "ddc6c13c02d67cb38f7e77314676bd711823f7e6",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "ac15db4f8fc9d023c27f2bdc7d2a046bf3eb8bea",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "dd574dc4133dcd1046dc05a2da46ce187d5ddfb4",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/web-index.mjs.reviewed",
+      "priorGitBlob": "de9fe032bcf5610858acb7efa7f2026049fcc8a5",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "9c70ee05d78045755c8c972eed7086b607dc7a58",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v17/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "de538ad1594ed84fc44fd463d4f02802f3b4aa2b",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v17/web-segment-lens-v1.mjs.prior",
+      "line": 330,
+      "anchor": "export function segmentLensHeldCapturePlanV1({rect,stage,rootSize,label=null}){",
+      "classification": "bounded-native",
+      "scope": "Generated held capture atlas geometry; explicit label allocation and native storage; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V17.md"
+    }
+  ]
+}
