@@ -43,3 +43,4 @@ export {createSegmentRestCoverageEvaluatorV1} from "./segment-rest-coverage-gpu-
 export {segmentLabelAlphaV1,segmentRestLabelMatrixV1,renderSegmentRestLabelsV1} from "./segment-rest-label-v1.mjs";
 export {segmentTrackLumaTargetV1,segmentTrackAppearanceV1,segmentTrackResolvedBindingV1} from "./segment-track-appearance-v1.mjs";
 export {segmentTrackSourceV1} from "./segment-track-source-v1.mjs";
+export {segmentTrackMeshV1} from "./segment-track-mesh-v1.mjs";

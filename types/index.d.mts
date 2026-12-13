@@ -904,3 +904,6 @@ export function segmentTrackResolvedBindingV1(input:SegmentTrackAppearanceInputV
 
 /** Quarter-rate finite track capture and native two-level mip preparation; allocation and copy bounds are explicit. */
 export function segmentTrackSourceV1(input:{root:NativeHalfTexture;sourceSize:readonly [number,number];atlasOrigin:readonly [number,number];definedRect:readonly number[];copyBase:readonly [number,number];copyLimits:readonly number[]}):Readonly<{capture:NativeHalfTexture;source:AirMipSource}>;
+
+/** Native UIKit track mesh for resolved 48-point, split-shifted track state. */
+export function segmentTrackMeshV1(input:{rect:readonly number[];sourceSize:readonly [number,number];atlasOrigin:readonly [number,number];copyBase:readonly [number,number];active:boolean;scissor:readonly number[]}):Readonly<{bounds:ReturnType<typeof nativeSdfBounds>;grid:ReturnType<typeof nativeSdfResolvedGridV1>;scissor:readonly number[];vertexStride:32;draws:readonly Readonly<{part:number;vertices:Float32Array;indices:Uint16Array|null}>[]}>;
