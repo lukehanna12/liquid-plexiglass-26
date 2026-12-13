@@ -59,3 +59,5 @@ export {createSegmentRestRendererV1} from "./segment-rest-renderer-v1.mjs";
 export {createSegmentHeldFieldEvaluatorV1} from "./segment-held-field-v1.mjs";
 export {segmentLensHeldWarpPlanV1,createSegmentHeldWarpEvaluatorV1} from "./segment-held-warp-v1.mjs";
 export {captureSegmentHeldSourceV1,createSegmentHeldBackdropEvaluatorV1} from "./segment-held-backdrop-v1.mjs";
+export {segmentLensHeldOpticalMeshV1} from "./segment-held-optical-mesh-v1.mjs";
+export {segmentHeldOpticalDrawsV1} from "./segment-track-optics-v1.mjs";

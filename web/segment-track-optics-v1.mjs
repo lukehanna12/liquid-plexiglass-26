@@ -3,22 +3,24 @@
 // This is not an automatic scene allocation or continuous field evaluator.
 import {decodeBinary16 as dec,binary16Bits as bits} from "./binary16.mjs";
 import {explicitSdfImageCandidateV2 as field} from "./native-field-image-v2.mjs";
+import {evaluateAirForeground} from "./air-foreground.mjs";
+import {segmentLensHeldMaterialV1} from "./segment-lens-v1.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {nativeFma32 as F} from "./native-field.mjs";
-import {NativeHalfTexture,copyHalfTransport} from "./half-sampler.mjs";
+import {NativeHalfTexture,copyHalfTransport,nativeHalfAxis} from "./half-sampler.mjs";
 const h=x=>dec(bits(x)),f=Math.fround,sat=x=>Math.max(0,Math.min(1,x)),eps=dec(0x068e),coeff=[0x1a0d,0xa869,0x3162,0xb87c,0x3800].map(dec);
 const ramp=(x,a,b)=>a===b?0:h(sat(F(x,f(1/f(b-a)),f(-a/f(b-a)))));
 const mix=(a,b,t)=>h(h(a-a*t)+b*t);
-function evalPoint(p,mode,u,state,source,halfExtents,x,y,deriv){
- const fld=(x,y,m)=>field(m===0?20:21,[x,y],halfExtents,[0,1,24,0],[1,0,0,1]);
- let [z,nx,ny]=mode<0?[0,0,0]:fld(p[0],p[1],mode);
+function evalPoint(p,mode,u,state,source,halfExtents,x,y,deriv,resolved=null){
+ const fld=(x,y,m)=>field(m===0?20:21,[x,y],halfExtents,[0,1,halfExtents[1],0],[1,0,0,1]);
+ let [z,nx,ny]=mode<0?[0,0,0]:resolved?resolved.slice(0,3):fld(p[0],p[1],mode);
  const dx=x%2===0?1:-1,dy=y%2===0?1:-1;
- const fx=fld(f(p[0]+dx*deriv[0]),f(p[1]+dx*deriv[1]),mode)[0],fy=fld(f(p[0]+dy*deriv[2]),f(p[1]+dy*deriv[3]),mode)[0];
+ const fx=resolved?resolved[4]:fld(f(p[0]+dx*deriv[0]),f(p[1]+dx*deriv[1]),mode)[0],fy=resolved?resolved[8]:fld(f(p[0]+dy*deriv[2]),f(p[1]+dy*deriv[3]),mode)[0];
  const fw=h(Math.abs(h(fx-z))+Math.abs(h(fy-z)));let c=mode<0?0:h(sat(.5+h(-z/Math.max(fw,eps))));
  let shadow=[0,0,0,0];
  if(c<1){
- const sd=fld(f(p[0]+u.shadowOffset[0]),f(p[1]+u.shadowOffset[1]),4)[0],a=h(f(sd*u.shadowCoverageScale)),t=h(h(4*sat(h(h(a*.25)+.5)))-2),sq=h(t*t);
+ const sd=resolved?resolved[12]:fld(f(p[0]+u.shadowOffset[0]),f(p[1]+u.shadowOffset[1]),4)[0],a=h(f(sd*u.shadowCoverageScale)),t=h(h(4*sat(h(h(a*.25)+.5)))-2),sq=h(t*t);
  let b=h(coeff[0]*sq+coeff[1]);b=h(b*sq+coeff[2]);b=h(b*sq+coeff[3]);b=h(b*t+coeff[4]);b=h(b*u.shadowOpacity);
  if(b<eps&&c===0)return [0,0,0,0];
  shadow=[u.shadowRows[3],u.shadowRows[7],u.shadowRows[11],h(u.shadowBaseAlpha)].map(v=>h(v*b));
@@ -70,6 +72,48 @@ export function segmentTrackOpticalDrawsV1({root,source,draws}){
    const k=i*4,p=Array.from(interpolants.subarray(k,k+4)),d=Array.from(derivatives.subarray(k,k+4));
    if(!finite4(p)||!finite4(d))throw RangeError("Nonfinite UIKit raster operand");
    const a=evalPoint(p,mode,u,state,source,halfExtents,i%w,Math.floor(i/w),d),keep=h(1-dec(a[3]));
+   for(let c=0;c<4;c++)out[k+c]=bits(h(dec(a[c])+keep*dec(out[k+c])));
+  }
+ }
+ return new NativeHalfTexture(w,h0,out);
+}
+
+
+// Held material evaluation admits only the separately reconstructed
+// held descriptors. Infinite inactive inverse heights are normalized by
+// segmentLensHeldMaterialV1, not by the general finite track decoder.
+export function segmentHeldOpticalDrawsV1({root,source,draws,kind,width,bleedDarken=false,negativeShadowZero=false,sourceValidity=null}){
+ if(!(root instanceof NativeHalfTexture)||!(source instanceof NativeHalfTexture)||!["background","foreground"].includes(kind)||!Number.isFinite(width)||width<=86||!Array.isArray(draws)||draws.length!==(kind==="background"?3:2))throw RangeError("Resolved held optical inputs required");
+ const w=root.width,h0=root.height,out=new Uint16Array(w*h0*4);
+ root[copyHalfTransport](out,null,0);
+ if(sourceValidity!==null&&(!(sourceValidity instanceof Uint8Array)||sourceValidity.length!==source.width*source.height*4))throw RangeError("Invalid held source validity map");
+ const mip={sample(uv,lod){
+  if(lod!==0)throw RangeError("Held material requires base-level sampling");
+  if(sourceValidity){
+   const [a,b,kx]=nativeHalfAxis(uv[0],source.width),[c,d,ky]=nativeHalfAxis(uv[1],source.height);
+   for(const [x,y,weight] of [[a,c,(256-kx)*(256-ky)],[b,c,kx*(256-ky)],[a,d,(256-kx)*ky],[b,d,kx*ky]])if(weight)for(let k=0;k<4;k++)if(!sourceValidity[(y*source.width+x)*4+k])throw RangeError("Held sample reached undefined native capture storage");
+  }
+  return [0,1,2,3].map(k=>source.sample(uv[0],uv[1],k));
+ }},halfExtents=[width/2,28],bg=kind==="background";
+ for(let j=0;j<draws.length;j++){
+  const {part:mode,interpolants,derivatives,coverage,fields}=draws[j],m=segmentLensHeldMaterialV1({kind,width,sourceSize:[source.width,source.height],part:mode,bleedDarken,negativeShadowZero}),u=m.uniforms;
+  if(mode!==(bg?[4,-4,0]:[4,0])[j]||!(interpolants instanceof Float32Array)||interpolants.length!==out.length||!(derivatives instanceof Float32Array)||derivatives.length!==out.length||!(coverage instanceof Uint8Array)||coverage.length!==w*h0)throw RangeError("Invalid held optical raster draw");
+  const state={inverse:[1/u.innerHeight,1/u.outerHeight]};
+  if(bg)state.inverse=state.inverse.map(f);
+  for(let i=0;i<coverage.length;i++){
+   if(!coverage[i])continue;
+   const k=4*i,p=Array.from(interpolants.subarray(k,k+4)),d=Array.from(derivatives.subarray(k,k+4)),x=i%w,y=Math.floor(i/w);
+   if(!finite4(p)||!finite4(d)||coverage[i]!==1)throw RangeError("Invalid held optical sample");
+   let a;
+   if(!(fields instanceof Float32Array)||fields.length!==w*h0*16)throw RangeError("Generated held field required");
+   const q=Array.from(fields.subarray(i*16,i*16+16));
+   if(bg)a=evalPoint(p,mode,u,state,mip,halfExtents,x,y,d,q);
+   else{
+    const [z,nx,ny]=q,fx=q[4],fy=q[8];
+    const fw=f(Math.abs(f(fx-z))+Math.abs(f(fy-z)));
+    a=evaluateAirForeground({uv:p.slice(2),normal:[nx,ny],distance:z,fwidth:fw,fieldOpacity:1},{...u,nativeFiniteForeground:true},(uv,lod)=>mip.sample(uv,lod)).map(bits);
+   }
+   const keep=h(1-dec(a[3]));
    for(let c=0;c<4;c++)out[k+c]=bits(h(dec(a[c])+keep*dec(out[k+c])));
   }
  }
