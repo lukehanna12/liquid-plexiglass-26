@@ -1,0 +1,70 @@
+{
+  "scope": "Explicit native captured held highlight coverage and matrix; field generation and geometry unqualified",
+  "matrixColumnWords": [
+    15654,
+    45774,
+    45774,
+    0,
+    47545,
+    14919,
+    47545,
+    0,
+    44189,
+    44191,
+    15798,
+    0,
+    0,
+    0,
+    0,
+    15360,
+    14848,
+    14848,
+    14848,
+    0
+  ],
+  "clampWord": 15360,
+  "preserveHue": false,
+  "cases": [
+    {
+      "encoder": 60,
+      "words": 81920,
+      "activePixels": 182,
+      "changedWords": 680,
+      "genericResidualWords": 57,
+      "hashes": {
+        "nativeBefore": "27f50f8faa33ac88ade6e12add1d3db2b3e3ddf031786e1e34cafa28d84a7d7c",
+        "replayedBefore": "27f50f8faa33ac88ade6e12add1d3db2b3e3ddf031786e1e34cafa28d84a7d7c",
+        "nativeAfter": "1a7c97882d065155752eb9cf31a9cbdf82b6a2d1c4277c99a330ca3251d45dcb",
+        "portableAfter": "1a7c97882d065155752eb9cf31a9cbdf82b6a2d1c4277c99a330ca3251d45dcb",
+        "genericAfter": "7945ba7899027bffaa2e5d2fe8687a0ee06d95308b815327e8c641bad176d4d2"
+      }
+    },
+    {
+      "encoder": 98,
+      "words": 416800,
+      "activePixels": 390,
+      "changedWords": 1170,
+      "genericResidualWords": 122,
+      "hashes": {
+        "nativeBefore": "334ec18c6f93272e90ba223c4cf6e6ef0cb922dc68702852f47d2fbf68cf8ab3",
+        "replayedBefore": "334ec18c6f93272e90ba223c4cf6e6ef0cb922dc68702852f47d2fbf68cf8ab3",
+        "nativeAfter": "ae1fd9c196f6e33d62bff08d615407c47f5d86c7ca267dd895704e54a440c06a",
+        "portableAfter": "ae1fd9c196f6e33d62bff08d615407c47f5d86c7ca267dd895704e54a440c06a",
+        "genericAfter": "1b1ca943337c8de20eeef2a188a5745d3e070220ff3fba9f2b0d6d70ed7bda77"
+      }
+    }
+  ],
+  "maskComparison": {
+    "encoder60": {
+      "matched": 712,
+      "compared": 728,
+      "missingQuad": 0
+    },
+    "encoder98": {
+      "matched": 1512,
+      "compared": 1528,
+      "missingQuad": 348
+    },
+    "maxAbsoluteResidual": 0.00048828125
+  }
+}

@@ -234,3 +234,12 @@ export function segmentLensOpacityPairV1({rgba,amount}){
  if(!out.every(Number.isFinite))throw RangeError("Opacity pair overflow");
  return Object.freeze(out);
 }
+
+// Captured held-lens key/fill vibrancy matrix, native half column packing.
+import {vibrantColorMatrix} from "./native-appearance.mjs";
+const heldHighlightColumns=Object.freeze([15654, 45774, 45774, 0, 47545, 14919, 47545, 0, 44189, 44191, 15798, 0, 0, 0, 0, 15360, 14848, 14848, 14848, 0]);
+const heldHighlightMatrix=Object.freeze(Array.from({length:20},(_,i)=>decodeBinary16(heldHighlightColumns[4*(i%5)+Math.floor(i/5)])));
+/** Explicit coverage and destination; no automatic highlight field claim. */
+export function segmentLensHeldHighlightV1({sourceAlpha,destination}){
+ return Object.freeze(vibrantColorMatrix({sourceAlpha,sampled:destination,destination,matrix:heldHighlightMatrix,clampLimit:1,preserveHue:false,nativeFiniteAppearance:true}));
+}

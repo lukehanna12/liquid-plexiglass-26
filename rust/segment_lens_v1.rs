@@ -935,3 +935,54 @@ mod opacity_pair_tests {
         assert!(segment_lens_opacity_pair_v1([0x3c00; 4], 1.).is_err());
     }
 }
+
+/// Captured held-lens key/fill composition, explicit half coverage and destination.
+pub fn segment_lens_held_highlight_v1(
+    source_alpha: u16,
+    destination: [u16; 4],
+) -> Result<[u16; 4]> {
+    if source_alpha & 0x7c00 == 0x7c00 || destination.iter().any(|v| v & 0x7c00 == 0x7c00) {
+        return Err(Error("invalid held highlight operands"));
+    }
+    let columns: [u16; 20] = [
+        15654, 45774, 45774, 0, 47545, 14919, 47545, 0, 44189, 44191, 15798, 0, 0, 0, 0, 15360,
+        14848, 14848, 14848, 0,
+    ];
+    let color = destination.map(lens_half);
+    let matrix = std::array::from_fn(|r| std::array::from_fn(|c| lens_half(columns[c * 4 + r])));
+    Ok(crate::native_appearance::Vibrant {
+        source_alpha: lens_half(source_alpha),
+        sampled: color,
+        destination: color,
+        matrix,
+        clamp_limit: 1.,
+        preserve_hue: false,
+    }
+    .evaluate_finite()?
+    .map(crate::output_color::half_bits))
+}
+#[cfg(test)]
+mod held_highlight_tests {
+    use super::*;
+    #[test]
+    fn explicit_held_highlight_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v9/active.tsv");
+        if !dir.exists() {
+            assert_eq!(
+                segment_lens_held_highlight_v1(0, [0x3800, 0x3800, 0x3800, 0x3c00]).unwrap(),
+                [0x3800, 0x3800, 0x3800, 0x3c00]
+            );
+            return;
+        }
+        let text = std::fs::read_to_string(dir).unwrap();
+        let mut n = 0;
+        for row in text.lines() {
+            let p: Vec<u16> = row.split('\t').map(|x| x.parse().unwrap()).collect();
+            let out = segment_lens_held_highlight_v1(p[4], p[5..9].try_into().unwrap()).unwrap();
+            assert_eq!(out, p[9..13], "{row}");
+            n += 4;
+        }
+        assert_eq!(n, 2288);
+    }
+}

@@ -1,0 +1,988 @@
+//! Native UIKit free-sliding target geometry. C2 presentation and optical
+//! rendering are separate, as-yet unqualified stages.
+use crate::{Error, Result};
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SegmentLensTargetV1 {
+    pub center: [f64; 2],
+    pub size: [f64; 2],
+    pub radius: f64,
+}
+pub const SEGMENT_LENS_V1_EDGE_LIMIT: f64 = 12.;
+pub const SEGMENT_LENS_V1_EDGE_COEFFICIENT: f64 = 0.55;
+pub fn segment_lens_target_v1(
+    centers: &[f64],
+    widths: &[f64],
+    initial: usize,
+    target: usize,
+    offset: f64,
+    lifted: bool,
+) -> Result<SegmentLensTargetV1> {
+    if centers.len() < 2
+        || centers.len() != widths.len()
+        || initial >= centers.len()
+        || target >= centers.len()
+        || !offset.is_finite()
+        || centers
+            .iter()
+            .enumerate()
+            .any(|(i, x)| !x.is_finite() || centers[..i].contains(x))
+        || widths.iter().any(|x| !x.is_finite() || *x <= 8.)
+    {
+        return Err(Error("invalid UIKit segment lens target"));
+    }
+    let raw = centers[initial] + offset;
+    let c = centers[target];
+    let mut x = c;
+    if lifted {
+        if c == centers.iter().copied().fold(f64::INFINITY, f64::min) {
+            let b = raw.max(c);
+            x = b - (1. - 1. / (1. + (raw - b) / 12. * -0.55)) * 12.;
+        } else if c == centers.iter().copied().fold(f64::NEG_INFINITY, f64::max) {
+            let b = raw.min(c);
+            x = b + (1. - 1. / (1. + (raw - b) / 12. * 0.55)) * 12.;
+        } else {
+            x = raw;
+        }
+    }
+    let width = widths[target] - 8. + if lifted { 24. } else { 0. };
+    let height = 40. + if lifted { 16. } else { 0. };
+    if !x.is_finite() || !width.is_finite() {
+        return Err(Error("segment lens coordinate overflow"));
+    }
+    Ok(SegmentLensTargetV1 {
+        center: [x, 24.],
+        size: [width, height],
+        radius: height / 2.,
+    })
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn native_drag_words() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v1/drag.tsv");
+        // Standalone packaged source excludes research fixtures.
+        if !path.exists() {
+            return;
+        }
+        let text = std::fs::read_to_string(path).unwrap();
+        let mut n = 0;
+        for line in text.lines().skip(1) {
+            let p: Vec<_> = line.split('\t').collect();
+            let nums = |s: &str| {
+                s.split(',')
+                    .map(|s| s.parse::<f64>().unwrap())
+                    .collect::<Vec<_>>()
+            };
+            let r = segment_lens_target_v1(
+                &nums(p[1]),
+                &nums(p[2]),
+                p[3].parse().unwrap(),
+                p[4].parse().unwrap(),
+                p[5].parse().unwrap(),
+                true,
+            )
+            .unwrap();
+            assert_eq!(
+                r.center[0].to_bits(),
+                p[6].parse::<f64>().unwrap().to_bits(),
+                "{}",
+                line
+            );
+            assert_eq!(r.size, [p[7].parse().unwrap(), p[8].parse().unwrap()]);
+            n += 1;
+        }
+        assert_eq!(n, 66);
+    }
+}
+
+/// Native scalar spring flow at externally supplied elapsed time. Only
+/// directly captured parameter pairs are admitted. Retarget with the current
+/// presentation position and velocity; terminal snap and scheduling are separate.
+pub fn segment_lens_spring_v1(
+    position: f64,
+    velocity: f64,
+    target: f64,
+    elapsed: f64,
+    response: f64,
+    damping_ratio: f64,
+) -> Result<[f64; 2]> {
+    if [position, velocity, target, elapsed, response, damping_ratio]
+        .iter()
+        .any(|x| !x.is_finite())
+        || elapsed < 0.
+        || !(((response == 0.2 || response == 0.4) && damping_ratio == 0.85)
+            || (response == 0.25 && damping_ratio == 1.))
+    {
+        return Err(Error("unqualified UIKit lens spring parameters"));
+    }
+    if elapsed == 0. {
+        return Ok([position, velocity]);
+    }
+    let w = 2. * std::f64::consts::PI / response;
+    let d = position - target;
+    let a = damping_ratio * w;
+    let e = (-a * elapsed).exp();
+    let (x, v) = if damping_ratio == 1. {
+        let b = velocity + w * d;
+        (
+            target + e * (d + b * elapsed),
+            e * (velocity - w * b * elapsed),
+        )
+    } else {
+        let b = w * (1. - damping_ratio * damping_ratio).sqrt();
+        let c = (b * elapsed).cos();
+        let s = (b * elapsed).sin();
+        (
+            target + e * (d * c + (velocity + a * d) / b * s),
+            e * (velocity * c - (w * w * d + a * velocity) / b * s),
+        )
+    };
+    if !x.is_finite() || !v.is_finite() {
+        return Err(Error("UIKit lens spring overflow"));
+    }
+    Ok([x, v])
+}
+
+#[cfg(test)]
+mod spring_tests {
+    use super::*;
+    #[test]
+    fn coherent_native_scalar_phases() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v2/spring.tsv");
+        if !path.exists() {
+            let r = segment_lens_spring_v1(0., 0., 100., 0.022731131641194235, 0.2, 0.85).unwrap();
+            assert!(r[0] > 0. && r[1] > 0.);
+            return;
+        }
+        let text = std::fs::read_to_string(path).unwrap();
+        let mut count = 0;
+        for line in text.lines().skip(1) {
+            let x: Vec<f64> = line.split('\t').map(|s| s.parse().unwrap()).collect();
+            let r = segment_lens_spring_v1(x[0], x[1], x[2], x[3], x[4], x[5]).unwrap();
+            assert!(
+                (r[0] - x[6]).abs() < 1e-9 && (r[1] - x[7]).abs() < 1e-8,
+                "{}",
+                line
+            );
+            count += 1;
+        }
+        assert!(count > 60);
+    }
+}
+
+/// Explicit-hit event routing. Hit index and mostly-inside are supplied by
+/// the host; no native disabled-item or hit-testing claim is made.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SegmentLensEventV1 {
+    Down,
+    Move,
+    Up,
+    Cancel,
+    Tick,
+    Set,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct SegmentLensInputV1 {
+    pub index: Option<usize>,
+    pub position: Option<f64>,
+    pub inside: bool,
+}
+impl Default for SegmentLensInputV1 {
+    fn default() -> Self {
+        Self {
+            index: None,
+            position: None,
+            inside: true,
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SegmentLensModelV1 {
+    centers: Vec<f64>,
+    widths: Vec<f64>,
+    pub selected: usize,
+    pub time: f64,
+    pub highlight: Option<usize>,
+    pub drag_origin: Option<usize>,
+    pub tracking: bool,
+    last_x: Option<f64>,
+    offset: f64,
+    pub lifted: bool,
+    pub lift_start: Option<f64>,
+    pub unlift_at: Option<f64>,
+    pub center: f64,
+    pub width: f64,
+    pub height: f64,
+    pub changed: bool,
+    pub activate: bool,
+}
+impl SegmentLensModelV1 {
+    pub fn new(centers: &[f64], widths: &[f64], selected: usize, time: f64) -> Result<Self> {
+        let p = segment_lens_target_v1(centers, widths, selected, selected, 0., false)?;
+        if !time.is_finite() || time < 0. {
+            return Err(Error("invalid lens clock"));
+        }
+        Ok(Self {
+            centers: centers.to_vec(),
+            widths: widths.to_vec(),
+            selected,
+            time,
+            highlight: None,
+            drag_origin: None,
+            tracking: false,
+            last_x: None,
+            offset: 0.,
+            lifted: false,
+            lift_start: None,
+            unlift_at: None,
+            center: p.center[0],
+            width: p.size[0],
+            height: p.size[1],
+            changed: false,
+            activate: false,
+        })
+    }
+    fn rest(&mut self) {
+        self.lifted = false;
+        self.lift_start = None;
+        self.unlift_at = None;
+        self.width = self.widths[self.selected] - 8.;
+        self.height = 40.;
+    }
+    fn lift(&mut self, index: usize) {
+        if !self.lifted {
+            self.lifted = true;
+            self.lift_start = Some(self.time);
+            self.unlift_at = None;
+            self.width = self.widths[index] + 16.;
+            self.height = 56.;
+        }
+    }
+    fn unlift(&mut self) -> Result<()> {
+        if !self.lifted {
+            return Ok(());
+        }
+        let deadline = self
+            .lift_start
+            .ok_or(Error("missing lens lift timestamp"))?
+            + 0.22;
+        if self.time >= deadline {
+            self.rest();
+        } else if self.unlift_at.is_none() {
+            self.unlift_at = Some(deadline);
+        }
+        Ok(())
+    }
+    pub fn advance(
+        &self,
+        event: SegmentLensEventV1,
+        time: f64,
+        input: SegmentLensInputV1,
+    ) -> Result<Self> {
+        if !time.is_finite()
+            || time < self.time
+            || self.selected >= self.centers.len()
+            || input.index.is_some_and(|i| i >= self.centers.len())
+            || input.position.is_some_and(|x| !x.is_finite())
+        {
+            return Err(Error("invalid UIKit lens event"));
+        }
+        let mut s = self.clone();
+        s.time = time;
+        s.changed = false;
+        s.activate = false;
+        if s.unlift_at.is_some_and(|t| time >= t) {
+            s.rest();
+        }
+        match event {
+            SegmentLensEventV1::Tick => {}
+            SegmentLensEventV1::Set => {
+                let i = input.index.ok_or(Error("missing programmatic selection"))?;
+                if s.tracking || s.lifted {
+                    return Err(Error("unqualified programmatic lens selection"));
+                }
+                s.changed = s.selected != i;
+                s.selected = i;
+                s.center = s.centers[i];
+                s.rest();
+            }
+            SegmentLensEventV1::Down => {
+                if s.tracking {
+                    return Err(Error("overlapping UIKit lens touch"));
+                }
+                if let Some(i) = input.index.filter(|_| input.inside) {
+                    s.tracking = true;
+                    s.highlight = Some(i);
+                    if i == s.selected {
+                        s.drag_origin = Some(i);
+                        s.offset = 0.;
+                        s.last_x = Some(input.position.ok_or(Error("missing lens grab position"))?);
+                        s.lift(i);
+                    }
+                }
+            }
+            SegmentLensEventV1::Move if s.tracking => {
+                let i = input
+                    .index
+                    .ok_or(Error("explicit native closest segment required"))?;
+                if let Some(initial) = s.drag_origin {
+                    let x = input
+                        .position
+                        .ok_or(Error("missing lens movement position"))?;
+                    s.offset += x - s.last_x.ok_or(Error("missing prior lens position"))?;
+                    s.last_x = Some(x);
+                    s.highlight = Some(i);
+                    s.lift(i);
+                    let p =
+                        segment_lens_target_v1(&s.centers, &s.widths, initial, i, s.offset, true)?;
+                    s.center = p.center[0];
+                    s.width = p.size[0];
+                    s.height = p.size[1];
+                } else if input.inside {
+                    s.highlight = Some(i);
+                }
+            }
+            SegmentLensEventV1::Up | SegmentLensEventV1::Cancel if s.tracking => {
+                let drag = s.drag_origin.is_some();
+                let chosen = if event == SegmentLensEventV1::Up && (drag || input.inside) {
+                    s.highlight
+                } else {
+                    None
+                };
+                if let Some(i) = chosen.filter(|i| *i != s.selected) {
+                    if i >= s.centers.len() {
+                        return Err(Error("invalid lens highlighted segment"));
+                    }
+                    s.selected = i;
+                    s.changed = true;
+                    s.activate = true;
+                    s.center = s.centers[i];
+                    if !drag {
+                        s.lift(i);
+                    }
+                    if !s.lifted {
+                        s.rest();
+                    }
+                } else if drag {
+                    s.center = s.centers[s.selected];
+                }
+                s.unlift()?;
+                s.highlight = None;
+                s.drag_origin = None;
+                s.tracking = false;
+                s.last_x = None;
+            }
+            _ => {}
+        }
+        Ok(s)
+    }
+}
+#[cfg(test)]
+mod lifecycle_tests {
+    use super::*;
+    #[test]
+    fn native_lifecycle_routes() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v3/lifecycle.tsv");
+        let init =
+            || SegmentLensModelV1::new(&[38., 142., 254.], &[76., 132., 92.], 0, 0.).unwrap();
+        if !path.exists() {
+            let s = init()
+                .advance(
+                    SegmentLensEventV1::Down,
+                    0.1,
+                    SegmentLensInputV1 {
+                        index: Some(0),
+                        position: Some(38.),
+                        inside: true,
+                    },
+                )
+                .unwrap();
+            let s = s
+                .advance(SegmentLensEventV1::Up, 0.15, SegmentLensInputV1::default())
+                .unwrap();
+            assert!(s.lifted);
+            assert!(
+                !s.advance(
+                    SegmentLensEventV1::Tick,
+                    0.35,
+                    SegmentLensInputV1::default()
+                )
+                .unwrap()
+                .lifted
+            );
+            return;
+        }
+        let data = std::fs::read_to_string(path).unwrap();
+        let mut s = init();
+        let mut case = "";
+        let mut count = 0;
+        let mut actions = 0;
+        for line in data.lines().skip(1) {
+            let p: Vec<_> = line.split('\t').collect();
+            if case != p[0] {
+                s = init();
+                case = p[0];
+            }
+            let event = match p[2] {
+                "down" => SegmentLensEventV1::Down,
+                "move" => SegmentLensEventV1::Move,
+                "up" => SegmentLensEventV1::Up,
+                "cancel" => SegmentLensEventV1::Cancel,
+                "set" => SegmentLensEventV1::Set,
+                "tick" => SegmentLensEventV1::Tick,
+                _ => panic!("unknown native event"),
+            };
+            let idx = |x: &str| {
+                if x.is_empty() {
+                    None
+                } else {
+                    Some(x.parse::<usize>().unwrap())
+                }
+            };
+            let pos = |x: &str| {
+                if x.is_empty() {
+                    None
+                } else {
+                    Some(x.parse::<f64>().unwrap())
+                }
+            };
+            s = s
+                .advance(
+                    event,
+                    p[3].parse().unwrap(),
+                    SegmentLensInputV1 {
+                        index: idx(p[6]),
+                        position: pos(p[5]),
+                        inside: p[7] == "1",
+                    },
+                )
+                .unwrap();
+            if s.activate {
+                actions += 1;
+            }
+            s = s
+                .advance(
+                    SegmentLensEventV1::Tick,
+                    p[4].parse().unwrap(),
+                    SegmentLensInputV1::default(),
+                )
+                .unwrap();
+            assert_eq!(s.selected, p[8].parse::<usize>().unwrap(), "{}", line);
+            if !p[11].is_empty() {
+                assert_eq!(s.highlight, idx(p[9]), "{}", line);
+                assert_eq!(s.drag_origin, idx(p[10]), "{}", line);
+                assert_eq!(s.lifted, p[11] == "1", "{}", line);
+                assert_eq!(
+                    s.center.to_bits(),
+                    p[12].parse::<f64>().unwrap().to_bits(),
+                    "{}",
+                    line
+                );
+                assert_eq!(s.width, p[13].parse::<f64>().unwrap());
+                assert_eq!(s.height, p[14].parse::<f64>().unwrap());
+            }
+            count += 1;
+        }
+        assert_eq!(count, 64);
+        assert_eq!(actions, 9);
+    }
+}
+
+/// Explicit native displacement uniform operands. Only observed lens amounts.
+#[derive(Clone, Copy, Debug)]
+pub struct SegmentLensWarpUniformsV1 {
+    pub matrix: [f32; 4],
+    pub clamp: [f32; 2],
+    pub offset: [f32; 2],
+}
+pub fn segment_lens_warp_uniforms_v1(
+    source: [usize; 2],
+    valid: [usize; 2],
+    amount: f64,
+) -> Result<SegmentLensWarpUniformsV1> {
+    if source.iter().any(|&n| n == 0 || n > 4096)
+        || valid.iter().zip(source).any(|(&n, s)| n == 0 || n > s)
+        || ![9., -14., -17.5].contains(&amount)
+    {
+        return Err(Error("unqualified lens displacement uniform operands"));
+    }
+    Ok(SegmentLensWarpUniformsV1 {
+        matrix: [
+            (amount / source[0] as f64) as f32,
+            0.,
+            0.,
+            (amount / source[1] as f64) as f32,
+        ],
+        clamp: [
+            ((valid[0] as f64 - 0.5) / source[0] as f64) as f32,
+            ((valid[1] as f64 - 0.5) / source[1] as f64) as f32,
+        ],
+        offset: [0.; 2],
+    })
+}
+fn lens_half(w: u16) -> f64 {
+    let s = if w & 0x8000 == 0 { 1. } else { -1. };
+    let e = (w >> 10) & 31;
+    let m = (w & 1023) as f64;
+    if e == 0 {
+        s * m * 2f64.powi(-24)
+    } else {
+        s * (1024. + m) * 2f64.powi(e as i32 - 25)
+    }
+}
+/// Explicit finite half-texture consumer, axis aligned and EDR=1.
+pub fn segment_lens_warp_sample_v1(
+    source: &crate::half_sampler::Texture,
+    field: &crate::half_sampler::Texture,
+    source_uv: [f32; 2],
+    field_uv: [f32; 2],
+    u: SegmentLensWarpUniformsV1,
+) -> Result<[u16; 4]> {
+    if source_uv
+        .iter()
+        .chain(field_uv.iter())
+        .chain(u.matrix.iter())
+        .chain(u.clamp.iter())
+        .chain(u.offset.iter())
+        .any(|v| !v.is_finite())
+        || u.matrix[1] != 0.
+        || u.matrix[2] != 0.
+    {
+        return Err(Error("unqualified lens displacement sample operands"));
+    }
+    let mut a = [0.; 3];
+    for (k, v) in a.iter_mut().enumerate() {
+        *v = lens_half(field.sample_bits(field_uv[0] as f64, field_uv[1] as f64, k)?);
+    }
+    let z: [f32; 2] = std::array::from_fn(|i| {
+        u.clamp[i].min(source_uv[i] + (a[i] as f32 - u.offset[i]) * u.matrix[i * 3])
+    });
+    let mut out = [0; 4];
+    for (k, v) in out.iter_mut().enumerate() {
+        *v = crate::output_color::half_bits(
+            lens_half(source.sample_bits(z[0] as f64, z[1] as f64, k)?) * a[2],
+        );
+    }
+    Ok(out)
+}
+#[cfg(test)]
+mod warp_tests {
+    use super::*;
+    #[test]
+    fn native_warp_passes() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v4");
+        if !dir.exists() {
+            return;
+        }
+        for line in std::fs::read_to_string(dir.join("uniforms.tsv"))
+            .unwrap()
+            .lines()
+        {
+            let a: Vec<_> = line.split('\t').collect();
+            let nums: Vec<usize> = a[..4].iter().map(|n| n.parse().unwrap()).collect();
+            let u = segment_lens_warp_uniforms_v1(
+                [nums[0], nums[1]],
+                [nums[2], nums[3]],
+                a[4].parse().unwrap(),
+            )
+            .unwrap();
+            let hex = u
+                .matrix
+                .iter()
+                .chain(u.clamp.iter())
+                .chain(u.offset.iter())
+                .flat_map(|x| x.to_le_bytes())
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>();
+            assert_eq!(hex, a[5]);
+        }
+        let words = |p: &str| {
+            std::fs::read(dir.join(p))
+                .unwrap()
+                .chunks_exact(2)
+                .map(|v| u16::from_le_bytes([v[0], v[1]]))
+                .collect::<Vec<_>>()
+        };
+        let u = segment_lens_warp_uniforms_v1([128, 64], [116, 56], 9.).unwrap();
+        for enc in [45, 79] {
+            let src =
+                crate::half_sampler::Texture::new(128, 64, words(&format!("{enc}-source.bin")))
+                    .unwrap();
+            let field =
+                crate::half_sampler::Texture::new(128, 64, words(&format!("{enc}-field.bin")))
+                    .unwrap();
+            let exp = words(&format!("{enc}-expected.bin"));
+            for y in 0..56 {
+                for x in 0..116 {
+                    let uv = [(x as f32 + 0.5) / 128., (y as f32 + 0.5) / 64.];
+                    let got = segment_lens_warp_sample_v1(&src, &field, uv, uv, u).unwrap();
+                    assert_eq!(
+                        &got,
+                        &exp[(y * 128 + x) * 4..(y * 128 + x + 1) * 4],
+                        "{enc}: {x},{y}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// Explicit selector-65 displacement profile: supplied native half geometry
+/// and derivative width, not automatic geometry or field allocation.
+pub fn segment_lens_displacement_profile_v1(
+    geometry: [u16; 4],
+    fwidth: f32,
+    parameters: [u16; 8],
+) -> Result<[u16; 4]> {
+    if geometry
+        .iter()
+        .chain(parameters.iter())
+        .any(|x| x & 0x7c00 == 0x7c00)
+        || !fwidth.is_finite()
+        || fwidth < 0.
+    {
+        return Err(Error("invalid explicit lens displacement profile"));
+    }
+    let [d, nx, ny, a] = geometry.map(lens_half);
+    let [height, curvature, offset, edge_offset, cos, sin, _, _] = parameters.map(lens_half);
+    if height <= 0. || !(0. ..=1.).contains(&curvature) {
+        return Err(Error("invalid lens displacement height/curvature"));
+    }
+    let h = |x| lens_half(crate::output_color::half_bits(x));
+    let depth = -h(d + offset) as f32;
+    let edge = depth - edge_offset as f32;
+    let fw = fwidth.max(0.0001);
+    let t = (depth / height as f32).clamp(0., 1.);
+    let base = 1. - if t < 1. { 0.292900002f32 } else { 0. };
+    let circle = (1. - (1. - t) * (1. - t)).sqrt();
+    let mag = h((1. - (base + (circle - base) * curvature as f32)) as f64);
+    let coverage = h((((height as f32 - depth) / fw + 0.5).clamp(0., 1.)) as f64);
+    let out = [
+        h(mag * h(nx * cos - ny * sin)) * coverage,
+        h(mag * h(nx * sin + ny * cos)) * coverage,
+        if edge < -5. {
+            0.
+        } else {
+            ((edge / fw + 0.5).clamp(0., 1.) * a as f32) as f64
+        },
+        1.,
+    ];
+    if out.iter().any(|x| !x.is_finite()) {
+        return Err(Error("lens displacement profile overflow"));
+    }
+    Ok(out.map(crate::output_color::half_bits))
+}
+#[cfg(test)]
+mod profile_tests {
+    use super::*;
+    #[test]
+    fn explicit_backdrop_profile_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v5");
+        if !dir.exists() {
+            return;
+        }
+        let words = |p: &str| {
+            std::fs::read(dir.join(p))
+                .unwrap()
+                .chunks_exact(2)
+                .map(|v| u16::from_le_bytes([v[0], v[1]]))
+                .collect::<Vec<_>>()
+        };
+        let g = words("42-geometry.bin");
+        let exp = words("42-expected.bin");
+        let p = [0x5080, 0x3c00, 0, 0, 0x3c00, 0, 0, 0];
+        let d = |x: usize, y: usize| -lens_half(g[(y * 128 + x) * 4]) as f32;
+        for y in 0..56 {
+            for x in 0..116 {
+                let i = (y * 128 + x) * 4;
+                let fw = (d(x | 1, y) - d(x & !1, y)).abs() + (d(x, y | 1) - d(x, y & !1)).abs();
+                assert_eq!(
+                    segment_lens_displacement_profile_v1(g[i..i + 4].try_into().unwrap(), fw, p)
+                        .unwrap(),
+                    exp[i..i + 4],
+                    "{x},{y}"
+                );
+            }
+        }
+    }
+}
+
+/// Native rectangular hit route for the enabled 48-point UIKit lens.
+pub fn segment_lens_hit_test_v1(
+    widths: &[f64],
+    rtl: bool,
+    point: [f64; 2],
+) -> Result<SegmentLensInputV1> {
+    if widths.len() < 2
+        || widths.iter().any(|w| !w.is_finite() || *w <= 8.)
+        || point.iter().any(|x| !x.is_finite())
+    {
+        return Err(Error("invalid UIKit lens hit operands"));
+    }
+    let total: f64 = widths.iter().sum();
+    if !total.is_finite() {
+        return Err(Error("lens hit size overflow"));
+    }
+    let [x, y] = point;
+    let mut left = if rtl { total } else { 0. };
+    let mut closest = None;
+    let mut minimum = f32::INFINITY;
+    for (i, &w) in widths.iter().enumerate() {
+        let p = if rtl { left - w } else { left };
+        left += if rtl { -w } else { w };
+        if x >= p && x < p + w && y >= 0. && y < 48. {
+            closest = Some(i);
+            break;
+        }
+        let distance = (p - x)
+            .max(0.)
+            .max(x - p - w)
+            .hypot((-y).max(0.).max(y - 48.)) as f32;
+        if closest.is_none() || distance < minimum {
+            minimum = distance;
+            closest = Some(i);
+        }
+    }
+    Ok(SegmentLensInputV1 {
+        index: closest,
+        inside: x >= -70. && x < total + 70. && y >= -70. && y < 118.,
+        position: Some(x),
+    })
+}
+#[cfg(test)]
+mod hit_tests {
+    use super::*;
+    #[test]
+    fn native_hit_grid() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v6/hits.tsv");
+        if !path.exists() {
+            return;
+        }
+        let text = std::fs::read_to_string(path).unwrap();
+        let mut n = 0;
+        for line in text.lines() {
+            let a: Vec<_> = line.split('\t').collect();
+            let r = segment_lens_hit_test_v1(
+                &[76., 132., 92.],
+                a[0] == "1",
+                [a[1].parse().unwrap(), a[2].parse().unwrap()],
+            )
+            .unwrap();
+            assert_eq!(r.index, Some(a[3].parse().unwrap()), "{line}");
+            assert_eq!(r.inside, a[4] == "1", "{line}");
+            n += 1;
+        }
+        assert_eq!(n, 2098);
+    }
+}
+
+/// Independent backdrop-warp optical phase; not the host lift progress.
+pub fn segment_lens_optical_phase_v1(phase: f64) -> Result<[f64; 13]> {
+    if !phase.is_finite() || !(0. ..=1.).contains(&phase) {
+        return Err(Error("invalid lens optical phase"));
+    }
+    Ok([
+        0.0 + (9.0 - 0.0) * phase,
+        0.0 + (-17.5 - 0.0) * phase,
+        0.0 + (-10.0 - 0.0) * phase,
+        0.0 + (-14.0 - 0.0) * phase,
+        0.0 + (14.0 - 0.0) * phase,
+        0.0 + (8.0 - 0.0) * phase,
+        0.0 + (9.214245141273075 - 0.0) * phase,
+        0.0 + (-14.0 - 0.0) * phase,
+        0.0 + (11.200000000000001 - 0.0) * phase,
+        -5.0 + (2.9473683834075928 - -5.0) * phase,
+        0.0 + (31.11111068725586 - 0.0) * phase,
+        0.0 + (-11.199999809265137 - 0.0) * phase,
+        16.0 + (0.0 - 16.0) * phase,
+    ])
+}
+pub enum SegmentLensHeldBindingV1 {
+    Background(crate::native_filter::Binding),
+    Foreground(crate::air_foreground::Uniforms),
+}
+pub fn segment_lens_held_binding_v1(bytes: &[u8]) -> Result<SegmentLensHeldBindingV1> {
+    let mut b = bytes.to_vec();
+    if ![264, 128].contains(&b.len()) {
+        return Err(Error("invalid held lens binding"));
+    }
+    if b.len() == 264 {
+        if f32::from_le_bytes(b[112..116].try_into().unwrap()) != 0. {
+            return Err(Error("unqualified lens shadow offset"));
+        }
+        b[112..116].fill(0);
+    }
+    let hex = b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    if !["000068420000e04100000000000000000000803f00000000000000000000803f000000000000803f0000e041000000000000003c00000000000000000000803c000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000000000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000","000068420000e04100000000000000000000803f00000000000000000000803f000000000000803f0000e04100000000cdcc4c3b00000000000000000000803b000000000000807f00000000afa13c400000807f8ee3f841ea46773fee8384be333333c1000000000000803f000000000000803f000000000000000000000000","000068420000e04100008040000000000000803f00000000000000000000803f000000000000803f0000e041000000000000003c00000000000000000000803c000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000000000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000","000068420000e04100008040000000000000803f00000000000000000000803f000000000000803f0000e04100000000cdcc4c3b00000000000000000000803b000000000000807f00000000afa13c400000807f8ee3f841ea46773fee8384be333333c1000000000000803f000000000000803f000000000000000000000000","000068420000e041000080c0000000000000803f00000000000000000000803f000000000000803f0000e041000000000000003c00000000000000000000803c000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000000000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000"].contains(&hex.as_str()){return Err(Error("unqualified held lens binding"));}
+    if b.len() == 264 {
+        b[100..104].copy_from_slice(&1f32.to_le_bytes());
+        b[108..112].copy_from_slice(&1f32.to_le_bytes());
+        Ok(SegmentLensHeldBindingV1::Background(
+            crate::native_filter::decode(&b, crate::native_filter::Layout::Sdf264, 1.)?,
+        ))
+    } else {
+        b[68..72].fill(0);
+        b[80..84].fill(0);
+        Ok(SegmentLensHeldBindingV1::Foreground(
+            crate::native_filter::BindingWordsV1::unpack(
+                &b,
+                crate::native_filter::BindingLayoutV1::Sdf128,
+            )?
+            .decode_foreground(0x3c00)?,
+        ))
+    }
+}
+
+#[cfg(test)]
+mod optical_v7_tests {
+    use super::*;
+    #[test]
+    fn independent_phase() {
+        for line in
+            include_str!("../evidence/qualification/control-segment-lens-v7/phases.tsv").lines()
+        {
+            let row: Vec<_> = line.split('\t').collect();
+            let actual = segment_lens_optical_phase_v1(row[2].parse().unwrap()).unwrap();
+            for (a, b) in actual.iter().zip(&row[3..]) {
+                let b: f64 = b.parse().unwrap();
+                assert!((a - b).abs() < 1e-12, "{row:?}");
+            }
+        }
+        assert!(segment_lens_optical_phase_v1(f64::NAN).is_err());
+    }
+    #[test]
+    fn held_bindings() {
+        for line in
+            include_str!("../evidence/qualification/control-segment-lens-v7/bindings.tsv").lines()
+        {
+            let (_, h) = line.split_once('\t').unwrap();
+            let mut b: Vec<_> = (0..h.len())
+                .step_by(2)
+                .map(|i| u8::from_str_radix(&h[i..i + 2], 16).unwrap())
+                .collect();
+            assert!(segment_lens_held_binding_v1(&b).is_ok());
+            b[0] ^= 1;
+            assert!(segment_lens_held_binding_v1(&b).is_err());
+        }
+    }
+}
+
+/// Active selector-85 opacityPair fragment. Native half FMA denominator,
+/// half division and half multiplication. Endpoint pruning belongs to host.
+pub fn segment_lens_opacity_pair_v1(rgba: [u16; 4], amount: f64) -> Result<[u16; 4]> {
+    if rgba.iter().any(|x| x & 0x7c00 == 0x7c00)
+        || !amount.is_finite()
+        || !(0. ..1.).contains(&amount)
+    {
+        return Err(Error("invalid explicit lens opacity pair"));
+    }
+    let v = rgba.map(lens_half);
+    if !(0. ..=1.).contains(&v[3]) {
+        return Err(Error("invalid opacity pair alpha"));
+    }
+    let h = |x| lens_half(crate::output_color::half_bits(x));
+    let p = h(amount);
+    if p >= 1. {
+        return Err(Error("opacity pair endpoint requires host pruning"));
+    }
+    let scale = h(h(1. - p) / h(1. - p * v[3]));
+    let out = v.map(|x| crate::output_color::half_bits(x * scale));
+    if out.iter().any(|x| x & 0x7c00 == 0x7c00) {
+        return Err(Error("opacity pair overflow"));
+    }
+    Ok(out)
+}
+#[cfg(test)]
+mod opacity_pair_tests {
+    use super::*;
+    #[test]
+    fn active_native_opacity_pair_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v8");
+        if !dir.exists() {
+            assert_eq!(
+                segment_lens_opacity_pair_v1([0x3000, 0x3400, 0x3600, 0x3800], 0.5).unwrap(),
+                [0x2d55, 0x3155, 0x3400, 0x3555]
+            );
+            return;
+        }
+        let mut n = 0;
+        for f in [
+            "pair-probe.tsv.replay.tsv",
+            "pair-holdout.tsv.replay.tsv",
+            "pair-threshold.tsv.replay.tsv",
+        ] {
+            for line in std::fs::read_to_string(dir.join(f)).unwrap().lines() {
+                let a: Vec<u16> = line.split('\t').map(|x| x.parse().unwrap()).collect();
+                let got =
+                    segment_lens_opacity_pair_v1(a[1..5].try_into().unwrap(), lens_half(a[0]))
+                        .unwrap();
+                assert_eq!(got, a[5..9]);
+                assert_eq!(got, a[9..13]);
+                n += 4;
+            }
+        }
+        assert_eq!(n, 1024);
+        assert!(segment_lens_opacity_pair_v1([0x3c00; 4], 1.).is_err());
+    }
+}
+
+/// Captured held-lens key/fill composition, explicit half coverage and destination.
+pub fn segment_lens_held_highlight_v1(
+    source_alpha: u16,
+    destination: [u16; 4],
+) -> Result<[u16; 4]> {
+    if source_alpha & 0x7c00 == 0x7c00 || destination.iter().any(|v| v & 0x7c00 == 0x7c00) {
+        return Err(Error("invalid held highlight operands"));
+    }
+    let columns: [u16; 20] = [
+        15654, 45774, 45774, 0, 47545, 14919, 47545, 0, 44189, 44191, 15798, 0, 0, 0, 0, 15360,
+        14848, 14848, 14848, 0,
+    ];
+    let color = destination.map(lens_half);
+    let matrix = std::array::from_fn(|r| std::array::from_fn(|c| lens_half(columns[c * 4 + r])));
+    Ok(crate::native_appearance::Vibrant {
+        source_alpha: lens_half(source_alpha),
+        sampled: color,
+        destination: color,
+        matrix,
+        clamp_limit: 1.,
+        preserve_hue: false,
+    }
+    .evaluate_finite()?
+    .map(crate::output_color::half_bits))
+}
+#[cfg(test)]
+mod held_highlight_tests {
+    use super::*;
+    #[test]
+    fn explicit_held_highlight_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v9/active.tsv");
+        if !dir.exists() {
+            assert_eq!(
+                segment_lens_held_highlight_v1(0, [0x3800, 0x3800, 0x3800, 0x3c00]).unwrap(),
+                [0x3800, 0x3800, 0x3800, 0x3c00]
+            );
+            return;
+        }
+        let text = std::fs::read_to_string(dir).unwrap();
+        let mut n = 0;
+        for row in text.lines() {
+            let p: Vec<u16> = row.split('\t').map(|x| x.parse().unwrap()).collect();
+            let out = segment_lens_held_highlight_v1(p[4], p[5..9].try_into().unwrap()).unwrap();
+            assert_eq!(out, p[9..13], "{row}");
+            n += 4;
+        }
+        assert_eq!(n, 2288);
+    }
+}

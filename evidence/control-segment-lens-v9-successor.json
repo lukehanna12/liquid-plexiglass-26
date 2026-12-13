@@ -1,0 +1,91 @@
+{
+  "parent": "0b4634d8317de6302a343f69b0ae7034d0c5d99c",
+  "previousReview": "evidence/control-segment-lens-v8-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "5eec5afec08f886ab1ad0a9ef8e422015f99df7d",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/rust-lib.rs.reviewed",
+      "priorGitBlob": "417ae2ed54b7c1f359ba3b6d5cec904593a3a917",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "segment_lens_held_highlight_v1, segment_lens_hit_test_v1, segment_lens_opacity_pair_v1,",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "38388f524ad64b6dbd6d4879f59165ef4b22b020",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "997c425c6160306739e79b4330fcff5ea95f5333",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/rust-segment_lens_v1.rs.prior",
+      "line": 940,
+      "anchor": "pub fn segment_lens_held_highlight_v1(",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "4a6258e2fd663b7f0db23deae663d03ca505ebe0",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "d73c45ab8565f2aa15596cf6232dd8f51af15595",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "493af33c72cc84dd7d7a38112948a33addd2a31f",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/types-index.d.mts.reviewed",
+      "priorGitBlob": "e2b6330d23c6b2c494ab670619519bba7e3800ee",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/types-index.d.mts.prior",
+      "line": 853,
+      "anchor": "export function segmentLensHeldHighlightV1(input:{sourceAlpha:number;destination:readonly [number,number,number,number]}):readonly number[];",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "d666ce3e72828a73becbc75b1a524cee6cc3328d",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "e09130b99f44286bac3d4fa64d846adefe21701e",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "00116cee73cfa01e9161a335cdc4bb14945a6110",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/web-index.mjs.reviewed",
+      "priorGitBlob": "12f5eec39c48d38ffe5274fa8a820a6bd6434acc",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "c270a62ec106c031f68256ef68f8e2823ee36532",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v9/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "ce7df747f976b6b453a8b6f3bfc876f4f064791d",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v9/web-segment-lens-v1.mjs.prior",
+      "line": 243,
+      "anchor": "export function segmentLensHeldHighlightV1({sourceAlpha,destination}){",
+      "classification": "bounded-native",
+      "scope": "Native held lens key/fill composition with explicit captured coverage; not automatic coverage or field production.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V9.md"
+    }
+  ],
+  "additions": []
+}

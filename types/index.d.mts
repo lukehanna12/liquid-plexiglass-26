@@ -848,3 +848,6 @@ export function segmentLensHeldBindingV1(bytes:Uint8Array):Readonly<{kind:"backg
 
 /** Explicit active native half opacityPair shader; host pruning not included. */
 export function segmentLensOpacityPairV1(input:{rgba:readonly [number,number,number,number];amount:number}):readonly number[];
+
+/** Explicit held lens half highlight composition with caller-supplied coverage. */
+export function segmentLensHeldHighlightV1(input:{sourceAlpha:number;destination:readonly [number,number,number,number]}):readonly number[];
