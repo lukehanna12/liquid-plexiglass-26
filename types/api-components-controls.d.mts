@@ -57,3 +57,5 @@ export {segmentTrackBindingV1,segmentRestMaterialV1,segmentRestPlanV1} from "./i
 export {segmentRestFilterSampleV1} from "./index.mjs";
 export {segmentRestMatrixBindingV1,segmentRestMatrixSampleV1} from "./index.mjs";
 export {segmentRestCompositePlanV1,segmentRestCompositeSampleV1} from "./index.mjs";
+export {segmentRestFiniteAtlasV1,renderSegmentRestFiniteV1} from "./index.mjs";
+export type {SegmentRestFiniteInputV1} from "./index.mjs";
