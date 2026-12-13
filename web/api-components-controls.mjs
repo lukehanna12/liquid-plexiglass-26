@@ -49,3 +49,6 @@ export {segmentTrackPortalPlanV1,segmentTrackPortalCaptureV1} from "./segment-tr
 export {segmentTrackOpticalSampleV1,segmentTrackOpticalDrawsV1} from "./segment-track-optics-v1.mjs";
 export {createSegmentTrackRasterEvaluatorV1} from "./segment-track-raster-gpu-v1.mjs";
 export {segmentTrackHighlightMeshV1,segmentTrackHighlightMaterialV1,segmentTrackHighlightBindingV1,renderSegmentTrackHighlightsV1} from "./segment-track-highlight-v1.mjs";
+
+export {segmentTrackPortalRestorePlanV1,segmentTrackPortalRestoreV1} from "./segment-track-portal-restore-v1.mjs";
+export {createSegmentRestRendererV1} from "./segment-rest-renderer-v1.mjs";

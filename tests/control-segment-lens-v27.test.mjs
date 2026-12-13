@@ -13,7 +13,7 @@ test("UIKit callback-to-track descriptor on naturally delivered and controlled n
   assert.equal(a.shadowOpacity,q.inputShadowOpacity);assert.equal(a.sdrShadowOpacity,q.inputSDRShadowOpacity);assert.equal(a.clamp,q.inputClamp);
   assert.equal(a.bleedDarken,!!q.inputBleedDarkenBlend);
  }
- assert.throws(()=>segmentTrackLumaTargetV1(.33));assert.throws(()=>segmentTrackAppearanceV1({notification:.5,branch:"dark",active:false}));
+ assert.throws(()=>segmentTrackLumaTargetV1(.33));assert.throws(()=>segmentTrackAppearanceV1({notification:.5,branch:"light",active:false}));
 });
 test("UIKit resolved appearance generates all 15 independently captured track blocks",()=>{
  const map={"render-dark-trace":0,"render-light-trace":1,"render-red-dark-trace":19/64,"render-subdued-dark-trace":0,"render-subdued-light-trace":1};

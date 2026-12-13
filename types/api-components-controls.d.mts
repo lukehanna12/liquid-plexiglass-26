@@ -70,3 +70,6 @@ export {segmentTrackPortalPlanV1,segmentTrackPortalCaptureV1} from "./index.mjs"
 export {segmentTrackOpticalSampleV1,segmentTrackOpticalDrawsV1} from "./index.mjs";
 export {createSegmentTrackRasterEvaluatorV1} from "./index.mjs";
 export {segmentTrackHighlightMeshV1,segmentTrackHighlightMaterialV1,segmentTrackHighlightBindingV1,renderSegmentTrackHighlightsV1} from "./index.mjs";
+
+export {segmentTrackPortalRestorePlanV1,segmentTrackPortalRestoreV1,createSegmentRestRendererV1} from "./index.mjs";
+export type {SegmentRestRendererInputV1} from "./index.mjs";

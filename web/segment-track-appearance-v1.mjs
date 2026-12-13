@@ -10,11 +10,10 @@ export function segmentTrackLumaTargetV1(notification){
 export function segmentTrackAppearanceV1({notification,branch,active}){
  if(!["dark","light"].includes(branch)||typeof active!=="boolean")throw RangeError("Explicit native UIKit material branch and activation required");
  const q=segmentTrackLumaTargetV1(notification),light=branch==="light";
- // The currently qualified inactive descriptor witnesses are only at the
- // endpoint for each branch; do not generalize their arithmetic silently.
- if(!active&&(light?q!==1:q!==0))throw RangeError("Intermediate subdued UIKit appearance not qualified");
- const white=active?clip(f(q+.45),.45,light?1.03:.9):f(light?.97:.5);
- const black=active?clip(f(q-f(.15)),.1,.85):f(light?.8:.1);
+ // Subdued dark sweep is qualified (V35); intermediate light remains open.
+ if(!active&&light&&q!==1)throw RangeError("Intermediate subdued UIKit appearance not qualified");
+ const white=active?clip(f(q+.45),.45,light?1.03:.9):(light?f(.97):clip(f(q+.5),.5,.9));
+ const black=active?clip(f(q-f(.15)),.1,.85):(light?f(.8):clip(f(q-f(f(.15)-f(.05))),.1,.85));
  const alpha=light?clip(f(.25+f(f(1-f(q-.3)/.7)*(f(.6)-.25))),.25,.6):clip(f(.25+f(q*f(5/14))),.25,.5);
  const rawShadowAlpha=light?(q>f(.95)?f(.05):clip(f(f(.18)+f((1-f(q-f(.4))/f(f(.95)-f(.4)))*(f(.3)-f(.18)))),.18,.3)):0;
  const sdrShadowOpacity=active?f(.08):0,shadowOpacity=active?f(light?.5:.4):0;
