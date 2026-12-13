@@ -1,0 +1,75 @@
+{
+  "architecture": "applegpu_g14g",
+  "build": "25F80",
+  "module": "Tc3sA2Xhfcu_Idst",
+  "source": "QuartzCore default.metallib native GPU slice 0x192",
+  "nativeTextSHA256": "ebc435bf0a71e626558827b0357b1928e4d24002c0b69a2c1d13574e6ebdb9a5",
+  "disassemblerRevision": "28dd80468d4a6c94fa4dac34ed488196f5fedc5f",
+  "disassembler": "https://github.com/dougallj/applegpu",
+  "order": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      3,
+      2
+    ]
+  ],
+  "fixtures": [
+    {
+      "case": "light",
+      "scheme": "light",
+      "coefficients": [
+        15549,
+        41902,
+        41902,
+        43622,
+        15514,
+        43622,
+        40223,
+        40223,
+        15560,
+        45670,
+        45670,
+        45670
+      ],
+      "beforeSHA256": "a4145e70e2a7708486ea5b7194aeb4d6ac1b32ebcf68a569271c405a31f7bc73",
+      "afterSHA256": "3a0d982d9f92e60a12889d503b599d81e6e54d0e9e28e849ab5878e0e0446c55",
+      "gatedTraceSHA256": "20b016a6029249666a80a5f9f9624b6c4c132c3b2b2790b5f578ef22e0d023b3",
+      "nativeTraceSHA256": "986db94de5565db8382a3a4658493040f20ae1f945712dbadfd2562c8dcf75ee"
+    },
+    {
+      "case": "subdued",
+      "scheme": "dark",
+      "coefficients": [
+        15444,
+        43098,
+        43098,
+        44859,
+        15363,
+        44859,
+        41378,
+        41378,
+        15468,
+        12370,
+        12370,
+        12370
+      ],
+      "beforeSHA256": "bfeddbe93de92fab6f0f5586182339718bfa21e83445f8310de298cceaf17047",
+      "afterSHA256": "5bbae9bd7276ed730e832895592022faf9db116fa3358580f8e7aa9b78b6cbc7",
+      "gatedTraceSHA256": "5312021d5c61dc482f8bedee25db681c13fc403449603832252c8831adf6b39f",
+      "nativeTraceSHA256": "60b3f304a78ea281a11927060be3fc22ffe22b353204a152680d381f9ac5c406"
+    }
+  ]
+}

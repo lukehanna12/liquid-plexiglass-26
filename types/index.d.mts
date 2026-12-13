@@ -873,3 +873,8 @@ export function segmentRestPlanV1(input:{widths:readonly number[];selected?:numb
 
 /** Explicit finite native four-tap filter. Returns four RGBA16Float words. */
 export function segmentRestFilterSampleV1(input:{source:NativeHalfTexture;uv:readonly [number,number];offsets:readonly (readonly [number,number])[];weights:readonly number[];kind:"downsample"|"narrow";edr?:number;definedRect?:readonly [number,number,number,number]}):readonly number[];
+
+/** Native G14G half column-major resting thumb matrix words. */
+export function segmentRestMatrixBindingV1(input:{scheme:"light"|"dark"}):readonly number[];
+/** Native finite destination color-matrix arithmetic with explicit coverage. */
+export function segmentRestMatrixSampleV1(input:{rgba:readonly number[];coefficients:readonly number[];coverage?:number}):readonly number[];
