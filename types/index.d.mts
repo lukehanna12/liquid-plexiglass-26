@@ -912,3 +912,5 @@ export function segmentTrackPortalCaptureV1(input:{root:NativeHalfTexture;plan:R
 /** Finite native track optical sample with explicit rasterized interpolants and helper derivatives. */
 export function segmentTrackOpticalSampleV1(input:{source:AirMipSource;binding:Uint8Array;interpolants:readonly number[];derivatives:readonly number[];pixel:readonly [number,number]}):readonly number[];
 export function segmentTrackOpticalDrawsV1(input:{root:NativeHalfTexture;source:AirMipSource;draws:readonly {binding:Uint8Array;interpolants:Float32Array;derivatives:Float32Array;coverage:Uint8Array}[]}):NativeHalfTexture;
+/** Independently rasterize the finite native track geometry; hardware derivatives are explicit. */
+export function createSegmentTrackRasterEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{geometry:Parameters<typeof segmentTrackMeshV1>[0];size:readonly [number,number]}):Promise<readonly Readonly<{part:number;interpolants:Float32Array;derivatives:Float32Array;coverage:Uint8Array}>[]>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;

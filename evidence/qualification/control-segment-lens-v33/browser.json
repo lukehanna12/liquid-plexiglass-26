@@ -1,0 +1,33 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "outputs": [
+    {
+      "name": "wide-sdf",
+      "rasterWords": 389120,
+      "outputWords": 416800,
+      "sha256": "527ec2be3e3c6550d10930023cda1387a148743dd0871e6932ab24701ecf970e"
+    },
+    {
+      "name": "dark-sdf",
+      "rasterWords": 285696,
+      "outputWords": 416800,
+      "sha256": "1b7060f574f498ea49b8039e89a06bd9144c5c86d6da4dc8a19c421983ac5c4a"
+    },
+    {
+      "name": "light-sdf",
+      "rasterWords": 299008,
+      "outputWords": 416800,
+      "sha256": "a77a497c0f28ef261d31d452d2737c79389635affd9fbd3ceb3d7dda4cb7fa59"
+    },
+    {
+      "name": "subdued-sdf",
+      "rasterWords": 94976,
+      "outputWords": 416800,
+      "sha256": "1de830adac3a6184d7cd0901caaa298471cee000c40ef5c155fd418fdd041ea0"
+    }
+  ]
+}

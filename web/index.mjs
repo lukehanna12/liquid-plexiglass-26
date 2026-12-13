@@ -51,3 +51,4 @@ export {segmentTrackMeshV1} from "./segment-track-mesh-v1.mjs";
 
 export {segmentTrackPortalPlanV1,segmentTrackPortalCaptureV1} from "./segment-track-portal-v1.mjs";
 export {segmentTrackOpticalSampleV1,segmentTrackOpticalDrawsV1} from "./segment-track-optics-v1.mjs";
+export {createSegmentTrackRasterEvaluatorV1} from "./segment-track-raster-gpu-v1.mjs";
