@@ -65,3 +65,4 @@ export {createSegmentHeldMaterialEvaluatorV1} from "./segment-held-material-v1.m
 export {segmentHeldBackdropCompositePlanV1,renderSegmentHeldBackdropCompositeV1,createSegmentHeldRootBackdropEvaluatorV1} from "./segment-held-backdrop-composite-v1.mjs";
 export {segmentHeldRootForegroundPlanV1,createSegmentHeldRootForegroundEvaluatorV1} from "./segment-held-root-foreground-v1.mjs";
 export {segmentHeldShadowPlanV1,renderSegmentHeldShadowV1,renderSegmentHeldShadowCornerV1} from "./segment-held-shadow-v1.mjs";
+export {segmentHeldContentPlanV1,createSegmentHeldContentEvaluatorV1} from "./segment-held-content-v1.mjs";

@@ -948,3 +948,5 @@ export function segmentHeldShadowPlanV1(input:{rect:readonly [number,number,numb
 export type SegmentHeldShadowInputV1={rect:readonly [number,number,number,56];before:NativeHalfTexture;mask:Uint8Array;noise:Uint8Array};
 export function renderSegmentHeldShadowV1(input:SegmentHeldShadowInputV1):NativeHalfTexture;
 export function renderSegmentHeldShadowCornerV1(input:SegmentHeldShadowInputV1&{coverage:Uint16Array}):Readonly<{shadow:NativeHalfTexture;content:NativeHalfTexture}>;
+export function segmentHeldContentPlanV1(input:{rect:readonly [number,number,number,56]}):ReturnType<typeof segmentLensHeldWarpPlanV1>;
+export function createSegmentHeldContentEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{rect:readonly [number,number,number,56];labels:NativeHalfTexture;generic:readonly [boolean,boolean];mask:Uint8Array;noise:Uint8Array}):Promise<Readonly<{field:NativeHalfTexture;warped:NativeHalfTexture;shadow:NativeHalfTexture;content:NativeHalfTexture}>>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
