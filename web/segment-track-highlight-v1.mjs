@@ -1,6 +1,6 @@
 // V34: finite track key/fill geometry and destination vibrancy.
 // Resolved highlight material is explicit; no inferred adaptive descriptor.
-import {keyFillHighlight,vibrantColorMatrix} from "./native-appearance.mjs";
+import {keyFillHighlight,heldKeyFillHighlight,vibrantColorMatrix} from "./native-appearance.mjs";
 import {decodeBinary16 as dec,binary16Bits as bits} from "./binary16.mjs";
 import {NativeHalfTexture,copyHalfTransport} from "./half-sampler.mjs";
 const f=Math.fround,T=f(24*1.5286649465560913);
@@ -55,7 +55,7 @@ export function renderSegmentTrackHighlightsV1({root,draws}){
   for(let i=0;i<coverage.length;i++){
    if(!coverage[i])continue;if(coverage[i]!==1)throw RangeError("Invalid UIKit primitive coverage");
    const k=i*4,q=Array.from(field.subarray(k,k+4)),fwidth=derivatives[k];
-   const result=keyFillHighlight({...a,field:q,fwidth,nativeFiniteAppearance:true,quadDerivativeResolved:true});
+   const result=(a.halfExtents[1]===28?heldKeyFillHighlight:keyFillHighlight)({...a,field:q,fwidth,nativeFiniteAppearance:true,quadDerivativeResolved:true});
    if(result.discarded)continue;
    const destination=Array.from(out.subarray(k,k+4),dec);
    out.set(vibrantColorMatrix({sourceAlpha:result.rgba[3],sampled:destination,destination,matrix:a.matrix,clampLimit:1,preserveHue:false,nativeFiniteAppearance:true}).map(bits),k);

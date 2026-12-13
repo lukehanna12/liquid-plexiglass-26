@@ -53,7 +53,7 @@ export function tintVibrantLayer({style,scheme,opacity=null,interactive=false,la
 // fill=[dirY,width,threshold,gain]; shaping=[fillDirX,fillDirY,falloff,offset].
 // fwidth is a supplied final-sample derivative, not an optical resolution.
 export function keyFillHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,nativeFiniteAppearance=false,quadNormalConstant=false,quadDerivativeResolved=false}){
- if(nativeFiniteAppearance===true)return finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant,quadDerivativeResolved});
+ if(nativeFiniteAppearance===true)return finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant,quadDerivativeResolved,contractNormal:false});
  if(nativeFiniteAppearance!==false)throw RangeError("Unknown appearance execution");
  if(![field,key,fill,shaping,keyColor,fillColor].every(a=>finite(a,4))||!Number.isFinite(fwidth)||fwidth<0||fwidth>65504||key[0]<=0||fill[1]<=0)throw RangeError("Invalid key/fill operands");
  const n=Math.hypot(field[1],field[2]);if(n===0)throw RangeError("Unresolved highlight normal");
@@ -102,9 +102,9 @@ function finiteVibrant({sourceAlpha,sampled,destination,matrix,clampLimit,preser
  const out=[...color,alpha].map((x,i)=>h(x+h(1-alpha)*destination[i]));
  out[3]=sat(out[3]);return checked(out);
 }
-function finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant,quadDerivativeResolved}){
+function finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant,quadDerivativeResolved,contractNormal}){
  if((quadNormalConstant!==true&&quadDerivativeResolved!==true)||![field,key,fill,shaping,keyColor,fillColor].every(a=>exactHalf(a,4))||!Number.isFinite(fwidth)||fwidth<0||f(fwidth)!==fwidth||key[0]<=0||fill[1]<=0||!unit(shaping[2])||field.some(v=>Math.abs(v)>1024)||field.slice(1,3).some(v=>Math.abs(v)>4)||[key,fill,shaping].some(a=>a.some(v=>Math.abs(v)>64))||key[2]<0||key[2]>16||fill[3]<0||fill[3]>16||[keyColor,fillColor].some(a=>a.some(v=>Math.abs(v)>4))||fwidth>65504)throw RangeError("Invalid finite key/fill operands");
- const nx=field[1],ny=field[2],dot=h(h(nx*nx)+h(ny*ny));
+ const nx=field[1],ny=field[2],dot=h(h(nx*nx)+(contractNormal?ny*ny:h(ny*ny)));
  if(!(dot>0)||!Number.isFinite(dot))throw RangeError("Unresolved finite highlight normal");
  const inv=h(1/Math.sqrt(dot)),d=f(-h(field[0]+shaping[3])*inv),n=[h(nx*inv),h(ny*inv)],w=Math.max(fwidth,f(.0001));
  const weight=(width,threshold,x,y)=>{
@@ -118,3 +118,6 @@ function finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadN
  const u=h(a/Math.max(h(f(1+f(f(1-a)*key[2]))),EPS)),v=h(b/Math.max(h(f(1+f(f(1-b)*fill[3]))),EPS));
  return {rgba:checked(keyColor.map((x,i)=>h(h(x*u)+fillColor[i]*v))),discarded:false};
 }
+
+// Internal UIKit held specialization: same contracted half normalization as its quad depth derivative.
+export function heldKeyFillHighlight(q){return finiteHighlight({...q,contractNormal:true});}
