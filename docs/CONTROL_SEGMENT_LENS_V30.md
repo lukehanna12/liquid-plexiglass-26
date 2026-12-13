@@ -1,0 +1,7 @@
+# UIKit segmented track portal capture (V30)
+
+The native `inplace_copy_lph` pass copies the current track attachment **into** an end-cap portal atlas. It is not a second optical fill of the track. In the controlled wide RTL case, gating only this draw leaves the entire 521×200 track attachment identical. Its 64×64 atlas instead loses 5,248 nonzero half words and the final composition changes 1,090 words in 304 pixels at the right end. This resolves the direction of the transfer and limits the interpretation of V29's earlier combined gate: that combined-gate comparison was not a clean measurement of the portal's root contribution.
+
+The geometry generator uses the native 26×26 guarded end-cap quadrants, two pixels of source overlap between rows and no atlas overlap. Left/right topology is explicit. The full atlas (including zero padding) matches 98,304 half words across six independent captures: rest and held in the wide light, narrow dark and subdued configurations. The held dark and subdued cases have both end caps; the wide capture remains in its resting topology. All 64 vertices and 96 indices match their recorded geometry.
+
+This is an exact finite transfer from a provided current native-equivalent track attachment, not a claim that the track attachment itself is yet fully reconstructed. Continuous optical composition, dynamic topology selection, held root rendering, mounting and deployment remain open.

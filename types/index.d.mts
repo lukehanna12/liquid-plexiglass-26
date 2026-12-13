@@ -907,3 +907,5 @@ export function segmentTrackSourceV1(input:{root:NativeHalfTexture;sourceSize:re
 
 /** Native UIKit track mesh for resolved 48-point, split-shifted track state. */
 export function segmentTrackMeshV1(input:{rect:readonly number[];sourceSize:readonly [number,number];atlasOrigin:readonly [number,number];copyBase:readonly [number,number];active:boolean;scissor:readonly number[]}):Readonly<{bounds:ReturnType<typeof nativeSdfBounds>;grid:ReturnType<typeof nativeSdfResolvedGridV1>;scissor:readonly number[];vertexStride:32;draws:readonly Readonly<{part:number;vertices:Float32Array;indices:Uint16Array|null}>[]}>;
+export function segmentTrackPortalPlanV1(input:{rect:readonly number[];rootSize:readonly [number,number];sourceSize:readonly [number,number];endpoints:readonly ("left"|"right")[]}):Readonly<{rootSize:readonly number[];sourceSize:readonly number[];vertices:readonly (readonly number[])[];indices:readonly number[];draws:readonly Readonly<{rootRect:readonly number[];atlasOrigin:readonly number[]}>[]}>;
+export function segmentTrackPortalCaptureV1(input:{root:NativeHalfTexture;plan:ReturnType<typeof segmentTrackPortalPlanV1>}):NativeHalfTexture;

@@ -48,3 +48,5 @@ export {segmentLabelAlphaV1,segmentRestLabelMatrixV1,renderSegmentRestLabelsV1} 
 export {segmentTrackLumaTargetV1,segmentTrackAppearanceV1,segmentTrackResolvedBindingV1} from "./segment-track-appearance-v1.mjs";
 export {segmentTrackSourceV1} from "./segment-track-source-v1.mjs";
 export {segmentTrackMeshV1} from "./segment-track-mesh-v1.mjs";
+
+export {segmentTrackPortalPlanV1,segmentTrackPortalCaptureV1} from "./segment-track-portal-v1.mjs";

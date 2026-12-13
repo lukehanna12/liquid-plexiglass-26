@@ -65,3 +65,5 @@ export {segmentTrackLumaTargetV1,segmentTrackAppearanceV1,segmentTrackResolvedBi
 export type {SegmentTrackAppearanceInputV1} from "./index.mjs";
 export {segmentTrackSourceV1} from "./index.mjs";
 export {segmentTrackMeshV1} from "./index.mjs";
+
+export {segmentTrackPortalPlanV1,segmentTrackPortalCaptureV1} from "./index.mjs";
