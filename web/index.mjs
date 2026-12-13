@@ -45,3 +45,4 @@ export {segmentRestCompositePlanV1,segmentRestCompositeSampleV1} from "./segment
 export {segmentRestFiniteAtlasV1,renderSegmentRestFiniteV1} from "./segment-rest-pipeline-v1.mjs";
 export {createSegmentRestCoverageEvaluatorV1} from "./segment-rest-coverage-gpu-v1.mjs";
 export {segmentLabelAlphaV1,segmentRestLabelMatrixV1,renderSegmentRestLabelsV1} from "./segment-rest-label-v1.mjs";
+export {segmentTrackLumaTargetV1,segmentTrackAppearanceV1,segmentTrackResolvedBindingV1} from "./segment-track-appearance-v1.mjs";

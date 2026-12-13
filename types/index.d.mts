@@ -896,3 +896,8 @@ export function createSegmentRestCoverageEvaluatorV1(options?:{device?:GPUDevice
 export function segmentLabelAlphaV1(input:{source:Uint8Array;size:readonly [number,number];uv:readonly [number,number]}):number;
 export function segmentRestLabelMatrixV1(input:{scheme:"light"|"dark"}):readonly number[];
 export function renderSegmentRestLabelsV1(input:{root:NativeHalfTexture;scheme:"light"|"dark";labels:readonly {rect:readonly number[];size:readonly [number,number];source:Uint8Array}[]}):Uint16Array;
+
+export function segmentTrackLumaTargetV1(notification:number):number;
+export type SegmentTrackAppearanceInputV1={notification:number;branch:"dark"|"light";active:boolean};
+export function segmentTrackAppearanceV1(input:SegmentTrackAppearanceInputV1):Readonly<Parameters<typeof segmentTrackBindingV1>[0]["appearance"]&{notification:number;target:number;active:boolean;branch:"dark"|"light";rawShadowAlpha:number;sdrShadowOpacity:number;shadowOpacity:number}>;
+export function segmentTrackResolvedBindingV1(input:SegmentTrackAppearanceInputV1&{width:number;sourceSize:readonly [number,number];part?:-4|0|4}):Readonly<ReturnType<typeof segmentTrackBindingV1>&{appearance:ReturnType<typeof segmentTrackAppearanceV1>}>;
