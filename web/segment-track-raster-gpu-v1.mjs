@@ -58,6 +58,7 @@ ${cornerCode}
  return U(vec4f(q,1.),vec4f(abs(dpdx(depth))+abs(dpdy(depth)),0.,0.,0.));
 }
 `;
+const heldHighlightCode=highlightCode.replace(cornerCode,heldCornerCode.replace("let z=hh(hh(k*hh(value-1.))+min(0.,max(hh(v.x),hh(v.y))));","let z=hh(fma(k,hh(value-1.),min(0.,max(hh(v.x),hh(v.y)))));").replace("return vec3f(z,na.x,na.y);","return vec3f(z,hh(na.x*invn),hh(na.y*invn));")).replace("hw,24.","hw,28.").replace("hw,24.","hw,28.");
 const computeCode=`
 ${cornerCode}
 @group(0) @binding(0) var<storage,read> src:array<vec4f>;
@@ -92,6 +93,8 @@ export async function createSegmentTrackRasterEvaluatorV1({device:provided}={}){
   const hi=await hm.getCompilationInfo();
   if(hi.messages.some(m=>m.type==="error"))throw Error(hi.messages.map(m=>m.message).join("; "));
   const hp=await device.createRenderPipelineAsync({layout:"auto",vertex:{module:hm,entryPoint:"vert",buffers:[{arrayStride:32,attributes:[{shaderLocation:0,offset:0,format:"float32x4"},{shaderLocation:1,offset:16,format:"float32x2"},{shaderLocation:2,offset:24,format:"float32x2"}]}]},fragment:{module:hm,entryPoint:"highlight",targets:[{format:"rgba32float"},{format:"rgba32float"}]},primitive:{topology:"triangle-list"}});
+  const hhm=device.createShaderModule({code:heldHighlightCode});
+  const hhp=await device.createRenderPipelineAsync({layout:"auto",vertex:{module:hhm,entryPoint:"vert",buffers:[{arrayStride:32,attributes:[{shaderLocation:0,offset:0,format:"float32x4"},{shaderLocation:1,offset:16,format:"float32x2"},{shaderLocation:2,offset:24,format:"float32x2"}]}]},fragment:{module:hhm,entryPoint:"highlight",targets:[{format:"rgba32float"},{format:"rgba32float"}]},primitive:{topology:"triangle-list"}});
   const cm=device.createShaderModule({code:computeCode});
   const ci=await cm.getCompilationInfo();
   if(ci.messages.some(m=>m.type==="error"))throw Error(ci.messages.map(m=>m.message).join("; "));
@@ -121,9 +124,9 @@ export async function createSegmentTrackRasterEvaluatorV1({device:provided}={}){
    }
    return Object.freeze(result);
   }
-  async function highlightCompute(geometry,size){
-   const mesh=segmentTrackHighlightMeshV1(geometry);
-   const raw=await evaluateMesh({scissor:mesh.scissor,draws:[mesh.draws[0]]},size);
+  async function highlightCompute(geometry,size,held=false){
+   const mesh=segmentTrackHighlightMeshV1(geometry,held);
+   const raw=await evaluateMesh({projection:mesh.projection,scissor:mesh.scissor,draws:[mesh.draws[0]]},size);
    const [w,h]=size,hw=geometry.rect[2]/2;
    const results=[];
    for(const draw of raw){
@@ -132,7 +135,7 @@ export async function createSegmentTrackRasterEvaluatorV1({device:provided}={}){
      if(!draw.coverage[i])continue;
      ids.push(i);
      const k=4*i,x=draw.interpolants[k],y=draw.interpolants[k+1],dx=(i%w)%2===0?1:-1,dy=Math.floor(i/w)%2===0?1:-1;
-     values.push(x,y,hw,24,f(x+dx*draw.derivatives[k]),f(y+dx*draw.derivatives[k+1]),hw,24,f(x+dy*draw.derivatives[k+2]),f(y+dy*draw.derivatives[k+3]),hw,24);
+     values.push(x,y,hw,held?4:24,f(x+dx*draw.derivatives[k]),f(y+dx*draw.derivatives[k+1]),hw,held?4:24,f(x+dy*draw.derivatives[k+2]),f(y+dy*draw.derivatives[k+3]),hw,held?4:24);
     }
     const a0=Float32Array.from(values),n=a0.byteLength,resources=[];
     try{
@@ -140,18 +143,18 @@ export async function createSegmentTrackRasterEvaluatorV1({device:provided}={}){
      const b=device.createBuffer({size:n,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});resources.push(b);
      const r=device.createBuffer({size:n,usage:GPUBufferUsage.MAP_READ|GPUBufferUsage.COPY_DST});resources.push(r);
      device.queue.writeBuffer(a,0,a0);
-     const group=device.createBindGroup({layout:cp.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:a}},{binding:1,resource:{buffer:b}}]});
-     const e=device.createCommandEncoder(),pass=e.beginComputePass();pass.setPipeline(cp);pass.setBindGroup(0,group);pass.dispatchWorkgroups(Math.ceil(values.length/4/32));pass.end();e.copyBufferToBuffer(b,0,r,0,n);device.queue.submit([e.finish()]);await r.mapAsync(GPUMapMode.READ);
-     const data=new Float32Array(r.getMappedRange()),field=new Float32Array(w*h*4),derivatives=new Float32Array(w*h*4),hh=x=>{return decodeBinary16(binary16Bits(x))},depth=k=>f(-data[k]*hh(1/Math.sqrt(hh(hh(data[k+1]*data[k+1])+hh(data[k+2]*data[k+2])))));
+     const group=device.createBindGroup({layout:(held?heldPipeline:cp).getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:a}},{binding:1,resource:{buffer:b}}]});
+     const e=device.createCommandEncoder(),pass=e.beginComputePass();pass.setPipeline(held?heldPipeline:cp);pass.setBindGroup(0,group);pass.dispatchWorkgroups(Math.ceil(values.length/4/32));pass.end();e.copyBufferToBuffer(b,0,r,0,n);device.queue.submit([e.finish()]);await r.mapAsync(GPUMapMode.READ);
+     const data=new Float32Array(r.getMappedRange()),field=new Float32Array(w*h*4),derivatives=new Float32Array(w*h*4),hh=x=>{return decodeBinary16(binary16Bits(x))},depth=k=>f(-data[k]*hh(1/Math.sqrt(hh(hh(data[k+1]*data[k+1])+(held?data[k+2]*data[k+2]:hh(data[k+2]*data[k+2]))))));
      for(let j=0;j<ids.length;j++){const i=ids[j],k=j*12;field.set(data.subarray(k,k+4),i*4);derivatives[i*4]=f(Math.abs(f(depth(k+4)-depth(k)))+Math.abs(f(depth(k+8)-depth(k))));}
      r.unmap();results.push(Object.freeze({part:draw.part,field,derivatives,coverage:draw.coverage}));
     }finally{resources.forEach(x=>x.destroy());}
    }
-   const center=await evaluateMesh({scissor:mesh.scissor,draws:[mesh.draws[1]]},size,hw);
+   const center=await evaluateMesh({projection:mesh.projection,scissor:mesh.scissor,draws:[mesh.draws[1]]},size,hw,held);
    results.push(center[0]);
    return Object.freeze(results);
   }
-  async function evaluateMesh(mesh,size,hw=0){
+  async function evaluateMesh(mesh,size,hw=0,held=false){
    if(disposed||lost)throw Error("UIKit raster evaluator unavailable");
    if(!Array.isArray(size)||size.length!==2||!size.every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||size[0]*size[1]>1_048_576)throw RangeError("Invalid UIKit raster attachment");
    const [w,h]=size,[x,y,sw,sh]=mesh.scissor;
@@ -168,7 +171,7 @@ export async function createSegmentTrackRasterEvaluatorV1({device:provided}={}){
      for(let j=0;j<2;j++){const a=device.createTexture({size:[w,h],format:"rgba32float",usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});resources.push(a);t.push(a);const b=device.createBuffer({size:row*h,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});resources.push(b);rb.push(b);}
      // Negative clear sentinel in SDF x is outside the admitted geometry.
      const e=device.createCommandEncoder(),pass=e.beginRenderPass({colorAttachments:t.map((t,i)=>({view:t.createView(),loadOp:"clear",storeOp:"store",clearValue:[i===0?-65504:0,0,0,0]}))});
-     pass.setPipeline(hw?hp:pipeline);pass.setScissorRect(x,y,sw,sh);pass.setVertexBuffer(0,vb);
+     pass.setPipeline(hw?(held?hhp:hp):pipeline);pass.setScissorRect(x,y,sw,sh);pass.setVertexBuffer(0,vb);
      if(ib){pass.setIndexBuffer(ib,"uint16");pass.drawIndexed(ix.length);}else pass.draw(v.length/8);
      pass.end();for(let j=0;j<2;j++)e.copyTextureToBuffer({texture:t[j]},{buffer:rb[j],bytesPerRow:row},[w,h]);device.queue.submit([e.finish()]);
      const arrays=[];
@@ -181,6 +184,6 @@ export async function createSegmentTrackRasterEvaluatorV1({device:provided}={}){
    return Object.freeze(out);
   }
   const a=adapter?.info;
-  return Object.freeze({evaluate:({geometry,size})=>evaluateMesh(segmentTrackMeshV1(geometry),size),evaluateHighlights:({geometry,size})=>highlightCompute(geometry,size),evaluateHeld,adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
+  return Object.freeze({evaluate:({geometry,size})=>evaluateMesh(segmentTrackMeshV1(geometry),size),evaluateHighlights:({geometry,size})=>highlightCompute(geometry,size),evaluateHeld,evaluateHeldHighlights:geometry=>highlightCompute(geometry,geometry.targetSize,true),adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
  }catch(e){if(!provided)device.destroy();throw e;}
 }
