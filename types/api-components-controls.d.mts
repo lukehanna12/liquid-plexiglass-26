@@ -56,3 +56,4 @@ export type {SegmentLensModelV1,SegmentLensEventV1,SegmentLensInputV1} from "./i
 export {segmentTrackBindingV1,segmentRestMaterialV1,segmentRestPlanV1} from "./index.mjs";
 export {segmentRestFilterSampleV1} from "./index.mjs";
 export {segmentRestMatrixBindingV1,segmentRestMatrixSampleV1} from "./index.mjs";
+export {segmentRestCompositePlanV1,segmentRestCompositeSampleV1} from "./index.mjs";

@@ -878,3 +878,7 @@ export function segmentRestFilterSampleV1(input:{source:NativeHalfTexture;uv:rea
 export function segmentRestMatrixBindingV1(input:{scheme:"light"|"dark"}):readonly number[];
 /** Native finite destination color-matrix arithmetic with explicit coverage. */
 export function segmentRestMatrixSampleV1(input:{rgba:readonly number[];coefficients:readonly number[];coverage?:number}):readonly number[];
+
+/** Native resting capsule mesh and explicit quarter-rate filtered atlas. */
+export function segmentRestCompositePlanV1(input:{rect:readonly number[];sourceSize:readonly [number,number];atlasOrigin:readonly [number,number];definedSize:readonly [number,number];scissor:readonly number[]}):Readonly<{rect:readonly number[];scissor:readonly number[];sourceSize:readonly number[];definedSize:readonly number[];vertices:readonly (readonly number[])[];indices:readonly number[];tex:readonly number[];clamp:readonly number[]}>;
+export function segmentRestCompositeSampleV1(input:{source:NativeHalfTexture;plan:ReturnType<typeof segmentRestCompositePlanV1>;point:readonly [number,number];destination:readonly number[];coverage:number}):readonly number[];

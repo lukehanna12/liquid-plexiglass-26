@@ -41,3 +41,4 @@ export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentL
 export {segmentTrackBindingV1,segmentRestMaterialV1,segmentRestPlanV1} from "./segment-track-v1.mjs";
 export {segmentRestFilterSampleV1} from "./segment-rest-filter-v1.mjs";
 export {segmentRestMatrixBindingV1,segmentRestMatrixSampleV1} from "./segment-rest-matrix-v1.mjs";
+export {segmentRestCompositePlanV1,segmentRestCompositeSampleV1} from "./segment-rest-composite-v1.mjs";
