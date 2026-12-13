@@ -46,3 +46,4 @@ export {segmentTrackSourceV1} from "./segment-track-source-v1.mjs";
 export {segmentTrackMeshV1} from "./segment-track-mesh-v1.mjs";
 
 export {segmentTrackPortalPlanV1,segmentTrackPortalCaptureV1} from "./segment-track-portal-v1.mjs";
+export {segmentTrackOpticalSampleV1,segmentTrackOpticalDrawsV1} from "./segment-track-optics-v1.mjs";

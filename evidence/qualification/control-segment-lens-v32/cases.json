@@ -1,0 +1,290 @@
+[
+  {
+    "name": "wide-sdf",
+    "rootSize": [
+      521,
+      200
+    ],
+    "sourceSize": [
+      128,
+      64
+    ],
+    "atlasOrigin": [
+      26,
+      17
+    ],
+    "definedRect": [
+      0,
+      0,
+      87,
+      27
+    ],
+    "copyBase": [
+      -2,
+      -1
+    ],
+    "copyLimits": [
+      0,
+      0,
+      78,
+      15
+    ],
+    "draws": [
+      {
+        "binding": "AAAWQwAAwEEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj00N4GwQaNhOVupnzVIo2E5XKmBsKU3YTm7O0u6FK0zO3yznTYWrTM7fLNLuns8MzspPNi1tagAAPOuRTq5qAAA9K7YtXM8AAAAAAAA3DC5PgA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAA8AAAAAAA4zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 3552,
+        "stageSHA256": "0cb0f28b483c3961fd4ea2f7c97c73abb4185aa918a9ec09ee1660660117b3e9"
+      },
+      {
+        "binding": "AAAWQwAAwEEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj00N4GwQaNhOVupnzVIo2E5XKmBsKU3YTm7O0u6FK0zO3yznTYWrTM7fLNLuns8MzspPNi1tagAAPOuRTq5qAAA9K7YtXM8AAAAAAAA3DC5PgA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAA8AAAAAAA4zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 34240,
+        "stageSHA256": "2043fce57014854527deb02c26aafed6cef43b3d06c7bec227c9bca6851f2291"
+      },
+      {
+        "binding": "AAAWQwAAwEEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAAAAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj00N4GwQaNhOVupnzVIo2E5XKmBsKU3YTm7O0u6FK0zO3yznTYWrTM7fLNLuns8MzspPNi1tagAAPOuRTq5qAAA9K7YtXM8AAAAAAAA3DC5PgA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAA8AAAAAAA4zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 10848,
+        "stageSHA256": "527ec2be3e3c6550d10930023cda1387a148743dd0871e6932ab24701ecf970e"
+      }
+    ],
+    "files": {
+      "root": {
+        "file": "wide-sdf-root.gz",
+        "sha256": "f87a46d044d0548d2819a2f2b1f5ca39fa2f49857c061f34ca75c2b4ceb7a407"
+      },
+      "draw-0": {
+        "file": "wide-sdf-draw-0.gz",
+        "sha256": "e9418c2e011b2c4a17f4fecb3365890b3ee741f27a3c32edb5ad5ebcc63b05d9"
+      },
+      "draw-1": {
+        "file": "wide-sdf-draw-1.gz",
+        "sha256": "fdf05a6b81d52e1c5c9f73277465ee6bc510ad15ac7bf386fc0b216043601208"
+      },
+      "draw-2": {
+        "file": "wide-sdf-draw-2.gz",
+        "sha256": "d18b8c6f9a21871d7c9f38974631e6965422a1d54f6081855fb39bbef9f56e0d"
+      }
+    },
+    "expectedSHA256": "527ec2be3e3c6550d10930023cda1387a148743dd0871e6932ab24701ecf970e",
+    "mipSHA256": [
+      "b8ae6f06abc7af35d2663faebe89e7d554913a78d15e937fd06e8f5594c0ed84",
+      "c66350ef4dd6a41c7890643c0d13f6740730645d5e6e81a47cba2b813876be15"
+    ],
+    "traceSHA256": "43c7fcc856b7ccf65384f90aa83af977e44d0432c1e617ef22632b625c22c8d0"
+  },
+  {
+    "name": "dark-sdf",
+    "rootSize": [
+      521,
+      200
+    ],
+    "sourceSize": [
+      64,
+      64
+    ],
+    "atlasOrigin": [
+      37,
+      17
+    ],
+    "definedRect": [
+      0,
+      0,
+      64,
+      26
+    ],
+    "copyBase": [
+      -1,
+      -1
+    ],
+    "copyLimits": [
+      0,
+      0,
+      56,
+      15
+    ],
+    "draws": [
+      {
+        "binding": "AADUQgAAwEEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj0xOL6xoKQrMtSqXTakpCsy1aq+sXk4KzImO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 3552,
+        "stageSHA256": "950f79f055e34a535bedc7694740575387e50a35bd7f2fe11125e2726b3185ad"
+      },
+      {
+        "binding": "AADUQgAAwEEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj0xOL6xoKQrMtSqXTakpCsy1aq+sXk4KzImO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 25536,
+        "stageSHA256": "d01ffde196e5097f19ca49253dd7d4a62a38b4a4f80fcd455a5c6eaeaf663e27"
+      },
+      {
+        "binding": "AADUQgAAwEEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj0xOL6xoKQrMtSqXTakpCsy1aq+sXk4KzImO7m1nKgAAM6uJDmgqAAAzq65tbY7AACUOkS1PqgAAEKuujhBqAAAQ65DtRg7AAAAAAAACtejPQA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAC8ADwAAGY2zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 6624,
+        "stageSHA256": "1b7060f574f498ea49b8039e89a06bd9144c5c86d6da4dc8a19c421983ac5c4a"
+      }
+    ],
+    "files": {
+      "root": {
+        "file": "dark-sdf-root.gz",
+        "sha256": "f87a46d044d0548d2819a2f2b1f5ca39fa2f49857c061f34ca75c2b4ceb7a407"
+      },
+      "draw-0": {
+        "file": "dark-sdf-draw-0.gz",
+        "sha256": "227a11042576ab93a017e03e87c7c9bcc619158d8e3934fd9e436dbae6428018"
+      },
+      "draw-1": {
+        "file": "dark-sdf-draw-1.gz",
+        "sha256": "887eebf80f4790e337170ab56f94aa2602ac5b770e71f9d49c503c8157fe0e36"
+      },
+      "draw-2": {
+        "file": "dark-sdf-draw-2.gz",
+        "sha256": "8b09314f9f7120faf4ca023501284f6c28d7118c679d9f5fcbcac5a9d84a60d1"
+      }
+    },
+    "expectedSHA256": "1b7060f574f498ea49b8039e89a06bd9144c5c86d6da4dc8a19c421983ac5c4a",
+    "mipSHA256": [
+      "a4dd1a121ecfa568522d2f3964a97fce4ea78430562c285a1e986c8bbe07d220",
+      "46ad7debe3d0a536e159d87bd2be5cfc8e5eae236dac6a2a7641e0ed515e0d4c"
+    ],
+    "traceSHA256": "d080fcee50587f60adbca6d23c442de7f3e84935de0c88508ca36fef79a50709"
+  },
+  {
+    "name": "light-sdf",
+    "rootSize": [
+      521,
+      200
+    ],
+    "sourceSize": [
+      64,
+      64
+    ],
+    "atlasOrigin": [
+      37,
+      17
+    ],
+    "definedRect": [
+      0,
+      0,
+      64,
+      27
+    ],
+    "copyBase": [
+      -1,
+      -1
+    ],
+    "copyLimits": [
+      0,
+      0,
+      56,
+      15
+    ],
+    "draws": [
+      {
+        "binding": "AADUQgAAwEEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj00N4GwQaNhOVupnzVIo2E5XKmBsKU3YTm7O0u6FK0zO3yznTYWrTM7fLNLuns8MzspPNi1tagAAPOuRTq5qAAA9K7YtXM8AAAAAAAA3DC5PgA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAA8AAAAAAA4zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 3552,
+        "stageSHA256": "2aecf92ac0f2eca676a48db68fffd39c12c08e123d24782313ce4cb741cbd14a"
+      },
+      {
+        "binding": "AADUQgAAwEEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj00N4GwQaNhOVupnzVIo2E5XKmBsKU3YTm7O0u6FK0zO3yznTYWrTM7fLNLuns8MzspPNi1tagAAPOuRTq5qAAA9K7YtXM8AAAAAAAA3DC5PgA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAA8AAAAAAA4zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 27200,
+        "stageSHA256": "7324eaae60cd2b4657c1591fdfadd8c79f4f4b76e21426ef37adb5fd99a23bb6"
+      },
+      {
+        "binding": "AADUQgAAwEEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9mpkZQauqKj4AAIC/AAAAv4mICD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAKuqKj00N4GwQaNhOVupnzVIo2E5XKmBsKU3YTm7O0u6FK0zO3yznTYWrTM7fLNLuns8MzspPNi1tagAAPOuRTq5qAAA9K7YtXM8AAAAAAAA3DC5PgA8ADgAAAC4AM4AvAAAAAAAPAAAAAAAPAA8AAAAAAA4zTQAPAC8ALgAPAAAwzsAAAA8AAAAAAAA",
+        "count": 6624,
+        "stageSHA256": "a77a497c0f28ef261d31d452d2737c79389635affd9fbd3ceb3d7dda4cb7fa59"
+      }
+    ],
+    "files": {
+      "root": {
+        "file": "light-sdf-root.gz",
+        "sha256": "f87a46d044d0548d2819a2f2b1f5ca39fa2f49857c061f34ca75c2b4ceb7a407"
+      },
+      "draw-0": {
+        "file": "light-sdf-draw-0.gz",
+        "sha256": "227a11042576ab93a017e03e87c7c9bcc619158d8e3934fd9e436dbae6428018"
+      },
+      "draw-1": {
+        "file": "light-sdf-draw-1.gz",
+        "sha256": "a3a0c798d2644ba0aacbad370cdfcd0945b43b9dc1db166f1df468f9eb75d8f4"
+      },
+      "draw-2": {
+        "file": "light-sdf-draw-2.gz",
+        "sha256": "8b09314f9f7120faf4ca023501284f6c28d7118c679d9f5fcbcac5a9d84a60d1"
+      }
+    },
+    "expectedSHA256": "a77a497c0f28ef261d31d452d2737c79389635affd9fbd3ceb3d7dda4cb7fa59",
+    "mipSHA256": [
+      "a4dd1a121ecfa568522d2f3964a97fce4ea78430562c285a1e986c8bbe07d220",
+      "46ad7debe3d0a536e159d87bd2be5cfc8e5eae236dac6a2a7641e0ed515e0d4c"
+    ],
+    "traceSHA256": "df65fd4bce5225168cef689feb26672881b732525eb013159d51835982adb4b8"
+  },
+  {
+    "name": "subdued-sdf",
+    "rootSize": [
+      521,
+      200
+    ],
+    "sourceSize": [
+      64,
+      64
+    ],
+    "atlasOrigin": [
+      39,
+      20
+    ],
+    "definedRect": [
+      0,
+      0,
+      53,
+      14
+    ],
+    "copyBase": [
+      -3,
+      -4
+    ],
+    "copyLimits": [
+      0,
+      0,
+      51,
+      10
+    ],
+    "draws": [
+      {
+        "binding": "AADUQgAAwEEAAIBAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9AAAAAAAAgH8AAIC/AAAAv83MTD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAAAAgH9COBay56SgMjyrYTbrpKAyPasVso44oDImO7m1nKgAAM6uJDmgqAAAzq65tbY7AAAmO7m1nKgAAM6uJDmgqAAAzq65tbY7AAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAPAAAAAAAPAC8ADwAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAAAAAA",
+        "count": 3552,
+        "stageSHA256": "13ad1606ac1e4d75257ad54cedc8268df14d31a0b4637cd1327be0cc068e2032"
+      },
+      {
+        "binding": "AADUQgAAwEEAAIDAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9AAAAAAAAgH8AAIC/AAAAv83MTD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAAAAgH9COBay56SgMjyrYTbrpKAyPasVso44oDImO7m1nKgAAM6uJDmgqAAAzq65tbY7AAAmO7m1nKgAAM6uJDmgqAAAzq65tbY7AAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAPAAAAAAAPAC8ADwAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAAAAAA",
+        "count": 1696,
+        "stageSHA256": "13ad1606ac1e4d75257ad54cedc8268df14d31a0b4637cd1327be0cc068e2032"
+      },
+      {
+        "binding": "AADUQgAAwEEAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAwEEAAAAAAACAOwAAAAAAAAAAAACAO5qZGcKrqqo9AAAAAAAAgH8AAIC/AAAAv83MTD8AAAAAZmaGQT3Pcz0AAPBBVVVVPQAAAAAAAADBAAAAAAAAgH9COBay56SgMjyrYTbrpKAyPasVso44oDImO7m1nKgAAM6uJDmgqAAAzq65tbY7AAAmO7m1nKgAAM6uJDmgqAAAzq65tbY7AAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAPAAAAAAAPAC8ADwAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAAAAAA",
+        "count": 6624,
+        "stageSHA256": "1de830adac3a6184d7cd0901caaa298471cee000c40ef5c155fd418fdd041ea0"
+      }
+    ],
+    "files": {
+      "root": {
+        "file": "subdued-sdf-root.gz",
+        "sha256": "f87a46d044d0548d2819a2f2b1f5ca39fa2f49857c061f34ca75c2b4ceb7a407"
+      },
+      "draw-0": {
+        "file": "subdued-sdf-draw-0.gz",
+        "sha256": "227a11042576ab93a017e03e87c7c9bcc619158d8e3934fd9e436dbae6428018"
+      },
+      "draw-1": {
+        "file": "subdued-sdf-draw-1.gz",
+        "sha256": "473bc4ea1cf476088b084a3a923782e46179082842f4e5fb01c44d65bef0c24b"
+      },
+      "draw-2": {
+        "file": "subdued-sdf-draw-2.gz",
+        "sha256": "8b09314f9f7120faf4ca023501284f6c28d7118c679d9f5fcbcac5a9d84a60d1"
+      }
+    },
+    "expectedSHA256": "1de830adac3a6184d7cd0901caaa298471cee000c40ef5c155fd418fdd041ea0",
+    "mipSHA256": [
+      "979da92c46497e87703ce8344d1e87e64b6963c7c0ddf0e655e679a9f6972702",
+      "d389f0e6c29fd951843f1a6aeabce781c9f4c56e8c775794ef4c03fe1f8e668a"
+    ],
+    "traceSHA256": "24bc46046e144b8f879383699cb0adaf363163afc780e8ab0fe1c17f4542049d"
+  }
+]
