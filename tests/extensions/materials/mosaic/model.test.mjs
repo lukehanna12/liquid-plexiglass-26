@@ -38,9 +38,11 @@ test("independent Rust evaluator agrees on all calibration regimes",()=>{
  const rows=cases().filter((_,i)=>i%5===0);
  const expected=rows.map(evaluateMosaic);
  const input=rows.map(q=>[...q.base,q.distance,...q.normal,q.edgeWidth,q.size,...q.tint,q.gain??0,...q.backdrop].join(" ")).join("\n");
+ // Build only the library test target containing this fixture; unrelated
+ // integration targets and the CLI are qualified separately by CI.
  // Use stdin via a temporary file because libtest captures its own stdin.
  const temp=mkdtempSync(join(tmpdir(),"lp26-mosaic-parity-")),file=join(temp,"points.txt");writeFileSync(file,input);
- let output;try{output=execFileSync("cargo",["test","--offline","--features","extension-materials-mosaic","mosaic_parity_fixture","--","--nocapture"],{encoding:"utf8",env:{...process.env,LP_MOSAIC_FIXTURE:file},maxBuffer:4*1024*1024,timeout:120000});}finally{rmSync(temp,{recursive:true,force:true});}
+ let output;try{output=execFileSync("cargo",["test","--offline","--lib","--features","extension-materials-mosaic","mosaic_parity_fixture","--","--nocapture"],{encoding:"utf8",env:{...process.env,LP_MOSAIC_FIXTURE:file},maxBuffer:4*1024*1024,timeout:120000});}finally{rmSync(temp,{recursive:true,force:true});}
  const actual=output.split("\n").filter(x=>x.startsWith("MOSAIC ")).map(x=>x.slice(7).split(" ").map(Number));
  assert.equal(actual.length,expected.length);
  for(let i=0;i<actual.length;i++)close(actual[i],expected[i],1e-8);
