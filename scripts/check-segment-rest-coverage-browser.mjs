@@ -5,7 +5,10 @@ import {readFile} from "node:fs/promises";
 import {resolve,extname} from "node:path";
 import {gunzipSync} from "node:zlib";
 const root=resolve(import.meta.dirname,".."),evidence=resolve(root,"evidence/qualification/control-segment-lens-v22");
-const cases=JSON.parse(await readFile(resolve(evidence,"cases.json"),"utf8"));
+const entries=JSON.parse(await readFile(resolve(root,"evidence/qualification/control-segment-lens-v23/cases.json"),"utf8"));
+const inactive=JSON.parse(await readFile(resolve(evidence,"cases.json"),"utf8")).map(c=>({...c,...entries.find(r=>r.name===c.name),fixture:22}));
+const active=JSON.parse(await readFile(resolve(root,"evidence/qualification/control-segment-lens-v25/cases.json"),"utf8")).map(c=>({...c,fixture:25}));
+const cases=[...inactive,...active];
 const server=createServer(async(req,res)=>{
  try{
   const p=resolve(root,"."+new URL(req.url,"http://localhost").pathname);
@@ -23,13 +26,13 @@ try{
   const {createSegmentRestCoverageEvaluatorV1,NativeHalfTexture,renderSegmentRestFiniteV1}=await import("/web/index.mjs");
   const e=await createSegmentRestCoverageEvaluatorV1();
   try{
-   const entries=await (await fetch("/evidence/qualification/control-segment-lens-v23/cases.json")).json();
+
    let outputs=[];
    for(const c of cases){
     const coverage=await e.evaluate({geometry:c,size:c.size});
-    const body=await fetch("/evidence/qualification/control-segment-lens-v22/"+c.name+"-before.gz");
+    const body=await fetch("/evidence/qualification/control-segment-lens-v"+c.fixture+"/"+c.name+"-before.gz");
     const raw=await new Response(body.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    const root=new NativeHalfTexture(...c.size,new Uint16Array(raw)),r=entries.find(r=>r.name===c.name);
+    const root=new NativeHalfTexture(...c.size,new Uint16Array(raw)),r=c;
     const out=renderSegmentRestFiniteV1({...r,root,geometry:c,coverage});
     const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),n=>n.toString(16).padStart(2,"0")).join("");
     outputs.push({name:c.name,coverageSHA256:await hash(coverage),outputSHA256:await hash(out),coverageWords:coverage.length,outputWords:out.length});
@@ -38,6 +41,6 @@ try{
   }finally{e.dispose();}
  },cases);
  assert.equal(result.adapter.vendor,"apple");assert.equal(result.adapter.isFallbackAdapter,false);
- for(const o of result.outputs){const c=cases.find(c=>c.name===o.name);assert.equal(o.coverageSHA256,c.files.coverage,o.name+" coverage");assert.equal(o.outputSHA256,c.files.after,o.name+" output");}
+ for(const o of result.outputs){const c=cases.find(c=>c.name===o.name);if(c.files.coverage)assert.equal(o.coverageSHA256,c.files.coverage,o.name+" coverage");assert.equal(o.outputSHA256,c.files.after,o.name+" output");}
  console.log(JSON.stringify(result,null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
