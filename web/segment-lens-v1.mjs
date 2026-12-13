@@ -293,3 +293,34 @@ export function segmentLensHeldMaterialV1({kind,width,sourceSize,part=0,bleedDar
  const normalized=b.slice(),n=new DataView(normalized.buffer);n.setFloat32(68,0,true);n.setFloat32(80,0,true);
  return Object.freeze({kind,bytes:b,uniforms:decodeAirForegroundUniforms(normalized,{layout:"sdf128",edr:1})});
 }
+
+// Aligned and horizontal half-point held geometry. Texture storage and
+// generic/specialized selection are external native observations, not
+// predicted by the mathematical atlas planner.
+import {nativeSdfMaterialize,nativeSdfResolvedGridV1} from "./native-field.mjs";
+export function segmentLensHeldFieldPlanV1({rect,stage}){
+ if(!Array.isArray(rect)||rect.length!==4||!rect.every(Number.isFinite))throw RangeError("Invalid held lens field rect");
+ const [x,y,w,h]=rect;
+ if(!Number.isSafeInteger(x*2)||!Number.isSafeInteger(y)||Math.abs(x)>32768||Math.abs(y)>32768||
+ !Number.isSafeInteger(w)||w<86||w>3968||h!==56||!["backdrop","innerCold","content","innerWarm"].includes(stage))
+  throw RangeError("Unqualified held lens field geometry");
+ const a=n=>64*Math.ceil(n/64),f=Math.fround,l=Math.floor(x),r=Math.ceil(x+w),span=r-l;
+ const p={
+  backdrop:{origin:[l,y],definedRect:[0,0,span,h],size:[a(span),64],normalBlend:.5,height:36},
+  innerCold:{origin:[l-14,y+4],definedRect:[14,0,w,h-4],size:[a(span+28),64],normalBlend:0,height:11.203125},
+  content:{origin:[l-18,y-18],definedRect:[18,18,span,h],size:[a(span+35),128],normalBlend:.5,height:11.203125},
+  innerWarm:{origin:[l-32,y-32],definedRect:[32,32,w,h],size:[a(span+63),128],normalBlend:0,height:11.203125}
+ }[stage];
+ const m=nativeSdfMaterialize({mode:4,shapeFlags:1,scale:1,halfExtents:[w/2,h/2],radius:h/2});
+ const g=nativeSdfResolvedGridV1({faceBounds:rect,shiftedBounds:rect,unionBounds:rect},1,[w/2,h/2],m.extent,"split-face");
+ const vertices=[];
+ for(let j=0;j<4;j++)for(let i=0;i<4;i++)vertices.push(Object.freeze([f(g.x[i]),f(g.y[j]),stage==="backdrop"?0:-1,1,g.sdfX[i],g.sdfY[j]]));
+ const [tw,th]=p.size,[ox,oy]=p.origin;
+ const matrix=[f(2/tw),0,0,0,0,f(-2/th),0,0,0,0,0,0,f(-1-f(f(2/tw)*ox)),f(1+f(f(2/th)*oy)),0,1];
+ const parts=[
+ {op:21,indices:[0,1,5,5,4,0,3,7,6,6,2,3,10,11,15,15,14,10,9,13,12,12,8,9],shape:m.lanes},
+ {op:20,indices:[1,2,6,6,5,1,4,5,9,9,8,4,6,7,11,11,10,6,9,10,14,14,13,9,5,6,10,10,9,5],shape:[0,0,0,0]}
+ ].map(q=>Object.freeze({op:q.op,indices:Object.freeze(q.indices),prefix:Object.freeze([w/2,28,4,p.normalBlend,1,0,0,1,...q.shape])}));
+ return Object.freeze({size:Object.freeze(p.size),origin:Object.freeze(p.origin),definedRect:Object.freeze(p.definedRect),
+  vertices:Object.freeze(vertices),matrix:Object.freeze(matrix),parts:Object.freeze(parts),profile:Object.freeze([p.height,1,0,0,1,0,0,0])});
+}

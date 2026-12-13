@@ -857,3 +857,6 @@ export function segmentLensSourceCaptureV1(input:{size:readonly [number,number];
 
 /** Generated settled 56pt native lens material; explicit source dimensions and native flag. */
 export function segmentLensHeldMaterialV1(input:{kind:"background"|"foreground";width:number;sourceSize:readonly [number,number];part?:-4|0|4;bleedDarken?:boolean;negativeShadowZero?:boolean}):Readonly<{kind:"background";bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed}|{kind:"foreground";bytes:Uint8Array;uniforms:AirForegroundUniforms}>;
+
+/** Bounded held field atlas/mesh; storage and shader route selection remain explicit. */
+export function segmentLensHeldFieldPlanV1(input:{rect:readonly [number,number,number,56];stage:"backdrop"|"innerCold"|"content"|"innerWarm"}):Readonly<{size:readonly [number,number];origin:readonly [number,number];definedRect:readonly [number,number,number,number];vertices:readonly (readonly number[])[];matrix:readonly number[];parts:readonly Readonly<{op:20|21;indices:readonly number[];prefix:readonly number[]}>[];profile:readonly number[]}>;

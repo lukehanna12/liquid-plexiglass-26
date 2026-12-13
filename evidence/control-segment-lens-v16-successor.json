@@ -1,0 +1,90 @@
+{
+  "parent": "1b76f12e439c72e670b98820ffe24a71ad9bdf55",
+  "previousReview": "evidence/control-segment-lens-v12-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "f9427a578524166d780f435a26bf982dcda45cbf",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/rust-lib.rs.reviewed",
+      "priorGitBlob": "ed4bc5e0d19a077bdd99cda3af8d8e15e3411052",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "segment_lens_held_field_plan_v1, segment_lens_held_highlight_v1,",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "970bd8dbf5e630651221a3de799411fac9fe1d85",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "5a9843e8817944117c0b5a3da8d87a4b917376e1",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/rust-segment_lens_v1.rs.prior",
+      "line": 1354,
+      "anchor": "pub fn segment_lens_held_field_plan_v1(",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "4a50832be87af8bc3cce302d119fc449a981bd23",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "71dd44f0ffd0a0060cd6ca38e16a90f2a614a87f",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "724806f55742457c2ae5f2c4ecff73b23eba451c",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/types-index.d.mts.reviewed",
+      "priorGitBlob": "55a1890e6d6f4167a36a28df2121efec1612f4c0",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/types-index.d.mts.prior",
+      "line": 862,
+      "anchor": "export function segmentLensHeldFieldPlanV1(input:{rect:readonly [number,number,number,56];stage:\"backdrop\"|\"innerCold\"|\"content\"|\"innerWarm\"}):Readonly<{size:readonly [number,number];origin:readonly [number,number];definedRect:readonly [number,number,number,number];vertices:readonly (readonly number[])[];matrix:readonly number[];parts:readonly Readonly<{op:20|21;indices:readonly number[];prefix:readonly number[]}>[];profile:readonly number[]}>;",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "ac15db4f8fc9d023c27f2bdc7d2a046bf3eb8bea",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "d30035abb7d4a6ca2925dee812937c01609703a5",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "de9fe032bcf5610858acb7efa7f2026049fcc8a5",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/web-index.mjs.reviewed",
+      "priorGitBlob": "461471b5dc2db30dc6a3a6c4ff6416cf1be30494",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "de538ad1594ed84fc44fd463d4f02802f3b4aa2b",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v16/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "77873680ec44556199be2f1ca9d41980b65b3733",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v16/web-segment-lens-v1.mjs.prior",
+      "line": 301,
+      "anchor": "export function segmentLensHeldFieldPlanV1({rect,stage}){",
+      "classification": "bounded-native",
+      "scope": "Generated held field geometry and atlas; explicit native storage and route selection; no mounted parity claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V16.md"
+    }
+  ]
+}

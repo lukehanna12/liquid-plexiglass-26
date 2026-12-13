@@ -1325,3 +1325,221 @@ mod material_producer_tests {
         assert_eq!(count, 6288);
     }
 }
+
+/// Held lens field atlas: the observed storage and shader selection remain
+/// explicit outside this plan. Positions use native Float32 transport.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SegmentLensFieldStageV1 {
+    Backdrop,
+    InnerCold,
+    Content,
+    InnerWarm,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct SegmentLensFieldPartV1 {
+    pub op: u8,
+    pub indices: Vec<u16>,
+    pub prefix: [f32; 12],
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct SegmentLensHeldFieldPlanV1 {
+    pub size: [usize; 2],
+    pub origin: [i32; 2],
+    pub defined_rect: [usize; 4],
+    pub vertices: [[f32; 6]; 16],
+    pub matrix: [f32; 16],
+    pub parts: [SegmentLensFieldPartV1; 2],
+    pub profile: [f32; 8],
+}
+pub fn segment_lens_held_field_plan_v1(
+    rect: [f64; 4],
+    stage: SegmentLensFieldStageV1,
+) -> Result<SegmentLensHeldFieldPlanV1> {
+    let [x, y, w, h] = rect;
+    if !rect.iter().all(|x| x.is_finite())
+        || (x * 2.).fract() != 0.
+        || y.fract() != 0.
+        || x.abs() > 32768.
+        || y.abs() > 32768.
+        || w.fract() != 0.
+        || !(86. ..=3968.).contains(&w)
+        || h != 56.
+    {
+        return Err(Error("unqualified held lens field geometry"));
+    }
+    let l = x.floor() as i32;
+    let y0 = y as i32;
+    let span = ((x + w).ceil() as i32 - l) as usize;
+    let width = w as usize;
+    let a = |n: usize| n.div_ceil(64) * 64;
+    use SegmentLensFieldStageV1::*;
+    let (origin, defined_rect, size, blend, height) = match stage {
+        Backdrop => ([l, y0], [0, 0, span, 56], [a(span), 64], 0.5, 36.),
+        InnerCold => (
+            [l - 14, y0 + 4],
+            [14, 0, width, 52],
+            [a(span + 28), 64],
+            0.,
+            11.203125,
+        ),
+        Content => (
+            [l - 18, y0 - 18],
+            [18, 18, span, 56],
+            [a(span + 35), 128],
+            0.5,
+            11.203125,
+        ),
+        InnerWarm => (
+            [l - 32, y0 - 32],
+            [32, 32, width, 56],
+            [a(span + 63), 128],
+            0.,
+            11.203125,
+        ),
+    };
+    let half = [(w / 2.) as f32, 28.];
+    let (lanes, extent) = crate::native_sdf_materialize(
+        crate::NativeSdfMaterializer::Mode4 { radius: 28. },
+        1,
+        1.,
+        half,
+    )?;
+    let bounds = crate::NativeSdfBounds {
+        face_bounds: rect,
+        shifted_bounds: rect,
+        union_bounds: rect,
+    };
+    let g = crate::native_sdf_resolved_grid_v1(
+        bounds,
+        1.,
+        half,
+        extent,
+        crate::NativeSdfDrawRoute::SplitFace,
+    )?
+    .ok_or(Error("missing split grid"))?;
+    let vertices = std::array::from_fn(|n| {
+        let i = n % 4;
+        let j = n / 4;
+        [
+            g.x[i] as f32,
+            g.y[j] as f32,
+            if stage == Backdrop { 0. } else { -1. },
+            1.,
+            g.sdf_x[i],
+            g.sdf_y[j],
+        ]
+    });
+    let sx = 2. / size[0] as f32;
+    let sy = 2. / size[1] as f32;
+    let matrix = [
+        sx,
+        0.,
+        0.,
+        0.,
+        0.,
+        -sy,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        -1. - sx * origin[0] as f32,
+        1. + sy * origin[1] as f32,
+        0.,
+        1.,
+    ];
+    let part = |op, indices, shape: [f32; 4]| {
+        let mut prefix = [half[0], 28., 4., blend, 1., 0., 0., 1., 0., 0., 0., 0.];
+        prefix[8..].copy_from_slice(&shape);
+        SegmentLensFieldPartV1 {
+            op,
+            indices,
+            prefix,
+        }
+    };
+    let parts = [
+        part(
+            21,
+            vec![
+                0, 1, 5, 5, 4, 0, 3, 7, 6, 6, 2, 3, 10, 11, 15, 15, 14, 10, 9, 13, 12, 12, 8, 9,
+            ],
+            lanes,
+        ),
+        part(
+            20,
+            vec![
+                1, 2, 6, 6, 5, 1, 4, 5, 9, 9, 8, 4, 6, 7, 11, 11, 10, 6, 9, 10, 14, 14, 13, 9, 5,
+                6, 10, 10, 9, 5,
+            ],
+            [0.; 4],
+        ),
+    ];
+    Ok(SegmentLensHeldFieldPlanV1 {
+        size,
+        origin,
+        defined_rect,
+        vertices,
+        matrix,
+        parts,
+        profile: [height, 1., 0., 0., 1., 0., 0., 0.],
+    })
+}
+
+#[cfg(test)]
+mod held_field_plan_tests {
+    use super::*;
+    #[test]
+    fn generated_held_fields_match_native_inputs() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v16/plans.tsv");
+        if !path.exists() {
+            return;
+        }
+        let hex = |v: &[u8]| v.iter().map(|x| format!("{x:02x}")).collect::<String>();
+        let floats = |v: &[f32]| hex(&v.iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<_>>());
+        let words = |v: &[u16]| hex(&v.iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<_>>());
+        let mut count = 0;
+        for line in std::fs::read_to_string(path).unwrap().lines() {
+            let p: Vec<_> = line.split('\t').collect();
+            let rect: Vec<f64> = p[2].split(',').map(|x| x.parse().unwrap()).collect();
+            let stage = match p[1] {
+                "backdrop" => SegmentLensFieldStageV1::Backdrop,
+                "innerCold" => SegmentLensFieldStageV1::InnerCold,
+                "content" => SegmentLensFieldStageV1::Content,
+                "innerWarm" => SegmentLensFieldStageV1::InnerWarm,
+                _ => panic!("unknown stage"),
+            };
+            let out = segment_lens_held_field_plan_v1(rect.try_into().unwrap(), stage).unwrap();
+            assert_eq!(
+                out.size.to_vec(),
+                p[3].split(',')
+                    .map(|x| x.parse().unwrap())
+                    .collect::<Vec<usize>>(),
+                "{}",
+                p[0]
+            );
+            assert_eq!(
+                out.defined_rect.to_vec(),
+                p[4].split(',')
+                    .map(|x| x.parse().unwrap())
+                    .collect::<Vec<usize>>()
+            );
+            assert_eq!(floats(&out.vertices.concat()), p[5], "{}", p[0]);
+            assert_eq!(floats(&out.matrix), p[6], "{}", p[0]);
+            assert_eq!(floats(&out.parts[0].prefix), p[7]);
+            assert_eq!(floats(&out.parts[1].prefix), p[8]);
+            assert_eq!(
+                words(
+                    &out.profile
+                        .map(|v| crate::output_color::half_bits(f64::from(v)))
+                ),
+                p[9]
+            );
+            assert_eq!(words(&out.parts[0].indices), p[10]);
+            assert_eq!(words(&out.parts[1].indices), p[11]);
+            count += 1;
+        }
+        assert_eq!(count, 40);
+    }
+}
