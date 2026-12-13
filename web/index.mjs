@@ -61,3 +61,4 @@ export {segmentLensHeldWarpPlanV1,createSegmentHeldWarpEvaluatorV1} from "./segm
 export {captureSegmentHeldSourceV1,createSegmentHeldBackdropEvaluatorV1} from "./segment-held-backdrop-v1.mjs";
 export {segmentLensHeldOpticalMeshV1} from "./segment-held-optical-mesh-v1.mjs";
 export {segmentHeldOpticalDrawsV1} from "./segment-track-optics-v1.mjs";
+export {createSegmentHeldMaterialEvaluatorV1} from "./segment-held-material-v1.mjs";

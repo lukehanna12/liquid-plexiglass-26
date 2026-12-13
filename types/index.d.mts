@@ -917,7 +917,7 @@ export function createSegmentTrackRasterEvaluatorV1(options?:{device?:GPUDevice}
 
 export interface SegmentTrackHighlightRasterV1 {part:number;field:Float32Array;derivatives:Float32Array;coverage:Uint8Array}
 export function segmentTrackHighlightMeshV1(input:{rect:readonly number[];scissor:readonly number[];targetSize?:readonly number[];targetOrigin?:readonly number[]},held?:boolean):Readonly<{scissor:readonly number[];draws:readonly Readonly<{part:number;vertices:Float32Array;indices:Uint16Array}>[]}>;
-export function segmentTrackHighlightMaterialV1(input:{width:number;branch:"light"|"dark"|"held";part:20|21}):Uint8Array;
+export function segmentTrackHighlightMaterialV1(input:{width:number;branch:"light"|"dark"|"held"|"held-bright";part:20|21}):Uint8Array;
 export function segmentTrackHighlightBindingV1(bytes:Uint8Array,part:number):Readonly<{halfExtents:readonly number[];matrix:readonly number[];key:readonly number[];fill:readonly number[];shaping:readonly number[];keyColor:readonly number[];fillColor:readonly number[];clampLimit:number}>;
 export function renderSegmentTrackHighlightsV1(input:{root:NativeHalfTexture;draws:readonly (SegmentTrackHighlightRasterV1&{binding:Uint8Array})[]}):NativeHalfTexture;
 
@@ -937,3 +937,5 @@ export type SegmentHeldOpticalGeometryV1=Readonly<{rect:readonly number[];kind:"
 export type SegmentHeldOpticalRasterV1=Readonly<{part:number;interpolants:Float32Array;derivatives:Float32Array;coverage:Uint8Array;fields:Float32Array}>;
 export function segmentLensHeldOpticalMeshV1(input:SegmentHeldOpticalGeometryV1):Readonly<{bounds:ReturnType<typeof nativeSdfBounds>;grid:ReturnType<typeof nativeSdfResolvedGridV1>;draws:readonly Readonly<{part:number;vertices:Float32Array;indices:Uint16Array|null}>[];scissor:readonly number[];projection:readonly number[]}>;
 export function segmentHeldOpticalDrawsV1(input:{root:NativeHalfTexture;source:NativeHalfTexture;draws:readonly SegmentHeldOpticalRasterV1[];kind:"background"|"foreground";width:number;bleedDarken?:boolean;negativeShadowZero?:boolean;sourceValidity?:Uint8Array|null}):NativeHalfTexture;
+
+export function createSegmentHeldMaterialEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{rect:readonly [number,number,number,56];kind:"background"|"foreground";root:NativeHalfTexture;label?:Readonly<{rect:readonly [number,number,number,48];texture:NativeHalfTexture}>|null;targetOrigin:readonly number[];scissor:readonly number[];highlightScissor?:readonly number[]|null;highlightBranch?:"held"|"held-bright";bleedDarken?:boolean;negativeShadowZero?:boolean}):Promise<Readonly<{capture:NativeHalfTexture;material:NativeHalfTexture;final:NativeHalfTexture}>>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;

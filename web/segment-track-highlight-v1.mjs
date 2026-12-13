@@ -21,6 +21,7 @@ export function segmentTrackHighlightMeshV1({rect,scissor,targetSize,targetOrigi
 // Only lanes consumed by the portable highlight route are encoded. The
 // two resolved native material families are explicit, not a luma guess.
 const matrices=Object.freeze({
+ "held-bright":Object.freeze([15641,45883,45883,0,47636,14828,47636,0,44263,44265,15793,0,0,0,0,15360,15488,15488,15488,0]),
  held:Object.freeze([15654,45774,45774,0,47545,14919,47545,0,44189,44191,15798,0,0,0,0,15360,14848,14848,14848,0]),
  light:Object.freeze([15567,46275,46275,0,48129,14331,48129,0,44663,44664,15768,0,0,0,0,15360,15155,15155,15155,0]),
  dark:Object.freeze([16716,46492,46493,0,48313,16200,48312,0,44956,44961,16835,0,0,0,0,15360,12493,12493,12493,0])
@@ -28,12 +29,12 @@ const matrices=Object.freeze({
 export function segmentTrackHighlightMaterialV1({width,branch,part}){
  if(!Number.isFinite(width)||width<=2*T||!Object.hasOwn(matrices,branch)||![20,21].includes(part))throw RangeError("Invalid resolved UIKit highlight material");
  const bytes=new Uint8Array(256),d=new DataView(bytes.buffer);
- const radius=branch==="held"?28:24;
+ const radius=branch.startsWith("held")?28:24;
  const prefix=[width/2,radius,4,0,1,0,0,1,0,part===21?1:0,part===21?radius:0,0];
  prefix.forEach((v,i)=>d.setFloat32(i*4,v,true));
  matrices[branch].forEach((v,i)=>d.setUint16(96+i*2,v,true));
  d.setUint16(136,bits(1),true);
- const params=[1,-(2**-24),0,-.70703125,-.70703125,1,-(2**-24),0,.70703125,.70703125,(branch==="held"?.7998046875:.7001953125),0,1,1,1,1,1,1,1,1];
+ const params=[1,-(2**-24),0,-.70703125,-.70703125,1,-(2**-24),0,.70703125,.70703125,(branch.startsWith("held")?.7998046875:.7001953125),0,1,1,1,1,1,1,1,1];
  params.forEach((v,i)=>d.setUint16(208+2*i,bits(v),true));
  return bytes;
 }
