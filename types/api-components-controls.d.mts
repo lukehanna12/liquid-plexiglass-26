@@ -51,5 +51,5 @@ export {createSampledControlMeshEvaluatorV1} from "./index.mjs";
 export {createExplicitSdfImageEvaluatorV1} from "./index.mjs";
 export {explicitHalfStorageTruncationV1} from "./index.mjs";
 export {tryConstantHalfStorageBlockV1} from "./index.mjs";
-export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1} from "./index.mjs";
+export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1} from "./index.mjs";
 export type {SegmentLensModelV1,SegmentLensEventV1,SegmentLensInputV1} from "./index.mjs";

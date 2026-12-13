@@ -854,3 +854,6 @@ export function segmentLensHeldHighlightV1(input:{sourceAlpha:number;destination
 
 /** Aligned native half-word capture, compact defined rectangle only. */
 export function segmentLensSourceCaptureV1(input:{size:readonly [number,number];definedRect:readonly [number,number,number,number];draws:readonly {sourceSize:readonly [number,number];sourceOrigin:readonly [number,number];targetRect:readonly [number,number,number,number];operation:"copy"|"over";words:Uint16Array}[]}):Readonly<{size:readonly number[];definedRect:readonly number[];words:Uint16Array}>;
+
+/** Generated settled 56pt native lens material; explicit source dimensions and native flag. */
+export function segmentLensHeldMaterialV1(input:{kind:"background"|"foreground";width:number;sourceSize:readonly [number,number];part?:-4|0|4;bleedDarken?:boolean;negativeShadowZero?:boolean}):Readonly<{kind:"background";bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed}|{kind:"foreground";bytes:Uint8Array;uniforms:AirForegroundUniforms}>;

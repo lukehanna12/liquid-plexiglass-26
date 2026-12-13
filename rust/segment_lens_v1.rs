@@ -1208,3 +1208,120 @@ mod negative_warp_tests {
         assert_eq!(count, 290536);
     }
 }
+
+/// Held 56-point capsule material; explicit allocation and native bleed flag.
+pub fn segment_lens_held_material_v1(
+    background: bool,
+    width: f64,
+    source_size: [usize; 2],
+    part: i32,
+    bleed_darken: bool,
+    negative_shadow_zero: bool,
+) -> Result<(Vec<u8>, SegmentLensHeldBindingV1)> {
+    let payload = if background {
+        "000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000800000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000"
+    } else {
+        "000000000000807f00000000afa13c400000807f8ee3f841ea46773fee8384be333333c1000000000000803f000000000000803f000000000000000000000000"
+    };
+    if !width.is_finite()
+        || !(56. ..=4096.).contains(&width)
+        || f64::from((width / 2.) as f32) != width / 2.
+        || source_size.iter().any(|&x| x == 0 || x > 4096)
+        || ![-4, 0, 4].contains(&part)
+        || !background && part == -4
+    {
+        return Err(Error("invalid held material operands"));
+    }
+    let mut b = vec![0u8; if background { 264 } else { 128 }];
+    for i in (0..payload.len()).step_by(2) {
+        b[64 + i / 2] = u8::from_str_radix(&payload[i..i + 2], 16).unwrap();
+    }
+    for (i, v) in [
+        width / 2.,
+        28.,
+        part as f64,
+        0.,
+        1.,
+        0.,
+        0.,
+        1.,
+        0.,
+        1.,
+        28.,
+        0.,
+        1. / source_size[0] as f64,
+        0.,
+        0.,
+        1. / source_size[1] as f64,
+    ]
+    .iter()
+    .enumerate()
+    {
+        b[i * 4..i * 4 + 4].copy_from_slice(&(*v as f32).to_le_bytes());
+    }
+    let mut n;
+    let binding = if background {
+        b[112..116].copy_from_slice(
+            &(if negative_shadow_zero {
+                0x80000000u32
+            } else {
+                0
+            })
+            .to_le_bytes(),
+        );
+        b[232..234].copy_from_slice(&(if bleed_darken { 0x3c00u16 } else { 0xbc00 }).to_le_bytes());
+        b[234..236].copy_from_slice(&(if bleed_darken { 0u16 } else { 0x3c00 }).to_le_bytes());
+        n = b.clone();
+        n[100..104].copy_from_slice(&1f32.to_le_bytes());
+        n[108..112].copy_from_slice(&1f32.to_le_bytes());
+        SegmentLensHeldBindingV1::Background(crate::native_filter::decode(
+            &n,
+            crate::native_filter::Layout::Sdf264,
+            1.,
+        )?)
+    } else {
+        n = b.clone();
+        n[68..72].fill(0);
+        n[80..84].fill(0);
+        SegmentLensHeldBindingV1::Foreground(
+            crate::native_filter::BindingWordsV1::unpack(
+                &n,
+                crate::native_filter::BindingLayoutV1::Sdf128,
+            )?
+            .decode_foreground(0x3c00)?,
+        )
+    };
+    Ok((b, binding))
+}
+#[cfg(test)]
+mod material_producer_tests {
+    use super::*;
+    #[test]
+    fn generated_native_held_bytes() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v12/bindings.tsv");
+        if !path.exists() {
+            assert!(segment_lens_held_material_v1(true, 116., [128, 64], 0, false, false).is_ok());
+            return;
+        }
+        let mut count = 0;
+        for line in std::fs::read_to_string(path).unwrap().lines() {
+            let p: Vec<_> = line.split('\t').collect();
+            let (bytes, _) = segment_lens_held_material_v1(
+                p[0] == "background",
+                p[1].parse().unwrap(),
+                [p[2].parse().unwrap(), p[3].parse().unwrap()],
+                p[4].parse::<f64>().unwrap() as i32,
+                p[5] == "1",
+                p[6] == "1",
+            )
+            .unwrap();
+            assert_eq!(
+                bytes.iter().map(|v| format!("{v:02x}")).collect::<String>(),
+                p[7]
+            );
+            count += bytes.len();
+        }
+        assert_eq!(count, 6288);
+    }
+}

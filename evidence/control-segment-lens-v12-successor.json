@@ -1,0 +1,91 @@
+{
+  "parent": "57f4bb00d27d53481617db9b73185efbdddef24e",
+  "previousReview": "evidence/control-segment-lens-v11-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "ed4bc5e0d19a077bdd99cda3af8d8e15e3411052",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/rust-lib.rs.reviewed",
+      "priorGitBlob": "c7d98b45c512e9e9612246ee291d31dd2993be56",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "segment_lens_held_highlight_v1, segment_lens_held_material_v1,",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "5a9843e8817944117c0b5a3da8d87a4b917376e1",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "42f36cc1580eca160e39248f955c7e5d6cc7f8be",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/rust-segment_lens_v1.rs.prior",
+      "line": 1213,
+      "anchor": "pub fn segment_lens_held_material_v1(",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "71dd44f0ffd0a0060cd6ca38e16a90f2a614a87f",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "69fda9aa6bd26377ff2d9372c4811a1394795729",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "55a1890e6d6f4167a36a28df2121efec1612f4c0",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/types-index.d.mts.reviewed",
+      "priorGitBlob": "4f78cfd93062a99ac4588e6d50e6b390c7e0ab73",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/types-index.d.mts.prior",
+      "line": 859,
+      "anchor": "export function segmentLensHeldMaterialV1(input:{kind:\"background\"|\"foreground\";width:number;sourceSize:readonly [number,number];part?:-4|0|4;bleedDarken?:boolean;negativeShadowZero?:boolean}):Readonly<{kind:\"background\";bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed}|{kind:\"foreground\";bytes:Uint8Array;uniforms:AirForegroundUniforms}>;",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "d30035abb7d4a6ca2925dee812937c01609703a5",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "89c9a71377ace4927ed12fda38b520bb4ada9b2c",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "461471b5dc2db30dc6a3a6c4ff6416cf1be30494",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/web-index.mjs.reviewed",
+      "priorGitBlob": "a66feb705cf740f8ad3686c2bd4e21a8af5a1898",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "77873680ec44556199be2f1ca9d41980b65b3733",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v12/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "c0331fe7c577079839b9968fdba7b88bcd2c07f6",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v12/web-segment-lens-v1.mjs.prior",
+      "line": 283,
+      "anchor": "export function segmentLensHeldMaterialV1({kind,width,sourceSize,part=0,bleedDarken=false,negativeShadowZero=false}){",
+      "classification": "bounded-native",
+      "scope": "Generated held lens material, explicit allocation and bleed flag; no transient or mounted closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V12.md"
+    }
+  ],
+  "additions": []
+}

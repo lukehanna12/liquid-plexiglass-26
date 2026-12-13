@@ -275,3 +275,21 @@ export function segmentLensSourceCaptureV1({size,definedRect,draws}){
  }
  return Object.freeze({size:Object.freeze(size.slice()),definedRect:Object.freeze(definedRect.slice()),words});
 }
+
+// Native held material profile: invariant material operands, generated
+// capsule header and reciprocal source dimensions. The caller supplies
+// the actual source allocation and native bleed-darkening flag.
+const heldMaterialPayloadV1=Object.freeze({background:"000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000800000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000",foreground:"000000000000807f00000000afa13c400000807f8ee3f841ea46773fee8384be333333c1000000000000803f000000000000803f000000000000000000000000"});
+export function segmentLensHeldMaterialV1({kind,width,sourceSize,part=0,bleedDarken=false,negativeShadowZero=false}){
+ if(!["background","foreground"].includes(kind)||!Number.isFinite(width)||width<56||width>4096||Math.fround(width/2)!==width/2||!Array.isArray(sourceSize)||sourceSize.length!==2||!sourceSize.every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||![-4,0,4].includes(part)||kind==="foreground"&&part===-4||typeof bleedDarken!=="boolean"||typeof negativeShadowZero!=="boolean")throw RangeError("Invalid held material operands");
+ const b=new Uint8Array(kind==="background"?264:128),d=new DataView(b.buffer),payload=heldMaterialPayloadV1[kind];
+ for(let i=0;i<payload.length;i+=2)b[64+i/2]=parseInt(payload.slice(i,i+2),16);
+ [width/2,28,part,0,1,0,0,1,0,1,28,0,1/sourceSize[0],0,0,1/sourceSize[1]].forEach((v,i)=>d.setFloat32(i*4,v,true));
+ if(kind==="background"){
+  d.setUint32(112,negativeShadowZero?0x80000000:0,true);d.setUint16(232,bleedDarken?0x3c00:0xbc00,true);d.setUint16(234,bleedDarken?0:0x3c00,true);
+  const normalized=b.slice(),n=new DataView(normalized.buffer);n.setFloat32(100,1,true);n.setFloat32(108,1,true);
+  return Object.freeze({kind,bytes:b,...decodeAirBackgroundUniforms(normalized,{layout:"sdf264",edr:1})});
+ }
+ const normalized=b.slice(),n=new DataView(normalized.buffer);n.setFloat32(68,0,true);n.setFloat32(80,0,true);
+ return Object.freeze({kind,bytes:b,uniforms:decodeAirForegroundUniforms(normalized,{layout:"sdf128",edr:1})});
+}
