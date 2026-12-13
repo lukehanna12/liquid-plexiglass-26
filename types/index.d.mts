@@ -891,3 +891,8 @@ export function renderSegmentRestFiniteV1(input:SegmentRestFiniteInputV1&{covera
 
 /** Finite native derivative mask evaluated with the actual WebGPU output mesh. */
 export function createSegmentRestCoverageEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{geometry:Parameters<typeof segmentRestCompositePlanV1>[0];size:readonly [number,number]}):Promise<Uint16Array>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
+
+/** Explicit native A8 mask, not a glyph producer. */
+export function segmentLabelAlphaV1(input:{source:Uint8Array;size:readonly [number,number];uv:readonly [number,number]}):number;
+export function segmentRestLabelMatrixV1(input:{scheme:"light"|"dark"}):readonly number[];
+export function renderSegmentRestLabelsV1(input:{root:NativeHalfTexture;scheme:"light"|"dark";labels:readonly {rect:readonly number[];size:readonly [number,number];source:Uint8Array}[]}):Uint16Array;

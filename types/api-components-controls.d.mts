@@ -60,3 +60,4 @@ export {segmentRestCompositePlanV1,segmentRestCompositeSampleV1} from "./index.m
 export {segmentRestFiniteAtlasV1,renderSegmentRestFiniteV1} from "./index.mjs";
 export type {SegmentRestFiniteInputV1} from "./index.mjs";
 export {createSegmentRestCoverageEvaluatorV1} from "./index.mjs";
+export {segmentLabelAlphaV1,segmentRestLabelMatrixV1,renderSegmentRestLabelsV1} from "./index.mjs";
