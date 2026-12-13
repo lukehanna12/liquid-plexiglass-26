@@ -901,3 +901,6 @@ export function segmentTrackLumaTargetV1(notification:number):number;
 export type SegmentTrackAppearanceInputV1={notification:number;branch:"dark"|"light";active:boolean};
 export function segmentTrackAppearanceV1(input:SegmentTrackAppearanceInputV1):Readonly<Parameters<typeof segmentTrackBindingV1>[0]["appearance"]&{notification:number;target:number;active:boolean;branch:"dark"|"light";rawShadowAlpha:number;sdrShadowOpacity:number;shadowOpacity:number}>;
 export function segmentTrackResolvedBindingV1(input:SegmentTrackAppearanceInputV1&{width:number;sourceSize:readonly [number,number];part?:-4|0|4}):Readonly<ReturnType<typeof segmentTrackBindingV1>&{appearance:ReturnType<typeof segmentTrackAppearanceV1>}>;
+
+/** Quarter-rate finite track capture and native two-level mip preparation; allocation and copy bounds are explicit. */
+export function segmentTrackSourceV1(input:{root:NativeHalfTexture;sourceSize:readonly [number,number];atlasOrigin:readonly [number,number];definedRect:readonly number[];copyBase:readonly [number,number];copyLimits:readonly number[]}):Readonly<{capture:NativeHalfTexture;source:AirMipSource}>;

@@ -63,3 +63,4 @@ export {createSegmentRestCoverageEvaluatorV1} from "./index.mjs";
 export {segmentLabelAlphaV1,segmentRestLabelMatrixV1,renderSegmentRestLabelsV1} from "./index.mjs";
 export {segmentTrackLumaTargetV1,segmentTrackAppearanceV1,segmentTrackResolvedBindingV1} from "./index.mjs";
 export type {SegmentTrackAppearanceInputV1} from "./index.mjs";
+export {segmentTrackSourceV1} from "./index.mjs";
