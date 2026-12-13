@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const lensV6Read=p=>readFile(new URL(p,root));
+const lensV7Read=p=>readFile(new URL(p,root));
+const lensV7Review=JSON.parse(await lensV7Read("evidence/control-segment-lens-v7-successor.json"));
+const lensV7Changes=new Map(lensV7Review.changes.map(r=>[r.path,r]));
+const lensV6Read=p=>lensV7Read(lensV7Changes.get(p)?.baselineSource??p);
 const lensV6Review=JSON.parse(await lensV6Read("evidence/control-segment-lens-v6-successor.json"));
 const lensV6Changes=new Map(lensV6Review.changes.map(r=>[r.path,r]));
 const lensV5Read=p=>lensV6Read(lensV6Changes.get(p)?.baselineSource??p);
@@ -500,5 +503,18 @@ test("UIKit lens V6 binds native hit and explicit host motion preview successor"
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
   assert.equal(blob(await lensV5Read(r.path)),r.priorGitBlob,r.path);
   assert.equal(r.classification,"bounded-native");assert.ok((await lensV6Read(r.evidence)).length>0);
+ }
+});
+
+test("UIKit lens V7 binds native optical phase and held draw bindings",async()=>{
+ assert.equal(lensV7Review.parent,"e814e0f4fa358345a098a42661fc1fb455185448");
+ assert.equal(lensV7Review.previousReview,"evidence/control-segment-lens-v6-successor.json");
+ assert.deepEqual([...lensV7Changes.keys()].sort(),["rust/air_optics.rs", "rust/lib.rs", "rust/segment_lens_v1.rs", "types/api-components-controls.d.mts", "types/index.d.mts", "web/air-optics.mjs", "web/api-components-controls.mjs", "web/index.mjs", "web/segment-lens-v1.mjs"]);
+ for(const r of lensV7Review.changes){
+  const bytes=await lensV7Read(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await lensV7Read(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(blob(await lensV6Read(r.path)),r.priorGitBlob,r.path);
+  assert.equal(r.classification,"bounded-native");assert.ok((await lensV7Read(r.evidence)).length>0);
  }
 });

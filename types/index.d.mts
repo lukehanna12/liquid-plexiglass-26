@@ -842,3 +842,6 @@ export function segmentLensHostStateV1(input:{widths:readonly number[];rtl?:bool
 export function segmentLensHostPoseV1(state:SegmentLensHostV1,time?:number):SegmentLensHostPoseV1;
 export function segmentLensHostPendingV1(state:SegmentLensHostV1,time?:number):boolean;
 export function advanceSegmentLensHostV1(state:SegmentLensHostV1,event:SegmentLensEventV1,time:number,input?:SegmentLensInputV1):SegmentLensHostV1;
+
+export function segmentLensOpticalPhaseV1(phase:number):Readonly<{backdropWarp:number;contentWarp:number;blurDistance0:number;innerRefractionAmount:number;shadowAmount:number;shadowRadius:number;backgroundSdfMaximum:number;innerWarp:number;innerWarpHeight:number;aberrationAmount:number;aberrationOffset:number;edgeStart:number;refractionHeight:number}>;
+export function segmentLensHeldBindingV1(bytes:Uint8Array):Readonly<{kind:"background";uniforms:AirUniforms;bleed:AirBleed}|{kind:"foreground";uniforms:AirForegroundUniforms}>;

@@ -69,7 +69,7 @@ export function validateAirUniforms(u){
  ![u.innerAmount,u.innerHeight,u.outerAmount,u.outerHeight,u.blurWord,u.shadowAmount,u.shadowHeight,u.shadowDistanceOffset,u.shadowCoverageScale,u.shadowBlurWord,u.holdingStart,u.holdingEnd,u.holdingWhite,u.clampLimit,u.edr,u.outerStart,u.outerEnd].every(Number.isFinite)||
  u.innerHeight<=0||u.outerHeight<=0||u.shadowHeight<=0||u.blurWord<0||u.shadowBlurWord<0||u.shadowCoverageScale<0||u.edr<0||(u.complex&&u.outerOpacity>0&&u.outerEnd===u.outerStart)||u.holdingEnd<u.holdingStart||
  ![u.faceOpacity,u.shadowOpacity,u.shadowFaceOpacity,u.outerOpacity,u.holdingOpacity].every(unit)||
- !(unit(u.shadowBaseAlpha)||nativeLiftBlur(u)&&u.shadowFaceOpacity===0&&u.shadowBaseAlpha===Math.fround(1.08))||
+ !(unit(u.shadowBaseAlpha)||nativeLiftBlur(u)&&u.shadowFaceOpacity===0&&u.shadowBaseAlpha===Math.fround(1.08)||u.shadowBaseAlpha===Math.fround(1.091428518295288)&&u.shadowFaceOpacity===0&&u.shadowAmount===14&&u.shadowOpacity===0.0999755859375&&u.blurWord===0&&u.blurWeights.every(x=>x===0)&&u.blurDistances.join(",")==="-10,0,0,0"&&u.shadowCoverageScale===.125&&u.innerAmount===-14)||
  typeof u.complex!=="boolean"||typeof u.preserveHue!=="boolean"||
  u.blurDistances.some((v,i)=>i>0&&(v<u.blurDistances[i-1]||v===u.blurDistances[i-1]&&u.blurWeights[i]!==0&&!airBlurStep(u,i-1))))throw RangeError("Invalid explicit AIR operands");
  return u;

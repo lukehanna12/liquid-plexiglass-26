@@ -1,0 +1,114 @@
+{
+  "parent": "e814e0f4fa358345a098a42661fc1fb455185448",
+  "previousReview": "evidence/control-segment-lens-v6-successor.json",
+  "changes": [
+    {
+      "path": "rust/air_optics.rs",
+      "gitBlob": "7001a7b07f056e85b38e9524047100205d5e2a5e",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/rust-air_optics.rs.reviewed",
+      "priorGitBlob": "046c5ad0ae8ae936a2a4ad49c4945dacae617fa9",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/rust-air_optics.rs.prior",
+      "line": 327,
+      "anchor": "|| u.shadow_base_alpha == f64::from(1.091428518295288_f32)",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "48da10ee56d42f934e84674a5a92a17f597507a7",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/rust-lib.rs.reviewed",
+      "priorGitBlob": "c87911dd7338ea3c62f4cdff9185b078095281c8",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "segment_lens_hit_test_v1, segment_lens_optical_phase_v1, segment_lens_spring_v1,",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "73a8977ab1c5f466b173b40a21094d24b2d049aa",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "c73541e14a3c4e964873a101736d40e8cc9efd1a",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/rust-segment_lens_v1.rs.prior",
+      "line": 789,
+      "anchor": "pub fn segment_lens_optical_phase_v1(phase: f64) -> Result<[f64; 13]> {",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "6e4fba72f1820ea79ba6f385cc75a45235fa820b",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "d5c2d91b38fbd987543a66e2335b687e2a684166",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "bb742ddef16125bfa57164245460bc87e279678b",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/types-index.d.mts.reviewed",
+      "priorGitBlob": "3e1a46335dc57734a81432947412be30f0cdbe26",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/types-index.d.mts.prior",
+      "line": 846,
+      "anchor": "export function segmentLensOpticalPhaseV1(phase:number):Readonly<{backdropWarp:number;contentWarp:number;blurDistance0:number;innerRefractionAmount:number;shadowAmount:number;shadowRadius:number;backgroundSdfMaximum:number;innerWarp:number;innerWarpHeight:number;aberrationAmount:number;aberrationOffset:number;edgeStart:number;refractionHeight:number}>;",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "web/air-optics.mjs",
+      "gitBlob": "e51ba9eff108e51d446d05984c150c690bc2301f",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/web-air-optics.mjs.reviewed",
+      "priorGitBlob": "e07e0f1dd0b9cb08b9f89e1c6643715e3e3f57b7",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/web-air-optics.mjs.prior",
+      "line": 72,
+      "anchor": "!(unit(u.shadowBaseAlpha)||nativeLiftBlur(u)&&u.shadowFaceOpacity===0&&u.shadowBaseAlpha===Math.fround(1.08)||u.shadowBaseAlpha===Math.fround(1.091428518295288)&&u.shadowFaceOpacity===0&&u.shadowAmount===14&&u.shadowOpacity===0.0999755859375&&u.blurWord===0&&u.blurWeights.every(x=>x===0)&&u.blurDistances.join(\",\")===\"-10,0,0,0\"&&u.shadowCoverageScale===.125&&u.innerAmount===-14)||",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "83a96941c849d1780f8e5ef189dbfd15f04c7e23",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "67cd61724e1e52d97c7e7d30c04e467254081023",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "7a721c9fc1b74e0258daadc2d52a24ef049ee13e",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/web-index.mjs.reviewed",
+      "priorGitBlob": "feea6da30e164a27fd88f82a6bf1a05dceb565e2",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "42ef43eaeb7609c37448f2a7c34b426db702ca93",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v7/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "caf171e798cc1daf166f15632a62d7f8a04aecd0",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v7/web-segment-lens-v1.mjs.prior",
+      "line": 209,
+      "anchor": "export function segmentLensOpticalPhaseV1(phase){",
+      "classification": "bounded-native",
+      "scope": "Independent native optical phase and held binding qualification only.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V7.md"
+    }
+  ]
+}

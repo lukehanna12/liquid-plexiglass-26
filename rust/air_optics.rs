@@ -323,7 +323,16 @@ pub fn evaluate_background(
         || !(unit(u.shadow_base_alpha)
             || native_lift_blur(u)
                 && u.shadow_face_opacity == 0.
-                && u.shadow_base_alpha == f64::from(1.08_f32))
+                && u.shadow_base_alpha == f64::from(1.08_f32)
+            || u.shadow_base_alpha == f64::from(1.091428518295288_f32)
+                && u.shadow_face_opacity == 0.
+                && u.shadow_amount == 14.
+                && u.shadow_opacity == 0.0999755859375
+                && u.blur_word == 0.
+                && u.blur_weights == [0.; 4]
+                && u.blur_distances == [-10., 0., 0., 0.]
+                && u.shadow_coverage_scale == 0.125
+                && u.inner_amount == -14.)
         || u.blur_distances.windows(2).enumerate().any(|(i, w)| {
             w[1] < w[0] || w[1] == w[0] && u.blur_weights[i + 1] != 0. && !air_blur_step(u, i)
         })

@@ -784,3 +784,94 @@ mod hit_tests {
         assert_eq!(n, 2098);
     }
 }
+
+/// Independent backdrop-warp optical phase; not the host lift progress.
+pub fn segment_lens_optical_phase_v1(phase: f64) -> Result<[f64; 13]> {
+    if !phase.is_finite() || !(0. ..=1.).contains(&phase) {
+        return Err(Error("invalid lens optical phase"));
+    }
+    Ok([
+        0.0 + (9.0 - 0.0) * phase,
+        0.0 + (-17.5 - 0.0) * phase,
+        0.0 + (-10.0 - 0.0) * phase,
+        0.0 + (-14.0 - 0.0) * phase,
+        0.0 + (14.0 - 0.0) * phase,
+        0.0 + (8.0 - 0.0) * phase,
+        0.0 + (9.214245141273075 - 0.0) * phase,
+        0.0 + (-14.0 - 0.0) * phase,
+        0.0 + (11.200000000000001 - 0.0) * phase,
+        -5.0 + (2.9473683834075928 - -5.0) * phase,
+        0.0 + (31.11111068725586 - 0.0) * phase,
+        0.0 + (-11.199999809265137 - 0.0) * phase,
+        16.0 + (0.0 - 16.0) * phase,
+    ])
+}
+pub enum SegmentLensHeldBindingV1 {
+    Background(crate::native_filter::Binding),
+    Foreground(crate::air_foreground::Uniforms),
+}
+pub fn segment_lens_held_binding_v1(bytes: &[u8]) -> Result<SegmentLensHeldBindingV1> {
+    let mut b = bytes.to_vec();
+    if ![264, 128].contains(&b.len()) {
+        return Err(Error("invalid held lens binding"));
+    }
+    if b.len() == 264 {
+        if f32::from_le_bytes(b[112..116].try_into().unwrap()) != 0. {
+            return Err(Error("unqualified lens shadow offset"));
+        }
+        b[112..116].fill(0);
+    }
+    let hex = b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    if !["000068420000e04100000000000000000000803f00000000000000000000803f000000000000803f0000e041000000000000003c00000000000000000000803c000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000000000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000","000068420000e04100000000000000000000803f00000000000000000000803f000000000000803f0000e04100000000cdcc4c3b00000000000000000000803b000000000000807f00000000afa13c400000807f8ee3f841ea46773fee8384be333333c1000000000000803f000000000000803f000000000000000000000000","000068420000e04100008040000000000000803f00000000000000000000803f000000000000803f0000e041000000000000003c00000000000000000000803c000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000000000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000","000068420000e04100008040000000000000803f00000000000000000000803f000000000000803f0000e04100000000cdcc4c3b00000000000000000000803b000000000000807f00000000afa13c400000807f8ee3f841ea46773fee8384be333333c1000000000000803f000000000000803f000000000000000000000000","000068420000e041000080c0000000000000803f00000000000000000000803f000000000000803f0000e041000000000000003c00000000000000000000803c000060c16edb363e000000000000807f000080bf000000bf0000000000000000000000000000807f000060410000807f000000000000e0c0000000000000003e003cdc84dc0400005900003c7081000064836503003c0000003cdc84dc0400005900003c7081000064836503003c0000daad7200728000000880daad220000804f004f80daad000000000000eeb38b3f000000000000000000c9000000000000003c00000000003c00bc003c0000662e0000003c00bc00b800000000c33b0000003c000000000000"].contains(&hex.as_str()){return Err(Error("unqualified held lens binding"));}
+    if b.len() == 264 {
+        b[100..104].copy_from_slice(&1f32.to_le_bytes());
+        b[108..112].copy_from_slice(&1f32.to_le_bytes());
+        Ok(SegmentLensHeldBindingV1::Background(
+            crate::native_filter::decode(&b, crate::native_filter::Layout::Sdf264, 1.)?,
+        ))
+    } else {
+        b[68..72].fill(0);
+        b[80..84].fill(0);
+        Ok(SegmentLensHeldBindingV1::Foreground(
+            crate::native_filter::BindingWordsV1::unpack(
+                &b,
+                crate::native_filter::BindingLayoutV1::Sdf128,
+            )?
+            .decode_foreground(0x3c00)?,
+        ))
+    }
+}
+
+#[cfg(test)]
+mod optical_v7_tests {
+    use super::*;
+    #[test]
+    fn independent_phase() {
+        for line in
+            include_str!("../evidence/qualification/control-segment-lens-v7/phases.tsv").lines()
+        {
+            let row: Vec<_> = line.split('\t').collect();
+            let actual = segment_lens_optical_phase_v1(row[2].parse().unwrap()).unwrap();
+            for (a, b) in actual.iter().zip(&row[3..]) {
+                let b: f64 = b.parse().unwrap();
+                assert!((a - b).abs() < 1e-12, "{row:?}");
+            }
+        }
+        assert!(segment_lens_optical_phase_v1(f64::NAN).is_err());
+    }
+    #[test]
+    fn held_bindings() {
+        for line in
+            include_str!("../evidence/qualification/control-segment-lens-v7/bindings.tsv").lines()
+        {
+            let (_, h) = line.split_once('\t').unwrap();
+            let mut b: Vec<_> = (0..h.len())
+                .step_by(2)
+                .map(|i| u8::from_str_radix(&h[i..i + 2], 16).unwrap())
+                .collect();
+            assert!(segment_lens_held_binding_v1(&b).is_ok());
+            b[0] ^= 1;
+            assert!(segment_lens_held_binding_v1(&b).is_err());
+        }
+    }
+}
