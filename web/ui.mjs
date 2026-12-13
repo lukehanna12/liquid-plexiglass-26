@@ -8,6 +8,7 @@ import {validateViewport} from "./precision.mjs";
 import {createFramePresenter} from "./presentation.mjs";
 import {controlExecution,createControlExecution,createControlSourcePool,markControlCoverage} from "./control-execution.mjs";
 import {nativeControlState,nativeControlPose,nativeButtonRadius,advanceNativeControl,advanceNativeFocusedControlKey,nativeControlLayout,nativeControlHitTest,nativeControlAnimationPending,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,nativeAppKitMenuPlacement,renderNativeControlFrame} from "./native-controls.mjs";
+import {prepareUIKitSegmentPreviewV1} from "./segment-mounted-preview-v1.mjs";
 import {segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1} from "./segment-lens-v1.mjs";
 import {SHELL_EVIDENCE,desktopWidget,nativeSquareWidgetHost,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,renderShellFrame} from "./shell-layout.mjs";
 import {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,nativeNotificationIntrinsic} from "./shell-notifications.mjs";
@@ -186,10 +187,9 @@ function controlSize(kind,config,doc){
 function stateOptions(config,now){
  return {scheme:config.scheme,style:config.style,count:Math.max(1,config.items?.length??0),selected:config.selected??0,value:typeof config.value==="boolean"?Number(config.value):config.value,steps:config.steps,increment:config.increment,enabled:config.enabled,reduceMotion:config.reduceMotion,rtl:config.rtl,continuous:config.continuous,disabledItems:config.disabledItems,time:now};
 }
-// Explicit opt-in motion preview. The native UIKit geometry and motion
-// are exercised through the existing package renderer. The stationary
-// AppKit paint stack is intentionally retained as a labeled placeholder;
-// no equivalence to the UIKit optical composition is asserted.
+// Explicit opt-in UIKit motion and material projection. The recovered
+// track and thumb replace AppKit paint; full native framebuffer parity
+// remains unqualified.
 function mountUIKitLensMotionPreview(host,context,initial){
  const config=opts(initial,{kind:"glass-segmented",items:[],enabled:true,scheme:context.scheme});
  if(config.kind!=="glass-segmented"||config.disabledItems?.length||config.layout?.appKitGeometry!==undefined)throw RangeError("UIKit lens motion preview requires enabled segments and no AppKit geometry override");
@@ -215,8 +215,7 @@ function mountUIKitLensMotionPreview(host,context,initial){
   const base=nativeControlLayout(s,{...c.layout,rect:[...origin,...g.size],time});
   const [x,y]=origin,selection=Object.freeze([x+p.center-p.width/2,y+24-p.height/2,p.width,p.height]);
   const regions=Object.freeze({...base.regions,thumb:selection,items:Object.freeze(m.centers.map((cx,i)=>Object.freeze([x+cx-g.widths[i]/2,y,g.widths[i],48])))});
-  const solid=Object.freeze(base.solid.filter(l=>!l.id.startsWith("divider-")&&!l.id.startsWith("press")).map(l=>l.id.startsWith("selected-")?Object.freeze({...l,rect:selection,radius:Math.min(p.width,p.height)/2}):l));
-  return Object.freeze({...base,regions,solid,lensPreview:true});
+  return Object.freeze({...base,regions,solid:Object.freeze([]),glass:Object.freeze([]),lensPreview:true,lensProgress:p.progress});
  }
  function sync(l){
   if(!env)return;
@@ -248,9 +247,9 @@ function mountUIKitLensMotionPreview(host,context,initial){
   const h={index:i,position:lens.model.centers[i],inside:true};
   dispatch("down",h);dispatch("up",h);items[i]?.focus({preventScroll:true});
  }
- const execution=createControlExecution(context.controlSources);
+ const execution=createControlExecution(context.controlSources),sourceCache={};
  const mounted=mountView(host,context,config,{
-  immediateDraw:true,atomicPresentation:true,dispose(){execution.dispose();},
+  immediateDraw:true,atomicPresentation:true,dispose(){execution.dispose();delete sourceCache.capture;delete sourceCache.scene;},
   mount(e){
    env=e;const {root,on}=e;root.style.touchAction="none";root.dataset.lp26Control="glass-segmented";root.dataset.lp26Profile="uikit-motion-preview";root.setAttribute("role","radiogroup");root.setAttribute("aria-label",config.ariaLabel||config.label||"Options");
    rebuild();
@@ -282,11 +281,12 @@ function mountUIKitLensMotionPreview(host,context,initial){
    const captured=lens,c={...config,layout:{...config.layout}},g={widths:geom.widths.slice(),size:geom.size.slice()},l=makeLayout([0,0],time,captured,c,g);sync(l);
    // Only the enclosing presentation allocation is rounded outward.
    // Lens positions, dimensions and the scene sampling lattice are unchanged.
-   const raw=extentOf(l.rect,[l.regions.thumb,...l.solid.map(controlSolidBounds)],config.outset??0);
+   const raw=extentOf(l.rect,[l.regions.thumb],config.outset??(l.windowActive===false?0:48));
    const left=Math.floor(raw[0]),top=Math.floor(raw[1]),extent=[left,top,Math.ceil(raw[0]+raw[2])-left,Math.ceil(raw[1]+raw[3])-top];
    return {rect:l.rect,extent,key:l,animate:segmentLensHostPendingV1(captured,time),make:(origin,scene)=>{
     const world=makeLayout(origin,time,captured,c,g);
-    return v=>execution.frame(()=>renderNativeControlFrame(world,scene,v,{...c.renderOptions,backend:c.backend??context.backend,[controlExecution]:execution}));
+    const render=prepareUIKitSegmentPreviewV1(world,scene,{backend:c.backend??context.backend,sourceCache,execution});
+    return v=>execution.frame(()=>render(v));
    }};
   }
  });
