@@ -1,0 +1,382 @@
+[
+  {
+    "scope": "original",
+    "enc": 45,
+    "name": "original-45",
+    "width": 128,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      128,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      0,
+      0,
+      116,
+      56
+    ],
+    "blend": false,
+    "source": {
+      "width": 128,
+      "height": 64,
+      "file": "original-45-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "3b801397e76d120d9d42153c693bc78a47aca8fc88747800484768b3c5b65277"
+    },
+    "field": {
+      "width": 128,
+      "height": 64,
+      "file": "original-45-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "59c0f9abdfbe18d4e6e03cb184e05da123c75893f28b4f2c01798751bbbb0108"
+    },
+    "expected": "../optical-v7/trace/held/pass-9.bin",
+    "vertex/1": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAGNQY1ZTUAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAGNQY1ZTUAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIGNQY1ZTUAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIGNQY1ZTUAPAAAAAAAAPA/",
+    "vertex/2": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+    "vertex/3": "AAAAPAAAgDwAAAAAAAAAAAAAADwAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AACQPQAAAAAAAAAAAAAQPgAAZz8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "original-45-coords-expected.bin",
+    "activeSamples": 6496,
+    "scissorWords": 25984,
+    "blendMatch": 25984
+  },
+  {
+    "scope": "original",
+    "enc": 55,
+    "name": "original-55",
+    "width": 320,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      320,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      89,
+      0,
+      144,
+      48
+    ],
+    "blend": true,
+    "source": {
+      "width": 128,
+      "height": 64,
+      "file": "original-55-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "514077e3aea603b3180fe681a212e8ecfa5a9c6a8d593ab1a4188c8eae5ae156"
+    },
+    "field": {
+      "width": 192,
+      "height": 64,
+      "file": "original-55-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "21d92d51a89244e736d5ad49c4f72caddcf74a9d8a5c125c67e60bdf3fc99265"
+    },
+    "expected": "../optical-v7/trace/held/pass-14.bin",
+    "destination": "../optical-v7/trace/held/pass-12.bin",
+    "vertex/1": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAABgQQAAgMAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAAACQwAAgMAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAAACQwAAUEIAPAA8ADwAPAAAAAAAAAAAAABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAABgQQAAUEIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "zczMOwAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkvwAAWkAAAAAAAACAPw==",
+    "vertex/3": "AAAAPAAAgDwAAAAAAAAAAKuqqjsAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AADgvQAAAAAAAAAAAABgvgAAZz8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "original-55-coords-expected.bin",
+    "activeSamples": 5568,
+    "scissorWords": 27648,
+    "blendMatch": 27648
+  },
+  {
+    "scope": "original",
+    "enc": 79,
+    "name": "original-79",
+    "width": 128,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      128,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      0,
+      0,
+      116,
+      56
+    ],
+    "blend": false,
+    "source": {
+      "width": 128,
+      "height": 64,
+      "file": "original-79-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "a92896a1dbeacd8c94698b9b7dd5fe2321394498862295b05bf6f4f558042a03"
+    },
+    "field": {
+      "width": 128,
+      "height": 64,
+      "file": "original-79-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "59c0f9abdfbe18d4e6e03cb184e05da123c75893f28b4f2c01798751bbbb0108"
+    },
+    "expected": "../optical-v7/trace/held/pass-21.bin",
+    "vertex/1": "AABkQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAPAA8ADwAPAAAAAAAAPA/AACsQwAAkkIAAAAAAACAPwAA6EIAAAAAAADoQgAAAAAAPAA8ADwAPAAAAAAAAAAAAACsQwAAAUMAAAAAAACAPwAA6EIAAGBCAADoQgAAYEIAPAA8ADwAPAAAAAAAAPA/AABkQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "AACAPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSwAAAUkAAAAAAAACAPw==",
+    "vertex/3": "AAAAPAAAgDwAAAAAAAAAAAAAADwAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AACQPQAAAAAAAAAAAAAQPgAAZz8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "original-79-coords-expected.bin",
+    "activeSamples": 6496,
+    "scissorWords": 25984,
+    "blendMatch": 25984
+  },
+  {
+    "scope": "original",
+    "enc": 94,
+    "name": "original-94",
+    "width": 521,
+    "height": 200,
+    "viewport": [
+      0,
+      0,
+      521,
+      200,
+      0,
+      1
+    ],
+    "scissor": [
+      196,
+      41,
+      179,
+      119
+    ],
+    "blend": true,
+    "source": {
+      "width": 192,
+      "height": 128,
+      "file": "original-94-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "f58bb9436e0971e24704ca12af46e5ef57027107042867e09ae83ba1c621ab46"
+    },
+    "field": {
+      "width": 192,
+      "height": 128,
+      "file": "original-94-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "4753461abed59f37add0f4982229d6c357317b7a101f8d53bd3478c89613a761"
+    },
+    "expected": "../optical-v7/trace/held/pass-29.bin",
+    "destination": "../optical-v7/trace/held/pass-24.bin",
+    "vertex/1": "AABSQwAAXEIAAAAAAACAPwAAAAAAAAAAAABgQQAAYEEAPAA8ADwAPAAAAAAAAPA/AIC0QwAAXEIAAAAAAACAPwAAF0MAAAAAAAAlQwAAYEEAPAA8ADwAPAAAAAAAAAAAAIC0QwAAEkMAAAAAAACAPwAAF0MAALZCAAAlQwAA0kIAPAA8ADwAPAAAAAAAAPA/AABSQwAAEkMAAAAAAACAPwAAAAAAALZCAABgQQAA0kIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "5pN7OwAAAAAAAAAAAAAAAAAAAAAK1yO8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAvwAAgD8AAAAAAACAPw==",
+    "vertex/3": "q6qqOwAAADwAAAAAAAAAAKuqqjsAAAA8AAAAAAAAAAA=",
+    "fragment/1": "VVWVvQAAAAAAAAAAAADgvauqSD8AADU/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "original-94-coords-expected.bin",
+    "activeSamples": 13741,
+    "scissorWords": 85204,
+    "blendMatch": 85201
+  },
+  {
+    "scope": "holdout",
+    "enc": 46,
+    "name": "holdout-46",
+    "width": 192,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      192,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      0,
+      0,
+      148,
+      56
+    ],
+    "blend": false,
+    "source": {
+      "width": 192,
+      "height": 64,
+      "file": "holdout-46-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "899b95d6ef517831f4af5503d41f12111be96824ec45a3a1541996755d04a6f0"
+    },
+    "field": {
+      "width": 192,
+      "height": 64,
+      "file": "holdout-46-field.bin",
+      "excludedNonfiniteWords": 6144,
+      "originalSHA256": "26f8db375c5ced2dd327fb14182cd0fe93d6596da920896372a7f252661b843c"
+    },
+    "expected": "../optical-v10/holdout-trace/held/pass-9.bin",
+    "vertex/1": "AABDQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAPAA8ADwAPAAAAAAAAPA/AICrQwAAkkIAAAAAAACAPwAAFEMAAAAAAAAUQwAAAAAAPAA8ADwAPAAAAAAAAAAAAICrQwAAAUMAAAAAAACAPwAAFEMAAGBCAAAUQwAAYEIAPAA8ADwAPAAAAAAAAAAAAABDQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "q6oqPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCwAAAUkAAAAAAAACAPw==",
+    "vertex/3": "q6qqOwAAgDwAAAAAAAAAAKuqqjsAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AABAPQAAAAAAAAAAAAAQPquqRD8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "holdout-46-coords-expected.bin",
+    "activeSamples": 8288,
+    "scissorWords": 33152,
+    "blendMatch": 33152
+  },
+  {
+    "scope": "holdout",
+    "enc": 56,
+    "name": "holdout-56",
+    "width": 320,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      320,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      70,
+      0,
+      176,
+      48
+    ],
+    "blend": true,
+    "source": {
+      "width": 192,
+      "height": 64,
+      "file": "holdout-56-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "1d6137a53d77d34b1c767218f0321ef1aa6c413d4cf68885ea1885a045037e35"
+    },
+    "field": {
+      "width": 192,
+      "height": 64,
+      "file": "holdout-56-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "b93cada7b7c42ee9eae31d22e9b482c02b93680ceb5b550b9b0107dec0e8e5a5"
+    },
+    "expected": "../optical-v10/holdout-trace/held/pass-14.bin",
+    "destination": "../optical-v10/holdout-trace/held/pass-12.bin",
+    "vertex/1": "AABDQwAAkkIAAAAAAACAPwAAAAAAAAAAAABgQQAAgMAAPAA8ADwAPAAAAAAAAPA/AICrQwAAkkIAAAAAAACAPwAAFEMAAAAAAAAiQwAAgMAAPAA8ADwAPAAAAAAAAAAAAICrQwAAAUMAAAAAAACAPwAAFEMAAGBCAAAiQwAAUEIAPAA8ADwAPAAAAAAAAAAAAABDQwAAAUMAAAAAAACAPwAAAAAAAGBCAABgQQAAUEIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "zczMOwAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzczYvwAAWkAAAAAAAACAPw==",
+    "vertex/3": "q6qqOwAAgDwAAAAAAAAAAKuqqjsAAIA8AAAAAAAAAAA=",
+    "fragment/1": "VVWVvQAAAAAAAAAAAABgvquqRD8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "holdout-56-coords-expected.bin",
+    "activeSamples": 7104,
+    "scissorWords": 33792,
+    "blendMatch": 33792
+  },
+  {
+    "scope": "holdout",
+    "enc": 80,
+    "name": "holdout-80",
+    "width": 192,
+    "height": 64,
+    "viewport": [
+      0,
+      0,
+      192,
+      64,
+      0,
+      1
+    ],
+    "scissor": [
+      0,
+      0,
+      148,
+      56
+    ],
+    "blend": false,
+    "source": {
+      "width": 192,
+      "height": 64,
+      "file": "holdout-80-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "942ac8b39e44189e79eb5309f98fd8fda96dc7202d6651cd5b558d04ed4351e2"
+    },
+    "field": {
+      "width": 192,
+      "height": 64,
+      "file": "holdout-80-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "02eee7b27c2b27caac6083e9c1d0596b0b9ff329681f35209cb6ee9523f670f1"
+    },
+    "expected": "../optical-v10/holdout-trace/held/pass-21.bin",
+    "vertex/1": "AABDQwAAkkIAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAPAA8ADwAPAAAAAAAAPA/AICrQwAAkkIAAAAAAACAPwAAFEMAAAAAAAAUQwAAAAAAPAA8ADwAPAAAAAAAAAAAAICrQwAAAUMAAAAAAACAPwAAFEMAAGBCAAAUQwAAYEIAPAA8ADwAPAAAAAAAAPA/AABDQwAAAUMAAAAAAACAPwAAAAAAAGBCAAAAAAAAYEIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "q6oqPAAAAAAAAAAAAAAAAAAAAAAAAAC9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCwAAAUkAAAAAAAACAPw==",
+    "vertex/3": "q6qqOwAAgDwAAAAAAAAAAKuqqjsAAIA8AAAAAAAAAAA=",
+    "fragment/1": "AABAPQAAAAAAAAAAAAAQPquqRD8AAF4/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "holdout-80-coords-expected.bin",
+    "activeSamples": 8288,
+    "scissorWords": 33152,
+    "blendMatch": 33152
+  },
+  {
+    "scope": "holdout",
+    "enc": 96,
+    "name": "holdout-96",
+    "width": 521,
+    "height": 200,
+    "viewport": [
+      0,
+      0,
+      521,
+      200,
+      0,
+      1
+    ],
+    "scissor": [
+      163,
+      41,
+      211,
+      119
+    ],
+    "blend": true,
+    "source": {
+      "width": 192,
+      "height": 128,
+      "file": "holdout-96-source.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "cae3297a918e52131646174a36432aeeb3cdf69bb9111209f5336bc537550c05"
+    },
+    "field": {
+      "width": 256,
+      "height": 128,
+      "file": "holdout-96-field.bin",
+      "excludedNonfiniteWords": 0,
+      "originalSHA256": "a070e7834c2b43dd073aedc028c90ddd537dba980b6f459be62baa3893f184c6"
+    },
+    "expected": "../optical-v10/holdout-trace/held/pass-29.bin",
+    "destination": "../optical-v10/holdout-trace/held/pass-24.bin",
+    "vertex/1": "AAAxQwAAXEIAAAAAAACAPwAAAAAAAAAAAABgQQAAYEEAPAA8ADwAPAAAAAAAAPA/AAC0QwAAXEIAAAAAAACAPwAAN0MAAAAAAABFQwAAYEEAPAA8ADwAPAAAAAAAAAAAAAC0QwAAEkMAAAAAAACAPwAAN0MAALZCAABFQwAA0kIAPAA8ADwAPAAAAAAAAPA/AAAxQwAAEkMAAAAAAACAPwAAAAAAALZCAABgQQAA0kIAPAA8ADwAPAAAAAAAAPA/",
+    "vertex/2": "5pN7OwAAAAAAAAAAAAAAAAAAAAAK1yO8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAvwAAgD8AAAAAAACAPw==",
+    "vertex/3": "q6qqOwAAADwAAAAAAAAAAAAAgDsAAAA8AAAAAAAAAAA=",
+    "fragment/1": "VVWVvQAAAAAAAAAAAADgvVVVcz8AADU/AAAAAAAAAAA=",
+    "fragment/6": "ADw=",
+    "indices": "AAABAAIAAgADAAAA",
+    "records": "holdout-96-coords-expected.bin",
+    "activeSamples": 16653,
+    "scissorWords": 100436,
+    "blendMatch": 100434
+  }
+]

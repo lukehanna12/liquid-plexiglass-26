@@ -1151,3 +1151,60 @@ mod source_capture_tests {
         assert_eq!(count, 1489192);
     }
 }
+
+#[cfg(test)]
+mod negative_warp_tests {
+    use super::*;
+    #[test]
+    fn native_coordinates_for_positive_and_negative_warps() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v11");
+        if !root.exists() {
+            return;
+        }
+        let read_words = |p: &str| {
+            std::fs::read(root.join(p))
+                .unwrap()
+                .chunks_exact(2)
+                .map(|x| u16::from_le_bytes([x[0], x[1]]))
+                .collect::<Vec<_>>()
+        };
+        let manifest = std::fs::read_to_string(root.join("cases.tsv")).unwrap();
+        let mut count = 0;
+        for line in manifest.lines() {
+            let a: Vec<_> = line.split('\t').collect();
+            let size = |i: usize| a[i].parse::<usize>().unwrap();
+            let source =
+                crate::half_sampler::Texture::new(size(2), size(3), read_words(a[1])).unwrap();
+            let field =
+                crate::half_sampler::Texture::new(size(5), size(6), read_words(a[4])).unwrap();
+            let u: Vec<f32> = a[9..].iter().map(|x| x.parse().unwrap()).collect();
+            let uniform = SegmentLensWarpUniformsV1 {
+                matrix: u[..4].try_into().unwrap(),
+                clamp: u[4..6].try_into().unwrap(),
+                offset: u[6..8].try_into().unwrap(),
+            };
+            let data = std::fs::read(root.join(a[7])).unwrap();
+            assert_eq!(data.len(), size(8) * 24);
+            for (i, p) in data.chunks_exact(24).enumerate() {
+                let v: [f32; 4] = std::array::from_fn(|k| {
+                    f32::from_le_bytes(p[k * 4..k * 4 + 4].try_into().unwrap())
+                });
+                let expected: [u16; 4] = std::array::from_fn(|k| {
+                    u16::from_le_bytes(p[16 + k * 2..18 + k * 2].try_into().unwrap())
+                });
+                let got = segment_lens_warp_sample_v1(
+                    &source,
+                    &field,
+                    [v[0], v[1]],
+                    [v[2], v[3]],
+                    uniform,
+                )
+                .unwrap();
+                assert_eq!(got, expected, "{} {}", a[0], i);
+                count += 4;
+            }
+        }
+        assert_eq!(count, 290536);
+    }
+}

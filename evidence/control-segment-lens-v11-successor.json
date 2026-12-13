@@ -1,0 +1,19 @@
+{
+  "parent": "f58184089771efb31807683ae4fcaff4286e4c59",
+  "previousReview": "evidence/control-segment-lens-v10-successor.json",
+  "changes": [
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "42f36cc1580eca160e39248f955c7e5d6cc7f8be",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v11/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "78b8a187758932ee04e26b01fa974d8378d0e9d8",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v11/rust-segment_lens_v1.rs.prior",
+      "line": 1159,
+      "anchor": "fn native_coordinates_for_positive_and_negative_warps() {",
+      "classification": "bounded-native",
+      "scope": "Explicit native raster coordinate warp test, no automatic raster interpolation or blend closure.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V11.md"
+    }
+  ],
+  "additions": []
+}

@@ -5,7 +5,10 @@ import {createHash} from "node:crypto";
 import {runtimeFiles} from "../scripts/extension-layout.mjs";
 import {fileURLToPath} from "node:url";
 const root=new URL("../",import.meta.url);
-const lensV10Read=p=>readFile(new URL(p,root));
+const lensV11Read=p=>readFile(new URL(p,root));
+const lensV11Review=JSON.parse(await lensV11Read("evidence/control-segment-lens-v11-successor.json"));
+const lensV11Changes=new Map(lensV11Review.changes.map(r=>[r.path,r]));
+const lensV10Read=p=>lensV11Read(lensV11Changes.get(p)?.baselineSource??p);
 const lensV10Review=JSON.parse(await lensV10Read("evidence/control-segment-lens-v10-successor.json"));
 const lensV10Changes=new Map(lensV10Review.changes.map(r=>[r.path,r]));
 const lensV9Read=p=>lensV10Read(lensV10Changes.get(p)?.baselineSource??p);
@@ -564,5 +567,18 @@ test("UIKit lens V10 binds aligned source capture",async()=>{
   assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
   assert.equal(blob(await lensV9Read(r.path)),r.priorGitBlob,r.path);
   assert.equal(r.classification,"bounded-native");assert.ok((await lensV10Read(r.evidence)).length>0);
+ }
+});
+
+test("UIKit lens V11 binds explicit coordinate warp qualification",async()=>{
+ assert.equal(lensV11Review.parent,"f58184089771efb31807683ae4fcaff4286e4c59");
+ assert.equal(lensV11Review.previousReview,"evidence/control-segment-lens-v10-successor.json");
+ assert.deepEqual([...lensV11Changes.keys()].sort(),["rust/segment_lens_v1.rs"]);
+ for(const r of lensV11Review.changes){
+  const bytes=await lensV11Read(r.path);
+  assert.equal(blob(bytes),r.gitBlob,r.path);assert.deepEqual(bytes,await lensV11Read(r.reviewedSource),r.path);
+  assert.ok(bytes.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.equal(blob(await lensV10Read(r.path)),r.priorGitBlob,r.path);
+  assert.equal(r.classification,"bounded-native");assert.ok((await lensV11Read(r.evidence)).length>0);
  }
 });
