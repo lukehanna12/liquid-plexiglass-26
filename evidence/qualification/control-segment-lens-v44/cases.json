@@ -1,0 +1,919 @@
+[
+  {
+    "name": "trace-98",
+    "rect": [
+      228,
+      73,
+      116,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      125,
+      0,
+      322,
+      200
+    ],
+    "highlightScissor": [
+      227,
+      72,
+      118,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      320,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "trace-98-root.gz",
+      "capture": "trace-98-capture.gz",
+      "final": "trace-98-final.gz"
+    },
+    "highlightBranch": "held",
+    "qualified": true,
+    "generic": [
+      false,
+      false
+    ],
+    "contentSize": [
+      192,
+      128
+    ],
+    "fieldSize": [
+      192,
+      128
+    ],
+    "vertices": [
+      [
+        210.0,
+        55.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        361.0,
+        55.0,
+        0.0,
+        1.0,
+        151.0,
+        0.0,
+        165.0,
+        14.0
+      ],
+      [
+        361.0,
+        146.0,
+        0.0,
+        1.0,
+        151.0,
+        91.0,
+        165.0,
+        105.0
+      ],
+      [
+        210.0,
+        146.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0729166641831398,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.7838541865348816,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      196,
+      41,
+      179,
+      119
+    ],
+    "inputs": {
+      "background": "trace-background.gz",
+      "content": "trace-content.gz",
+      "field": "trace-field.gz"
+    }
+  },
+  {
+    "name": "rtl-trace-99",
+    "rect": [
+      195,
+      73,
+      148,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      92,
+      0,
+      354,
+      200
+    ],
+    "highlightScissor": [
+      194,
+      72,
+      150,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      365,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "rtl-trace-99-root.gz",
+      "capture": "rtl-trace-99-capture.gz",
+      "final": "rtl-trace-99-final.gz"
+    },
+    "highlightBranch": "held",
+    "qualified": true,
+    "generic": [
+      false,
+      true
+    ],
+    "contentSize": [
+      192,
+      128
+    ],
+    "fieldSize": [
+      256,
+      128
+    ],
+    "vertices": [
+      [
+        177.0,
+        55.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        360.0,
+        55.0,
+        0.0,
+        1.0,
+        183.0,
+        0.0,
+        197.0,
+        14.0
+      ],
+      [
+        360.0,
+        146.0,
+        0.0,
+        1.0,
+        183.0,
+        91.0,
+        197.0,
+        105.0
+      ],
+      [
+        177.0,
+        146.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0729166641831398,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.9505208134651184,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      163,
+      41,
+      211,
+      119
+    ],
+    "inputs": {
+      "background": "rtl-trace-background.gz",
+      "content": "rtl-trace-content.gz",
+      "field": "rtl-trace-field.gz"
+    }
+  },
+  {
+    "name": "wide-trace-97",
+    "rect": [
+      159,
+      73,
+      180,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      56,
+      0,
+      386,
+      200
+    ],
+    "highlightScissor": [
+      158,
+      72,
+      182,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      384,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "wide-trace-97-root.gz",
+      "capture": "wide-trace-97-capture.gz",
+      "final": "wide-trace-97-final.gz"
+    },
+    "highlightBranch": "held-bright",
+    "qualified": true,
+    "generic": [
+      false,
+      true
+    ],
+    "contentSize": [
+      256,
+      128
+    ],
+    "fieldSize": [
+      256,
+      128
+    ],
+    "vertices": [
+      [
+        141.0,
+        55.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        356.0,
+        55.0,
+        0.0,
+        1.0,
+        215.0,
+        0.0,
+        229.0,
+        14.0
+      ],
+      [
+        356.0,
+        146.0,
+        0.0,
+        1.0,
+        215.0,
+        91.0,
+        229.0,
+        105.0
+      ],
+      [
+        141.0,
+        146.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0546875,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.837890625,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      127,
+      41,
+      243,
+      119
+    ],
+    "inputs": {
+      "background": "wide-trace-background.gz",
+      "content": "wide-trace-content.gz",
+      "field": "wide-trace-field.gz"
+    }
+  },
+  {
+    "name": "middle-114-103",
+    "rect": [
+      178,
+      68,
+      130,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      75,
+      0,
+      336,
+      200
+    ],
+    "highlightScissor": [
+      177,
+      67,
+      132,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      347,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "middle-114-103-root.gz",
+      "capture": "middle-114-103-capture.gz",
+      "final": "middle-114-103-final.gz"
+    },
+    "highlightBranch": "held-bright",
+    "qualified": true,
+    "generic": [
+      false,
+      false
+    ],
+    "contentSize": [
+      192,
+      128
+    ],
+    "fieldSize": [
+      256,
+      128
+    ],
+    "vertices": [
+      [
+        160.0,
+        50.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        325.0,
+        50.0,
+        0.0,
+        1.0,
+        165.0,
+        0.0,
+        179.0,
+        14.0
+      ],
+      [
+        325.0,
+        141.0,
+        0.0,
+        1.0,
+        165.0,
+        91.0,
+        179.0,
+        105.0
+      ],
+      [
+        160.0,
+        141.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0729166641831398,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.8567708134651184,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      146,
+      36,
+      193,
+      119
+    ],
+    "inputs": {
+      "background": "middle-114-background.gz",
+      "content": "middle-114-content.gz",
+      "field": "middle-114-field.gz"
+    }
+  },
+  {
+    "name": "middle-141-103",
+    "rect": [
+      150.5,
+      68,
+      157,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      47,
+      0,
+      363,
+      200
+    ],
+    "highlightScissor": [
+      149,
+      67,
+      159,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      374,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "middle-141-103-root.gz",
+      "capture": "middle-141-103-capture.gz",
+      "final": "middle-141-103-final.gz"
+    },
+    "highlightBranch": "held-bright",
+    "qualified": false,
+    "generic": [
+      false,
+      false
+    ],
+    "contentSize": [
+      256,
+      128
+    ],
+    "fieldSize": [
+      256,
+      128
+    ],
+    "vertices": [
+      [
+        132.0,
+        50.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        325.0,
+        50.0,
+        0.0,
+        1.0,
+        193.0,
+        0.0,
+        207.0,
+        14.0
+      ],
+      [
+        325.0,
+        141.0,
+        0.0,
+        1.0,
+        193.0,
+        91.0,
+        207.0,
+        105.0
+      ],
+      [
+        132.0,
+        141.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0546875,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.751953125,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      118,
+      36,
+      221,
+      119
+    ],
+    "inputs": {
+      "background": "middle-141-background.gz",
+      "content": "middle-141-content.gz",
+      "field": "middle-141-field.gz"
+    }
+  },
+  {
+    "name": "middle-142-102",
+    "rect": [
+      150,
+      68,
+      158,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      47,
+      0,
+      364,
+      200
+    ],
+    "highlightScissor": [
+      149,
+      67,
+      160,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      375,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "middle-142-102-root.gz",
+      "capture": "middle-142-102-capture.gz",
+      "final": "middle-142-102-final.gz"
+    },
+    "highlightBranch": "held-bright",
+    "qualified": true,
+    "generic": [
+      false,
+      false
+    ],
+    "contentSize": [
+      256,
+      128
+    ],
+    "fieldSize": [
+      256,
+      128
+    ],
+    "vertices": [
+      [
+        132.0,
+        50.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        325.0,
+        50.0,
+        0.0,
+        1.0,
+        193.0,
+        0.0,
+        207.0,
+        14.0
+      ],
+      [
+        325.0,
+        141.0,
+        0.0,
+        1.0,
+        193.0,
+        91.0,
+        207.0,
+        105.0
+      ],
+      [
+        132.0,
+        141.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0546875,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.751953125,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      118,
+      36,
+      221,
+      119
+    ],
+    "inputs": {
+      "background": "middle-142-background.gz",
+      "content": "middle-142-content.gz",
+      "field": "middle-142-field.gz"
+    }
+  },
+  {
+    "name": "middle-84-97",
+    "rect": [
+      208,
+      68,
+      100,
+      56
+    ],
+    "kind": "foreground",
+    "rootSize": [
+      521,
+      200
+    ],
+    "label": null,
+    "targetOrigin": [
+      0,
+      0
+    ],
+    "scissor": [
+      105,
+      0,
+      306,
+      200
+    ],
+    "highlightScissor": [
+      207,
+      67,
+      102,
+      58
+    ],
+    "bleedDarken": false,
+    "negativeShadowZero": false,
+    "captureRect": [
+      0,
+      0,
+      317,
+      217
+    ],
+    "targetSize": [
+      521,
+      200
+    ],
+    "files": {
+      "root": "middle-84-97-root.gz",
+      "capture": "middle-84-97-capture.gz",
+      "final": "middle-84-97-final.gz"
+    },
+    "highlightBranch": "held-bright",
+    "qualified": true,
+    "generic": [
+      false,
+      true
+    ],
+    "contentSize": [
+      192,
+      128
+    ],
+    "fieldSize": [
+      192,
+      128
+    ],
+    "vertices": [
+      [
+        190.0,
+        50.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        14.0,
+        14.0
+      ],
+      [
+        325.0,
+        50.0,
+        0.0,
+        1.0,
+        135.0,
+        0.0,
+        149.0,
+        14.0
+      ],
+      [
+        325.0,
+        141.0,
+        0.0,
+        1.0,
+        135.0,
+        91.0,
+        149.0,
+        105.0
+      ],
+      [
+        190.0,
+        141.0,
+        0.0,
+        1.0,
+        0.0,
+        91.0,
+        14.0,
+        105.0
+      ]
+    ],
+    "uniforms": {
+      "matrix": [
+        -0.0729166641831398,
+        0.0,
+        0.0,
+        -0.109375
+      ],
+      "clamp": [
+        0.7005208134651184,
+        0.70703125
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "warpScissor": [
+      176,
+      36,
+      163,
+      119
+    ],
+    "inputs": {
+      "background": "middle-84-background.gz",
+      "content": "middle-84-content.gz",
+      "field": "middle-84-field.gz"
+    }
+  }
+]
