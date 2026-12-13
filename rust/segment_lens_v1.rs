@@ -875,3 +875,63 @@ mod optical_v7_tests {
         }
     }
 }
+
+/// Active selector-85 opacityPair fragment. Native half FMA denominator,
+/// half division and half multiplication. Endpoint pruning belongs to host.
+pub fn segment_lens_opacity_pair_v1(rgba: [u16; 4], amount: f64) -> Result<[u16; 4]> {
+    if rgba.iter().any(|x| x & 0x7c00 == 0x7c00)
+        || !amount.is_finite()
+        || !(0. ..1.).contains(&amount)
+    {
+        return Err(Error("invalid explicit lens opacity pair"));
+    }
+    let v = rgba.map(lens_half);
+    if !(0. ..=1.).contains(&v[3]) {
+        return Err(Error("invalid opacity pair alpha"));
+    }
+    let h = |x| lens_half(crate::output_color::half_bits(x));
+    let p = h(amount);
+    if p >= 1. {
+        return Err(Error("opacity pair endpoint requires host pruning"));
+    }
+    let scale = h(h(1. - p) / h(1. - p * v[3]));
+    let out = v.map(|x| crate::output_color::half_bits(x * scale));
+    if out.iter().any(|x| x & 0x7c00 == 0x7c00) {
+        return Err(Error("opacity pair overflow"));
+    }
+    Ok(out)
+}
+#[cfg(test)]
+mod opacity_pair_tests {
+    use super::*;
+    #[test]
+    fn active_native_opacity_pair_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("evidence/qualification/control-segment-lens-v8");
+        if !dir.exists() {
+            assert_eq!(
+                segment_lens_opacity_pair_v1([0x3000, 0x3400, 0x3600, 0x3800], 0.5).unwrap(),
+                [0x2d55, 0x3155, 0x3400, 0x3555]
+            );
+            return;
+        }
+        let mut n = 0;
+        for f in [
+            "pair-probe.tsv.replay.tsv",
+            "pair-holdout.tsv.replay.tsv",
+            "pair-threshold.tsv.replay.tsv",
+        ] {
+            for line in std::fs::read_to_string(dir.join(f)).unwrap().lines() {
+                let a: Vec<u16> = line.split('\t').map(|x| x.parse().unwrap()).collect();
+                let got =
+                    segment_lens_opacity_pair_v1(a[1..5].try_into().unwrap(), lens_half(a[0]))
+                        .unwrap();
+                assert_eq!(got, a[5..9]);
+                assert_eq!(got, a[9..13]);
+                n += 4;
+            }
+        }
+        assert_eq!(n, 1024);
+        assert!(segment_lens_opacity_pair_v1([0x3c00; 4], 1.).is_err());
+    }
+}

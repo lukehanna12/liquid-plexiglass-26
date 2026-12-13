@@ -1,0 +1,91 @@
+{
+  "parent": "f468714f3940865071425898d272ad2915ec8df4",
+  "previousReview": "evidence/control-segment-lens-v7-successor.json",
+  "changes": [
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "417ae2ed54b7c1f359ba3b6d5cec904593a3a917",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/rust-lib.rs.reviewed",
+      "priorGitBlob": "48da10ee56d42f934e84674a5a92a17f597507a7",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/rust-lib.rs.prior",
+      "line": 2047,
+      "anchor": "segment_lens_hit_test_v1, segment_lens_opacity_pair_v1, segment_lens_optical_phase_v1,",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    },
+    {
+      "path": "rust/segment_lens_v1.rs",
+      "gitBlob": "997c425c6160306739e79b4330fcff5ea95f5333",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/rust-segment_lens_v1.rs.reviewed",
+      "priorGitBlob": "73a8977ab1c5f466b173b40a21094d24b2d049aa",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/rust-segment_lens_v1.rs.prior",
+      "line": 881,
+      "anchor": "pub fn segment_lens_opacity_pair_v1(rgba: [u16; 4], amount: f64) -> Result<[u16; 4]> {",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "d73c45ab8565f2aa15596cf6232dd8f51af15595",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/types-api-components-controls.d.mts.reviewed",
+      "priorGitBlob": "6e4fba72f1820ea79ba6f385cc75a45235fa820b",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/types-api-components-controls.d.mts.prior",
+      "line": 54,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1} from \"./index.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "e2b6330d23c6b2c494ab670619519bba7e3800ee",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/types-index.d.mts.reviewed",
+      "priorGitBlob": "bb742ddef16125bfa57164245460bc87e279678b",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/types-index.d.mts.prior",
+      "line": 850,
+      "anchor": "export function segmentLensOpacityPairV1(input:{rgba:readonly [number,number,number,number];amount:number}):readonly number[];",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "e09130b99f44286bac3d4fa64d846adefe21701e",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/web-api-components-controls.mjs.reviewed",
+      "priorGitBlob": "83a96941c849d1780f8e5ef189dbfd15f04c7e23",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/web-api-components-controls.mjs.prior",
+      "line": 36,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "12f5eec39c48d38ffe5274fa8a820a6bd6434acc",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/web-index.mjs.reviewed",
+      "priorGitBlob": "7a721c9fc1b74e0258daadc2d52a24ef049ee13e",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/web-index.mjs.prior",
+      "line": 40,
+      "anchor": "export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1} from \"./segment-lens-v1.mjs\";",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    },
+    {
+      "path": "web/segment-lens-v1.mjs",
+      "gitBlob": "ce7df747f976b6b453a8b6f3bfc876f4f064791d",
+      "reviewedSource": "benchmarks/baselines/control-segment-lens-v8/web-segment-lens-v1.mjs.reviewed",
+      "priorGitBlob": "42ef43eaeb7609c37448f2a7c34b426db702ca93",
+      "baselineSource": "benchmarks/baselines/control-segment-lens-v8/web-segment-lens-v1.mjs.prior",
+      "line": 228,
+      "anchor": "export function segmentLensOpacityPairV1({rgba,amount}){",
+      "classification": "bounded-native",
+      "scope": "Native opacityPair selector 85 active shader arithmetic; no host pruning or lens group composition claim.",
+      "evidence": "docs/CONTROL_SEGMENT_LENS_V8.md"
+    }
+  ],
+  "additions": []
+}

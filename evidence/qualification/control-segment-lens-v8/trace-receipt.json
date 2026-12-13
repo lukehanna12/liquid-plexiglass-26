@@ -1,0 +1,85 @@
+{
+  "selector": 85,
+  "nativeAirSHA256": "b2eac5774899ee79d159d9438d61bc71aac2f0a0e14a8144a4bf1a00f5511e00",
+  "cases": [
+    {
+      "case": "holdout-trace-0",
+      "pipelines": [
+        "A2Xhfcu"
+      ],
+      "amountWords": [],
+      "eventSHA256": "3778c97105c895398106cfa1446158843190f7632f7fb0dcb0c73ef26607e870"
+    },
+    {
+      "case": "holdout-trace-1",
+      "pipelines": [
+        "attachment_clear_frag_lph",
+        "A2S1Xhfcu",
+        "TopaA2Xhfcu_IsrcM1"
+      ],
+      "amountWords": [
+        "a822a822a822a822"
+      ],
+      "eventSHA256": "93bc1545084b8fa39171927cb9a676cf96bd10c8fc2bae452631edd24e39c510"
+    },
+    {
+      "case": "holdout-trace-2",
+      "pipelines": [
+        "attachment_clear_frag_lph",
+        "A2S1Xhfcu",
+        "TopaA2Xhfcu_IsrcM1"
+      ],
+      "amountWords": [
+        "8931893189318931"
+      ],
+      "eventSHA256": "cb6a4559a6460162464a1d5d6900c32611ff9c7071af5820d21cc04713411e99"
+    },
+    {
+      "case": "holdout-trace-3",
+      "pipelines": [
+        "attachment_clear_frag_lph",
+        "A2S1Xhfcu",
+        "TopaA2Xhfcu_IsrcM1"
+      ],
+      "amountWords": [
+        "5435543554355435"
+      ],
+      "eventSHA256": "bc1f48f6dc75ec16d98f2327eac42d11d348da9fe59aff1882953357344f3e54"
+    },
+    {
+      "case": "holdout-trace-4",
+      "pipelines": [
+        "attachment_clear_frag_lph",
+        "A2S1Xhfcu",
+        "TopaA2Xhfcu_IsrcM1"
+      ],
+      "amountWords": [
+        "3738373837383738"
+      ],
+      "eventSHA256": "db3a773e658f8538d6c69a7a62df83c41f9efa898b310142fbdb8444bd58c3c8"
+    },
+    {
+      "case": "holdout-trace-5",
+      "pipelines": [
+        "attachment_clear_frag_lph",
+        "A2S1Xhfcu",
+        "TopaA2Xhfcu_IsrcM1"
+      ],
+      "amountWords": [
+        "4e3b4e3b4e3b4e3b"
+      ],
+      "eventSHA256": "92e289287615ea6454e098b4bd06c468a937cb9520f50ed614dc4fbf8a8fbf22"
+    },
+    {
+      "case": "holdout-trace-6",
+      "pipelines": [
+        "attachment_clear_frag_lph",
+        "A2S1Xhfcu"
+      ],
+      "amountWords": [],
+      "eventSHA256": "c12d6a8d72196dc62209bb9a495c96134507d45bc3f11ec97a37f649967dc928"
+    }
+  ],
+  "activeWords": 1024,
+  "pruningScope": "observed endpoint and near-endpoint native host pruning; not a qualified general scheduler threshold"
+}

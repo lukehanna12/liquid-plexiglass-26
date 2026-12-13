@@ -845,3 +845,6 @@ export function advanceSegmentLensHostV1(state:SegmentLensHostV1,event:SegmentLe
 
 export function segmentLensOpticalPhaseV1(phase:number):Readonly<{backdropWarp:number;contentWarp:number;blurDistance0:number;innerRefractionAmount:number;shadowAmount:number;shadowRadius:number;backgroundSdfMaximum:number;innerWarp:number;innerWarpHeight:number;aberrationAmount:number;aberrationOffset:number;edgeStart:number;refractionHeight:number}>;
 export function segmentLensHeldBindingV1(bytes:Uint8Array):Readonly<{kind:"background";uniforms:AirUniforms;bleed:AirBleed}|{kind:"foreground";uniforms:AirForegroundUniforms}>;
+
+/** Explicit active native half opacityPair shader; host pruning not included. */
+export function segmentLensOpacityPairV1(input:{rgba:readonly [number,number,number,number];amount:number}):readonly number[];

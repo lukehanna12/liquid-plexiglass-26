@@ -221,3 +221,16 @@ export function segmentLensHeldBindingV1(bytes){
  if(b.length===264){d.setFloat32(100,1,true);d.setFloat32(108,1,true);return Object.freeze({kind:"background",...decodeAirBackgroundUniforms(b,{layout:"sdf264",edr:1})});}
  d.setFloat32(68,0,true);d.setFloat32(80,0,true);return Object.freeze({kind:"foreground",uniforms:decodeAirForegroundUniforms(b,{layout:"sdf128",edr:1})});
 }
+
+// Selector 85, active native opacityPair fragment. The denominator is
+// contracted into one half FMA by the native compiler. Host pruning near
+// p=1 is deliberately not included: the active shader is singular at p=1.
+export function segmentLensOpacityPairV1({rgba,amount}){
+ if(!Array.isArray(rgba)||rgba.length!==4||!rgba.every(x=>Number.isFinite(x)&&decodeBinary16(binary16Bits(x))===x)||rgba[3]<0||rgba[3]>1||!Number.isFinite(amount)||amount<0||amount>=1)throw RangeError("Invalid explicit lens opacity pair");
+ const h=x=>decodeBinary16(binary16Bits(x)),p=h(amount);
+ if(p>=1)throw RangeError("Opacity pair endpoint requires host pruning");
+ const denominator=h(1-p*rgba[3]),scale=h(h(1-p)/denominator);
+ const out=rgba.map(x=>h(x*scale));
+ if(!out.every(Number.isFinite))throw RangeError("Opacity pair overflow");
+ return Object.freeze(out);
+}
