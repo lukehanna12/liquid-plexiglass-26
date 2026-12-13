@@ -1,0 +1,30 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "outputs": [
+    {
+      "name": "original",
+      "words": 98304,
+      "bad": 0,
+      "maskBad": 0,
+      "examples": []
+    },
+    {
+      "name": "rtl",
+      "words": 98304,
+      "bad": 0,
+      "maskBad": 0,
+      "examples": []
+    },
+    {
+      "name": "wide",
+      "words": 131072,
+      "bad": 0,
+      "maskBad": 0,
+      "examples": []
+    }
+  ]
+}

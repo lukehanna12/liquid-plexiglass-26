@@ -56,3 +56,4 @@ export {segmentTrackHighlightMeshV1,segmentTrackHighlightMaterialV1,segmentTrack
 
 export {segmentTrackPortalRestorePlanV1,segmentTrackPortalRestoreV1} from "./segment-track-portal-restore-v1.mjs";
 export {createSegmentRestRendererV1} from "./segment-rest-renderer-v1.mjs";
+export {createSegmentHeldFieldEvaluatorV1} from "./segment-held-field-v1.mjs";

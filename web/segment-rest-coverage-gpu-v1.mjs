@@ -1,6 +1,7 @@
 // Finite native derivative coverage. Mesh positions are evaluated for the
 // actual output attachment, never cached or rescaled. R32Uint transport
 // avoids the backend-dependent Float32-to-RGBA16Float storage conversion.
+import {segmentLensHeldCornerPlanV1} from "./segment-lens-v1.mjs";
 import {segmentRestCompositePlanV1} from "./segment-rest-composite-v1.mjs";
 const shader=`
 struct V { @builtin(position) p: vec4f, @location(0) @interpolate(linear) circle: vec2f };
@@ -22,12 +23,12 @@ export async function createSegmentRestCoverageEvaluatorV1({device:provided}={})
   const module=device.createShaderModule({code:shader}),info=await module.getCompilationInfo();
   if(info.messages.some(m=>m.type==="error"))throw Error(info.messages.map(m=>m.message).join("; "));
   const pipeline=await device.createRenderPipelineAsync({layout:"auto",vertex:{module,entryPoint:"vert",buffers:[{arrayStride:16,attributes:[{shaderLocation:0,offset:0,format:"float32x2"},{shaderLocation:1,offset:8,format:"float32x2"}]}]},fragment:{module,entryPoint:"frag",targets:[{format:"r32uint"}]},primitive:{topology:"triangle-list"}});
-  async function evaluatePlan(p,size,packed=false){
+  async function evaluatePlan(p,size,packed=false,inverse=false){
    if(disposed||lost)throw Error("Segment coverage evaluator unavailable");
    if(!Array.isArray(size)||size.length!==2||!size.every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||size[0]*size[1]>16_777_216)throw RangeError("Invalid native coverage attachment");
    const [w,h]=size,[x,y,sw,sh]=p.scissor;
    if(x<0||y<0||x+sw>w||y+sh>h)throw RangeError("Native coverage scissor outside attachment");
-   const v=new Float32Array(p.vertices.flatMap(z=>[f(z[0]*f(2/w)-1),f(z[1]*f(-2/h)+1),z[6],z[7]])),i=new Uint16Array(p.indices);
+   const v=new Float32Array(p.vertices.flatMap(z=>[p.clipSpace?z[0]:f(z[0]*f(2/w)-1),p.clipSpace?z[1]:f(z[1]*f(-2/h)+1),z[6],z[7]])),i=new Uint16Array(p.indices);
    const row=Math.ceil(w*4/256)*256,resources=[];
    let mapped=false,rb;
    try{
@@ -41,11 +42,11 @@ export async function createSegmentRestCoverageEvaluatorV1({device:provided}={})
     e.copyTextureToBuffer({texture:t},{buffer:rb,bytesPerRow:row},[w,h]);device.queue.submit([e.finish()]);
     await rb.mapAsync(GPUMapMode.READ);mapped=true;
     const data=new Uint32Array(rb.getMappedRange()),out=packed?new Uint32Array(w*h):new Uint16Array(w*h);
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++)out[y*w+x]=data[(y*row+x*4)/4];
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const z=data[(y*row+x*4)/4];out[y*w+x]=inverse&&z===0?0x3c00:z;}
     if(disposed||lost)throw Error("Segment coverage evaluator unavailable");return out;
    }finally{if(mapped)rb.unmap();resources.forEach(r=>r.destroy());}
   }
   const a=adapter?.info;
-  return Object.freeze({evaluate:({geometry,size})=>evaluatePlan(segmentRestCompositePlanV1(geometry),size),evaluatePortal:({plan,size})=>evaluatePlan(plan,size,true),adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
+  return Object.freeze({evaluate:({geometry,size})=>evaluatePlan(segmentRestCompositePlanV1(geometry),size),evaluatePortal:({plan,size})=>evaluatePlan(plan,size,true),evaluateHeldCorner:({rect})=>{const p=segmentLensHeldCornerPlanV1({rect});return evaluatePlan({...p,vertices:p.vertices.map(v=>[Math.fround(v[0]*p.matrix[0]+p.matrix[12]),Math.fround(v[1]*p.matrix[5]+p.matrix[13]),0,1,0,0,v[4],v[5]]),clipSpace:true},p.size,false,true);},adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
  }catch(e){if(!provided)device.destroy();throw e;}
 }

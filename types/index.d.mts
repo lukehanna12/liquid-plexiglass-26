@@ -890,7 +890,7 @@ export function segmentRestFiniteAtlasV1(input:SegmentRestFiniteInputV1):NativeH
 export function renderSegmentRestFiniteV1(input:SegmentRestFiniteInputV1&{coverage:Uint16Array}):Uint16Array;
 
 /** Finite native derivative mask evaluated with the actual WebGPU output mesh. */
-export function createSegmentRestCoverageEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{geometry:Parameters<typeof segmentRestCompositePlanV1>[0];size:readonly [number,number]}):Promise<Uint16Array>;evaluatePortal(input:{plan:ReturnType<typeof segmentTrackPortalRestorePlanV1>;size:readonly [number,number]}):Promise<Uint32Array>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
+export function createSegmentRestCoverageEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{geometry:Parameters<typeof segmentRestCompositePlanV1>[0];size:readonly [number,number]}):Promise<Uint16Array>;evaluatePortal(input:{plan:ReturnType<typeof segmentTrackPortalRestorePlanV1>;size:readonly [number,number]}):Promise<Uint32Array>;evaluateHeldCorner(input:{rect:readonly number[]}):Promise<Uint16Array>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
 
 /** Explicit native A8 mask, not a glyph producer. */
 export function segmentLabelAlphaV1(input:{source:Uint8Array;size:readonly [number,number];uv:readonly [number,number]}):number;
@@ -925,3 +925,6 @@ export function segmentTrackPortalRestorePlanV1(input:Parameters<typeof segmentT
 export function segmentTrackPortalRestoreV1(input:{root:NativeHalfTexture;atlas:NativeHalfTexture;plan:ReturnType<typeof segmentTrackPortalRestorePlanV1>;coverage:Uint32Array}):NativeHalfTexture;
 export type SegmentRestRendererInputV1={root:NativeHalfTexture;track:Omit<Parameters<typeof segmentTrackSourceV1>[0],"root">&Parameters<typeof segmentTrackMeshV1>[0]&SegmentTrackAppearanceInputV1&{highlightScissor?:readonly number[]};rest:Omit<SegmentRestFiniteInputV1,"root">;labels?:readonly {rect:readonly number[];size:readonly [number,number];source:Uint8Array}[];portal?:Omit<Parameters<typeof segmentTrackPortalPlanV1>[0],"rect"|"rootSize">|null};
 export function createSegmentRestRendererV1(options?:{device?:GPUDevice}):Promise<Readonly<{render(input:SegmentRestRendererInputV1):Promise<Readonly<{sdf:NativeHalfTexture;track:NativeHalfTexture;portalAtlas:NativeHalfTexture|null;selected:NativeHalfTexture;labeled:NativeHalfTexture;final:NativeHalfTexture}>>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
+
+/** Independently generated finite held field, prior to device-specific lossy storage. */
+export function createSegmentHeldFieldEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{rect:readonly number[];stage:"backdrop"|"innerCold"|"content"|"innerWarm";generic:readonly [boolean,boolean]}):Promise<NativeHalfTexture>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
