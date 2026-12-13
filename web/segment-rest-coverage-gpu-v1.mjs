@@ -1,0 +1,51 @@
+// Finite native derivative coverage. Mesh positions are evaluated for the
+// actual output attachment, never cached or rescaled. R32Uint transport
+// avoids the backend-dependent Float32-to-RGBA16Float storage conversion.
+import {segmentRestCompositePlanV1} from "./segment-rest-composite-v1.mjs";
+const shader=`
+struct V { @builtin(position) p: vec4f, @location(0) @interpolate(linear) circle: vec2f };
+@vertex fn vert(@location(0) pos:vec2f,@location(1) uv:vec2f)->V {
+ return V(vec4f(pos,0.,1.),uv);
+}
+@fragment fn frag(in:V)->@location(0) u32 {
+ let len=sqrt(dot(in.circle,in.circle));
+ let c=clamp((1.-len)/max(fwidth(len),.0001)+.5,0.,1.);
+ return pack2x16float(vec2f(c,0.)) & 65535u;
+}`;
+const f=Math.fround;
+export async function createSegmentRestCoverageEvaluatorV1({device:provided}={}){
+ const adapter=provided?null:await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
+ if(!provided&&!adapter)throw Error("WebGPU adapter required for native finite coverage");
+ const device=provided??await adapter.requestDevice();
+ let disposed=false,lost=false;device.lost.then(()=>{lost=true;});
+ try{
+  const module=device.createShaderModule({code:shader}),info=await module.getCompilationInfo();
+  if(info.messages.some(m=>m.type==="error"))throw Error(info.messages.map(m=>m.message).join("; "));
+  const pipeline=await device.createRenderPipelineAsync({layout:"auto",vertex:{module,entryPoint:"vert",buffers:[{arrayStride:16,attributes:[{shaderLocation:0,offset:0,format:"float32x2"},{shaderLocation:1,offset:8,format:"float32x2"}]}]},fragment:{module,entryPoint:"frag",targets:[{format:"r32uint"}]},primitive:{topology:"triangle-list"}});
+  async function evaluate({geometry,size}){
+   if(disposed||lost)throw Error("Segment coverage evaluator unavailable");
+   if(!Array.isArray(size)||size.length!==2||!size.every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||size[0]*size[1]>16_777_216)throw RangeError("Invalid native coverage attachment");
+   const p=segmentRestCompositePlanV1(geometry),[w,h]=size,[x,y,sw,sh]=p.scissor;
+   if(x<0||y<0||x+sw>w||y+sh>h)throw RangeError("Native coverage scissor outside attachment");
+   const v=new Float32Array(p.vertices.flatMap(z=>[f(z[0]*f(2/w)-1),f(z[1]*f(-2/h)+1),z[6],z[7]])),i=new Uint16Array(p.indices);
+   const row=Math.ceil(w*4/256)*256,resources=[];
+   let mapped=false,rb;
+   try{
+    const vb=device.createBuffer({size:v.byteLength,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST});resources.push(vb);
+    const ib=device.createBuffer({size:i.byteLength,usage:GPUBufferUsage.INDEX|GPUBufferUsage.COPY_DST});resources.push(ib);
+    rb=device.createBuffer({size:row*h,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});resources.push(rb);
+    const t=device.createTexture({size:[w,h],format:"r32uint",usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});resources.push(t);
+    device.queue.writeBuffer(vb,0,v);device.queue.writeBuffer(ib,0,i);
+    const e=device.createCommandEncoder(),pass=e.beginRenderPass({colorAttachments:[{view:t.createView(),loadOp:"clear",storeOp:"store",clearValue:[0,0,0,0]}]});
+    pass.setPipeline(pipeline);pass.setScissorRect(x,y,sw,sh);pass.setVertexBuffer(0,vb);pass.setIndexBuffer(ib,"uint16");pass.drawIndexed(i.length);pass.end();
+    e.copyTextureToBuffer({texture:t},{buffer:rb,bytesPerRow:row},[w,h]);device.queue.submit([e.finish()]);
+    await rb.mapAsync(GPUMapMode.READ);mapped=true;
+    const data=new Uint32Array(rb.getMappedRange()),out=new Uint16Array(w*h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)out[y*w+x]=data[(y*row+x*4)/4];
+    if(disposed||lost)throw Error("Segment coverage evaluator unavailable");return out;
+   }finally{if(mapped)rb.unmap();resources.forEach(r=>r.destroy());}
+  }
+  const a=adapter?.info;
+  return Object.freeze({evaluate,adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
+ }catch(e){if(!provided)device.destroy();throw e;}
+}

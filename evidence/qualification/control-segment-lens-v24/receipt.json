@@ -1,0 +1,30 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "outputs": [
+    {
+      "name": "root-subdued",
+      "coverageSHA256": "ce6da900ea533bbbfb003cc15e79ba7efe2378c006bb24a38868ffab59ba01b1",
+      "outputSHA256": "fa485c9427d5bf20c0687b21883b0da894915c7eb1e2d425fa9c33d6b0e87683",
+      "coverageWords": 104200,
+      "outputWords": 416800
+    },
+    {
+      "name": "root-subdued-light",
+      "coverageSHA256": "ce6da900ea533bbbfb003cc15e79ba7efe2378c006bb24a38868ffab59ba01b1",
+      "outputSHA256": "74c2a71102345c187b7007f6f9314400ed29dee24af72bbd2670a28e09c0752b",
+      "coverageWords": 104200,
+      "outputWords": 416800
+    },
+    {
+      "name": "root-subdued-wide",
+      "coverageSHA256": "6053d4b95422d2c7aa89e01d35642aa12e71986ec9feec5c2fcdeee206df8c33",
+      "outputSHA256": "6f141ea07c1727fb4d169476c35671a605470e6bea7ac6213c1a80834dbd08f2",
+      "coverageWords": 104200,
+      "outputWords": 416800
+    }
+  ]
+}

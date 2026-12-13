@@ -888,3 +888,6 @@ export type SegmentRestFiniteInputV1={root:NativeHalfTexture;geometry:Parameters
 export function segmentRestFiniteAtlasV1(input:SegmentRestFiniteInputV1):NativeHalfTexture;
 /** Joined finite isolated resting thumb render; derivative coverage remains explicit. */
 export function renderSegmentRestFiniteV1(input:SegmentRestFiniteInputV1&{coverage:Uint16Array}):Uint16Array;
+
+/** Finite native derivative mask evaluated with the actual WebGPU output mesh. */
+export function createSegmentRestCoverageEvaluatorV1(options?:{device?:GPUDevice}):Promise<Readonly<{evaluate(input:{geometry:Parameters<typeof segmentRestCompositePlanV1>[0];size:readonly [number,number]}):Promise<Uint16Array>;adapter:Readonly<{vendor:string;architecture:string;isFallbackAdapter:boolean}>|null;dispose():void}>>;
