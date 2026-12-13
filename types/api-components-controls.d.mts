@@ -54,3 +54,4 @@ export {tryConstantHalfStorageBlockV1} from "./index.mjs";
 export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1,segmentLensHeldCornerPlanV1,segmentLensCornerMixV1} from "./index.mjs";
 export type {SegmentLensModelV1,SegmentLensEventV1,SegmentLensInputV1} from "./index.mjs";
 export {segmentTrackBindingV1,segmentRestMaterialV1,segmentRestPlanV1} from "./index.mjs";
+export {segmentRestFilterSampleV1} from "./index.mjs";

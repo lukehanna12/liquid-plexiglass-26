@@ -150,6 +150,7 @@ pub struct Texture {
     words: Vec<u16>,
 }
 impl Texture {
+    pub fn dimensions(&self) -> [usize; 2] { [self.width, self.height] }
     pub fn new(width: usize, height: usize, words: Vec<u16>) -> Result<Self> {
         if width == 0
             || height == 0

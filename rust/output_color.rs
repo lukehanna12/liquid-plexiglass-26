@@ -75,7 +75,7 @@ pub(crate) fn half_bits(x: f64) -> u16 {
     // the exact finite/infinity boundary at 65520.
     sign | ((((e + 14) as u64) << 10) + rounded) as u16
 }
-fn decode_half(bits: u16) -> f64 {
+pub(crate) fn decode_half(bits: u16) -> f64 {
     let sign = if bits & 0x8000 != 0 { -1. } else { 1. };
     let e = (bits >> 10) & 31;
     let m = bits & 1023;
