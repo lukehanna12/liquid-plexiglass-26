@@ -1653,6 +1653,7 @@ mod control_evidence;
 pub mod native_controls;
 mod public_sdk;
 pub mod segment_lens_v1;
+pub mod segment_track_v1;
 
 pub mod geometry {
     pub mod field {
@@ -2042,6 +2043,7 @@ pub mod components {
         pub use crate::public_sdk::ToolbarSpacerSizing;
         pub use crate::public_sdk::ToolbarVisibility;
         pub use crate::public_sdk::APPKIT_GLASS_BEZEL_STYLE;
+        pub use crate::segment_track_v1::{segment_track_binding_v1, segment_rest_material_v1, SegmentTrackInputV1, SegmentRestMaterialV1};
         pub use crate::segment_lens_v1::{
             segment_lens_corner_mix_v1, segment_lens_displacement_profile_v1,
             segment_lens_held_binding_v1, segment_lens_held_capture_plan_v1,

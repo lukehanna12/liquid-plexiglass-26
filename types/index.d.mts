@@ -865,3 +865,8 @@ export function segmentLensHeldCapturePlanV1(input:{rect:readonly [number,number
 
 export function segmentLensHeldCornerPlanV1(input:{rect:readonly [number,number,number,56]}):Readonly<{size:readonly [number,number];scissor:readonly [number,number,number,number];vertices:readonly (readonly number[])[];matrix:readonly number[];tex:readonly number[];indices:readonly number[]}>;
 export function segmentLensCornerMixV1(input:{before:Uint16Array;after:Uint16Array;coverage:Uint16Array}):Uint16Array;
+
+/** Explicit native UIKit 48pt track binding; not an adaptive appearance policy. */
+export function segmentTrackBindingV1(input:{width:number;sourceSize:readonly [number,number];part?:-4|0|4;active:boolean;appearance:{face:{white:number;black:number;saturation:number;premultipliedFill:readonly number[]};bleed:{white:number;black:number;saturation:number;premultipliedFill:readonly number[]};shadow:{white:number;black:number;saturation:number;premultipliedFill:readonly number[]};bleedDarken:boolean;clamp:number};shadowOpacity:number}):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed}>;
+export function segmentRestMaterialV1(input:{scheme:"dark"|"light"}):Readonly<{radius:20;blurRadius:2;matrix:readonly number[];shadowOpacity:0}>;
+export function segmentRestPlanV1(input:{widths:readonly number[];selected?:number;rtl?:boolean;scheme:"dark"|"light"}):Readonly<{trackRect:readonly number[];trackRadius:24;thumbRect:readonly number[];material:ReturnType<typeof segmentRestMaterialV1>}>;

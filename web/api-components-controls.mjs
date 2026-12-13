@@ -34,3 +34,4 @@ export {createExplicitSdfImageEvaluatorV1} from "./sampled-sdf-image-gpu-v1.mjs"
 export {explicitHalfStorageTruncationV1} from "./explicit-storage-truncation-v1.mjs";
 export {tryConstantHalfStorageBlockV1} from "./constant-half-storage-block-v1.mjs";
 export {segmentLensTargetV1,segmentLensV1Parameters,segmentLensSpringV1,segmentLensModelStateV1,advanceSegmentLensModelV1,segmentLensWarpUniformsV1,segmentLensWarpSampleV1,segmentLensDisplacementProfileV1,segmentLensHitTestV1,segmentLensHostStateV1,segmentLensHostPoseV1,segmentLensHostPendingV1,advanceSegmentLensHostV1,segmentLensOpticalPhaseV1,segmentLensHeldBindingV1,segmentLensOpacityPairV1,segmentLensHeldHighlightV1,segmentLensSourceCaptureV1,segmentLensHeldMaterialV1,segmentLensHeldFieldPlanV1,segmentLensHeldCapturePlanV1,segmentLensHeldCornerPlanV1,segmentLensCornerMixV1} from "./segment-lens-v1.mjs";
+export {segmentTrackBindingV1,segmentRestMaterialV1,segmentRestPlanV1} from "./segment-track-v1.mjs";

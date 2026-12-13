@@ -1,0 +1,1812 @@
+{
+  "scope": "Owned Catalyst native glass-style route, not physical iOS validation",
+  "provider": {
+    "kind": "provider-comparison",
+    "macSuperclass": "UISegmentedControlGlassStyleProvider",
+    "selectors": [
+      {
+        "sameImplementation": 1,
+        "selector": "createBackdropView"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "segmentSelectionScaleFactor"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "dividerWidthForControlSize:"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "selectionIndicatorInsetForControlSize:"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "usesContinuousCurveCorners"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "alwaysUseConcentricCornerRadius"
+      },
+      {
+        "sameImplementation": 0,
+        "selector": "allowFreeSelectionSliding"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "backgroundMaterial"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "defaultHeightWithBackgroundMaterial"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "fontWithBackgroundMaterial"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "selectionIndicatorInsetWithMaterialForControlSize:"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "useC2Animation"
+      },
+      {
+        "sameImplementation": 1,
+        "selector": "useLensView"
+      }
+    ]
+  },
+  "raw": [
+    {
+      "file": "direct-dark-free.jsonl",
+      "sha256": "e4bea50672a45b7bc38e1e01cc674c608b5e429183e8d1f8f74697b9be6f01fc",
+      "checkpoints": [
+        "rest",
+        "held",
+        "dragged",
+        "settled"
+      ]
+    },
+    {
+      "file": "direct-dark-rtl.jsonl",
+      "sha256": "05283018b36b289bfce87455c4fbdea58dda1057e5844d961da0fbb83370ea50",
+      "checkpoints": [
+        "rest",
+        "held",
+        "dragged",
+        "settled"
+      ]
+    },
+    {
+      "file": "direct-dark.jsonl",
+      "sha256": "ac33617cec391c4d9ed7aa78a4461372c0404df8a269afdceb57a932e6343b8b",
+      "checkpoints": [
+        "rest",
+        "held",
+        "dragged",
+        "settled"
+      ]
+    },
+    {
+      "file": "direct-light-free.jsonl",
+      "sha256": "21c91f5d9b8bc2dcad6d11e127b66989f7c3a04844f9edcde3fd3dfaed572f19",
+      "checkpoints": [
+        "rest",
+        "held",
+        "dragged",
+        "settled"
+      ]
+    },
+    {
+      "file": "direct-light-rtl.jsonl",
+      "sha256": "0baf264c3f193151a656e0575eae4a2ad006925ff02099494d735bb888165302",
+      "checkpoints": [
+        "rest",
+        "held",
+        "dragged",
+        "settled"
+      ]
+    },
+    {
+      "file": "direct-light.jsonl",
+      "sha256": "84753e5b5c1a63099b9ba05a0a8a329711ef0b894736c61b34bfb87ca3a745be",
+      "checkpoints": [
+        "rest",
+        "held",
+        "dragged",
+        "settled"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "case": "render-dark-baseline",
+      "rest": {
+        "sha256": "7120327107d4feac1557295c7ed3e1f41584c4301a738f6542f760b0c221186b",
+        "bytes": 833600
+      },
+      "held": {
+        "sha256": "3791c36bdb632bd36b9609adedcc059a40ca2c00829243e096c1fc5bfa850366",
+        "bytes": 833600
+      }
+    },
+    {
+      "case": "render-dark-trace",
+      "rest": {
+        "sha256": "7120327107d4feac1557295c7ed3e1f41584c4301a738f6542f760b0c221186b",
+        "bytes": 833600,
+        "traceSHA256": "8ec8a329f5ec4e7996385c0b1be170b0f26418967fc6121787aac1224fab9063",
+        "pipelines": [
+          {
+            "encoder": 4,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 9,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 25,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 28,
+            "label": "com.apple.coreanimation.PRGhAXm_Tsb3A2Xhf_Isrc",
+            "fragment": "single_pass_blur_3_lph"
+          },
+          {
+            "encoder": 28,
+            "label": "com.apple.coreanimation.PRGhAXm_Tc3sA2Xhfcu_Idst",
+            "fragment": "Tc3sA2Xhfcu_Idst"
+          },
+          {
+            "encoder": 31,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          }
+        ]
+      },
+      "held": {
+        "sha256": "23e4c480c7a6a9d4714e7da0479cb4322bd1afbc73c341e296a9ccc9c5913c34",
+        "bytes": 833600,
+        "traceSHA256": "7bd1164e6bf98d2ed20111c7a4f2b63fe972019dbd59c2989e19c4062d5b6d02",
+        "pipelines": [
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABdinXm_TimgA2Xhfcu_Icir",
+            "fragment": "TimgA2Xhfcu_Icir"
+          },
+          {
+            "encoder": 13,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 17,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 38,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 42,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 45,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 47,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 54,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 54,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 57,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 62,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 62,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 62,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 68,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 71,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 74,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 75,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 75,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 78,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 79,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 83,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 84,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 85,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 91,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 91,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 91,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 91,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 92,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 92,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 93,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 96,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          }
+        ]
+      }
+    },
+    {
+      "case": "render-light-baseline",
+      "rest": {
+        "sha256": "c58aa64addc61c79430b19483c9cfed0a6843c38c2c341760237807e2b2db7b2",
+        "bytes": 833600
+      },
+      "held": {
+        "sha256": "08efb941383ca5dd9cef931186e161694824dd69e6abe531b6c1430dbe262d56",
+        "bytes": 833600
+      }
+    },
+    {
+      "case": "render-light-trace",
+      "rest": {
+        "sha256": "c58aa64addc61c79430b19483c9cfed0a6843c38c2c341760237807e2b2db7b2",
+        "bytes": 833600,
+        "traceSHA256": "bc738f969ec9975efa75dd926dc8a6f5a07136ab3fe8cb22776ca21b59897b92",
+        "pipelines": [
+          {
+            "encoder": 4,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 9,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 25,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 28,
+            "label": "com.apple.coreanimation.PRGhAXm_Tsb3A2Xhf_Isrc",
+            "fragment": "single_pass_blur_3_lph"
+          },
+          {
+            "encoder": 28,
+            "label": "com.apple.coreanimation.PRGhAXm_Tc3sA2Xhfcu_Idst",
+            "fragment": "Tc3sA2Xhfcu_Idst"
+          },
+          {
+            "encoder": 31,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          }
+        ]
+      },
+      "held": {
+        "sha256": "279042d47ce044ce685e501268126cbba4859638993b9bec3bc35cb0889bfa36",
+        "bytes": 833600,
+        "traceSHA256": "e36a72e16ad83904d76984423a5c4bead94b35d28a1b84a800e2ee292aca5a14",
+        "pipelines": [
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABdinXm_TimgA2Xhfcu_Icir",
+            "fragment": "TimgA2Xhfcu_Icir"
+          },
+          {
+            "encoder": 13,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 17,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 38,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 42,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 45,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 47,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 54,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 54,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 57,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 69,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 69,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 69,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 73,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 76,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 77,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 77,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 80,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 81,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 85,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 87,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 87,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 90,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 90,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 93,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 93,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 93,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 93,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 94,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 94,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          }
+        ]
+      }
+    },
+    {
+      "case": "render-red-dark-trace",
+      "rest": {
+        "sha256": "d47f49552a87d793491f3a27bcf3bd65b58c13581506bd365fa9c6b9bccd06a0",
+        "bytes": 833600,
+        "traceSHA256": "11189cab098a7446faac1413cd179aebd2a08d2ce022b74c7a9aef2953444995",
+        "pipelines": [
+          {
+            "encoder": 4,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 9,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 25,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 28,
+            "label": "com.apple.coreanimation.PRGhAXm_Tsb3A2Xhf_Isrc",
+            "fragment": "single_pass_blur_3_lph"
+          },
+          {
+            "encoder": 28,
+            "label": "com.apple.coreanimation.PRGhAXm_Tc3sA2Xhfcu_Idst",
+            "fragment": "Tc3sA2Xhfcu_Idst"
+          },
+          {
+            "encoder": 31,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          }
+        ]
+      },
+      "held": {
+        "sha256": "73c2a6e135d8c995e24302f8c6d8a4b0012e59ef61c3fbd8404734003a814c15",
+        "bytes": 833600,
+        "traceSHA256": "513ae8e10ee9cddac0b6227bc182ec05b5190aaf4b55e412d6040505681c5e25",
+        "pipelines": [
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABdinXm_TimgA2Xhfcu_Icir",
+            "fragment": "TimgA2Xhfcu_Icir"
+          },
+          {
+            "encoder": 13,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 17,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 38,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 42,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 45,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 47,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 52,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 52,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 55,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 59,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 59,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 61,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 67,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 67,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 67,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 67,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 67,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 72,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 75,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 76,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 76,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 79,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 80,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 84,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 85,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2S1Xhfcu_Isrc",
+            "fragment": "TimgA2S1Xhfcu_Isrc"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TimgA2S1Xhfcu_IsrcM0",
+            "fragment": "TimgA2S1Xhfcu_IsrcM0"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgBbcmA2Xhfcu_Ialp",
+            "fragment": "TimgBbcmA2Xhfcu_Ialp"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 92,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 92,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 102,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 103,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 103,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Iscd",
+            "fragment": "TkfhBvcmA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 103,
+            "label": "com.apple.coreanimation.PRGhAXm_TkfhBvcmA2Xhfcu_Irsd",
+            "fragment": "TkfhBvcmA2Xhfcu_Irsd"
+          }
+        ]
+      }
+    },
+    {
+      "case": "render-subdued-dark-trace",
+      "rest": {
+        "sha256": "3b1f2c73ab679580326fa07cd9e6cfc1ff50dda241e012ec0a9bacd1719a732f",
+        "bytes": 833600,
+        "traceSHA256": "6902c6d6653dd9f0337729e724877c79fe8c98d0aa1bc15bfddbccdae857c871",
+        "pipelines": [
+          {
+            "encoder": 4,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 9,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 26,
+            "label": "com.apple.coreanimation.PRGhAXm_Tsb3A2Xhf_Isrc",
+            "fragment": "single_pass_blur_3_lph"
+          },
+          {
+            "encoder": 26,
+            "label": "com.apple.coreanimation.PRGhAXm_Tc3sA2Xhfcu_Idst",
+            "fragment": "Tc3sA2Xhfcu_Idst"
+          },
+          {
+            "encoder": 29,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 29,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgBvcmA2Xhfcu_Ialp",
+            "fragment": "TimgBvcmA2Xhfcu_Ialp"
+          },
+          {
+            "encoder": 29,
+            "label": "com.apple.coreanimation.PRGhAXm_TbdsA2Xhfcu_Icir_Isrc",
+            "fragment": "TbdsA2Xhfcu_Icir_Isrc"
+          }
+        ]
+      },
+      "held": {
+        "sha256": "76875351b5381f4e7ff680f9d7f662e85f03fdbd952e0648940d9d8233d3cecb",
+        "bytes": 833600,
+        "traceSHA256": "93eea533d215e7ca6e3990bace6e3f74456fe232c1976f014adaa0c70547a9f3",
+        "pipelines": [
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABdinXm_TimgA2Xhfcu_Icir",
+            "fragment": "TimgA2Xhfcu_Icir"
+          },
+          {
+            "encoder": 13,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 17,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 33,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 37,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 45,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 47,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 53,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 56,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 56,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 59,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 64,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 68,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 68,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 68,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 72,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 75,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 76,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 76,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 79,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 80,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 84,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 85,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 85,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 87,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2S1Xhfcu_Isrc",
+            "fragment": "TimgA2S1Xhfcu_Isrc"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TimgA2S1Xhfcu_IsrcM0",
+            "fragment": "TimgA2S1Xhfcu_IsrcM0"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgBbcmA2Xhfcu_Ialp",
+            "fragment": "TimgBbcmA2Xhfcu_Ialp"
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 94,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 94,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 97,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 102,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 103,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          }
+        ]
+      }
+    },
+    {
+      "case": "render-subdued-light-trace",
+      "rest": {
+        "sha256": "c64ed7096e77ffa25695a610e737866e6c4a1f93f490af1ff792bc5f89eb995b",
+        "bytes": 833600,
+        "traceSHA256": "e3e6d8a3733fb8216756cb1179fc64ee0204095df033bf5ff0585dcaf068170a",
+        "pipelines": [
+          {
+            "encoder": 4,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 9,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 12,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 16,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 26,
+            "label": "com.apple.coreanimation.PRGhAXm_Tsb3A2Xhf_Isrc",
+            "fragment": "single_pass_blur_3_lph"
+          },
+          {
+            "encoder": 26,
+            "label": "com.apple.coreanimation.PRGhAXm_Tc3sA2Xhfcu_Idst",
+            "fragment": "Tc3sA2Xhfcu_Idst"
+          },
+          {
+            "encoder": 29,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 29,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgBvcmA2Xhfcu_Ialp",
+            "fragment": "TimgBvcmA2Xhfcu_Ialp"
+          },
+          {
+            "encoder": 29,
+            "label": "com.apple.coreanimation.PRGhAXm_TbdsA2Xhfcu_Icir_Isrc",
+            "fragment": "TbdsA2Xhfcu_Icir_Isrc"
+          }
+        ]
+      },
+      "held": {
+        "sha256": "61b8d63f57aff85ecdf0245bfc0b9e56e64c7f5ca58eff09805314fdfeab2b6a",
+        "bytes": 833600,
+        "traceSHA256": "3f3736a128f09a7fc1e434e7e99006607f16a2885418d7d7f3bdbeedd72588e5",
+        "pipelines": [
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 5,
+            "label": "com.apple.coreanimation.PRGhABdinXm_TimgA2Xhfcu_Icir",
+            "fragment": "TimgA2Xhfcu_Icir"
+          },
+          {
+            "encoder": 13,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xhfcu",
+            "fragment": "A2Xhfcu"
+          },
+          {
+            "encoder": 17,
+            "label": "com.apple.coreanimation.PRGhAXm_Tds4A2Xhf_Isrc",
+            "fragment": "downsample_4_frag_lph"
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 19,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 23,
+            "label": "com.apple.coreanimation.PRGhAXm_TipcA2Xhf_Isrc",
+            "fragment": "inplace_copy_lph"
+          },
+          {
+            "encoder": 33,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 37,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 45,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 47,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 50,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 51,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 53,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 56,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 56,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 59,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 63,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 65,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          },
+          {
+            "encoder": 69,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 69,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 69,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 73,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 76,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 77,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 77,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 80,
+            "label": "com.apple.coreanimation.PRGhAXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 81,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TmuaA2Xhfcu_IsrcCcl_Icir",
+            "fragment": "TmuaA2Xhfcu_IsrcCcl_Icir"
+          },
+          {
+            "encoder": 85,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.variable_blur_copy_base_mip_compute",
+            "fragment": null
+          },
+          {
+            "encoder": 86,
+            "label": "com.apple.coreanimation.variable_blur_downsample_compute_agx2",
+            "fragment": null
+          },
+          {
+            "encoder": 88,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+            "fragment": "glass_background_sdf_no_bleed_lph"
+          },
+          {
+            "encoder": 89,
+            "label": "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+            "fragment": "A2S1Xhfcu"
+          },
+          {
+            "encoder": 89,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2S1Xhfcu_Isrc",
+            "fragment": "TimgA2S1Xhfcu_Isrc"
+          },
+          {
+            "encoder": 89,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TimgA2S1Xhfcu_IsrcM0",
+            "fragment": "TimgA2S1Xhfcu_IsrcM0"
+          },
+          {
+            "encoder": 89,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgBbcmA2Xhfcu_Ialp",
+            "fragment": "TimgBbcmA2Xhfcu_Ialp"
+          },
+          {
+            "encoder": 89,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 95,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhABsovXm_Ts1aA2Xhfcun_Ialp",
+            "fragment": "Ts1aA2Xhfcun_Ialp"
+          },
+          {
+            "encoder": 98,
+            "label": "com.apple.coreanimation.PRGhAXm_A2Xghfc",
+            "fragment": "A2Xghfc"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Iscd",
+            "fragment": "TdgdA2Xhfcu_Iscd"
+          },
+          {
+            "encoder": 99,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdgdA2Xhfcu_Irsd",
+            "fragment": "TdgdA2Xhfcu_Irsd"
+          },
+          {
+            "encoder": 100,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TdpmA2Xhf_Isrc_Isrc",
+            "fragment": "displacement_map_lph"
+          },
+          {
+            "encoder": 103,
+            "label": "com.apple.coreanimation.PRGhAXm_TimgA2Xhfcu_Isrc",
+            "fragment": "TimgA2Xhfcu_Isrc"
+          },
+          {
+            "encoder": 104,
+            "label": "com.apple.coreanimation.PRGhABsovXm_TgfsA2Xhf_Isrc",
+            "fragment": "glass_foreground_sdf_lph"
+          }
+        ]
+      }
+    }
+  ]
+}
