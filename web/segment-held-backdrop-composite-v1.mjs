@@ -18,12 +18,12 @@ export function segmentHeldBackdropCompositePlanV1({rect,rootSize}){
 }
 export function renderSegmentHeldBackdropCompositeV1({root,source,plan,coverage}){
  if(!(root instanceof NativeHalfTexture)||!(source instanceof NativeHalfTexture)||root.width!==plan.rootSize[0]||root.height!==plan.rootSize[1]||source.width!==plan.sourceSize[0]||source.height!==plan.sourceSize[1]||!(coverage instanceof Uint32Array)||coverage.length!==root.width*root.height)throw RangeError("Invalid held backdrop composite inputs");
- const w=root.width,out=new Uint16Array(w*root.height*4),t=plan.tex,c=plan.clamp;
+ const w=root.width,out=new Uint16Array(w*root.height*4),t=plan.tex,c=plan.clamp,origin=plan.targetOrigin??[0,0];
  root[copyHalfTransport](out,null,0);
  for(let i=0;i<coverage.length;i++){
   if(!coverage[i])continue;if((coverage[i]>>>16)!==1)throw RangeError("Invalid native held coverage");
   const a=dec(coverage[i]&65535);if(a===0)continue;
-  const x=i%w+.5,y=Math.floor(i/w)+.5,u=Math.max(c[0],Math.min(c[2],f(x*t[0]+t[2]))),v=Math.max(c[1],Math.min(c[3],f(y*t[1]+t[3])));
+  const x=i%w+.5+origin[0],y=Math.floor(i/w)+.5+origin[1],u=Math.max(c[0],Math.min(c[2],f(x*t[0]+t[2]))),v=Math.max(c[1],Math.min(c[3],f(y*t[1]+t[3])));
   const p=[0,1,2,3].map(k=>h(source.sample(u,v,k)*a)),keep=h(1-p[3]);
   for(let k=0;k<4;k++)out[4*i+k]=bits(h(p[k]+keep*dec(out[4*i+k])));
  }

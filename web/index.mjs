@@ -69,3 +69,4 @@ export {segmentHeldContentPlanV1,createSegmentHeldContentEvaluatorV1} from "./se
 export {createSegmentHeldWarmEvaluatorV1} from "./segment-held-warm-v1.mjs";
 export {renderSegmentHeldLabelCaptureV1} from "./segment-held-label-v1.mjs";
 export {renderSegmentHeldColdShadowSourceV1} from "./segment-held-shadow-v1.mjs";
+export {segmentHeldColdMaterialPlanV1,createSegmentHeldColdMaterialEvaluatorV1} from "./segment-held-cold-material-v1.mjs";
