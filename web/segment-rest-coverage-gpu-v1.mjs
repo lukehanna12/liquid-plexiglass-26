@@ -47,6 +47,20 @@ export async function createSegmentRestCoverageEvaluatorV1({device:provided}={})
    }finally{if(mapped)rb.unmap();resources.forEach(r=>r.destroy());}
   }
   const a=adapter?.info;
-  return Object.freeze({evaluate:({geometry,size})=>evaluatePlan(segmentRestCompositePlanV1(geometry),size),evaluatePortal:({plan,size})=>evaluatePlan(plan,size,true),evaluateHeldCorner:({rect})=>{const p=segmentLensHeldCornerPlanV1({rect});return evaluatePlan({...p,vertices:p.vertices.map(v=>[Math.fround(v[0]*p.matrix[0]+p.matrix[12]),Math.fround(v[1]*p.matrix[5]+p.matrix[13]),0,1,0,0,v[4],v[5]]),clipSpace:true},p.size,false,true);},adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
+  function evaluateHeldShadowSource({rect}){
+   const p=segmentLensHeldCornerPlanV1({rect}),[x,y,w,h]=rect,sw=64*Math.ceil(w/64),sh=64;
+   if(!Number.isInteger(x))throw RangeError("Fractional cold shadow source not qualified");
+   const sx=f(2/sw),sy=f(-2/sh),tx=f(-1-f(sx*x)),ty=f(1-f(sy*y));
+   const r=x+w,b=y+h,c=x+28,e=r-28,m=y+28;
+   const vertex=(xx,yy,u,v)=>[f(xx*sx+tx),f(yy*sy+ty),0,1,0,0,u,v];
+   const vertices=[
+    vertex(x,y,-1,-1),vertex(c,y,0,-1),vertex(c,m,0,0),vertex(x,m,-1,0),
+    vertex(e,y,0,-1),vertex(r,y,-1,-1),vertex(r,m,-1,0),vertex(e,m,0,0),
+    vertex(x,m,-1,0),vertex(c,m,0,0),vertex(c,b,0,-1),vertex(x,b,-1,-1),
+    vertex(e,m,0,0),vertex(r,m,-1,0),vertex(r,b,-1,-1),vertex(e,b,0,-1)
+   ];
+   return evaluatePlan({vertices,indices:p.indices,scissor:[0,0,w,h],clipSpace:true},[sw,sh],false,true);
+  }
+  return Object.freeze({evaluate:({geometry,size})=>evaluatePlan(segmentRestCompositePlanV1(geometry),size),evaluatePortal:({plan,size})=>evaluatePlan(plan,size,true),evaluateHeldShadowSource,evaluateHeldCorner:({rect})=>{const p=segmentLensHeldCornerPlanV1({rect});return evaluatePlan({...p,vertices:p.vertices.map(v=>[Math.fround(v[0]*p.matrix[0]+p.matrix[12]),Math.fround(v[1]*p.matrix[5]+p.matrix[13]),0,1,0,0,v[4],v[5]]),clipSpace:true},p.size,false,true);},adapter:a?Object.freeze({vendor:a.vendor,architecture:a.architecture,isFallbackAdapter:a.isFallbackAdapter}):null,dispose(){if(!disposed){disposed=true;if(!provided)device.destroy();}}});
  }catch(e){if(!provided)device.destroy();throw e;}
 }
