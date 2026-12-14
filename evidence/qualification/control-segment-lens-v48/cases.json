@@ -1,0 +1,142 @@
+[
+  {
+    "name": "dark",
+    "rect": [
+      147.0,
+      73.0,
+      122.0,
+      56.0
+    ],
+    "rootSize": [
+      521,
+      200
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "scheme": "dark",
+    "label": {
+      "rect": [
+        181.0,
+        91.5,
+        54.0,
+        19.0
+      ],
+      "size": [
+        108,
+        38
+      ]
+    },
+    "files": {
+      "root": "dark-root.gz",
+      "expected": "dark-expected.gz",
+      "source": "dark-source.gz"
+    }
+  },
+  {
+    "name": "light",
+    "rect": [
+      191.0,
+      68.0,
+      130.0,
+      56.0
+    ],
+    "rootSize": [
+      521,
+      200
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "scheme": "light",
+    "label": {
+      "rect": [
+        231.0,
+        86.5,
+        50.0,
+        19.0
+      ],
+      "size": [
+        100,
+        38
+      ]
+    },
+    "files": {
+      "root": "light-root.gz",
+      "expected": "light-expected.gz",
+      "source": "light-source.gz"
+    }
+  },
+  {
+    "name": "half-label",
+    "rect": [
+      177.0,
+      68.0,
+      157.0,
+      56.0
+    ],
+    "rootSize": [
+      521,
+      200
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "scheme": "light",
+    "label": {
+      "rect": [
+        230.5,
+        86.5,
+        50.0,
+        19.0
+      ],
+      "size": [
+        100,
+        38
+      ]
+    },
+    "files": {
+      "root": "half-label-root.gz",
+      "expected": "half-label-expected.gz",
+      "source": "half-label-source.gz"
+    }
+  },
+  {
+    "name": "light-repeat",
+    "rect": [
+      191.0,
+      68.0,
+      130.0,
+      56.0
+    ],
+    "rootSize": [
+      521,
+      200
+    ],
+    "size": [
+      192,
+      64
+    ],
+    "scheme": "light",
+    "label": {
+      "rect": [
+        231.0,
+        86.5,
+        50.0,
+        19.0
+      ],
+      "size": [
+        100,
+        38
+      ]
+    },
+    "files": {
+      "root": "light-repeat-root.gz",
+      "expected": "light-repeat-expected.gz",
+      "source": "light-repeat-source.gz"
+    }
+  }
+]

@@ -67,3 +67,4 @@ export {segmentHeldRootForegroundPlanV1,createSegmentHeldRootForegroundEvaluator
 export {segmentHeldShadowPlanV1,renderSegmentHeldShadowV1,renderSegmentHeldShadowCornerV1} from "./segment-held-shadow-v1.mjs";
 export {segmentHeldContentPlanV1,createSegmentHeldContentEvaluatorV1} from "./segment-held-content-v1.mjs";
 export {createSegmentHeldWarmEvaluatorV1} from "./segment-held-warm-v1.mjs";
+export {renderSegmentHeldLabelCaptureV1} from "./segment-held-label-v1.mjs";
