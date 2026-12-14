@@ -1,5 +1,6 @@
 // Joined lossless warm root stages. Label capture and native shadow assets
 // remain explicit. A label producer can consume the generated background.
+import {renderSegmentHeldLabelCaptureV1} from "./segment-held-label-v1.mjs";
 import {NativeHalfTexture} from "./half-sampler.mjs";
 import {createSegmentHeldRootBackdropEvaluatorV1} from "./segment-held-backdrop-composite-v1.mjs";
 import {createSegmentHeldContentEvaluatorV1} from "./segment-held-content-v1.mjs";
@@ -12,11 +13,11 @@ export async function createSegmentHeldWarmEvaluatorV1({device:provided}={}){
   bg=await createSegmentHeldRootBackdropEvaluatorV1({device});content=await createSegmentHeldContentEvaluatorV1({device});fg=await createSegmentHeldRootForegroundEvaluatorV1({device});
   return Object.freeze({adapter:adapter?Object.freeze({vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter}):null,
    dispose(){if(!disposed){disposed=true;bg.dispose();content.dispose();fg.dispose();if(!provided)device.destroy();}},
-   async evaluate({rect,root,labelProducer,mask,noise,backdropGeneric,contentGeneric,foregroundGeneric,bleedDarken,negativeShadowZero,backgroundScissor,scissor,highlightScissor,highlightBranch}){
-    if(disposed||!(root instanceof NativeHalfTexture)||typeof labelProducer!=="function")throw Error("Explicit warm root and label producer required");
+   async evaluate({rect,root,labelProducer,labels,scheme,mask,noise,backdropGeneric,contentGeneric,foregroundGeneric,bleedDarken,negativeShadowZero,backgroundScissor,scissor,highlightScissor,highlightBranch}){
+    if(disposed||!(root instanceof NativeHalfTexture)||(typeof labelProducer!=="function"&&!Array.isArray(labels)))throw Error("Explicit warm root and label producer required");
     const b=await bg.evaluate({rect,root,generic:backdropGeneric,bleedDarken,negativeShadowZero,backgroundScissor});
-    const labels=await labelProducer(b.background);
-    const c=await content.evaluate({rect,labels,generic:contentGeneric,mask,noise});
+    const labelTexture=typeof labelProducer==="function"?await labelProducer(b.background):renderSegmentHeldLabelCaptureV1({rect,root:b.background,labels,scheme});
+    const c=await content.evaluate({rect,labels:labelTexture,generic:contentGeneric,mask,noise});
     const f=await fg.evaluate({rect,background:b.background,content:c.content,generic:foregroundGeneric,scissor,highlightScissor,highlightBranch});
     return Object.freeze({backdrop:b,content:c,foreground:f,final:f.final});
    }});
