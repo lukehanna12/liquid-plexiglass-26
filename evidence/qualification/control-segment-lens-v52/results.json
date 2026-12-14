@@ -1,0 +1,60 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "outputs": [
+    {
+      "name": "middle-114",
+      "bad": {
+        "overlay": 0,
+        "overlaySignedZero": 0,
+        "coldRoot": 0,
+        "coldRootSignedZero": 0
+      },
+      "counts": {
+        "overlay": 81920,
+        "coldRoot": 416800
+      },
+      "ex": {
+        "overlay": [],
+        "coldRoot": []
+      }
+    },
+    {
+      "name": "middle-141",
+      "bad": {
+        "overlay": 0,
+        "overlaySignedZero": 0,
+        "coldRoot": 0,
+        "coldRootSignedZero": 0
+      },
+      "counts": {
+        "overlay": 81920,
+        "coldRoot": 416800
+      },
+      "ex": {
+        "overlay": [],
+        "coldRoot": []
+      }
+    },
+    {
+      "name": "noise",
+      "bad": {
+        "overlay": 0,
+        "overlaySignedZero": 0,
+        "coldRoot": 0,
+        "coldRootSignedZero": 0
+      },
+      "counts": {
+        "overlay": 81920,
+        "coldRoot": 416800
+      },
+      "ex": {
+        "overlay": [],
+        "coldRoot": []
+      }
+    }
+  ]
+}
